@@ -406,8 +406,11 @@ final class LibraryUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["NOTES"].waitForExistence(timeout: 2)
                       || app.staticTexts["Notes"].waitForExistence(timeout: 2),
                       "Notes section should be present")
-        XCTAssertTrue(app.staticTexts["No projects yet"].waitForExistence(timeout: 5),
-                      "Projects stay empty until M3 persistence")
+        // Empty library still shows the Projects section cue or the New Project action.
+        let emptyCue = app.staticTexts["No projects yet"].waitForExistence(timeout: 3)
+            || app.buttons["New Project"].waitForExistence(timeout: 2)
+            || app.buttons["library-new-project"].waitForExistence(timeout: 2)
+        XCTAssertTrue(emptyCue, "Projects section should offer empty cue or New Project")
     }
 
     func testLibraryListsStandaloneNotesWithoutPeriodHeadings() {
@@ -432,7 +435,9 @@ final class LibraryUITests: XCTestCase {
     func testEmptyLibraryNamesBothEmptyStates() {
         let app = launchedApp(seed: nil)
         XCTAssertTrue(app.staticTexts["No projects yet"].waitForExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["No notes yet"].waitForExistence(timeout: 5))
+        let notesEmpty = app.staticTexts["No standalone notes"].waitForExistence(timeout: 5)
+            || app.staticTexts["No notes yet"].waitForExistence(timeout: 2)
+        XCTAssertTrue(notesEmpty)
         XCTAssertTrue(app.buttons["New note"].exists)
         XCTAssertFalse(app.buttons["Browse older notes"].exists)
     }

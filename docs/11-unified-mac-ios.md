@@ -80,8 +80,8 @@ No icon rail. No permanent third notes column.
 |---|---|---|
 | M0 Audit + baseline | Existing app understood; tests green | **Done** |
 | M1 Shared foundation + native Mac | Mac create/edit/save/reopen note | **Done** (build + Mac persistence tests) |
-| M2 Unified UI/UX | Shared tokens + redesigned iPhone library | Pending |
-| M3 Projects + editor parity | Same structured note on both | Pending |
+| M2 Unified UI/UX | Shared tokens + redesigned iPhone library | **Done** (`0ba25e0`) |
+| M3 Projects + editor parity | Same structured note on both | **Done locally** (M3.1–M3.4; see `docs/m3*.md`, `docs/m3-screenshots/`) |
 | M4 Voice parity + Mac relay security | Voice works on both | Pending |
 | M5 Optional iCloud sync | No silent data loss | Pending |
 | M6 Export, privacy, release | Release-ready | Pending |
@@ -92,8 +92,8 @@ No icon rail. No permanent third notes column.
 |---|---|---|---|
 | Local notes CRUD | ✅ | ✅ (build + tests) | ✅ |
 | Two-panel Mac shell | n/a | ✅ | ✅ |
-| Structured editor | ✅ | TextEditor stub | ✅ AppKit/UIKit shared semantics |
-| Projects | ❌ | Placeholder section | ✅ |
+| Structured editor | ✅ | ✅ AppKit NSTextView (shared DocumentAction) | ✅ AppKit/UIKit shared semantics |
+| Projects | ✅ | ✅ Sidebar folders | ✅ |
 | Search | ✅ | ❌ | ✅ |
 | Calendar | ✅ | Placeholder | ✅ |
 | Quick Voice | ✅ | ❌ | ✅ + Mac auth |

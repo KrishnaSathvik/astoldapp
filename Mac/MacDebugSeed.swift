@@ -17,6 +17,9 @@ enum MacDebugSeed {
             for note in (try? context.fetch(FetchDescriptor<Note>())) ?? [] {
                 context.delete(note)
             }
+            for project in (try? context.fetch(FetchDescriptor<Project>())) ?? [] {
+                context.delete(project)
+            }
             try? context.save()
         }
 
@@ -24,6 +27,18 @@ enum MacDebugSeed {
         guard existing == 0 else { return nil }
 
         var selectID: UUID?
+        let seedProjects = args.contains("-seedProjects") || seedSamples
+
+        var learningID: UUID?
+        var workID: UUID?
+        if seedProjects || seedSamples {
+            let learning = Project(name: "Learning")
+            let work = Project(name: "Work")
+            context.insert(learning)
+            context.insert(work)
+            learningID = learning.id
+            workID = work.id
+        }
 
         if seedStructured {
             let body = """
@@ -51,26 +66,29 @@ enum MacDebugSeed {
 
             Sample query
 
+            ```sql
             SELECT day, count(*)
             FROM notes
             WHERE project IS NULL
             GROUP BY day;
+            ```
 
-            Planning table (plain text until M3 rich tables)
+            Planning table
 
-            Day | Place | Focus
-            --- | --- | ---
-            1 | Anchorage | Arrive
-            2 | Seward | Cruise
-            3 | Denali | Hike
+            | Day | Place | Focus |
+            | --- | --- | --- |
+            | 1 | Anchorage | Arrive |
+            | 2 | Seward | Cruise |
+            | 3 | Denali | Hike |
 
-            Note: Mac currently shows structure as plain text. Styled headings, checklists, code cards, and tables ship with M3 editor parity.
+            Link back to the [As Told](https://example.com) product page when sharing.
             """
             let note = Note(
                 title: "Yellowstone notes",
                 body: body,
                 createdAt: AppClock.now,
-                updatedAt: AppClock.now
+                updatedAt: AppClock.now,
+                projectID: learningID
             )
             context.insert(note)
             selectID = note.id
@@ -82,25 +100,26 @@ enum MacDebugSeed {
                 let day = cal.date(byAdding: .day, value: -daysAgo, to: AppClock.now)!
                 return cal.date(bySettingHour: hour, minute: minute, second: 0, of: day)!
             }
-            let samples: [(String?, String, Date)] = [
+
+            let samples: [(String?, String, Date, UUID?)] = [
                 ("Alaska trip idea",
                  "I keep thinking maybe instead of staying the entire week in Anchorage we could rent a car and drive down toward Seward for a couple of nights.",
-                 at(0, 9, 12)),
+                 at(0, 9, 12), learningID),
+                ("SwiftData migration notes",
+                 "Optional projectID keeps CloudKit simpler. Existing notes stay standalone after upgrade.",
+                 at(0, 10, 5), learningID),
                 ("Something I remembered",
                  "Need to call them tomorrow and ask about what happened with the paperwork before it gets too late in the week.",
-                 at(0, 8, 40)),
+                 at(0, 8, 40), workID),
                 ("Dark theme writing surface.",
                  "A quiet graphite canvas for longer thoughts. Spacing and hierarchy should feel intentional in both appearances.",
-                 at(0, 10, 5)),
-                ("Two panels only. Sidebar and workspace.",
-                 "No icon rail. No middle notes column. The writing surface is the product.",
-                 at(1, 11, 0)),
+                 at(1, 11, 0), nil),
                 ("Random thoughts at night",
                  "It's weird how some songs take you back to a place you didn't even realize you missed.",
-                 at(1, 22, 30)),
+                 at(1, 22, 30), nil),
             ]
-            for (title, body, date) in samples {
-                let note = Note(title: title, body: body, createdAt: date, updatedAt: date)
+            for (title, body, date, projectID) in samples {
+                let note = Note(title: title, body: body, createdAt: date, updatedAt: date, projectID: projectID)
                 context.insert(note)
                 if selectID == nil { selectID = note.id }
             }

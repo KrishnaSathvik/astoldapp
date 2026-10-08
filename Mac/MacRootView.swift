@@ -7,6 +7,7 @@ struct MacRootView: View {
     @State private var themeStore = ThemeStore()
     @State private var selection: MacWorkspaceSelection = .notes
     @State private var selectedNoteID: UUID?
+    @State private var activeProjectID: UUID?
     @State private var searchQuery = ""
     @State private var isSearchPresented = false
 
@@ -15,6 +16,7 @@ struct MacRootView: View {
             MacSidebarView(
                 selection: $selection,
                 selectedNoteID: $selectedNoteID,
+                activeProjectID: $activeProjectID,
                 searchQuery: $searchQuery,
                 isSearchPresented: $isSearchPresented,
                 onNewNote: createNote
@@ -67,7 +69,7 @@ struct MacRootView: View {
     private func createNote() {
         let store = SwiftDataNoteStore(context: context)
         do {
-            let note = try store.createDraft()
+            let note = try store.createDraft(projectID: activeProjectID)
             selectedNoteID = note.id
             selection = .notes
             isSearchPresented = false

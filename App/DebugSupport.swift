@@ -337,6 +337,7 @@ enum DebugLaunch {
     static func seedIfRequested(_ context: ModelContext) {
         if resetStore {
             for note in (try? context.fetch(FetchDescriptor<Note>())) ?? [] { context.delete(note) }
+            for project in (try? context.fetch(FetchDescriptor<Project>())) ?? [] { context.delete(project) }
             try? context.save()
             // A retained recording is state exactly like a note is, and a test that left one behind
             // would greet the *next* test with a recovery sheet over Home. Reset means reset.
@@ -1198,26 +1199,40 @@ enum DebugLaunch {
             return cal.date(bySettingHour: hour, minute: minute, second: 0, of: day)!
         }
 
-        let samples: [(String?, String, Date)] = [
+        var learningID: UUID?
+        var workID: UUID?
+        if seedSampleNotes {
+            let learning = Project(name: "Learning")
+            let work = Project(name: "Work")
+            context.insert(learning)
+            context.insert(work)
+            learningID = learning.id
+            workID = work.id
+        }
+
+        let samples: [(String?, String, Date, UUID?)] = [
             ("Alaska trip idea",
              "I keep thinking maybe instead of staying the entire week in Anchorage we could rent a car and drive down toward Seward for a couple of nights.",
-             at(0, 9, 12)),
+             at(0, 9, 12), learningID),
+            ("SwiftData migration notes",
+             "Optional projectID keeps CloudKit simpler. Existing notes stay standalone after upgrade.",
+             at(0, 10, 0), learningID),
             ("Something I remembered",
              "Need to call them tomorrow and ask about what happened with the paperwork before it gets too late in the week.",
-             at(0, 8, 40)),
+             at(0, 8, 40), workID),
             (nil,
              "I don't know why but today I suddenly started thinking about that summer and how quiet everything felt.",
-             at(0, 7, 5)),
+             at(0, 7, 5), nil),
             ("Random thoughts at night",
              "It's weird how some songs take you back to a place you didn't even realize you missed.",
-             at(1, 22, 30)),
+             at(1, 22, 30), nil),
             ("Work ideas",
              "New project direction looks promising. Need to research a couple of the tradeoffs before the sync.",
-             at(2, 14, 15)),
+             at(2, 14, 15), workID),
         ]
 
-        for (title, body, date) in samples {
-            let note = Note(title: title, body: body, createdAt: date, updatedAt: date)
+        for (title, body, date, projectID) in samples {
+            let note = Note(title: title, body: body, createdAt: date, updatedAt: date, projectID: projectID)
             context.insert(note)
         }
         try? context.save()

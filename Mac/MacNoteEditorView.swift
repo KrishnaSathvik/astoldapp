@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// M2.1 Mac editor chrome: centered reading column, generous spacing, autosave.
-/// Structured NSTextView editing arrives in M3 — storage semantics stay plain `title` + `body`.
+/// Mac note editor: centered reading column + AppKit structured body (M3.3).
+/// Storage semantics stay plain `title` + `body` — same document format as iPhone.
 struct MacNoteEditorView: View {
     @Bindable var note: Note
     @Environment(\.modelContext) private var context
@@ -16,39 +16,33 @@ struct MacNoteEditorView: View {
             let horizontalGutter = DSSpacing.s8 * 2
             let columnWidth = min(DSSpacing.readingColumn, max(320, geo.size.width - horizontalGutter))
 
-            ScrollView {
-                // ScrollView content is leading-hugging by default; force full width so the
-                // reading column can center inside the workspace.
-                HStack(spacing: 0) {
-                    Spacer(minLength: 0)
-                    VStack(alignment: .leading, spacing: 0) {
-                        TextField("Title", text: $titleText, axis: .vertical)
-                            .font(.ds.editorTitle)
-                            .foregroundStyle(Color.ds.textPrimary)
-                            .textFieldStyle(.plain)
-                            .padding(.bottom, DSSpacing.s3)
-                            .onChange(of: titleText) { _, _ in scheduleSave() }
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                VStack(alignment: .leading, spacing: 0) {
+                    TextField("Title", text: $titleText, axis: .vertical)
+                        .font(.ds.editorTitle)
+                        .foregroundStyle(Color.ds.textPrimary)
+                        .textFieldStyle(.plain)
+                        .padding(.bottom, DSSpacing.s3)
+                        .onChange(of: titleText) { _, _ in scheduleSave() }
 
-                        Text(note.updatedAt.formatted(date: .abbreviated, time: .omitted))
-                            .font(.ds.dateLabel)
-                            .foregroundStyle(Color.ds.textTertiary)
-                            .padding(.bottom, DSSpacing.s8)
+                    Text(note.updatedAt.formatted(date: .abbreviated, time: .omitted))
+                        .font(.ds.dateLabel)
+                        .foregroundStyle(Color.ds.textTertiary)
+                        .padding(.bottom, DSSpacing.s8)
 
-                        TextEditor(text: $bodyText)
-                            .font(.ds.editorBody)
-                            .foregroundStyle(Color.ds.textPrimary)
-                            .scrollContentBackground(.hidden)
-                            .frame(minHeight: max(520, geo.size.height - 220))
-                            .onChange(of: bodyText) { _, _ in scheduleSave() }
-                    }
-                    .padding(.horizontal, DSSpacing.s6)
-                    .padding(.top, DSSpacing.s10)
-                    .padding(.bottom, DSSpacing.s16)
-                    .frame(width: columnWidth, alignment: .leading)
-                    Spacer(minLength: 0)
+                    // Body scrolls inside AppKit — do not nest another SwiftUI ScrollView.
+                    MacBodyTextView(text: $bodyText, minHeight: 400)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .onChange(of: bodyText) { _, _ in scheduleSave() }
                 }
-                .frame(minWidth: geo.size.width)
+                .padding(.horizontal, DSSpacing.s6)
+                .padding(.top, DSSpacing.s10)
+                .padding(.bottom, DSSpacing.s8)
+                .frame(width: columnWidth, alignment: .leading)
+                Spacer(minLength: 0)
             }
+            .frame(width: geo.size.width, height: geo.size.height)
         }
         .background(Color.ds.canvas)
         .navigationTitle(displayTitle)
@@ -59,6 +53,10 @@ struct MacNoteEditorView: View {
         .onChange(of: note.id) { _, _ in
             flushSave()
             loadFromNote()
+        }
+        .onChange(of: note.body) { _, newBody in
+            // External seed / store updates can arrive after first appear.
+            if bodyText.isEmpty, !newBody.isEmpty { bodyText = newBody }
         }
         .onDisappear {
             flushSave()

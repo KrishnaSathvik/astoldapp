@@ -3,15 +3,36 @@ import SwiftData
 
 /// Left sidebar only — Projects + Notes + Calendar/Settings. No icon rail.
 struct MacSidebarView: View {
+    @Environment(\.modelContext) private var context
+
     @Query(filter: #Predicate<Note> { $0.deletedAt == nil },
            sort: \Note.updatedAt, order: .reverse)
     private var notes: [Note]
 
+    @Query(filter: #Predicate<Project> { $0.deletedAt == nil },
+           sort: \Project.name, order: .forward)
+    private var projects: [Project]
+
     @Binding var selection: MacWorkspaceSelection
     @Binding var selectedNoteID: UUID?
+    /// When set, New Note / context create lands inside this project.
+    @Binding var activeProjectID: UUID?
     @Binding var searchQuery: String
     @Binding var isSearchPresented: Bool
     var onNewNote: () -> Void
+
+    @State private var collapsedProjectIDs: Set<UUID> = []
+    @State private var renameTarget: Project?
+    @State private var renameText = ""
+    @State private var showCreateProject = false
+    @State private var createProjectName = ""
+    @State private var deleteTarget: Project?
+    @State private var moveNote: Note?
+
+    private var visibleProjects: [Project] { projects.filter(\.isUserVisible) }
+    private var standalone: [Note] {
+        userVisibleNotes(notes).filter(\.isStandalone)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -20,54 +41,51 @@ struct MacSidebarView: View {
                     selection = .search
                     isSearchPresented = true
                     selectedNoteID = nil
+                    activeProjectID = nil
                 },
                 onNewNote: onNewNote
             )
 
             List {
                 Section {
-                    ProjectsEmptyState()
-                        .listRowInsets(EdgeInsets(
-                            top: DSSpacing.s1,
-                            leading: DSSpacing.s3,
-                            bottom: DSSpacing.s1,
-                            trailing: DSSpacing.s3
-                        ))
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
+                    if visibleProjects.isEmpty {
+                        ProjectsEmptyState()
+                            .listRowInsets(sidebarInsets)
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                    } else {
+                        ForEach(visibleProjects, id: \.id) { project in
+                            projectRows(project)
+                        }
+                    }
+                    Button {
+                        createProjectName = ""
+                        showCreateProject = true
+                    } label: {
+                        Label("New Project", systemImage: "folder.badge.plus")
+                            .font(.ds.caption)
+                            .foregroundStyle(Color.ds.textSecondary)
+                    }
+                    .buttonStyle(.plain)
+                    .listRowInsets(sidebarInsets)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .accessibilityIdentifier("mac-new-project")
                 } header: {
                     LibrarySectionHeader(title: "Projects")
                 }
 
                 Section {
-                    let visible = userVisibleNotes(notes)
-                    if visible.isEmpty {
-                        Text("No notes yet")
+                    if standalone.isEmpty {
+                        Text("No standalone notes")
                             .font(.ds.caption)
                             .foregroundStyle(Color.ds.textTertiary)
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
                     } else {
-                        ForEach(visible, id: \.id) { note in
-                            Button {
-                                selectedNoteID = note.id
-                                selection = .notes
-                                isSearchPresented = false
-                            } label: {
-                                MacSidebarNoteRow(
-                                    note: note,
-                                    isSelected: selectedNoteID == note.id
-                                )
-                            }
-                            .buttonStyle(.plain)
-                            .listRowInsets(EdgeInsets(
-                                top: DSSpacing.s1,
-                                leading: DSSpacing.s2,
-                                bottom: DSSpacing.s1,
-                                trailing: DSSpacing.s2
-                            ))
-                            .listRowBackground(Color.clear)
-                            .listRowSeparator(.hidden)
+                        ForEach(standalone, id: \.id) { note in
+                            noteButton(note, indented: false)
+                                .contextMenu { noteMenu(note) }
                         }
                     }
                 } header: {
@@ -85,18 +103,238 @@ struct MacSidebarView: View {
                     selection = .calendar
                     selectedNoteID = nil
                     isSearchPresented = false
+                    activeProjectID = nil
                 },
                 onSettings: {
                     selection = .settings
                     selectedNoteID = nil
                     isSearchPresented = false
+                    activeProjectID = nil
                 }
             )
         }
         .background(Color.ds.sidebar)
         .accessibilityIdentifier("mac-sidebar")
+        .alert("New Project", isPresented: $showCreateProject) {
+            TextField("Name", text: $createProjectName)
+            Button("Cancel", role: .cancel) {}
+            Button("Create") { createProject() }
+        } message: {
+            Text("Projects are flat folders for related notes.")
+        }
+        .alert("Rename Project", isPresented: Binding(
+            get: { renameTarget != nil },
+            set: { if !$0 { renameTarget = nil } }
+        )) {
+            TextField("Name", text: $renameText)
+            Button("Cancel", role: .cancel) { renameTarget = nil }
+            Button("Save") { commitRename() }
+        }
+        .alert("Delete Project?", isPresented: Binding(
+            get: { deleteTarget != nil },
+            set: { if !$0 { deleteTarget = nil } }
+        )) {
+            Button("Cancel", role: .cancel) { deleteTarget = nil }
+            Button("Delete Project", role: .destructive) { commitDelete() }
+        } message: {
+            Text("Notes inside stay in your library as standalone notes. The notes themselves are not deleted.")
+        }
+        .sheet(item: $moveNote) { note in
+            MacMoveToProjectSheet(note: note) {
+                moveNote = nil
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func projectRows(_ project: Project) -> some View {
+        let expanded = !collapsedProjectIDs.contains(project.id)
+        Button {
+            toggleExpanded(project.id)
+            activeProjectID = project.id
+        } label: {
+            HStack(spacing: DSSpacing.s2) {
+                Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.ds.textTertiary)
+                    .frame(width: 12)
+                Image(systemName: "folder")
+                    .foregroundStyle(Color.ds.textSecondary)
+                Text(project.displayName)
+                    .font(.ds.noteTitle)
+                    .foregroundStyle(Color.ds.textPrimary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, DSSpacing.s3)
+            .padding(.vertical, DSSpacing.s2 + 2)
+            .background(
+                activeProjectID == project.id && selectedNoteID == nil
+                    ? Color.ds.selection : Color.clear,
+                in: RoundedRectangle(cornerRadius: DSRadius.small, style: .continuous)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .listRowInsets(sidebarInsets)
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+        .contextMenu { projectMenu(project) }
+        .accessibilityLabel("Project \(project.displayName)")
+        .accessibilityHint(expanded ? "Expanded" : "Collapsed")
+        .accessibilityIdentifier("mac-project-\(project.id.uuidString)")
+
+        if expanded {
+            let members = userVisibleNotes(notes).filter { $0.projectID == project.id }
+            if members.isEmpty {
+                Text("No notes in this project")
+                    .font(.ds.caption)
+                    .foregroundStyle(Color.ds.textTertiary)
+                    .padding(.leading, DSSpacing.s6)
+                    .listRowInsets(sidebarInsets)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+            } else {
+                ForEach(members, id: \.id) { note in
+                    noteButton(note, indented: true)
+                        .contextMenu { noteMenu(note) }
+                }
+            }
+        }
+    }
+
+    private func noteButton(_ note: Note, indented: Bool) -> some View {
+        Button {
+            selectedNoteID = note.id
+            selection = .notes
+            isSearchPresented = false
+            activeProjectID = note.projectID
+        } label: {
+            MacSidebarNoteRow(
+                note: note,
+                isSelected: selectedNoteID == note.id
+            )
+            .padding(.leading, indented ? DSSpacing.s5 : 0)
+        }
+        .buttonStyle(.plain)
+        .listRowInsets(sidebarInsets)
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+        .accessibilityIdentifier("mac-note-\(note.id.uuidString)")
+    }
+
+    @ViewBuilder
+    private func projectMenu(_ project: Project) -> some View {
+        Button("New Note in Project") {
+            activeProjectID = project.id
+            collapsedProjectIDs.remove(project.id)
+            onNewNote()
+        }
+        Button("Rename…") {
+            renameTarget = project
+            renameText = project.displayName
+        }
+        Divider()
+        Button("Delete Project…", role: .destructive) {
+            deleteTarget = project
+        }
+    }
+
+    @ViewBuilder
+    private func noteMenu(_ note: Note) -> some View {
+        Button("Move to Project…") { moveNote = note }
+        if note.projectID != nil {
+            Button("Move to Standalone Notes") {
+                try? SwiftDataProjectStore(context: context).move(note, to: nil)
+            }
+        }
+        ForEach(visibleProjects.filter { $0.id != note.projectID }, id: \.id) { project in
+            Button("Move to \(project.displayName)") {
+                try? SwiftDataProjectStore(context: context).move(note, to: project)
+                collapsedProjectIDs.remove(project.id)
+            }
+        }
+    }
+
+    private var sidebarInsets: EdgeInsets {
+        EdgeInsets(top: DSSpacing.s1, leading: DSSpacing.s2,
+                   bottom: DSSpacing.s1, trailing: DSSpacing.s2)
+    }
+
+    private func toggleExpanded(_ id: UUID) {
+        if collapsedProjectIDs.contains(id) {
+            collapsedProjectIDs.remove(id)
+        } else {
+            collapsedProjectIDs.insert(id)
+        }
+    }
+
+    private func createProject() {
+        let store = SwiftDataProjectStore(context: context)
+        guard let project = try? store.createProject(name: createProjectName) else { return }
+        collapsedProjectIDs.remove(project.id)
+        activeProjectID = project.id
+    }
+
+    private func commitRename() {
+        guard let project = renameTarget else { return }
+        try? SwiftDataProjectStore(context: context).rename(project, to: renameText)
+        renameTarget = nil
+    }
+
+    private func commitDelete() {
+        guard let project = deleteTarget else { return }
+        try? SwiftDataProjectStore(context: context).deleteProjectRetainingNotes(project)
+        collapsedProjectIDs.insert(project.id)
+        if activeProjectID == project.id { activeProjectID = nil }
+        deleteTarget = nil
     }
 }
+
+// MARK: - Move sheet
+
+private struct MacMoveToProjectSheet: View {
+    @Environment(\.modelContext) private var context
+    @Query(filter: #Predicate<Project> { $0.deletedAt == nil },
+           sort: \Project.name, order: .forward)
+    private var projects: [Project]
+
+    let note: Note
+    var onDismiss: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.s4) {
+            Text("Move to Project")
+                .font(.ds.groupTitle)
+            Text(normalizedTitle(note.title) ?? "Untitled")
+                .font(.ds.preview)
+                .foregroundStyle(Color.ds.textSecondary)
+            List {
+                Button("Standalone Notes") {
+                    try? SwiftDataProjectStore(context: context).move(note, to: nil)
+                    onDismiss()
+                }
+                ForEach(projects.filter(\.isUserVisible), id: \.id) { project in
+                    Button(project.displayName) {
+                        try? SwiftDataProjectStore(context: context).move(note, to: project)
+                        onDismiss()
+                    }
+                }
+            }
+            .frame(minHeight: 220)
+            HStack {
+                Spacer()
+                Button("Cancel", action: onDismiss)
+                    .keyboardShortcut(.cancelAction)
+            }
+        }
+        .padding(DSSpacing.s6)
+        .frame(width: 360, height: 360)
+    }
+}
+
+// MARK: - Chrome
 
 private struct MacSidebarHeader: View {
     var onSearch: () -> Void

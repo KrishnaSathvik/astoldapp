@@ -17,6 +17,9 @@ struct HomeView: View {
     @State private var showingQuickVoice = false
     @State private var capturedNote: Note?
     @State private var recoveredRecording: RetainedVoiceRecording?
+    /// Captured when Quick Voice starts so async transcription still lands in the right project.
+    @State private var quickVoiceProjectID: UUID?
+    @State private var activeProjectID: UUID?
     @FocusState private var searchFocused: Bool
     @Environment(AppLockModel.self) private var lock
 
@@ -48,7 +51,12 @@ struct HomeView: View {
             } else {
                 LibraryNotesList(
                     onSelect: { open($0, from: .notes) },
-                    onDelete: { deletion.delete($0, in: context) }
+                    onDelete: { deletion.delete($0, in: context) },
+                    onNewNoteInProject: { project in
+                        activeProjectID = project.id
+                        newNote()
+                    },
+                    activeProjectID: $activeProjectID
                 )
                 if deletion.pending != nil {
                     UndoBanner { deletion.undo(in: context) }
@@ -103,7 +111,10 @@ struct HomeView: View {
                     }
                     .accessibilityLabel("New note")
 
-                    Button { showingQuickVoice = true } label: {
+                    Button {
+                        quickVoiceProjectID = activeProjectID
+                        showingQuickVoice = true
+                    } label: {
                         Image(systemName: "mic")
                             .foregroundStyle(Color.ds.iconVoice)
                     }
@@ -176,7 +187,7 @@ struct HomeView: View {
 
     private func newNote() {
         EditorTrace.open("new note")
-        let note = Note()
+        let note = Note(projectID: activeProjectID)
         context.insert(note)
         EditorTrace.mark("draft created")
         open(note, from: .notes)
@@ -185,8 +196,11 @@ struct HomeView: View {
 
     private func captureQuickVoiceNote(_ transcript: String) {
         guard let note = QuickVoiceNote.make(from: transcript) else { return }
+        // Destination captured at record start — survives navigation during transcription.
+        note.projectID = quickVoiceProjectID
         context.insert(note)
         capturedNote = note
+        quickVoiceProjectID = nil
     }
 
     private func openCapturedNote() {

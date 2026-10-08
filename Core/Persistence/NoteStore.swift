@@ -4,7 +4,8 @@ import Foundation
 /// See docs/05-architecture.md §7.
 @MainActor
 protocol NoteStore {
-    @discardableResult func createDraft() throws -> Note
+    /// Creates a draft; pass a project id for context-aware New Note / Quick Voice.
+    @discardableResult func createDraft(projectID: UUID?) throws -> Note
     func save(_ note: Note) throws
     func delete(_ note: Note) throws
     func undoDelete(_ note: Note) throws
@@ -16,4 +17,11 @@ protocol NoteStore {
     /// How many visible notes each day of `month` holds. Days with none are absent, so
     /// `Set(result.keys)` is the set of days that earn a mark on the grid.
     func noteDayCounts(in month: Date) throws -> [Date: Int]
+}
+
+extension NoteStore {
+    @discardableResult
+    func createDraft() throws -> Note {
+        try createDraft(projectID: nil)
+    }
 }

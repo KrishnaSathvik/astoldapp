@@ -7,8 +7,8 @@ final class SwiftDataNoteStore: NoteStore {
     init(context: ModelContext) { self.context = context }
 
     @discardableResult
-    func createDraft() throws -> Note {
-        let note = Note()
+    func createDraft(projectID: UUID?) throws -> Note {
+        let note = Note(projectID: projectID)
         context.insert(note)
         return note
     }

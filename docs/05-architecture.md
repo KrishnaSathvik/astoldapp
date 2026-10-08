@@ -199,13 +199,18 @@ final class Note {
     // Non-nil while in short undo/cleanup state.
     var deletedAt: Date?
 
+    // M3 / NoteSchemaV2 — optional flat Project membership (`nil` = standalone).
+    // Scalar UUID (not a required relationship) keeps optional CloudKit (M5) simpler.
+    var projectID: UUID?
+
     init(
         id: UUID = UUID(),
         title: String? = nil,
         body: String = "",
         createdAt: Date = .now,
         updatedAt: Date = .now,
-        deletedAt: Date? = nil
+        deletedAt: Date? = nil,
+        projectID: UUID? = nil
     ) {
         self.id = id
         self.title = title
@@ -213,9 +218,22 @@ final class Note {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.deletedAt = deletedAt
+        self.projectID = projectID
     }
 }
+
+@Model
+final class Project {
+    var id: UUID          // not @Attribute(.unique) — avoids a second CloudKit unique conflict (M5)
+    var name: String
+    var createdAt: Date
+    var updatedAt: Date
+    var deletedAt: Date?
+}
 ```
+
+Schema versions: `NoteSchemaV1` → `NoteSchemaV2` via lightweight migration (`Models/NoteSchema.swift`).
+Deleting a project **retains** its notes as standalone (`projectID = nil`); it must never silently delete note bodies.
 
 ### Rules
 
