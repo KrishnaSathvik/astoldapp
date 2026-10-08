@@ -78,6 +78,10 @@ targets:
     sources:
       - path: Mac
       - path: Models
+      # Shared presentation used by the Mac workspace (calendar grid, note/search rows).
+      - path: Features/Home/NoteRow.swift
+      - path: Features/Search/SearchResultRow.swift
+      - path: Features/Calendar/MonthGrid.swift
       - path: Core
         excludes:
           # UIKit-backed editor/rendering — Mac structured editor arrives in M3 via AppKit.

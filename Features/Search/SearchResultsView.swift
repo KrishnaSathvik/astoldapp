@@ -29,17 +29,21 @@ struct SearchResultsView: View {
                         Button { onSelect(note) } label: { SearchResultRow(note: note) }
                             .buttonStyle(.plain)
                             .listRowSeparator(.hidden)
-                            .listRowBackground(Color.ds.canvas)
-                            .listRowInsets(EdgeInsets(top: DSSpacing.s4, leading: 0, bottom: 0, trailing: 0))
+                            .listRowBackground(Color.ds.surface)
+                            .listRowInsets(EdgeInsets(
+                                top: DSSpacing.s3,
+                                leading: DSSpacing.s4,
+                                bottom: DSSpacing.s3,
+                                trailing: DSSpacing.s4
+                            ))
                     }
                 }
-                .listStyle(.plain)
+                .listStyle(.insetGrouped)
                 .scrollContentBackground(.hidden)
                 .scrollIndicators(.hidden)
-                .background(Color.ds.canvas)
-                .padding(.horizontal, DSSpacing.screenH)
+                .background(Color.ds.groupedCanvas)
             }
         }
-        .background(Color.ds.canvas)
+        .background(Color.ds.groupedCanvas)
     }
 }

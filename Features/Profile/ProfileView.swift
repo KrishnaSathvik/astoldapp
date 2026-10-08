@@ -10,9 +10,7 @@ struct ProfileView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.s8) {
-                header
-
-                section("Settings") {
+                section("Appearance") {
                     NavigationLink { ThemeView() } label: {
                         ProfileRow(title: "Theme") {
                             HStack(spacing: DSSpacing.s2) {
@@ -24,7 +22,9 @@ struct ProfileView: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    Separator()
+                }
+
+                section("Privacy") {
                     ProfileRow(title: "Lock with Face ID") {
                         Toggle("", isOn: Binding(
                             get: { lock.enabled },
@@ -34,6 +34,31 @@ struct ProfileView: View {
                         ))
                         .labelsHidden()
                     }
+                }
+
+                section("Voice") {
+                    NavigationLink { PrivacyView() } label: {
+                        ProfileRow(title: "Transcription & privacy") { Chevron() }
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                section("iCloud Sync") {
+                    ProfileRow(title: "iCloud Sync") {
+                        Text("Coming later")
+                            .font(.ds.preview)
+                            .foregroundStyle(Color.ds.textTertiary)
+                    }
+                    Text("Optional private sync is not available yet. Your notes stay on this device.")
+                        .font(.ds.caption)
+                        .foregroundStyle(Color.ds.textSecondary)
+                        .padding(.top, DSSpacing.s1)
+                }
+
+                section("Data") {
+                    Text("Notes stay on this device. Export and restore arrive in a later update.")
+                        .font(.ds.caption)
+                        .foregroundStyle(Color.ds.textSecondary)
                 }
 
                 section("About") {
@@ -64,39 +89,30 @@ struct ProfileView: View {
                     .accessibilityLabel("Version \(appVersion)")
                 }
 
+                // Optional local preference only — never an account wall.
+                section("Optional") {
+                    TextField("Display name", text: $name)
+                        .font(.ds.editorBody)
+                        .foregroundStyle(Color.ds.textPrimary)
+                        .textInputAutocapitalization(.words)
+                        .submitLabel(.done)
+                        .accessibilityLabel("Display name, optional")
+                    Text("Stored on this device. As Told does not require an account.")
+                        .font(.ds.caption)
+                        .foregroundStyle(Color.ds.textTertiary)
+                        .padding(.top, DSSpacing.s1)
+                }
+
                 Spacer(minLength: DSSpacing.s10)
             }
             .padding(.horizontal, DSSpacing.screenH)
-            .padding(.top, DSSpacing.s4)
+            .padding(.top, DSSpacing.s5)
         }
         .scrollIndicators(.hidden)
-        .background(Color.ds.canvas.ignoresSafeArea())
-        .navigationTitle("Profile")
+        .background(Color.ds.groupedCanvas.ignoresSafeArea())
+        .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
-    }
-
-    // MARK: Header
-
-    private var header: some View {
-        VStack(spacing: DSSpacing.s4) {
-            ProfileAvatar(name: name, size: 76)
-
-            // An invitation, not a form label — the name is optional, local, and never an account.
-            TextField("Add your name", text: $name)
-                .font(.ds.editorTitle)
-                .foregroundStyle(Color.ds.textPrimary)
-                .multilineTextAlignment(.center)
-                .textInputAutocapitalization(.words)
-                .submitLabel(.done)
-                .accessibilityLabel("Your name, optional")
-
-            Text("Your notes stay on this device.")
-                .font(.ds.caption)
-                .foregroundStyle(Color.ds.textSecondary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, DSSpacing.s4)
     }
 
     // MARK: Section helpers

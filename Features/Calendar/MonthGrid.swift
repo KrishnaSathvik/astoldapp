@@ -2,16 +2,15 @@ import SwiftUI
 
 /// Month grid: weekday header + day cells.
 ///
-/// **One accent, used to mean things** (2026-08-31). Every piece of interaction state on this page
-/// is `calendarAccent` — the sage the Calendar glyph wears — so the page reads as belonging to the
-/// icon that opened it, and so colour here carries state rather than decorating:
+/// **One accent, used to mean things.** Interaction state uses `calendarAccent` — monochrome in the
+/// unified product (M2) — so colour carries state rather than decorating:
 ///
 /// | State | Treatment |
 /// |---|---|
 /// | Ordinary day | plain `textPrimary` |
-/// | Has notes | 1–3 sage density dots beneath |
-/// | Today, unselected | thin sage ring |
-/// | Selected | solid sage circle, `onAccent` number |
+/// | Has notes | 1–3 density dots beneath |
+/// | Today, unselected | thin ring |
+/// | Selected | solid circle, `onAccent` number |
 /// | Empty day | nothing at all |
 ///
 /// Today's ring and the selected fill are deliberately different shapes, not different colours: one

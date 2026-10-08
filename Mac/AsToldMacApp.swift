@@ -29,6 +29,18 @@ struct AsToldMacApp: App {
                     NotificationCenter.default.post(name: .asToldNewNote, object: nil)
                 }
                 .keyboardShortcut("n", modifiers: .command)
+                Button("Search…") {
+                    NotificationCenter.default.post(name: .asToldFocusSearch, object: nil)
+                }
+                .keyboardShortcut("f", modifiers: [.command, .shift])
+                Button("Calendar") {
+                    NotificationCenter.default.post(name: .asToldOpenCalendar, object: nil)
+                }
+                .keyboardShortcut("l", modifiers: [.command, .shift])
+                Button("Settings…") {
+                    NotificationCenter.default.post(name: .asToldOpenSettings, object: nil)
+                }
+                .keyboardShortcut(",", modifiers: .command)
             }
         }
     }
@@ -36,4 +48,7 @@ struct AsToldMacApp: App {
 
 extension Notification.Name {
     static let asToldNewNote = Notification.Name("asToldNewNote")
+    static let asToldFocusSearch = Notification.Name("asToldFocusSearch")
+    static let asToldOpenCalendar = Notification.Name("asToldOpenCalendar")
+    static let asToldOpenSettings = Notification.Name("asToldOpenSettings")
 }

@@ -20,7 +20,9 @@ final class NavigationHandoffUITests: XCTestCase {
         // …and none of Home's chrome is.
         XCTAssertFalse(app.searchFields.firstMatch.exists,
                        "[\(context)] Home's search field is still in the editor")
-        for label in ["New note", "Open calendar", "Profile"] {
+        XCTAssertFalse(app.buttons["Search notes"].exists,
+                       "[\(context)] Home's search control is still in the editor")
+        for label in ["New note", "Calendar", "Settings"] {
             XCTAssertFalse(app.buttons[label].exists,
                            "[\(context)] Home's '\(label)' control is still in the editor")
         }
@@ -68,10 +70,15 @@ final class NavigationHandoffUITests: XCTestCase {
 
         app.buttons["Back to notes"].tap()
         XCTAssertTrue(compose.waitForExistence(timeout: 10), "Home chrome did not come back")
-        XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 5),
-                      "Home's search field did not come back")
+        // M2.1: Search lives in the header (button and/or custom field), not a bottom pill.
+        let searchReturned = app.buttons["Search notes"].waitForExistence(timeout: 5)
+            || app.searchFields.firstMatch.waitForExistence(timeout: 2)
+        XCTAssertTrue(searchReturned, "Home's search control did not come back")
 
-        compose.tap()
+        // Re-resolve compose after Home rebuilds its toolbar.
+        let composeAgain = app.buttons["New note"]
+        XCTAssertTrue(composeAgain.waitForExistence(timeout: 8), "Compose control missing after return")
+        composeAgain.tap()
         assertHomeChromeIsGone(app, "second compose")
     }
 }

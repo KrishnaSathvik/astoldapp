@@ -15,4 +15,7 @@ enum DSSpacing {
 
     /// Default horizontal content margin.
     static let screenH: CGFloat = 20
+
+    /// Centered Mac prose / document column (M2.1). Text stays left-aligned inside.
+    static let readingColumn: CGFloat = 800
 }

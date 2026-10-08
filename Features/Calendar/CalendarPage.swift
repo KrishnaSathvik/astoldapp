@@ -36,7 +36,7 @@ struct CalendarPage: View {
 
     var body: some View {
         ZStack {
-            Color.ds.canvas.ignoresSafeArea()
+            Color.ds.groupedCanvas.ignoresSafeArea()
 
             ScrollView {
                 VStack(alignment: .leading, spacing: DSSpacing.s5) {

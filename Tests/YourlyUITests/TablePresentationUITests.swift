@@ -185,7 +185,7 @@ final class EditorPresentationUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
         guard let row = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Profile", "Open calendar"].contains($0.label)
+            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
         }) else { return XCTFail("no note row on Home") }
         row.tap()
 
@@ -202,7 +202,7 @@ final class EditorPresentationUITests: XCTestCase {
         app.buttons["Back to notes"].tap()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 10), "did not return Home")
         guard let again = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Profile", "Open calendar"].contains($0.label)
+            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
         }) else { return XCTFail("no note row on Home after Back") }
         again.tap()
 
@@ -231,7 +231,7 @@ final class EditorPresentationUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
         guard let row = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Profile", "Open calendar"].contains($0.label)
+            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
         }) else { return XCTFail("no note row on Home") }
         row.tap()
 
@@ -246,7 +246,7 @@ final class EditorPresentationUITests: XCTestCase {
         app.buttons["Back to notes"].tap()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 10), "did not return Home")
         guard let again = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Profile", "Open calendar"].contains($0.label)
+            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
         }) else { return XCTFail("no note row on Home after Back") }
         again.tap()
 

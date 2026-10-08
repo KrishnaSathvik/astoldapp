@@ -1,30 +1,31 @@
 import SwiftUI
 import SwiftData
 
-/// Two-panel Mac shell: sidebar (Projects + Notes + Calendar/Settings) + workspace.
-///
-/// M1 ships standalone notes + basic editing. Projects, voice, calendar content, and sync land in
-/// later milestones — the chrome reserves their places so navigation does not grow a third column.
+/// Two-panel Mac shell: sidebar + workspace. No icon rail, no third notes column.
 struct MacRootView: View {
     @Environment(\.modelContext) private var context
     @State private var themeStore = ThemeStore()
-    @State private var selection: MacWorkspaceSelection? = .notes
+    @State private var selection: MacWorkspaceSelection = .notes
     @State private var selectedNoteID: UUID?
-    @State private var expandedProjectIDs: Set<UUID> = []
+    @State private var searchQuery = ""
+    @State private var isSearchPresented = false
 
     var body: some View {
         NavigationSplitView {
             MacSidebarView(
                 selection: $selection,
                 selectedNoteID: $selectedNoteID,
-                expandedProjectIDs: $expandedProjectIDs,
+                searchQuery: $searchQuery,
+                isSearchPresented: $isSearchPresented,
                 onNewNote: createNote
             )
-            .navigationSplitViewColumnWidth(min: 220, ideal: 280, max: 360)
+            .navigationSplitViewColumnWidth(min: 240, ideal: 280, max: 360)
         } detail: {
             MacWorkspaceView(
                 selection: selection,
                 selectedNoteID: $selectedNoteID,
+                searchQuery: $searchQuery,
+                isSearchPresented: $isSearchPresented,
                 onNewNote: createNote
             )
         }
@@ -35,7 +36,28 @@ struct MacRootView: View {
         .onReceive(NotificationCenter.default.publisher(for: .asToldNewNote)) { _ in
             createNote()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .asToldFocusSearch)) { _ in
+            selection = .search
+            isSearchPresented = true
+            selectedNoteID = nil
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .asToldOpenCalendar)) { _ in
+            selection = .calendar
+            isSearchPresented = false
+            selectedNoteID = nil
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .asToldOpenSettings)) { _ in
+            selection = .settings
+            isSearchPresented = false
+            selectedNoteID = nil
+        }
         .task {
+            #if DEBUG
+            if let id = MacDebugSeed.applyIfNeeded(in: context) {
+                selectedNoteID = id
+                selection = .notes
+            }
+            #endif
             let store = SwiftDataNoteStore(context: context)
             try? store.purgeDeleted()
             try? store.purgeEmptyDrafts()
@@ -48,9 +70,9 @@ struct MacRootView: View {
             let note = try store.createDraft()
             selectedNoteID = note.id
             selection = .notes
-        } catch {
-            // Persistence errors surface in later milestones with honest UI; M1 keeps the shell quiet.
-        }
+            isSearchPresented = false
+            searchQuery = ""
+        } catch {}
     }
 }
 
@@ -58,4 +80,5 @@ enum MacWorkspaceSelection: Hashable {
     case notes
     case calendar
     case settings
+    case search
 }
