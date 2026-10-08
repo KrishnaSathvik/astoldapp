@@ -1,0 +1,113 @@
+# Unified macOS + iOS — Product Direction & Implementation Status
+
+> **Status:** Direction locked 2026-10-08. Implementation in progress on
+> `feat/astold-unified-mac-ios` starting at commit `4dd0085`.
+> **Authority:** This document supersedes older “iPhone only / no folders / Pro-only iCloud”
+> product fences where they conflict. Privacy, verbatim voice, and data-integrity contracts in
+> `RULES.md` §2–§3 and §5 still win.
+
+## 1. Baseline (M0)
+
+| Item | Value |
+|---|---|
+| Starting commit | `4dd0085` (matches `origin/main`) |
+| Local dirty state at audit | Untracked `AGENTS.md` only |
+| Toolchain | Xcode 26.3 / Swift 6.2.4 / XcodeGen 2.45.4 |
+| iOS target | `Yourly` · bundle `com.astold.app` · iOS 26 |
+| Baseline unit tests | **1369 passed** (`YourlyTests` on iPhone 17 simulator) |
+| Branch | `feat/astold-unified-mac-ios` |
+
+### What already ships (iOS)
+
+- SwiftData `Note` + `NoteSchemaV1` (`@Attribute(.unique)` on `id`)
+- Structured editor (UIKit `UITextView`), rich paste, code, tables, links
+- Quick Voice + in-note voice, pause/resume, recovery, structure commands
+- App Attest → Fly transcription relay
+- Search, Calendar, Theme, Privacy lock, one-note Share
+- Home / All Notes chronological library (no projects yet)
+
+### Critical engineering risks
+
+1. **SwiftData + CloudKit:** unique UUID on `Note.id` conflicts with SwiftData’s automatic CloudKit
+   sync constraints. Must migrate / prove architecture before enabling sync (M5).
+2. **App Attest on Mac:** unsupported. Mac voice needs an alternative abuse-prevention design that
+   does **not** embed a shared secret in the binary (M4). Keep iPhone App Attest intact.
+3. **App Store identity:** prefer adding a native Mac target to the existing As Told record
+   (Apple ID `6804007726`) via universal purchase. Provisional Mac bundle ID:
+   `com.astold.app.macos` — **owner approval required before ASC changes**.
+
+## 2. Updated product decisions (2026-10-08)
+
+These intentionally update older V1 / V2-roadmap fences:
+
+| Topic | New decision |
+|---|---|
+| Platforms | Native **macOS + iOS** (not Catalyst, not iPad-first) |
+| Capability parity | Same core features on both |
+| Organization | **Projects** (flat, expandable) + standalone **Notes** |
+| Navigation | One library — not Home / Recent / All Notes duplication |
+| Design | Shared monochrome Premium Minimal system |
+| Account | None required; no As Told login |
+| Sync | Optional user-enabled private iCloud |
+| Voice | Primary on both platforms |
+| Export/restore | Full local library portability (not Pro-gated for this direction) |
+| Subscription | No Pro/paywall without a separate product decision |
+
+**Preserved without change:** verbatim voice contract (“Preserve the words. Format the speech.”),
+API key server-side only, no note/transcript logging, autosave, empty-draft discard, note > chrome.
+
+## 3. Module structure
+
+```
+Models/                 Shared SwiftData models + schema versions
+Core/                   Platform-agnostic persistence, structured text, design tokens
+  Persistence/
+  Editor/               (UIKit-backed files excluded from Mac until M3)
+  DesignSystem/
+Mac/                    Native macOS UI (two-panel)
+App/ + Features/        iOS UI
+transcription-service/  Shared relay (Mac auth strategy in M4)
+```
+
+### Mac layout rule
+
+**Two panels only:** Sidebar (Projects + Notes + Calendar/Settings) + Workspace.
+No icon rail. No permanent third notes column.
+
+## 4. Milestone status
+
+| Milestone | Gate | Status |
+|---|---|---|
+| M0 Audit + baseline | Existing app understood; tests green | **Done** |
+| M1 Shared foundation + native Mac | Mac create/edit/save/reopen note | **Done** (build + Mac persistence tests) |
+| M2 Unified UI/UX | Shared tokens + redesigned iPhone library | Pending |
+| M3 Projects + editor parity | Same structured note on both | Pending |
+| M4 Voice parity + Mac relay security | Voice works on both | Pending |
+| M5 Optional iCloud sync | No silent data loss | Pending |
+| M6 Export, privacy, release | Release-ready | Pending |
+
+## 5. Feature matrix (current → target)
+
+| Capability | iOS now | Mac M1 | Target both |
+|---|---|---|---|
+| Local notes CRUD | ✅ | ✅ (build + tests) | ✅ |
+| Two-panel Mac shell | n/a | ✅ | ✅ |
+| Structured editor | ✅ | TextEditor stub | ✅ AppKit/UIKit shared semantics |
+| Projects | ❌ | Placeholder section | ✅ |
+| Search | ✅ | ❌ | ✅ |
+| Calendar | ✅ | Placeholder | ✅ |
+| Quick Voice | ✅ | ❌ | ✅ + Mac auth |
+| In-note voice | ✅ | ❌ | ✅ |
+| Optional iCloud | ❌ | ❌ | ✅ opt-in |
+| Export/restore library | ❌ (share one note) | ❌ | ✅ |
+| Privacy lock | ✅ | ❌ | ✅ |
+
+## 6. Approval stop-points
+
+Stop and ask before changing:
+
+- Production bundle IDs / App Store Connect records
+- Live transcription relay auth or deployment
+- Schema migrations that touch production libraries
+- Introducing accounts, subscriptions, or mandatory login
+- Weakening privacy / verbatim contracts

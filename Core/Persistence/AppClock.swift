@@ -13,8 +13,23 @@ import Foundation
 enum AppClock {
     static var now: Date {
         #if DEBUG
-        if let pinned = DebugLaunch.pinnedNow { return pinned }
+        if let pinned = pinnedNow { return pinned }
         #endif
         return Date()
     }
+
+    #if DEBUG
+    /// Value after `-pinnedNow`, `yyyy-MM-dd'T'HH:mm:ss` in the process time zone.
+    ///
+    /// Owned here (not in `App/DebugSupport`) so Mac and iOS share one clock without the Mac target
+    /// needing the iOS-only debug seed surface.
+    static let pinnedNow: Date? = {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-pinnedNow"), i + 1 < args.count else { return nil }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        return formatter.date(from: args[i + 1])
+    }()
+    #endif
 }

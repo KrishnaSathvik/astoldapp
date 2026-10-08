@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#endif
 
 /// User-selectable appearance. (V1 originally locked this to system-only; the picker was added
 /// intentionally — see RULES.md §1 and docs/03-design-system.md §15.)
@@ -24,6 +26,7 @@ enum AppTheme: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    #if canImport(UIKit)
     /// The appearance the **keyboard** is born with — always `.light` or `.dark`, **never** `.default`.
     ///
     /// The keyboard is not in the app's window: it lives in its own `UIRemoteKeyboardWindow`, which
@@ -49,6 +52,7 @@ enum AppTheme: String, CaseIterable, Identifiable, Sendable {
         @unknown default: return .light
         }
     }
+    #endif
 }
 
 @Observable @MainActor

@@ -93,15 +93,8 @@ enum DebugLaunch {
     /// Value after `-seedLibraryNote`: the key of one library note to seed alone, at `demoNoteDate`,
     /// for an editor raw. Titled notes are keyed by title; the titleless voice note is `voice`.
     static var seedLibraryNote: String? { value(after: "-seedLibraryNote") }
-    /// Value after `-pinnedNow`, `yyyy-MM-dd'T'HH:mm:ss` in the simulator's own time zone — what
-    /// `AppClock.now` answers for the whole launch. Parsed once: the grid asks per cell.
-    static let pinnedNow: Date? = {
-        guard let raw = value(after: "-pinnedNow") else { return nil }
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
-        return f.date(from: raw)
-    }()
+    /// Value after `-pinnedNow` — see `AppClock.pinnedNow`. Kept as a named alias for screenshot seeds.
+    static var pinnedNow: Date? { AppClock.pinnedNow }
     private static func value(after flag: String) -> String? {
         guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
         return args[i + 1]

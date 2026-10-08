@@ -15,6 +15,31 @@
 
 ---
 
+## 0a. Unified macOS + iOS product direction (locked 2026-10-08)
+
+Source: owner directive 2026-10-08; engineering status in `docs/11-unified-mac-ios.md`.
+
+This section **deliberately updates** older V1 fences that assumed an iPhone-only release. When a
+rule below in §1 or §7 conflicts with this section on platforms, projects, navigation, optional
+iCloud, or export scope, **this section wins**. Sections §2 (voice/verbatim), §3 (privacy/security),
+and the data-integrity parts of §5 are **not** relaxed by this change.
+
+- MUST ship as one product on **native iOS and native macOS** (separate Mac target; MUST NOT be
+  Mac Catalyst or a web/Electron shell).
+- MUST offer the same core capabilities on both platforms without an As Told account.
+- MUST organize the library as **Projects** (flat, expandable) + standalone **Notes** — a note MUST
+  NOT appear twice as the same navigational item. The older Home / All Notes dual-browser model is
+  retired for the unified product.
+- MUST keep Local Mode as the default; iCloud sync MUST be optional and user-enabled.
+- MUST keep voice as a primary feature on both platforms. Mac MUST NOT rely on App Attest (unsupported);
+  any alternate relay protection MUST NOT embed a shared secret in the client binary, and MUST NOT
+  remove iPhone App Attest.
+- MUST include local library export/restore on both platforms. MUST NOT introduce a Pro subscription
+  or paywall without a separate explicit product decision.
+- MUST NOT change the production iOS bundle id (`com.astold.app`) or rename the `Yourly` target
+  without documented necessity and owner approval. Mac bundle id changes that affect App Store
+  Connect likewise require approval.
+
 ## 0. How to use this file
 
 - Rules are grouped by area. Each rule is written as an absolute **MUST** / **MUST NOT** / **DO NOT**.
@@ -1002,6 +1027,16 @@ handwriting · databases · table **editing** · kanban · nested workspaces · 
 extension · widgets · watchOS app · reminders · notifications · journaling prompts · mood tracking ·
 streaks · productivity analytics · AI summaries · AI rewriting · AI chat · semantic search · cloud note
 storage · iCloud sync · export · audio archive.
+
+**Unified-product amendments (2026-10-08 — see §0a).** The following V1 exclusions are **narrowly
+lifted** for the Mac+iOS product; everything else in the list above still holds:
+
+- **`folders`** → replaced by lightweight flat **Projects** (not nested workspaces, not tags/favorites).
+- **`iCloud sync` / `cloud note storage`** → optional, user-enabled private iCloud only (no custom
+  account). Default remains local-only; silent upload is forbidden.
+- **`export`** → full local library export/restore is in scope for both platforms (still distinct from
+  one-note Share). Not Pro-gated unless a later pricing decision says otherwise.
+- **Mac platform** → native macOS is in scope; Mac Catalyst remains excluded.
 
 **Sharing one note — a narrow exception (added 2026-08-26).** `export` above still reads exactly as it
 did, and `share extension` still means what it says. What is admitted is neither:

@@ -9,7 +9,8 @@ for capturing a thought exactly as it came — by typing or speaking.
 
 - **Tagline:** Write it. Say it. Keep it.
 - **Loop:** Open → write or speak → leave.
-- **Platform:** iPhone / iOS, SwiftUI + SwiftData, native-first.
+- **Platform:** iPhone / iOS + native macOS (unified direction locked 2026-10-08 —
+  `docs/11-unified-mac-ios.md`), SwiftUI + SwiftData, native-first. Not Catalyst.
 - **Voice:** transcription of English, Telugu, Hindi, and Telugu/Hindi ↔ English code-switching.
   The rule is **"Preserve the words. Format the speech."** — natural punctuation, capitalization,
   and paragraph breaks are allowed; translate / summarize / rewrite / paraphrase / grammar-fix are
@@ -49,6 +50,7 @@ there, surface the conflict instead of silently overriding it.
 | `docs/07-build-plan.md` | Phase-by-phase build order and Definition of Done |
 | `docs/09-v2-roadmap.md` | Proposed V2 roadmap (Free/Pro split, build order) — **not built, not locked; `RULES.md` still wins** |
 | `docs/10-voice-v2.md` | Voice V2 (Quick Capture, pause/resume, durability, build order) — **direction locked 2026-08-27; Phase 1 and Phase 2A built, the rest is not; `RULES.md` §2 still wins**. Read its §2 before "adding" voice behavior that already shipped, and its §25 before assuming anything is open |
+| `docs/11-unified-mac-ios.md` | **Unified Mac + iOS direction, risks, module map, milestone status** — supersedes iPhone-only / no-folders / Pro-only sync fences; `RULES.md` §0a |
 | `docs/design-reference/screens-overview.png` | **Canonical 10-screen visual reference** — match it |
 
 ## How to work here

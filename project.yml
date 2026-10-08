@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.astold
   deploymentTarget:
     iOS: "26.0"
+    macOS: "26.0"
   createIntermediateGroups: true
 settings:
   base:
@@ -16,13 +17,6 @@ settings:
     # the relay's APP_ATTEST_APP_ID (transcription-service/DEPLOY.md).
     DEVELOPMENT_TEAM: "766WG2GGCA"
     CODE_SIGN_STYLE: Automatic
-    # iPhone only (README.md §2, docs/06-tech-stack.md). TARGETED_DEVICE_FAMILY must be set on each
-    # target — XcodeGen writes its own "1,2" default per target, which overrides a project-level value.
-    SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
-    SUPPORTS_MACCATALYST: NO
-    # Keep the app off the Mac and Vision Pro stores; both default to YES for iOS apps.
-    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
-    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
 targets:
   Yourly:
     type: application
@@ -62,12 +56,69 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         # Portrait only: one column of text, no landscape layouts to review (README.md §2).
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        # iPhone only for the iOS target. Native Mac is a separate target (AsToldMac).
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
       configs:
         # App Attest environment must match the relay's APP_ATTEST_PRODUCTION flag.
         Debug:
           CODE_SIGN_ENTITLEMENTS: App/Yourly.Debug.entitlements
         Release:
           CODE_SIGN_ENTITLEMENTS: App/Yourly.Release.entitlements
+
+  # Native macOS companion — not Catalyst, not "Designed for iPhone".
+  # Bundle ID is provisional pending App Store Connect universal-purchase linkage approval
+  # (docs/11-unified-mac-ios.md). Do not create a second commercial listing without owner approval.
+  AsToldMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Mac
+      - path: Models
+      - path: Core
+        excludes:
+          # UIKit-backed editor/rendering — Mac structured editor arrives in M3 via AppKit.
+          - "Editor/StructuredTextRendering.swift"
+          - "Editor/TableCardLayout.swift"
+          - "Editor/CodeCardLayout.swift"
+          - "Editor/RichPasteImport.swift"
+          # Voice command parsing / help depends on Core/Voice (M4).
+          - "Editor/VoiceStructure.swift"
+          - "Editor/WritingHelp.swift"
+          - "DesignSystem/VoiceButton.swift"
+          - "Diagnostics/**"
+          # Voice + App Attest are M4 (Mac needs a non–App Attest relay strategy).
+          - "Voice/**"
+          - "Security/**"
+          - "Sharing/**"
+      - path: Resources
+    info:
+      path: Mac/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.app.macos
+        # Executable/product name stays identifier-safe for TEST_HOST; display name is As Told.
+        PRODUCT_NAME: AsToldMac
+        INFOPLIST_KEY_CFBundleDisplayName: "As Told"
+        INFOPLIST_KEY_CFBundleName: "As Told"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © As Told"
+        CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+        # iOS-only single-size App Icon; Mac uses a generated placeholder until a Mac iconset lands.
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+
   YourlyTests:
     type: bundle.unit-test
     platform: iOS
@@ -80,6 +131,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.astold.tests
         TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+
   YourlyUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -92,6 +146,21 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.astold.uitests
         TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+
+  AsToldMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - Tests/AsToldMacTests
+    dependencies:
+      - target: AsToldMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.macos.tests
+
 schemes:
   Yourly:
     build:
@@ -101,3 +170,11 @@ schemes:
       targets:
         - YourlyTests
         - YourlyUITests
+  AsToldMac:
+    build:
+      targets:
+        AsToldMac: all
+    test:
+      targets:
+        - AsToldMacTests
+      gatherCoverageData: false

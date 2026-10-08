@@ -1,21 +1,37 @@
 # Premium Notes App — Product & Engineering Docs
 
-> **Name:** **As Told** (internal Xcode target/module: `Yourly`)  
+> **Name:** **As Told** (internal Xcode target/module: `Yourly`; native Mac target: `AsToldMac`)  
 > **Tagline:** **Write it. Say it. Keep it.**  
-> **Platform:** iPhone / iOS  
-> **Product style:** Quiet Editorial  
-> **Status:** V1 implemented — in polish / release-readiness  
-> **Last updated:** 2026-08-18
+> **Platform:** iPhone / iOS + native macOS (unified product direction locked 2026-10-08)  
+> **Product style:** Quiet Editorial → Premium Minimal monochrome (shared across platforms)  
+> **Status:** V1 shipped on iOS; unified Mac + iOS rebuild in progress (`docs/11-unified-mac-ios.md`)  
+> **Last updated:** 2026-10-08
 
 ## 1. Product in one sentence
 
-A private, local-first iPhone app for putting anything you want into words — a thought, a note, a draft, a plan, a list — exactly as it came to you, by typing or speaking.
+A private, local-first notes app for putting anything you want into words — a thought, a note, a draft, a plan, a list — exactly as it came to you, by typing or speaking, on iPhone and Mac.
 
-The app is intentionally **not** a productivity workspace, AI writing assistant, traditional folder-based notes system, or journaling program. It should feel like a personal space that opens quickly, gets out of the way, and lets the user write or speak.
+The app is intentionally **not** a productivity workspace, AI writing assistant, project-management dashboard, or journaling program. It should feel like a personal space that opens quickly, gets out of the way, and lets the user write or speak.
 
 ## 2. Locked V1 decisions
 
 These decisions should be treated as product constraints unless intentionally changed later.
+
+### Unified macOS + iOS direction (locked 2026-10-08)
+
+Deliberately supersedes older “iPhone only”, “no folders”, and “Pro-only iCloud/export” fences.
+Full matrix and milestones: `docs/11-unified-mac-ios.md`. Privacy, verbatim voice, and
+data-integrity contracts are **not** relaxed.
+
+- Native **macOS** app (separate Xcode target `AsToldMac`) + existing iOS app; **not** Catalyst.
+- Same core capabilities on both platforms; no mandatory As Told account.
+- Library navigation is **Projects** (flat, expandable) + standalone **Notes** — one list, not
+  duplicated Home / Recent / All Notes browsers.
+- Optional **user-enabled** private iCloud sync; Local Mode remains the default.
+- Voice remains a primary feature on both devices (Mac relay auth must not use App Attest).
+- Full local library export/restore is in scope; no Pro paywall without a separate decision.
+- Provisional Mac bundle ID `com.astold.app.macos` pending App Store Connect universal-purchase
+  approval. iOS bundle `com.astold.app` and target name `Yourly` stay unchanged.
 
 - **Home's library is a monochrome grouped list (changed 2026-08-30).** The note library below Home's
   header was redesigned for scanning density; the **header is untouched** — Profile, Calendar, New
@@ -73,7 +89,9 @@ These decisions should be treated as product constraints unless intentionally ch
   The Pro **Export & Restore** feature (`docs/09-v2-roadmap.md` §2.2) is a different thing and is still
   unbuilt: selected notes, a versioned backup format, a restore path. `native Share Sheet` was already a
   §7 P1 candidate; `share extension` — As Told appearing inside *other* apps' sheets — stays excluded.
-- iPhone only, **portrait only** (locked 2026-08-18). No iPad, Mac Catalyst, or visionOS.
+- ~~iPhone only, **portrait only** (locked 2026-08-18). No iPad, Mac Catalyst, or visionOS.~~
+  **Superseded 2026-10-08:** native macOS is in scope; iPhone remains portrait-only; still no
+  Mac Catalyst, and iPad/visionOS stay out unless separately decided (`docs/11-unified-mac-ios.md`).
 - No account or sign-in.
 - No onboarding carousel.
 - One first-run welcome screen.
@@ -183,6 +201,7 @@ Specifications (`docs/`):
 | `docs/08-positioning-marketing.md` | Long-term positioning, brand/messaging hierarchy, App Store (ASO), SEO, website, screenshots, and the marketing-lags-implementation rule |
 | `docs/09-v2-roadmap.md` | **Proposed** V2 direction: the Free / Pro split, the eight-phase build order, and the rule amendments each phase would require (nothing in it is built or locked) |
 | `docs/10-voice-v2.md` | Voice V2 — **direction locked 2026-08-27, not built**: Home Quick Capture, pause/resume, recording durability, table-cell voice, the App Intent, and the seven-phase build order. Marks what already shipped in V1, and refuses self-corrections and the voice dictionary outright (`RULES.md` §2) |
+| `docs/11-unified-mac-ios.md` | Unified native macOS + iOS direction (locked 2026-10-08): risks, module map, feature matrix, milestones. Supersedes iPhone-only / no-folders / Pro-only sync fences (`RULES.md` §0a) |
 | `docs/design-reference/screens-overview.png` | Canonical 10-screen visual reference for V1 |
 | `docs/appstore/README.md` | The 6.9" screenshot set: what each frame shows, how it is composed, and the measurements it must pass |
 | `docs/appstore/release-notes.md` | Per-version **What's New** text and what each submitted build contained |
