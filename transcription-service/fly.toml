@@ -41,9 +41,13 @@ primary_region = "ord"   # Chicago. Use `fly platform regions` to pick one neare
   # Memory bounds for the per-process limiter and challenge store.
   RATE_LIMIT_MAX_KEYS = "50000"
   CHALLENGE_STORE_MAX = "10000"
-  # Fly's edge proxy is the socket peer for every request; trust exactly that one hop so per-IP
-  # limits see the real client address instead of one shared proxy address.
-  TRUST_PROXY_HOPS = "1"
+  # Client address for the per-IP limiters (src/security/clientIp.ts). Fly's proxy is the socket
+  # peer for every request, so `socket` would put every user on one key. `fly` reads Fly-Client-IP
+  # ONLY when the socket peer is inside TRUSTED_PROXY_CIDRS; X-Forwarded-For is never read.
+  # TRUST_PROXY_HOPS is gone and loadConfig refuses to boot if it reappears — do not re-add it.
+  # The CIDR is Fly staff's stated proxy source range; confirm it on staging (HARDENING-ROLLOUT.md).
+  CLIENT_IP_SOURCE = "fly"
+  TRUSTED_PROXY_CIDRS = "172.16.0.0/16"
   # Relay-wide measured audio seconds per UTC day (50 h). Estimated provider-spend control, NOT a
   # bill ceiling. The number itself is pending owner approval.
   GLOBAL_DAILY_VOICE_SECONDS = "180000"

@@ -126,7 +126,9 @@ Transcribe headers: `x-request-id` (echoed), and when attestation is required
 | `CHALLENGE_RATE_PER_IP` / `REGISTER_RATE_PER_IP` / `TRANSCRIBE_RATE_PER_IP` | 30 / 5 / 30 | Per-IP requests per minute → 429 `rate_limited`. |
 | `RATE_LIMIT_MAX_KEYS` | 50000 | Keys any one in-memory limiter tracks; at the cap new keys are refused. |
 | `CHALLENGE_STORE_MAX` | 10000 | Outstanding challenges; at the cap `/challenge` → 503 `challenge_capacity`. |
-| `TRUST_PROXY_HOPS` | 0 | Proxy hops trusted for the client IP. Must be `1` behind Fly, or every user shares the proxy's address and the per-IP limits become global. |
+| `CLIENT_IP_SOURCE` | socket | Client address for the per-IP limiters. `socket` = TCP peer, headers ignored. `fly` = `Fly-Client-IP`, but only when the TCP peer is in `TRUSTED_PROXY_CIDRS`; anything else falls back to the peer. `X-Forwarded-For` is never read. Production on Fly (`FLY_APP_NAME` set) **refuses to boot** in `socket` mode. |
+| `TRUSTED_PROXY_CIDRS` | 172.16.0.0/16 | Comma-separated socket-peer ranges allowed to assert `Fly-Client-IP`. Malformed or wider than /8 → boot failure. Confirm against a staging app before changing. |
+| ~~`TRUST_PROXY_HOPS`~~ | — | **Removed.** Hop-count trust cannot validate the peer; `loadConfig` refuses to boot if it is set. |
 | `APP_ATTEST_REQUIRED` | false | **Set `true` in production.** |
 | `APP_ATTEST_APP_ID` | _(unset)_ | `TEAMID.bundleId`. Required when attestation is on. |
 | `APP_ATTEST_PRODUCTION` | false | Must match the build's App Attest entitlement. |
@@ -136,7 +138,7 @@ Transcribe headers: `x-request-id` (echoed), and when attestation is required
 ## Test
 
 ```bash
-npm test          # vitest — 84 tests via fastify.inject (no network)
+npm test          # vitest — 217 tests via fastify.inject (no network)
 ```
 
 Covers: health, success (fake), request-id echo, 415 bad MIME, 413 oversized, 422 empty transcript,

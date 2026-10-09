@@ -29,7 +29,7 @@ export async function appAttestRoutes(app: FastifyInstance, deps: AppAttestDeps)
   const { verifier, challengeLimiter, registerLimiter } = deps;
 
   app.post('/v1/app-attest/challenge', async (req, reply) => {
-    if (!challengeLimiter.take(req.ip)) {
+    if (!challengeLimiter.take(req.clientIpKey)) {
       return reply.code(429).send({ error: 'rate_limited' });
     }
     try {
@@ -45,7 +45,7 @@ export async function appAttestRoutes(app: FastifyInstance, deps: AppAttestDeps)
   });
 
   app.post('/v1/app-attest/register', async (req, reply) => {
-    if (!registerLimiter.take(req.ip)) {
+    if (!registerLimiter.take(req.clientIpKey)) {
       return reply.code(429).send({ error: 'rate_limited' });
     }
     const parsed = registerSchema.safeParse(req.body);

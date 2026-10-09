@@ -238,27 +238,4 @@ describe('per-IP limit on transcription (A6)', () => {
   });
 });
 
-describe('client address behind a proxy', () => {
-  const challenge = (app: Awaited<ReturnType<typeof buildTestServer>>, client: string) =>
-    app.inject({
-      method: 'POST',
-      url: '/v1/app-attest/challenge',
-      remoteAddress: '172.16.0.1', // the edge proxy, the same for everyone
-      headers: { 'x-forwarded-for': client },
-    });
-
-  it('keys per-IP limits on the forwarded client when one hop is trusted', async () => {
-    const app = await buildTestServer({ config: { CHALLENGE_RATE_PER_IP: 1, TRUST_PROXY_HOPS: 1 } });
-    expect((await challenge(app, '203.0.113.1')).statusCode).toBe(200);
-    expect((await challenge(app, '203.0.113.2')).statusCode).toBe(200); // a different user
-    expect((await challenge(app, '203.0.113.1')).statusCode).toBe(429);
-    await app.close();
-  });
-
-  it('ignores X-Forwarded-For by default, so a client cannot pick its own address', async () => {
-    const app = await buildTestServer({ config: { CHALLENGE_RATE_PER_IP: 1 } });
-    expect((await challenge(app, '203.0.113.1')).statusCode).toBe(200);
-    expect((await challenge(app, '203.0.113.2')).statusCode).toBe(429);
-    await app.close();
-  });
-});
+// Client-address extraction behind Fly's proxy is covered in test/clientIp.test.ts.

@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyInstance, type FastifyRequest } from 'fastify';
 import multipart from '@fastify/multipart';
 import type { Config } from './config.js';
 import { loggerOptions } from './observability/logger.js';
@@ -7,6 +7,7 @@ import { appAttestRoutes } from './routes/appAttest.js';
 import { transcribeRoutes } from './routes/transcribe.js';
 import { makeVerifier, type AttestationVerifier } from './security/attestation.js';
 import { makeAttestedKeyStore } from './security/attestedKeyStore.js';
+import { ipLimiterKey, makeClientIpResolver, type ClientIpOrigin } from './security/clientIp.js';
 import { makeDailyVoiceBudget, type DailyVoiceBudget } from './security/dailyBudget.js';
 import {
   InMemoryRateLimiter,
@@ -17,6 +18,20 @@ import { makeVoiceUsageStore, type VoiceUsageStore } from './security/voiceUsage
 import { FakeTranscriptionProvider } from './services/fakeTranscription.js';
 import { OpenAITranscriptionProvider } from './services/openaiTranscription.js';
 import type { TranscriptionProvider } from './services/transcription.js';
+
+declare module 'fastify' {
+  interface FastifyRequest {
+    /**
+     * The per-IP limiter key for this request: the trusted client address (src/security/clientIp.ts),
+     * IPv6 collapsed to its /64. In-memory limiter input only — never log it (RULES.md §3).
+     */
+    clientIpKey: string;
+  }
+}
+
+/** How often (at most) each client-IP fallback reason is logged. Keeps a misconfiguration loud but
+ *  bounded instead of one warning per request. */
+const CLIENT_IP_FALLBACK_LOG_INTERVAL_MS = 60_000;
 
 export interface Deps {
   config: Config;
@@ -91,18 +106,43 @@ export async function buildServer(deps: Deps): Promise<FastifyInstance> {
   const app = Fastify({
     logger: loggerOptions(deps.config.NODE_ENV, deps.logDestination),
     bodyLimit: deps.config.MAX_AUDIO_BYTES + 1_048_576, // audio + small multipart overhead
-    // Hop count, never `true`: trusting every X-Forwarded-For entry would let any client pick its own
-    // address and walk straight past the per-IP limits. 0 (the default) keeps the socket peer.
-    ...(deps.config.TRUST_PROXY_HOPS > 0 ? { trustProxy: deps.config.TRUST_PROXY_HOPS } : {}),
+    // No `trustProxy`: req.ip stays the TCP peer. The client address the limiters use comes from
+    // req.clientIpKey, resolved below with the peer checked before any header is believed.
   });
+
+  // Resolve the client address once per request, before the handler, so every per-IP limiter sees
+  // the same value. Fallbacks are logged as a reason and nothing else — never the address.
+  const resolveClientIp = makeClientIpResolver(
+    deps.config.CLIENT_IP_SOURCE,
+    deps.config.TRUSTED_PROXY_CIDRS,
+  );
+  const lastFallbackLog = new Map<ClientIpOrigin, number>();
+  app.decorateRequest('clientIpKey', '');
+  const resolveHook = async (req: FastifyRequest) => {
+    const { ip, origin } = resolveClientIp(req.raw);
+    req.clientIpKey = ipLimiterKey(ip);
+    if (origin === 'untrusted_peer' || origin === 'malformed_header') {
+      const now = Date.now();
+      const last = lastFallbackLog.get(origin) ?? 0;
+      if (now - last >= CLIENT_IP_FALLBACK_LOG_INTERVAL_MS) {
+        lastFallbackLog.set(origin, now);
+        req.log.warn({ reason: origin }, 'client ip fell back to socket peer');
+      }
+    }
+  };
 
   await app.register(multipart, {
     limits: { fileSize: deps.config.MAX_AUDIO_BYTES, files: 1, fields: 4 },
   });
 
+  // /health stays outside the hook: Fly's health checker is not the edge proxy, and resolving (and
+  // warning about) its address every 30 s would bury the one fallback signal that matters.
   await app.register(healthRoutes);
-  await app.register(async (scoped) => appAttestRoutes(scoped, deps));
-  await app.register(async (scoped) => transcribeRoutes(scoped, deps));
+  await app.register(async (limited) => {
+    limited.addHook('onRequest', resolveHook);
+    await limited.register(async (scoped) => appAttestRoutes(scoped, deps));
+    await limited.register(async (scoped) => transcribeRoutes(scoped, deps));
+  });
 
   return app;
 }

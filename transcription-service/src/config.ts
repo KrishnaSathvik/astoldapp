@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { parseCidrList } from './security/clientIp.js';
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -37,11 +38,17 @@ const schema = z.object({
   // Hard cap on outstanding (unexpired) App Attest challenges. At the cap, after sweeping expired
   // ones, /v1/app-attest/challenge answers 503 `challenge_capacity` instead of growing the map.
   CHALLENGE_STORE_MAX: z.coerce.number().int().positive().default(10_000),
-  // Number of reverse-proxy hops to trust for the client address (Fastify `trustProxy`). 0 = use the
-  // socket peer. Behind Fly's edge the socket peer is Fly's proxy, shared by every user, so per-IP
-  // limits only mean "per client" with this set to 1 there. Never set it higher than the number of
-  // proxies you actually run behind: each extra hop lets a client spoof X-Forwarded-For.
-  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(0),
+  // Where the per-IP limiters get the client address (src/security/clientIp.ts).
+  //   socket — the TCP peer, headers ignored. Default; correct anywhere that is not behind Fly.
+  //   fly    — Fly's `Fly-Client-IP`, but only when the TCP peer is inside TRUSTED_PROXY_CIDRS;
+  //            otherwise the TCP peer. X-Forwarded-For is never read in either mode.
+  // Behind Fly, `socket` makes every user share the proxy's address, so the per-IP limits become
+  // relay-wide; loadConfig refuses that combination in production on Fly.
+  CLIENT_IP_SOURCE: z.enum(['socket', 'fly']).default('socket'),
+  // Socket peers allowed to assert `Fly-Client-IP`. Default from Fly staff's statement that the
+  // proxy binds its outbound connections to the app to 172.16.x.x (HARDENING-ROLLOUT.md §Evidence).
+  // Unconfirmed on this app until the staging probe — see HARDENING-ROLLOUT.md.
+  TRUSTED_PROXY_CIDRS: z.string().default('172.16.0.0/16'),
   APP_ATTEST_REQUIRED: z
     .enum(['true', 'false'])
     .default('false')
@@ -67,7 +74,30 @@ const schema = z.object({
 export type Config = z.infer<typeof schema>;
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
+  // TRUST_PROXY_HOPS was removed: Fastify's numeric trustProxy trusts X-Forwarded-For by position
+  // without checking the socket peer, and Fly appends to client-supplied XFF. Refuse to boot with it
+  // set rather than silently dropping it, so a stale fly.toml cannot look like it still applies.
+  if (env.TRUST_PROXY_HOPS !== undefined) {
+    throw new Error(
+      'TRUST_PROXY_HOPS is no longer supported (hop-count trust cannot validate the peer). ' +
+        'Remove it and set CLIENT_IP_SOURCE=fly (with TRUSTED_PROXY_CIDRS) behind Fly.',
+    );
+  }
+
   const parsed = schema.parse(env);
+
+  // Fail at boot on a malformed trust list, in every mode.
+  parseCidrList(parsed.TRUSTED_PROXY_CIDRS);
+
+  // On Fly every request's socket peer is the proxy. `socket` mode there collapses every user onto
+  // one key and turns the per-IP ceilings into relay-wide ones (30 challenges/min for the world).
+  // FLY_APP_NAME is set by the Fly runtime on every Machine.
+  if (parsed.NODE_ENV === 'production' && env.FLY_APP_NAME && parsed.CLIENT_IP_SOURCE !== 'fly') {
+    throw new Error(
+      'Running on Fly (FLY_APP_NAME is set) with CLIENT_IP_SOURCE=socket would make every per-IP ' +
+        'limit relay-wide. Set CLIENT_IP_SOURCE=fly.',
+    );
+  }
 
   // Safety rail: a production relay must not run without attestation. Transcription costs real
   // money per request, so an open endpoint is a standing bill for anyone who finds the URL. The

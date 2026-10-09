@@ -66,14 +66,14 @@ export async function transcribeRoutes(
     }
 
     // 2) Rate limit (primary key = attested identity; IP as secondary).
-    const rateKey = `${identity}|${req.ip}`;
+    const rateKey = `${identity}|${req.clientIpKey}`;
     if (!limiter.take(rateKey)) {
       return reply.code(429).send({ requestId, error: 'rate_limited' });
     }
     // 2b) Per-IP ceiling, independent of identity (hardening A6). The limiter above keys on
     //     identity|ip, so one address minting fresh attested keys would get a fresh budget per key;
     //     this one does not care which key is speaking.
-    if (!transcribeIpLimiter.take(req.ip)) {
+    if (!transcribeIpLimiter.take(req.clientIpKey)) {
       return reply.code(429).send({ requestId, error: 'rate_limited' });
     }
 
