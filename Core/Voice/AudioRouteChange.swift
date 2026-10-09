@@ -22,7 +22,9 @@ enum AudioRouteChange {
         /// A configuration change that leaves the input intact.
         case other
 
-        /// The system's own reasons, folded onto the three above.
+        #if os(iOS)
+        /// The system's own reasons, folded onto the three above. iOS only — macOS has no audio
+        /// session, and its recorder builds a `Reason` from the device that disconnected instead.
         init(_ reason: AVAudioSession.RouteChangeReason) {
             switch reason {
             case .oldDeviceUnavailable, .noSuitableRouteForCategory:
@@ -33,6 +35,7 @@ enum AudioRouteChange {
                 self = .other
             }
         }
+        #endif
     }
 
     enum Decision: Equatable {

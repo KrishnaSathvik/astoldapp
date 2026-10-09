@@ -20,6 +20,7 @@ struct MacSidebarView: View {
     @Binding var searchQuery: String
     @Binding var isSearchPresented: Bool
     var onNewNote: () -> Void
+    var onQuickVoice: () -> Void = {}
 
     @State private var collapsedProjectIDs: Set<UUID> = []
     @State private var renameTarget: Project?
@@ -43,7 +44,8 @@ struct MacSidebarView: View {
                     selectedNoteID = nil
                     activeProjectID = nil
                 },
-                onNewNote: onNewNote
+                onNewNote: onNewNote,
+                onQuickVoice: onQuickVoice
             )
 
             List {
@@ -339,6 +341,7 @@ private struct MacMoveToProjectSheet: View {
 private struct MacSidebarHeader: View {
     var onSearch: () -> Void
     var onNewNote: () -> Void
+    var onQuickVoice: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.s4) {
@@ -358,10 +361,13 @@ private struct MacSidebarHeader: View {
                 MacChromeButton(
                     systemImage: "mic",
                     label: "Quick Voice",
-                    help: "Quick Voice arrives once Mac transcription security is ready",
-                    enabled: false,
-                    action: {}
+                    help: MacTranscriptionConfig.isVoiceAvailable
+                        ? "Quick Voice (⇧⌘R)"
+                        : MacTranscriptionConfig.unavailableHelp,
+                    enabled: MacTranscriptionConfig.isVoiceAvailable,
+                    action: onQuickVoice
                 )
+                .accessibilityIdentifier("mac-quick-voice-button")
             }
         }
         .padding(.horizontal, DSSpacing.s4)

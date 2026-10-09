@@ -1,7 +1,11 @@
 import Testing
 import Foundation
 import AVFoundation
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 /// The capture's account of itself must match the recorder's.
 ///

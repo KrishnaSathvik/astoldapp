@@ -1272,26 +1272,6 @@ final class StructuredTextView: UITextView {
     }
 }
 
-extension String {
-    /// Converts a UTF-16 offset (as used by NSRange/UITextView) to a Character offset for the pure
-    /// insertion logic. Clamps into range.
-    func characterOffset(fromUTF16 utf16Offset: Int) -> Int {
-        let clamped = max(0, min(utf16Offset, utf16.count))
-        guard let u16 = utf16.index(utf16.startIndex, offsetBy: clamped, limitedBy: utf16.endIndex),
-              let idx = u16.samePosition(in: self) else {
-            return count
-        }
-        return distance(from: startIndex, to: idx)
-    }
-
-    /// Converts a Character offset back to the UTF-16 offset UITextView needs for the caret.
-    func utf16Offset(fromCharacter characterOffset: Int) -> Int {
-        let clamped = max(0, min(characterOffset, count))
-        let idx = index(startIndex, offsetBy: clamped)
-        return utf16.distance(from: utf16.startIndex, to: idx.samePosition(in: utf16)!)
-    }
-}
-
 extension UITextView {
     /// The `UITextRange` for a UTF-16 source range, or `nil` when it falls outside the document.
     func textRange(for range: NSRange) -> UITextRange? {

@@ -1,6 +1,10 @@
 import Testing
 import Foundation
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 @MainActor
 private final class FakeRecorder: AudioRecording {
@@ -213,11 +217,13 @@ struct VoiceCaptureModelTests {
         #expect(VoiceLimits.maxRecordingDuration == .seconds(300))
     }
 
+    #if os(iOS)   // `RecordingPanel` is the iPhone presentation; Mac copy comes from `VoiceErrorCopy`.
     @Test func lengthLimitCopyReadsInMinutes() {
         #expect(RecordingPanel.lengthLimitMessage(maxSeconds: 300) == "Recordings can be up to 5 minutes.")
         #expect(RecordingPanel.lengthLimitMessage(maxSeconds: 60) == "Recordings can be up to 1 minute.")
         #expect(RecordingPanel.lengthLimitMessage(maxSeconds: 90) == "Recordings can be up to 90 seconds.")
     }
+    #endif
 }
 
 // MARK: - Interruption + abandoned audio

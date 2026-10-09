@@ -1,6 +1,10 @@
 import Foundation
 import Testing
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 // The manual voice corpus, run as text. Real audio still has to answer "did the model transcribe it this
 // way?", but everything downstream of the transcript is pinned here — above all the false positives, which

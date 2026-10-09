@@ -1,6 +1,10 @@
 import Foundation
 import Testing
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 // Slice 5: conservative voice structure command parsing on top of the shared operations.
 

@@ -1,7 +1,11 @@
 import Testing
 import Foundation
 import SwiftData
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 /// One-shot recovery of a retained recording (`docs/10-voice-v2.md` §13, decided 2026-08-28).
 ///

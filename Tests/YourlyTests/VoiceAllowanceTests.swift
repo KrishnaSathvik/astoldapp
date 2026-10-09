@@ -1,6 +1,10 @@
 import Testing
 import Foundation
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 /// The monthly voice allowance as the app sees it (docs/04-voice-transcription.md §14). The relay
 /// owns and enforces the limit; everything here is about the app refusing the *next* recording
@@ -288,6 +292,7 @@ struct VoiceAllowanceCaptureTests {
     }
 }
 
+#if os(iOS)   // exercises `RecordingPanel`, the iPhone presentation
 struct VoiceAllowanceCopyTests {
     /// It is not a failure of this recording, and it must not read like one.
     @Test func onlyTheAllowanceGetsATitle() {
@@ -351,3 +356,4 @@ struct VoiceAllowanceCopyTests {
         }
     }
 }
+#endif

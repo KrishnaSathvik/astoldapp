@@ -82,19 +82,24 @@ targets:
       - path: Features/Home/NoteRow.swift
       - path: Features/Search/SearchResultRow.swift
       - path: Features/Calendar/MonthGrid.swift
+      # One voice state machine for both platforms (docs/10-voice-v2.md §1, M4.1). The iPhone
+      # presentations (RecordingPanel, QuickVoiceCaptureView) stay iOS; the Mac draws its own.
+      - path: Features/Voice/VoiceCaptureModel.swift
+      - path: Features/Voice/QuickVoiceNote.swift
+      - path: Features/Voice/WaveformView.swift
       - path: Core
         excludes:
           # UIKit-backed editor/rendering — Mac uses AppKit ports under Mac/.
           # Layout arithmetic (CodeCardLayout / TableCardLayout) is shared.
           - "Editor/StructuredTextRendering.swift"
           - "Editor/RichPasteImport.swift"
-          # Voice command parsing / help depends on Core/Voice (M4).
-          - "Editor/VoiceStructure.swift"
           - "Editor/WritingHelp.swift"
           - "DesignSystem/VoiceButton.swift"
           - "Diagnostics/**"
-          # Voice + App Attest are M4 (Mac needs a non–App Attest relay strategy).
-          - "Voice/**"
+          # The voice engine is shared (M4.1); only the iPhone relay wiring is not. App Attest is
+          # unsupported on Mac, so the Mac must never build the App Attest client or its config —
+          # Mac transcription access is `Mac/MacTranscriptionConfig.swift` (docs/m4.0-mac-voice-security.md).
+          - "Voice/TranscriptionConfig.swift"
           - "Security/**"
           - "Sharing/**"
       - path: Resources
@@ -113,6 +118,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: "As Told"
         INFOPLIST_KEY_CFBundleName: "As Told"
         INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © As Told"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record your voice to add a note by speaking."
         CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
         # iOS-only single-size App Icon; Mac uses a generated placeholder until a Mac iconset lands.
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
@@ -158,6 +164,20 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - Tests/AsToldMacTests
+      # The platform-neutral iPhone voice suites, compiled against the Mac build of the same state
+      # machine — the evidence that Mac voice is the shared engine and not a fork (M4.1).
+      - path: Tests/YourlyTests/QuickVoiceTests.swift
+      - path: Tests/YourlyTests/RecordedDurationTests.swift
+      - path: Tests/YourlyTests/VoiceAllowanceTests.swift
+      - path: Tests/YourlyTests/VoiceAnnouncementTests.swift
+      - path: Tests/YourlyTests/VoiceCaptureModelTests.swift
+      - path: Tests/YourlyTests/VoiceCommandCorpusTests.swift
+      - path: Tests/YourlyTests/VoicePauseResumeTests.swift
+      - path: Tests/YourlyTests/VoiceRecorderLifecycleTests.swift
+      - path: Tests/YourlyTests/VoiceRecoveryTests.swift
+      - path: Tests/YourlyTests/VoiceStructureTests.swift
+      - path: Tests/YourlyTests/TranscriptInsertionTests.swift
+      - path: Tests/YourlyTests/TranscriptionServiceTests.swift
     dependencies:
       - target: AsToldMac
     settings:

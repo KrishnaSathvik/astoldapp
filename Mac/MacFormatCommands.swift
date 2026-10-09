@@ -12,6 +12,21 @@ extension FocusedValues {
     }
 }
 
+/// Record into the open note, from the keyboard. Lives in the Edit menu beside the system's own
+/// dictation, where a Mac user looks for "put spoken words here".
+struct MacVoiceCommands: Commands {
+    @FocusedValue(\.macEditorActions) private var actions
+
+    var body: some Commands {
+        CommandGroup(after: .pasteboard) {
+            Divider()
+            Button("Record into Note") { actions?.startVoice?() }
+                .keyboardShortcut("r", modifiers: [.command, .option])
+                .disabled(actions == nil || !MacTranscriptionConfig.isVoiceAvailable)
+        }
+    }
+}
+
 /// Format menu — the same six `BlockStyle`s as the toolbar and the iPhone Style menu, with keyboard
 /// equivalents. Shortcuts follow Apple Notes where they don't collide with the app's own
 /// (⇧⌘L is Calendar here, so Checklist takes ⇧⌘K). Disabled when no note is open.

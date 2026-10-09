@@ -2,8 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- App Sandbox is required for Mac App Store distribution. Network/voice entitlements land with M4. -->
+	<!-- App Sandbox is required for Mac App Store distribution. -->
 	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Voice (M4.1): the microphone, under the sandbox. Network client access lands with the reviewed
+	     Mac relay path (M4.2) and not before — a Mac build has nowhere approved to send audio yet. -->
+	<key>com.apple.security.device.audio-input</key>
 	<true/>
 	<key>com.apple.security.files.user-selected.read-write</key>
 	<true/>

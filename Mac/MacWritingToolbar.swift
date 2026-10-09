@@ -1,10 +1,16 @@
 import SwiftUI
 
-/// Restrained Mac writing controls — same six `BlockStyle` actions as iPhone, no voice (M4).
+/// Restrained Mac writing controls — the same six `BlockStyle` actions as iPhone, and the microphone.
 struct MacWritingToolbar: View {
     var current: BlockStyle?
     var inCode: Bool
     var onStyle: (BlockStyle) -> Void
+    /// Whether this build can transcribe (`MacTranscriptionConfig`). When it cannot, the microphone is
+    /// shown disabled with the reason, never as a control that records a thought it cannot keep.
+    var voiceEnabled: Bool = false
+    /// No caret in the body: the transcript will be appended to the end of the note.
+    var appendsToEnd: Bool = true
+    var onVoice: () -> Void = {}
 
     private static let listShortcuts: [(BlockStyle, String)] = [
         (.bullet, "list.bullet"),
@@ -32,6 +38,24 @@ struct MacWritingToolbar: View {
                     // Same height as the controls, so the note does not jump when the caret enters code.
                     .frame(height: 28)
             }
+            Divider().frame(height: 16).padding(.horizontal, DSSpacing.s1)
+            // Voice is a writing control, available in code too — dictating into a fence inserts the
+            // words literally, exactly as on iPhone.
+            Button(action: onVoice) {
+                Image(systemName: "mic")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(voiceEnabled ? Color.ds.textPrimary : Color.ds.textTertiary)
+                    .frame(width: 32, height: 28)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!voiceEnabled)
+            .help(voiceEnabled ? "Record (⌥⌘R)" : MacTranscriptionConfig.unavailableHelp)
+            .accessibilityLabel("Record")
+            .accessibilityHint(appendsToEnd
+                ? "Records your voice and adds the words to the end of this note"
+                : "Records your voice and adds the words where the cursor is")
+            .accessibilityIdentifier("mac-note-voice-button")
         }
         .padding(.horizontal, DSSpacing.s2)
         .padding(.vertical, DSSpacing.s1)

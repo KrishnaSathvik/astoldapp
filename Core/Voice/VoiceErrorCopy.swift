@@ -22,7 +22,12 @@ enum VoiceErrorCopy {
     /// otherwise: a promise about audio that has already been deleted would be worse than saying
     /// nothing (`docs/10-voice-v2.md` §13). Plain and physical on purpose — *on this iPhone*, not
     /// "cached" or "queued", because nothing about a retained recording is on its way anywhere.
+    /// Names the device the audio is physically on — the same sentence on each platform.
+    #if os(macOS)
+    static let retainedNotice = "Your recording is still on this Mac."
+    #else
     static let retainedNotice = "Your recording is still on this iPhone."
+    #endif
 
     /// The one management affordance a retained recording has. Named for what it does, not "Discard":
     /// the user is deleting audio, and the word should say so.

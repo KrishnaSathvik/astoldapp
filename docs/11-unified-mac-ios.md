@@ -81,8 +81,8 @@ No icon rail. No permanent third notes column.
 | M0 Audit + baseline | Existing app understood; tests green | **Done** |
 | M1 Shared foundation + native Mac | Mac create/edit/save/reopen note | **Done** (build + Mac persistence tests) |
 | M2 Unified UI/UX | Shared tokens + redesigned iPhone library | **Done** (`0ba25e0`) |
-| M3 Projects + editor parity | Same structured note on both | **Done locally** (M3.1–M3.5; see `docs/m3*.md`, `docs/m3-screenshots/`, `docs/m3.5-screenshots/`) — awaiting review |
-| M4 Voice parity + Mac relay security | Voice works on both | Pending |
+| M3 Projects + editor parity | Same structured note on both | **Done** (M3.1–M3.5 approved; `ce591e5`) |
+| M4 Voice parity + Mac relay security | Voice works on both | **In progress** — M4.0 architecture accepted with corrections (`docs/m4.0-mac-voice-security.md`); M4.1 Mac recording + UI done locally against the on-device fake (`docs/m4.1-mac-voice-report.md`); M4.2 secure relay not started; relay hardening prepared, not deployed |
 | M5 Optional iCloud sync | No silent data loss | Pending |
 | M6 Export, privacy, release | Release-ready | Pending |
 
@@ -96,8 +96,8 @@ No icon rail. No permanent third notes column.
 | Projects | ✅ | ✅ Sidebar folders | ✅ |
 | Search | ✅ | ❌ | ✅ |
 | Calendar | ✅ | Placeholder | ✅ |
-| Quick Voice | ✅ | ❌ | ✅ + Mac auth |
-| In-note voice | ✅ | ❌ | ✅ |
+| Quick Voice | ✅ | ✅ Debug only, on-device fake (M4.1) | ✅ + Mac auth |
+| In-note voice | ✅ | ✅ Debug only, on-device fake (M4.1) | ✅ |
 | Optional iCloud | ❌ | ❌ | ✅ opt-in |
 | Export/restore library | ❌ (share one note) | ❌ | ✅ |
 | Privacy lock | ✅ | ❌ | ✅ |

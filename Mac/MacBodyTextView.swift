@@ -11,11 +11,15 @@ final class MacBodyEditorActions {
     fileprivate var currentStyle: (() -> BlockStyle?)?
     fileprivate var selectionInCode: (() -> Bool)?
     fileprivate var commitAndRead: (() -> String?)?
+    fileprivate var editingCaret: (() -> Int?)?
+    fileprivate var insertVoice: ((String, Int) -> Bool)?
 
     /// Called whenever the caret or the text moves, so the toolbar can show the style under the caret.
     var onSelectionChange: (() -> Void)?
     /// Called when a table preview card asks to show its whole table.
     var onOpenTable: ((TableBlock) -> Void)?
+    /// Starts in-note voice in this editor — set by the editor view, invoked by the menu bar.
+    var startVoice: (() -> Void)?
 
     func apply(_ style: BlockStyle) { applyStyle?(style) }
     func current() -> BlockStyle? { currentStyle?() }
@@ -24,6 +28,19 @@ final class MacBodyEditorActions {
     /// Commits any open table cell into the body and returns the body as it now stands — `nil` when no
     /// editor is attached. Every save / teardown path calls this first, so an open cell is never lost.
     func commitPendingEdits() -> String? { commitAndRead?() }
+
+    /// The body's caret as a UTF-16 source offset **if the body is being edited**, else `nil`.
+    ///
+    /// `nil` is an answer, not a failure: a note being read, or one whose title has focus, has no caret
+    /// in the body, and voice then appends to the end (`docs/04-voice-transcription.md` §8).
+    func voiceCaret() -> Int? { editingCaret?() }
+
+    /// Insert a transcript at a UTF-16 offset as **one** undoable edit (`docs/10-voice-v2.md` §15),
+    /// leaving the caret after it. Returns `false` when no text view is attached any more, so the
+    /// caller can fall back to writing the stored note.
+    func insertTranscript(_ transcript: String, atUTF16 offset: Int) -> Bool {
+        insertVoice?(transcript, offset) ?? false
+    }
 }
 
 /// AppKit NSTextView body editor for Mac.
@@ -32,6 +49,9 @@ struct MacBodyTextView: NSViewRepresentable {
     @Binding var text: String
     var minHeight: CGFloat
     var actions: MacBodyEditorActions? = nil
+    /// Off while a voice capture owns the note: the transcript's landing place was fixed when recording
+    /// began, and typing above it in the meantime would move the text out from under that anchor.
+    var isEditable: Bool = true
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -93,6 +113,10 @@ struct MacBodyTextView: NSViewRepresentable {
         guard let tv = scroll.documentView as? MacStructuredTextView else { return }
         context.coordinator.parent = self
         context.coordinator.bindActions()
+        if tv.isEditable != isEditable {
+            tv.isEditable = isEditable
+            if !isEditable, tv.window?.firstResponder === tv { tv.window?.makeFirstResponder(nil) }
+        }
         tv.minSize = NSSize(width: 0, height: minHeight)
         if let layout = tv.layoutManager as? MacStructuredLayoutManager {
             context.coordinator.applyChrome(to: layout)
@@ -140,6 +164,21 @@ struct MacBodyTextView: NSViewRepresentable {
                 guard let self, let tv = self.textView else { return nil }
                 self.tableCards.commitActiveCellEdits()
                 return tv.string
+            }
+            actions.editingCaret = { [weak self] in
+                guard let tv = self?.textView, tv.window?.firstResponder === tv else { return nil }
+                return tv.selectedRange().location
+            }
+            actions.insertVoice = { [weak self] transcript, offset in
+                guard let self, let tv = self.textView else { return false }
+                self.tableCards.commitActiveCellEdits()
+                let before = tv.string
+                let (after, cursor) = VoiceStructureParser.apply(transcript, into: before, atUTF16: offset)
+                guard after != before else { return true }
+                // The difference, not a reassignment: one replace through the editor's own edit path
+                // is what makes the whole transcription a single Undo.
+                let caret = NSRange(location: cursor, length: 0)
+                return self.apply(TextEdit.diff(from: before, to: after, caret: caret), to: tv, caret: caret)
             }
         }
 

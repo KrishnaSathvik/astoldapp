@@ -1,6 +1,10 @@
 import Testing
 import Foundation
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 /// Pause / resume, and the explicit states around them (`docs/10-voice-v2.md` §4, §5).
 ///

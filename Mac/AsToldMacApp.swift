@@ -35,6 +35,11 @@ struct AsToldMacApp: App {
                     NotificationCenter.default.post(name: .asToldNewNote, object: nil)
                 }
                 .keyboardShortcut("n", modifiers: .command)
+                Button("Quick Voice") {
+                    NotificationCenter.default.post(name: .asToldQuickVoice, object: nil)
+                }
+                .keyboardShortcut("r", modifiers: [.command, .shift])
+                .disabled(!MacTranscriptionConfig.isVoiceAvailable)
                 Button("Search…") {
                     NotificationCenter.default.post(name: .asToldFocusSearch, object: nil)
                 }
@@ -49,12 +54,14 @@ struct AsToldMacApp: App {
                 .keyboardShortcut(",", modifiers: .command)
             }
             MacFormatCommands()
+            MacVoiceCommands()
         }
     }
 }
 
 extension Notification.Name {
     static let asToldNewNote = Notification.Name("asToldNewNote")
+    static let asToldQuickVoice = Notification.Name("asToldQuickVoice")
     static let asToldFocusSearch = Notification.Name("asToldFocusSearch")
     static let asToldOpenCalendar = Notification.Name("asToldOpenCalendar")
     static let asToldOpenSettings = Notification.Name("asToldOpenSettings")

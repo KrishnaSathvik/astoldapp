@@ -1,6 +1,10 @@
 import Testing
 import Foundation
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 /// What VoiceOver is told as a capture changes state (`docs/10-voice-v2.md` §6).
 ///

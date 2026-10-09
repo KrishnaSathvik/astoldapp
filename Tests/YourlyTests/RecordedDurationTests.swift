@@ -1,6 +1,10 @@
 import Testing
 import Foundation
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 /// How much audio a capture has actually recorded, across any number of pauses.
 ///

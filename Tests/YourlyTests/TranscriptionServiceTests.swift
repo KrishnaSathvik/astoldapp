@@ -1,6 +1,10 @@
 import Testing
 import Foundation
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 struct TranscriptionServiceTests {
     @Test func fakeReturnsSampleTranscript() async throws {

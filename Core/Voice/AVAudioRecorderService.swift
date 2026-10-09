@@ -1,9 +1,19 @@
 import Foundation
 import AVFoundation
+#if os(macOS)
+import AppKit
+#endif
 
 /// Real recorder: AVAudioRecorder → temporary mono AAC `.m4a` with a random name in the app's
 /// temp dir, file-protected. Temp audio never goes to Photos/Documents and is deleted on
 /// cancel/cleanup (RULES.md §3, docs/04-voice-transcription.md §6–7).
+///
+/// **One recorder for iPhone and Mac** (M4.1, `docs/11-unified-mac-ios.md`). Everything that decides
+/// whether a user's words survive — finalization, measurement, the unexpected-stop report, the sweep —
+/// is shared. Only the *sources* of an interruption differ: iOS has an audio session that reports
+/// calls, Siri, and route changes; macOS has no session, so the Mac listens for the recording input
+/// disconnecting and for the system going to sleep. Both arrive at the same `.interrupted` ending,
+/// which finishes safely and never discards (`docs/10-voice-v2.md` §14).
 @MainActor
 final class AVAudioRecorderService: NSObject, AudioRecording {
     /// Prefix for every temporary recording, so an abandoned file is identifiable at launch.
@@ -23,6 +33,11 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
     private var currentURL: URL?
     private var interruptionObserver: NSObjectProtocol?
     private var routeObserver: NSObjectProtocol?
+    #if os(macOS)
+    /// The input the recording opened on, so a disconnect of some *other* microphone is not mistaken
+    /// for this one going away.
+    private var inputDeviceID: String?
+    #endif
 
     /// Resumed when the encoder confirms the file is closed. `finish()` waits on it.
     private var finalization: CheckedContinuation<Void, Never>?
@@ -48,11 +63,13 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
     }
 
     func start() throws -> URL {
+        #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         // `.record` (not `.playAndRecord`): the app never plays audio back, and the narrower
         // category keeps AirPods out of the low-quality bidirectional call route.
         try session.setCategory(.record, mode: .default, options: [])
         try session.setActive(true)
+        #endif
 
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(Self.tempPrefix)\(UUID().uuidString)")
@@ -73,10 +90,18 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         recorder.delegate = self
         guard recorder.record() else { throw TranscriptionError.serviceUnavailable }
 
+        #if os(iOS)
         // Protect the temp file at rest.
         try? FileManager.default.setAttributes(
             [.protectionKey: FileProtectionType.complete], ofItemAtPath: url.path
         )
+        #else
+        // macOS has no per-file data protection class. The file lives in the sandbox container's own
+        // temporary directory, which no other app can read, and is owner-only on disk.
+        try? FileManager.default.setAttributes(
+            [.posixPermissions: 0o600], ofItemAtPath: url.path
+        )
+        #endif
 
         self.recorder = recorder
         self.currentURL = url
@@ -125,7 +150,9 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         isFinishing = false
         // Only now: deactivating the session while the encoder is still flushing is the ordering
         // most likely to truncate the container it is about to be asked for.
+        #if os(iOS)
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        #endif
         return await Self.measure(url)
     }
 
@@ -138,7 +165,9 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         recorder = nil
         currentURL = nil
         isFinishing = false
+        #if os(iOS)
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        #endif
     }
 
     func cleanup(_ url: URL) {
@@ -194,6 +223,7 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         onCaptureEnded?(.unexpected)
     }
 
+    #if os(iOS)
     // MARK: - Interruptions
 
     /// A phone call or Siri stops the recorder for us. Rather than losing what was already spoken,
@@ -290,6 +320,74 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         }
         routeObserver = nil
     }
+
+    #else
+    // MARK: - Interruptions (macOS)
+
+    /// The Mac has no audio session to report calls, Siri, or route changes, so it listens for the two
+    /// things that actually take a Mac's microphone away mid-thought:
+    ///
+    /// - **The input the recording opened on disconnects** — AirPods leaving, a USB microphone pulled.
+    ///   The same fact as iOS's `.oldDeviceUnavailable`, so it reaches the same policy
+    ///   (`AudioRouteChange.decision(for: .inputDeviceLost, …)` → finish safely). A *new* device
+    ///   appearing is deliberately not observed: it never ends a recording on iPhone either.
+    /// - **The system going to sleep.** A closed lid suspends capture; what was said before it closed
+    ///   goes on to transcription, exactly as backgrounding does on iPhone.
+    ///
+    /// Losing app focus is **not** an interruption on the Mac. Recording while you glance at another
+    /// window is ordinary Mac behaviour, and the microphone stays the user's to stop.
+    private func observeInterruptions() {
+        endInterruptionObservation()
+        inputDeviceID = AVCaptureDevice.default(for: .audio)?.uniqueID
+        interruptionObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.willSleepNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.recorder != nil else { return }
+                self.onCaptureEnded?(.interrupted)
+            }
+        }
+    }
+
+    private func endInterruptionObservation() {
+        if let interruptionObserver {
+            NSWorkspace.shared.notificationCenter.removeObserver(interruptionObserver)
+        }
+        interruptionObserver = nil
+    }
+
+    private func observeRouteChanges() {
+        endRouteObservation()
+        routeObserver = NotificationCenter.default.addObserver(
+            forName: AVCaptureDevice.wasDisconnectedNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] note in
+            let lostID = (note.object as? AVCaptureDevice)?.uniqueID
+            MainActor.assumeIsolated {
+                guard let self, self.recorder != nil else { return }
+                // Only the microphone this recording is using. Unknown on both sides means the
+                // system could not say which input it opened on, and a disconnect is then treated as
+                // the conservative case: finish with what was captured.
+                let reason: AudioRouteChange.Reason =
+                    (self.inputDeviceID == nil || lostID == self.inputDeviceID) ? .inputDeviceLost : .other
+                if AudioRouteChange.decision(for: reason, hasInput: true) == .finishSafely {
+                    self.onCaptureEnded?(.interrupted)
+                }
+            }
+        }
+    }
+
+    private func endRouteObservation() {
+        if let routeObserver {
+            NotificationCenter.default.removeObserver(routeObserver)
+        }
+        routeObserver = nil
+    }
+
+    #endif
 
     /// Both observations end together: they are two halves of one question — is this recorder still
     /// listening? — and a stopped recorder must answer neither.

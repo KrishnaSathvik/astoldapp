@@ -1,5 +1,9 @@
 import Testing
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 struct TranscriptInsertionTests {
     @Test func insertIntoEmptyBody() {

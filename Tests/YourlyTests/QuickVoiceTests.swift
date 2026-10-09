@@ -1,7 +1,11 @@
 import Testing
 import Foundation
 import SwiftData
+#if os(macOS)
+@testable import AsToldMac
+#else
 @testable import Yourly
+#endif
 
 // MARK: Doubles
 

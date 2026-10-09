@@ -10,6 +10,10 @@ struct MacRootView: View {
     @State private var activeProjectID: UUID?
     @State private var searchQuery = ""
     @State private var isSearchPresented = false
+    /// Quick Voice, while open — carrying the project that was active when the microphone was clicked.
+    @State private var quickVoice: MacQuickVoiceRequest?
+    /// The one recording that outlived its capture, offered back once at launch.
+    @State private var recovered: RetainedVoiceRecording?
 
     var body: some View {
         NavigationSplitView {
@@ -19,7 +23,8 @@ struct MacRootView: View {
                 activeProjectID: $activeProjectID,
                 searchQuery: $searchQuery,
                 isSearchPresented: $isSearchPresented,
-                onNewNote: createNote
+                onNewNote: createNote,
+                onQuickVoice: startQuickVoice
             )
             .navigationSplitViewColumnWidth(min: 240, ideal: 280, max: 360)
         } detail: {
@@ -37,6 +42,22 @@ struct MacRootView: View {
         .background(Color.ds.groupedCanvas)
         .onReceive(NotificationCenter.default.publisher(for: .asToldNewNote)) { _ in
             createNote()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .asToldQuickVoice)) { _ in
+            startQuickVoice()
+        }
+        .sheet(item: $quickVoice) { request in
+            MacQuickVoiceSheet(projectID: request.projectID,
+                               onCaptured: captureQuickVoiceNote,
+                               onClose: { quickVoice = nil })
+        }
+        .sheet(item: $recovered) { recording in
+            MacRecoveredRecordingSheet(recording: recording,
+                                       onTranscribed: { text in
+                                           captureQuickVoiceNote(text, projectID: nil)
+                                           recovered = nil
+                                       },
+                                       onClose: { recovered = nil })
         }
         .onReceive(NotificationCenter.default.publisher(for: .asToldFocusSearch)) { _ in
             selection = .search
@@ -63,7 +84,34 @@ struct MacRootView: View {
             let store = SwiftDataNoteStore(context: context)
             try? store.purgeDeleted()
             try? store.purgeEmptyDrafts()
+            sweepAndRecoverVoice()
         }
+    }
+
+    /// Delete audio a crash or quit left behind — except the one recording a failed capture kept and the
+    /// user can still retry, inside its 24 hours — then offer that one back (`RULES.md` §3,
+    /// `docs/10-voice-v2.md` §13). The sweep runs in every build; the offer only where voice exists.
+    private func sweepAndRecoverVoice() {
+        let recoverable = MacVoiceFactory.retention().recoverable()
+        AVAudioRecorderService.purgeAbandonedRecordings(keeping: recoverable.map { [$0] } ?? [])
+        if MacTranscriptionConfig.isVoiceAvailable, let recoverable { recovered = recoverable }
+        #if DEBUG
+        if MacDebugVoice.autoStart == "quick" { startQuickVoice() }
+        #endif
+    }
+
+    private func startQuickVoice() {
+        guard MacTranscriptionConfig.isVoiceAvailable, quickVoice == nil, recovered == nil else { return }
+        quickVoice = MacQuickVoiceRequest(projectID: activeProjectID)
+    }
+
+    private func captureQuickVoiceNote(_ transcript: String, projectID: UUID?) {
+        guard let note = MacVoiceDelivery.createQuickVoiceNote(from: transcript,
+                                                               projectID: projectID,
+                                                               context: context) else { return }
+        selectedNoteID = note.id
+        selection = .notes
+        isSearchPresented = false
     }
 
     private func createNote() {
@@ -76,6 +124,12 @@ struct MacRootView: View {
             searchQuery = ""
         } catch {}
     }
+}
+
+/// One Quick Voice capture, identified so a second click while one is open cannot replace it.
+struct MacQuickVoiceRequest: Identifiable {
+    let id = UUID()
+    let projectID: UUID?
 }
 
 enum MacWorkspaceSelection: Hashable {
