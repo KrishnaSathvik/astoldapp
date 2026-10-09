@@ -21,6 +21,10 @@ Package.resolved
 .env
 .env.*
 !.env.example
+# Apple private keys (App Store Server API / In-App Purchase, App Store Connect API)
+*.p8
+AuthKey_*
+SubscriptionKey_*
 
 # Misc
 *.moved-aside

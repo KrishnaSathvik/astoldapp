@@ -161,5 +161,7 @@ describe('agreement with real encoder output', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  });
+    // Five real encodes, one of them 11 minutes of audio, run past vitest's 5 s default when the
+    // full suite shares the CPU. The assertions are unchanged; only the wall-clock allowance is.
+  }, 15_000);
 });

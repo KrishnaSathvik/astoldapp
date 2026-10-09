@@ -399,6 +399,22 @@ struct MacVoiceConfigurationTests {
         #endif
     }
 
+    @Test func onlyAnHTTPSRelayInInfoPlistEnablesANonDebugBuild() {
+        #expect(MacTranscriptionConfig.relayURL(fromInfoValue: "https://as-told-relay-staging.fly.dev")?.host()
+                == "as-told-relay-staging.fly.dev")
+        // Release ships the key empty; an unexpanded build setting or plain HTTP must not count.
+        #expect(MacTranscriptionConfig.relayURL(fromInfoValue: "") == nil)
+        #expect(MacTranscriptionConfig.relayURL(fromInfoValue: nil) == nil)
+        #expect(MacTranscriptionConfig.relayURL(fromInfoValue: "$(MAC_VOICE_RELAY_URL)") == nil)
+        #expect(MacTranscriptionConfig.relayURL(fromInfoValue: "http://127.0.0.1:8787") == nil)
+        #expect(MacTranscriptionConfig.relayURL(fromInfoValue: 42) == nil)
+    }
+
+    @Test func theDebugTestHostCarriesNoBakedInRelay() {
+        // Only the Beta configuration sets MacVoiceRelayURL; Debug and Release leave it empty.
+        #expect(MacTranscriptionConfig.configuredRelayURL == nil)
+    }
+
     @Test func theUnavailableServiceRefusesAndNeverSkipsTheDisclosure() async {
         let service = UnavailableTranscriptionService()
         #expect(service.sendsAudioOffDevice)

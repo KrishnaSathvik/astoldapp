@@ -5,6 +5,13 @@ options:
     iOS: "26.0"
     macOS: "26.0"
   createIntermediateGroups: true
+# Beta is a release-type build (no DEBUG, so no development bypass is compiled in) for TestFlight.
+# It differs from Release only in where Mac voice may connect: the staging relay (M4.2,
+# docs/m4.2-release-prep.md §2). Release stays without a Mac relay until production is approved.
+configs:
+  Debug: debug
+  Beta: release
+  Release: release
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -65,6 +72,8 @@ targets:
         # App Attest environment must match the relay's APP_ATTEST_PRODUCTION flag.
         Debug:
           CODE_SIGN_ENTITLEMENTS: App/Yourly.Debug.entitlements
+        Beta:
+          CODE_SIGN_ENTITLEMENTS: App/Yourly.Release.entitlements
         Release:
           CODE_SIGN_ENTITLEMENTS: App/Yourly.Release.entitlements
 
@@ -110,6 +119,9 @@ targets:
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
         LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        # The only relay a non-Debug Mac build may send audio to; empty means voice is off
+        # (Mac/MacTranscriptionConfig.swift). Set per configuration below.
+        MacVoiceRelayURL: "$(MAC_VOICE_RELAY_URL)"
     settings:
       base:
         # Universal purchase: the native Mac build shares the iPhone app's bundle id and App Store
@@ -126,9 +138,15 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
         # iOS-only single-size App Icon; Mac uses a generated placeholder until a Mac iconset lands.
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        # Debug reads a loopback relay from user defaults instead; Release has no approved relay.
+        MAC_VOICE_RELAY_URL: ""
       configs:
         Debug:
           CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+        Beta:
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+          # Isolated staging relay (RELAY_ROLE=beta, Sandbox App Store identity only).
+          MAC_VOICE_RELAY_URL: "https://as-told-relay-staging.fly.dev"
         Release:
           CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
 
@@ -205,3 +223,16 @@ schemes:
       targets:
         - AsToldMacTests
       gatherCoverageData: false
+  # TestFlight: archive with the Beta configuration (staging relay). Not for App Store submission.
+  AsToldMacBeta:
+    build:
+      targets:
+        AsToldMac: all
+    run:
+      config: Beta
+    profile:
+      config: Beta
+    analyze:
+      config: Beta
+    archive:
+      config: Beta

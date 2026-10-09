@@ -5,3 +5,5 @@ dist
 test
 coverage
 .DS_Store
+*.p8
+.local-mic-relay.ts

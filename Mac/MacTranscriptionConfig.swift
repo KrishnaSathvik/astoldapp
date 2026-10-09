@@ -4,22 +4,22 @@ import Foundation
 ///
 /// **Never the App Attest relay client.** App Attest is unsupported on Mac, so the iPhone's attested
 /// path would only ever send unattested requests the relay is right to refuse. Mac relay access is the
-/// account-bound proof-of-possession design in `docs/m4.0-mac-voice-security.md`, which is not built
-/// yet (M4.2) and must pass security review before a Mac build may send audio anywhere.
+/// account-bound proof-of-possession design in `docs/m4.0-mac-voice-security.md` (`MacRelayAuth`).
 ///
-/// Until then (M4.1):
-/// - **Debug builds** offer voice end to end against the on-device fake, so the recording engine, the
-///   panels, insertion, and recovery can be exercised for real — the microphone, the file, the
-///   finalization, the state machine — with only the network leg simulated.
-/// - **Release builds** do not offer voice at all. The microphone controls stay disabled with an
-///   honest explanation, rather than recording a thought that cannot be transcribed.
+/// - **Debug builds** offer voice against the on-device fake, or against a loopback relay named in
+///   user defaults, so the recording engine and the signed flow can be exercised locally.
+/// - **Beta builds** (TestFlight) offer voice only against the relay baked into Info.plist as
+///   `MacVoiceRelayURL` — the isolated staging relay. They are release builds: no development identity
+///   is compiled in, so they need a real Apple-signed `AppTransaction`.
+/// - **Release builds** carry no relay URL, so voice stays off with an honest explanation until a
+///   production Mac relay is approved.
 enum MacTranscriptionConfig {
     /// Whether this build offers voice. Gates every Mac voice entry point.
     static var isVoiceAvailable: Bool {
         #if DEBUG
         true
         #else
-        false
+        configuredRelayURL != nil
         #endif
     }
 
@@ -34,8 +34,31 @@ enum MacTranscriptionConfig {
         return URL(string: raw)
     }
 
+    /// The relay this build was configured with at build time (`MacVoiceRelayURL`, set only by the
+    /// Beta configuration). Not overridable at run time.
+    static var configuredRelayURL: URL? {
+        relayURL(fromInfoValue: Bundle.main.object(forInfoDictionaryKey: "MacVoiceRelayURL"))
+    }
+
+    /// An Info.plist value is a usable relay only if it is a non-empty HTTPS URL with a host. Anything
+    /// else — missing, empty, an unexpanded `$(…)`, plain HTTP — leaves voice off.
+    static func relayURL(fromInfoValue value: Any?) -> URL? {
+        guard let raw = (value as? String)?.trimmingCharacters(in: .whitespaces), !raw.isEmpty,
+              let url = URL(string: raw), url.scheme == "https", let host = url.host(), !host.isEmpty
+        else { return nil }
+        return url
+    }
+
+    private static var relayURL: URL? {
+        #if DEBUG
+        debugRelayURL
+        #else
+        configuredRelayURL
+        #endif
+    }
+
     /// One `MacRelayAuth` per process, so an install registers once and every request is signed.
-    private static let auth: MacRelayAuth? = debugRelayURL.map { MacRelayAuth(baseURL: $0) }
+    private static let auth: MacRelayAuth? = relayURL.map { MacRelayAuth(baseURL: $0) }
 
     @MainActor
     static func makeService() -> TranscriptionService {
@@ -44,8 +67,9 @@ enum MacTranscriptionConfig {
         if let url = debugRelayURL, let auth { return makeRelayService(baseURL: url, auth: auth) }
         return FakeTranscriptionService()
         #else
-        // Release keeps voice off until the full secure flow is validated with a signed App Store /
-        // TestFlight build in the matching environment (M4.2 gate).
+        // Beta: the staging relay, Apple-signed transactions only. Release: no relay, voice off until a
+        // production Mac relay is approved.
+        if let url = configuredRelayURL, let auth { return makeRelayService(baseURL: url, auth: auth) }
         return UnavailableTranscriptionService()
         #endif
     }
