@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { parseCidrList } from './security/clientIp.js';
+import { parseMacAppIdentities } from './security/mac/appIdentity.js';
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -69,7 +70,44 @@ const schema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((v) => v === 'true'),
+
+  // ---- Mac voice (docs/m4.0-mac-voice-security.md). Off unless explicitly enabled. ----
+  MAC_VOICE_ENABLED: bool(),
+  // `production` (the live relay) or `beta` (a TestFlight window that may accept Sandbox).
+  RELAY_ROLE: z.enum(['production', 'beta']).default('production'),
+  // Allowlist `Environment:bundleId:appAppleId,…` — Production/Sandbox only (appIdentity.ts).
+  MAC_APP_IDENTITIES: z.string().optional(),
+  MAC_APPLE_ROOT_CERTS: z.string().default('certs/AppleRootCA-G3.cer'),
+  // OCSP revocation checks on Apple's signing chain. Off only for tests against the test root.
+  MAC_ONLINE_CERT_CHECKS: bool('true'),
+  // Local development only: accept `dev-identity:` tokens from dev-signed builds that cannot obtain
+  // an AppTransaction. loadConfig refuses it in production; makeAppTransactionVerifier re-checks.
+  MAC_DEV_ACCEPT_UNSIGNED: bool(),
+  // Secret. Keys the account HMAC; never the raw appTransactionID (RULES.md §3).
+  MAC_ID_PEPPER: z.string().optional(),
+  MAC_KEYS_PER_ACCOUNT: z.coerce.number().int().positive().default(5),
+  MAC_ENROLL_PER_DAY: z.coerce.number().int().positive().default(2),
+  MAC_ENROLL_PER_30D: z.coerce.number().int().positive().default(6),
+  MAC_KEY_IDLE_DAYS: z.coerce.number().int().positive().default(30),
+  MAC_REVERIFY_DAYS: z.coerce.number().int().positive().default(7),
+  MAC_STATUS_GRACE_DAYS: z.coerce.number().int().positive().default(14),
+  // Approved 2026-10-09: 10 h/day for Mac beneath the 50 h/day global budget. Adjustable here,
+  // without rebuilding either app. Estimated provider spend, not a bill ceiling.
+  MAC_DAILY_VOICE_SECONDS: z.coerce.number().int().positive().default(36_000),
+  // App Store Server API **In-App Purchase key** (Users and Access → Integrations → In-App Purchase).
+  // All four or none. The key file lives in the secret store / mounted secret, never in the image.
+  APPLE_IAP_KEY_PATH: z.string().optional(),
+  APPLE_IAP_KEY_ID: z.string().optional(),
+  APPLE_IAP_ISSUER_ID: z.string().optional(),
+  APPLE_IAP_BUNDLE_ID: z.string().optional(),
 });
+
+function bool(defaultValue: 'true' | 'false' = 'false') {
+  return z
+    .enum(['true', 'false'])
+    .default(defaultValue)
+    .transform((v) => v === 'true');
+}
 
 export type Config = z.infer<typeof schema>;
 
@@ -115,6 +153,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 
   // Enforcing attestation with a process-local registry would drop every key on restart, which both
   // breaks replay defence and re-registers every install. Make the durable path explicit.
+  validateMacConfig(parsed);
+
   if (parsed.APP_ATTEST_REQUIRED && !parsed.APP_ATTEST_DB_PATH) {
     throw new Error(
       'APP_ATTEST_DB_PATH is required when APP_ATTEST_REQUIRED=true — point it at a mounted volume ' +
@@ -123,6 +163,49 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
 
   return parsed;
+}
+
+/**
+ * Mac voice rails. Every combination that would weaken the Mac path in production refuses to boot,
+ * the same way an unattested production relay does (RULES.md §3).
+ */
+function validateMacConfig(c: Config): void {
+  const iap = [c.APPLE_IAP_KEY_PATH, c.APPLE_IAP_KEY_ID, c.APPLE_IAP_ISSUER_ID, c.APPLE_IAP_BUNDLE_ID];
+  const iapSet = iap.filter((v) => v !== undefined && v !== '').length;
+  if (iapSet !== 0 && iapSet !== iap.length) {
+    throw new Error('APPLE_IAP_KEY_PATH, _KEY_ID, _ISSUER_ID and _BUNDLE_ID must be set together or not at all.');
+  }
+  if (c.MAC_DAILY_VOICE_SECONDS > c.GLOBAL_DAILY_VOICE_SECONDS) {
+    throw new Error('MAC_DAILY_VOICE_SECONDS cannot exceed GLOBAL_DAILY_VOICE_SECONDS.');
+  }
+  if (c.NODE_ENV === 'production' && c.MAC_DEV_ACCEPT_UNSIGNED) {
+    throw new Error('MAC_DEV_ACCEPT_UNSIGNED=true is never allowed in production.');
+  }
+  if (!c.MAC_VOICE_ENABLED) return;
+
+  const identities = parseMacAppIdentities(c.MAC_APP_IDENTITIES);
+  if (c.NODE_ENV === 'production') {
+    if (!c.MAC_ID_PEPPER || c.MAC_ID_PEPPER.length < 32) {
+      throw new Error('MAC_ID_PEPPER (≥32 chars, a secret) is required when Mac voice is enabled in production.');
+    }
+    if (identities.length === 0) {
+      throw new Error('MAC_APP_IDENTITIES must allowlist at least one Production identity in production.');
+    }
+    if (c.RELAY_ROLE === 'production' && identities.some((i) => i.environment !== 'Production')) {
+      throw new Error('Sandbox Mac identities are only accepted with RELAY_ROLE=beta.');
+    }
+    if (iapSet === 0) {
+      throw new Error('Mac voice in production requires the App Store Server API In-App Purchase key (APPLE_IAP_*).');
+    }
+    if (!c.MAC_ONLINE_CERT_CHECKS) {
+      throw new Error('MAC_ONLINE_CERT_CHECKS=false is not allowed in production.');
+    }
+    if (!c.APP_ATTEST_DB_PATH) {
+      throw new Error('Mac voice in production needs the durable store (APP_ATTEST_DB_PATH).');
+    }
+  } else if (identities.length === 0 && !c.MAC_DEV_ACCEPT_UNSIGNED) {
+    throw new Error('Mac voice enabled with no identity source: set MAC_APP_IDENTITIES or (dev only) MAC_DEV_ACCEPT_UNSIGNED.');
+  }
 }
 
 /** Allowed uploaded audio content types (docs/04-voice-transcription.md §7). */

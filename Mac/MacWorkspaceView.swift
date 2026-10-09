@@ -239,6 +239,64 @@ struct MacSearchPane: View {
     }
 }
 
+/// Voice status, and "Forget This Mac" — the one recovery a user can do without support when every
+/// Mac slot for their Apple Account is in use (`docs/m4.0-mac-voice-security.md` §5a).
+private struct MacVoiceSettings: View {
+    @State private var forgetting = false
+    @State private var outcome: String?
+
+    var body: some View {
+        if MacTranscriptionConfig.canForgetThisMac {
+            VStack(alignment: .leading, spacing: DSSpacing.s2) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("This Mac")
+                        .font(.ds.editorBody)
+                        .foregroundStyle(Color.ds.textPrimary)
+                    Spacer(minLength: DSSpacing.s4)
+                    Button("Forget This Mac") { forget() }
+                        .disabled(forgetting)
+                        .accessibilityHint("Frees this Mac's voice setup so another Mac on your Apple Account can use voice")
+                }
+                .padding(.vertical, DSSpacing.s2)
+                Text(outcome ?? "Frees this Mac's place among the Macs your Apple Account can use for voice. Voice sets itself up again the next time you record here.")
+                    .font(.ds.caption)
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        } else {
+            VStack(alignment: .leading, spacing: DSSpacing.s1) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Transcription")
+                        .font(.ds.editorBody)
+                        .foregroundStyle(Color.ds.textPrimary)
+                    Spacer(minLength: DSSpacing.s4)
+                    Text(MacTranscriptionConfig.isVoiceAvailable ? "On-device preview" : "Not available on Mac yet")
+                        .font(.ds.preview)
+                        .foregroundStyle(Color.ds.textSecondary)
+                }
+                .padding(.vertical, DSSpacing.s2)
+                Text("Secure Mac transcription is being validated. iPhone voice is unchanged.")
+                    .font(.ds.caption)
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func forget() {
+        forgetting = true
+        Task {
+            do {
+                try await MacTranscriptionConfig.forgetThisMac()
+                outcome = "This Mac's voice setup was removed."
+            } catch {
+                outcome = "Couldn't reach the transcription service. Try again when you're online."
+            }
+            forgetting = false
+        }
+    }
+}
+
 struct MacSettingsPane: View {
     @Environment(ThemeStore.self) private var themeStore
 
@@ -264,12 +322,7 @@ struct MacSettingsPane: View {
                 }
 
                 settingsSection("Voice") {
-                    settingsRow(title: "Transcription", value: "Not available on Mac yet")
-                    Text("Quick Voice and in-note transcription on Mac ship with secure relay access in a later milestone. iPhone voice is unchanged.")
-                        .font(.ds.caption)
-                        .foregroundStyle(Color.ds.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, DSSpacing.s1)
+                    MacVoiceSettings()
                 }
 
                 settingsSection("iCloud Sync") {

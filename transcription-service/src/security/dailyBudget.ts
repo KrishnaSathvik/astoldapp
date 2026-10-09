@@ -28,6 +28,10 @@ import { DatabaseSync } from 'node:sqlite';
 /** UTC calendar day, e.g. `2026-10-08`. */
 export type Day = string;
 
+/** The daily ledgers that may exist. A closed list, because the name is used as a table name. */
+export const DAILY_LEDGERS = ['voice_daily_budget', 'mac_daily_budget'] as const;
+export type DailyLedger = (typeof DAILY_LEDGERS)[number];
+
 export type DailyReserveResult = { allowed: true; day: Day } | { allowed: false };
 
 export interface DailyVoiceBudget {
@@ -97,17 +101,25 @@ export class SqliteDailyVoiceBudget implements DailyVoiceBudget {
   /** Prune once per UTC day, not once per request. */
   private lastPrunedDay: Day | undefined;
 
+  /**
+   * `table` selects the ledger. The relay-wide budget is `voice_daily_budget`; the Mac sub-budget
+   * (`docs/m4.0-mac-voice-security.md` §4) is `mac_daily_budget` in the same file, so one ledger
+   * reaching its ceiling never spends the other's. Only these two names are accepted — the value is
+   * interpolated into SQL.
+   */
   constructor(
     path: string,
     private readonly budgetSeconds: number,
+    private readonly table: DailyLedger = 'voice_daily_budget',
   ) {
+    if (!DAILY_LEDGERS.includes(table)) throw new Error(`unknown daily ledger ${table}`);
     if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
     this.db = new DatabaseSync(path);
     this.db.exec('PRAGMA journal_mode = WAL');
     this.db.exec('PRAGMA synchronous = FULL');
     this.db.exec('PRAGMA busy_timeout = 5000');
     this.db.exec(`
-      CREATE TABLE IF NOT EXISTS voice_daily_budget (
+      CREATE TABLE IF NOT EXISTS ${this.table} (
         day          TEXT    PRIMARY KEY,
         used_seconds REAL    NOT NULL,
         updated_at   INTEGER NOT NULL
@@ -121,11 +133,11 @@ export class SqliteDailyVoiceBudget implements DailyVoiceBudget {
     this.db.exec('BEGIN IMMEDIATE');
     try {
       if (this.lastPrunedDay !== day) {
-        this.db.prepare('DELETE FROM voice_daily_budget WHERE day < ?').run(cutoffDay(now));
+        this.db.prepare(`DELETE FROM ${this.table} WHERE day < ?`).run(cutoffDay(now));
       }
 
       const row = this.db
-        .prepare('SELECT used_seconds FROM voice_daily_budget WHERE day = ?')
+        .prepare(`SELECT used_seconds FROM ${this.table} WHERE day = ?`)
         .get(day) as { used_seconds: number } | undefined;
       const used = row ? Number(row.used_seconds) : 0;
 
@@ -137,7 +149,7 @@ export class SqliteDailyVoiceBudget implements DailyVoiceBudget {
 
       this.db
         .prepare(
-          `INSERT INTO voice_daily_budget (day, used_seconds, updated_at)
+          `INSERT INTO ${this.table} (day, used_seconds, updated_at)
            VALUES (?, ?, ?)
            ON CONFLICT(day) DO UPDATE SET
              used_seconds = used_seconds + excluded.used_seconds,
@@ -163,7 +175,7 @@ export class SqliteDailyVoiceBudget implements DailyVoiceBudget {
     // made — a request straddling midnight UTC must not credit the new day.
     this.db
       .prepare(
-        `UPDATE voice_daily_budget
+        `UPDATE ${this.table}
             SET used_seconds = MAX(0, used_seconds - ?), updated_at = ?
           WHERE day = ?`,
       )
@@ -173,14 +185,14 @@ export class SqliteDailyVoiceBudget implements DailyVoiceBudget {
   /** Seconds charged against `day` — for tests only. */
   usedOn(day: Day): number {
     const row = this.db
-      .prepare('SELECT used_seconds FROM voice_daily_budget WHERE day = ?')
+      .prepare(`SELECT used_seconds FROM ${this.table} WHERE day = ?`)
       .get(day) as { used_seconds: number } | undefined;
     return row ? Number(row.used_seconds) : 0;
   }
 
   /** Days currently held — for tests only. */
   days(): Day[] {
-    return (this.db.prepare('SELECT day FROM voice_daily_budget ORDER BY day').all() as {
+    return (this.db.prepare(`SELECT day FROM ${this.table} ORDER BY day`).all() as {
       day: string;
     }[]).map((r) => r.day);
   }

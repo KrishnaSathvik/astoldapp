@@ -33,8 +33,9 @@
 2. **App Attest on Mac:** unsupported. Mac voice needs an alternative abuse-prevention design that
    does **not** embed a shared secret in the binary (M4). Keep iPhone App Attest intact.
 3. **App Store identity:** prefer adding a native Mac target to the existing As Told record
-   (Apple ID `6804007726`) via universal purchase. Provisional Mac bundle ID:
-   `com.astold.app.macos` — **owner approval required before ASC changes**.
+   (Apple ID `6804007726`) via universal purchase. **Decided 2026-10-09:** one record, and the Mac
+   target builds as `com.astold.app` (changed locally from the provisional `com.astold.app.macos`).
+   App Store Connect changes still need explicit owner approval.
 
 ## 2. Updated product decisions (2026-10-08)
 
@@ -83,8 +84,18 @@ No icon rail. No permanent third notes column.
 | M2 Unified UI/UX | Shared tokens + redesigned iPhone library | **Done** (`0ba25e0`) |
 | M3 Projects + editor parity | Same structured note on both | **Done** (M3.1–M3.5 approved; `ce591e5`) |
 | M4 Voice parity + Mac relay security | Voice works on both | **In progress** — M4.0 architecture accepted with corrections (`docs/m4.0-mac-voice-security.md`); M4.1 Mac recording + UI done locally against the on-device fake (`docs/m4.1-mac-voice-report.md`); M4.2 secure relay not started; relay hardening prepared, not deployed |
-| M5 Optional iCloud sync | No silent data loss | Pending |
-| M6 Export, privacy, release | Release-ready | Pending |
+| M5 Optional iCloud sync | Optional Apple Account sync, safe migrations, notes + projects on both, offline conflict handling — no silent data loss | Pending (starts after M4 sign-off) |
+| M6 Complete features | Export/import, backup & restore, privacy settings, remaining parity, data protection | Pending |
+| M7 Complete UI/UX quality pass | One app-wide design + usability pass on the *finished* feature set, both platforms, both themes (see below) | Pending (after M6) |
+| M8 Final QA & release | Real-device testing, regression suites, performance, accessibility, TestFlight, App Store submission | Pending |
+
+**Sequencing rule (2026-10-09):** finish core functionality first (M4–M6), then polish once (M7).
+Screens are not redesigned while their features are still changing; M4–M6 fix functional and
+correctness problems and leave visual refinement to M7. M7 covers the Mac workspace, iPhone library,
+editor, voice, calendar, search, settings, light/dark parity, interactions (hover, animation, focus,
+selection, drag and drop), empty and error states, and accessibility, reviewed from real screenshots
+of both apps in both themes. The release bar: one premium As Told product on iPhone and Mac — no
+basic-looking screens, no dead controls, no inconsistent themes, no unfinished interactions.
 
 ## 5. Feature matrix (current → target)
 

@@ -15,6 +15,17 @@ import {
   type RateLimiter,
 } from './security/rateLimit.js';
 import { makeVoiceUsageStore, type VoiceUsageStore } from './security/voiceUsage.js';
+import { macRoutes } from './routes/mac.js';
+import { ChallengeStore } from './security/attestation.js';
+import { SqliteDailyVoiceBudget, MemoryDailyVoiceBudget } from './security/dailyBudget.js';
+import {
+  loadAppleRootCertificates,
+  makeAppTransactionVerifier,
+  parseMacAppIdentities,
+} from './security/mac/appIdentity.js';
+import { AppleAppStatusSource, NoStatusSource } from './security/mac/appStatus.js';
+import { MacAuthService } from './security/mac/macAuth.js';
+import { SqliteMacRegistry } from './security/mac/macRegistry.js';
 import { FakeTranscriptionProvider } from './services/fakeTranscription.js';
 import { OpenAITranscriptionProvider } from './services/openaiTranscription.js';
 import type { TranscriptionProvider } from './services/transcription.js';
@@ -49,6 +60,9 @@ export interface Deps {
   usage: VoiceUsageStore;
   /** Relay-wide daily voice budget (hardening A5). Checked before the monthly allowance. */
   dailyBudget: DailyVoiceBudget;
+  /** Mac voice (M4.2). Absent unless `MAC_VOICE_ENABLED=true`. */
+  macAuth?: MacAuthService | undefined;
+  macDailyBudget?: DailyVoiceBudget | undefined;
   /**
    * Where log records are written. Exists so tests can assert what the relay actually logs, while
    * still going through the configured serializers and redaction — a seam that replaced the logger
@@ -86,7 +100,61 @@ export function makeDefaultDeps(config: Config): Deps {
     ...makePerIpLimiters(config),
     usage: makeVoiceUsageStore(config),
     dailyBudget: makeDailyVoiceBudget(config),
+    ...makeMacDeps(config),
   };
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Mac access wiring (docs/m4.0-mac-voice-security.md). Nothing is built while Mac voice is off, so the
+ * iPhone relay behaves exactly as the hardening release when `MAC_VOICE_ENABLED=false`.
+ */
+export function makeMacDeps(config: Config): Pick<Deps, 'macAuth' | 'macDailyBudget'> {
+  if (!config.MAC_VOICE_ENABLED) return {};
+  const dbPath = config.APP_ATTEST_DB_PATH ?? ':memory:';
+  const identities = parseMacAppIdentities(config.MAC_APP_IDENTITIES);
+  const roots = identities.length > 0 ? loadAppleRootCertificates(config.MAC_APPLE_ROOT_CERTS.split(',')) : [];
+  const iapConfigured = Boolean(config.APPLE_IAP_KEY_PATH);
+  const status =
+    iapConfigured && identities.length > 0
+      ? new AppleAppStatusSource({
+          privateKeyPath: config.APPLE_IAP_KEY_PATH!,
+          keyId: config.APPLE_IAP_KEY_ID!,
+          issuerId: config.APPLE_IAP_ISSUER_ID!,
+          bundleId: config.APPLE_IAP_BUNDLE_ID!,
+          rootCertificates: roots,
+          appAppleId: identities[0]!.appAppleId,
+        })
+      : new NoStatusSource();
+  const macAuth = new MacAuthService(
+    makeAppTransactionVerifier({
+      nodeEnv: config.NODE_ENV,
+      identities,
+      rootCertificates: roots,
+      enableOnlineChecks: config.MAC_ONLINE_CERT_CHECKS,
+      acceptDevelopmentIdentity: config.MAC_DEV_ACCEPT_UNSIGNED,
+    }),
+    status,
+    new SqliteMacRegistry(dbPath, {
+      maxActiveKeys: config.MAC_KEYS_PER_ACCOUNT,
+      maxPerDay: config.MAC_ENROLL_PER_DAY,
+      maxPer30Days: config.MAC_ENROLL_PER_30D,
+      idleMs: config.MAC_KEY_IDLE_DAYS * DAY_MS,
+    }),
+    new ChallengeStore(300, config.CHALLENGE_STORE_MAX),
+    {
+      // Only reachable outside production without a pepper (loadConfig requires one there).
+      pepper: config.MAC_ID_PEPPER ?? 'development-only-pepper-not-for-production',
+      reverifyAfterMs: config.MAC_REVERIFY_DAYS * DAY_MS,
+      statusGraceMs: config.MAC_STATUS_GRACE_DAYS * DAY_MS,
+      onlineChecks: iapConfigured,
+    },
+  );
+  const macDailyBudget = config.APP_ATTEST_DB_PATH
+    ? new SqliteDailyVoiceBudget(config.APP_ATTEST_DB_PATH, config.MAC_DAILY_VOICE_SECONDS, 'mac_daily_budget')
+    : new MemoryDailyVoiceBudget(config.MAC_DAILY_VOICE_SECONDS);
+  return { macAuth, macDailyBudget };
 }
 
 /** The three per-IP limiters, sized from config. Exported so the test helper builds the same ones. */
@@ -142,6 +210,10 @@ export async function buildServer(deps: Deps): Promise<FastifyInstance> {
     limited.addHook('onRequest', resolveHook);
     await limited.register(async (scoped) => appAttestRoutes(scoped, deps));
     await limited.register(async (scoped) => transcribeRoutes(scoped, deps));
+    const { macAuth } = deps;
+    if (macAuth) {
+      await limited.register(async (scoped) => macRoutes(scoped, { ...deps, macAuth }));
+    }
   });
 
   return app;

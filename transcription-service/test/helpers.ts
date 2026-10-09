@@ -61,6 +61,8 @@ export function buildTestServer(opts: {
     dailyBudget:
       opts.deps?.dailyBudget ?? new MemoryDailyVoiceBudget(config.GLOBAL_DAILY_VOICE_SECONDS),
     ...(opts.deps?.logDestination ? { logDestination: opts.deps.logDestination } : {}),
+    ...(opts.deps?.macAuth ? { macAuth: opts.deps.macAuth } : {}),
+    ...(opts.deps?.macDailyBudget ? { macDailyBudget: opts.deps.macDailyBudget } : {}),
   };
   return buildServer(deps);
 }

@@ -112,7 +112,11 @@ targets:
         LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.astold.app.macos
+        # Universal purchase: the native Mac build shares the iPhone app's bundle id and App Store
+        # record (approved for local development 2026-10-09; App Store Connect is a separate gate).
+        # Changed from the provisional `com.astold.app.macos` — the old sandbox container
+        # (~/Library/Containers/com.astold.app.macos) is left in place, not migrated automatically.
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.app
         # Executable/product name stays identifier-safe for TEST_HOST; display name is As Told.
         PRODUCT_NAME: AsToldMac
         INFOPLIST_KEY_CFBundleDisplayName: "As Told"

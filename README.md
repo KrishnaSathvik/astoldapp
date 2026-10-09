@@ -28,10 +28,15 @@ data-integrity contracts are **not** relaxed.
 - Library navigation is **Projects** (flat, expandable) + standalone **Notes** — one list, not
   duplicated Home / Recent / All Notes browsers.
 - Optional **user-enabled** private iCloud sync; Local Mode remains the default.
-- Voice remains a primary feature on both devices (Mac relay auth must not use App Attest).
+- Voice remains a primary feature on both devices. Mac relay access (App Attest is unavailable on
+  Mac) is account-bound proof of possession over an Apple-signed `AppTransaction`, with bounded
+  enrollment and a Mac daily budget (`RULES.md` §3, amended 2026-10-09;
+  `docs/m4.0-mac-voice-security.md`).
 - Full local library export/restore is in scope; no Pro paywall without a separate decision.
-- Provisional Mac bundle ID `com.astold.app.macos` pending App Store Connect universal-purchase
-  approval. iOS bundle `com.astold.app` and target name `Yourly` stay unchanged.
+- **Universal purchase (decided 2026-10-09):** iPhone and Mac ship under the one existing As Told
+  App Store record, so the Mac target uses the same bundle id **`com.astold.app`** (changed locally
+  from the provisional `com.astold.app.macos`). App Store Connect changes are a separate gate. The
+  iOS target name `Yourly` stays unchanged.
 
 - **Home's library is a monochrome grouped list (changed 2026-08-30).** The note library below Home's
   header was redesigned for scanning density; the **header is untouched** — Profile, Calendar, New

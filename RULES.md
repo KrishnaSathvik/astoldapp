@@ -523,10 +523,16 @@ Source: `docs/01-product-requirements.md` §11, §13, `docs/04-voice-transcripti
 - note body
 - search terms
 
-The relay's durable storage is limited to two things, both anonymous and both content-free: the App
-Attest key registry (key id, public key, assertion counter) and the monthly voice-usage counter
-(hashed install id, UTC month, seconds). Anything beyond those two MUST be justified against this
-list before it is added, and neither may be extended to carry note-derived data.
+The relay's durable storage is limited to the following, all anonymous and all content-free:
+- the App Attest key registry (key id, public key, assertion counter);
+- the monthly voice-usage counter (hashed install or account id, UTC month, seconds);
+- the identity-free daily budgets (UTC day, seconds);
+- the Mac key registry: key id, public key, an **HMAC** of the `appTransactionID` (never the id
+  itself), timestamps, an enrollment log of timestamps, and an app-record status
+  (amended 2026-10-09, `docs/m4.0-mac-voice-security.md`).
+
+Anything beyond these MUST be justified against this list before it is added, and none of them may be
+extended to carry note-derived data.
 
 ### Logging
 
@@ -545,6 +551,26 @@ list before it is added, and neither may be extended to carry note-derived data.
   rate limiting, IP anomaly limits (secondary), request size limit, duration limit, a monthly
   per-install fair-use allowance, MIME validation, timeout, and a server-side model allowlist. An
   anonymous public endpoint is NOT sufficient.
+- **Mac (amended 2026-10-09).** App Attest is unavailable on Mac, so Mac requests MUST instead carry:
+  - an Apple-signed `AppTransaction`, verified server-side with Apple's App Store Server Library
+    against the Apple root, for an allowlisted bundle id + Apple app id + environment;
+  - a per-install proof-of-possession key, signing a one-time server challenge bound to the SHA-256
+    of the uploaded audio.
+
+  The monthly allowance MUST be keyed on the Apple Account's `appTransactionID`, stored only as a
+  keyed hash. Enrollment MUST be bounded per account with **no key eviction**. Mac spend MUST sit
+  under a Mac daily budget within the global daily budget, and Mac use MUST NOT be able to exhaust
+  iPhone capacity. Both platforms keep the rate, IP, size, duration, MIME, timeout and model-allowlist
+  controls above. This protection is known to be weaker than App Attest: it bounds abuse per Apple
+  Account and per day; it does not prove a genuine binary. A production relay MUST refuse to boot
+  with:
+  - a development identity accepted;
+  - `Xcode` or `LocalTesting` identities (Apple's library does not verify their signatures);
+  - Sandbox identities outside a beta relay;
+  - no pepper;
+  - no App Store Server API In-App Purchase key.
+
+  Neither path may rely on a secret embedded in the app.
 - The per-recording cap, the per-minute rate limit, and the monthly allowance protect three different
   things and MUST NOT be collapsed into one control or traded off against each other. Raising or
   removing any one of them MUST NOT be justified by the existence of the other two.

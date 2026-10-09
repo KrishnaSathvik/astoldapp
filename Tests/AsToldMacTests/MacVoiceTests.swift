@@ -1,3 +1,4 @@
+import AppKit
 import AVFoundation
 import Foundation
 import SwiftData
@@ -448,5 +449,44 @@ struct MacRecorderTests {
         #expect(finished.isTranscribable)
         recorder.cleanup(url)
         #expect(!FileManager.default.fileExists(atPath: url.path))
+    }
+}
+
+// MARK: - In-note keyboard (M4 fix: Space must not pause while someone types elsewhere)
+
+@Suite("Mac voice — in-note keys respect text focus")
+struct MacVoiceKeysTests {
+    @Test func spaceReturnEscapeActOnlyWhenNoTextInputHasFocus() {
+        #expect(MacVoiceKeys.action(keyCode: MacVoiceKeys.space, modifiers: [], textInputHasFocus: false) == .togglePause)
+        #expect(MacVoiceKeys.action(keyCode: MacVoiceKeys.returnKey, modifiers: [], textInputHasFocus: false) == .done)
+        #expect(MacVoiceKeys.action(keyCode: MacVoiceKeys.keypadEnter, modifiers: [], textInputHasFocus: false) == .done)
+        #expect(MacVoiceKeys.action(keyCode: MacVoiceKeys.escape, modifiers: [], textInputHasFocus: false) == .cancel)
+
+        // Typing in a rename field, Search, or any text view: every key goes to the text.
+        for key in [MacVoiceKeys.space, MacVoiceKeys.returnKey, MacVoiceKeys.escape] {
+            #expect(MacVoiceKeys.action(keyCode: key, modifiers: [], textInputHasFocus: true) == nil)
+        }
+    }
+
+    @Test func modifiedKeysAndOtherKeysPassThrough() {
+        #expect(MacVoiceKeys.action(keyCode: MacVoiceKeys.space, modifiers: .command, textInputHasFocus: false) == nil)
+        #expect(MacVoiceKeys.action(keyCode: MacVoiceKeys.returnKey, modifiers: .shift, textInputHasFocus: false) == nil)
+        #expect(MacVoiceKeys.action(keyCode: 0 /* A */, modifiers: [], textInputHasFocus: false) == nil)
+    }
+
+    @MainActor
+    @Test func aFocusedTextFieldCountsAsTextInput() throws {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 200, height: 100),
+                              styleMask: [.titled], backing: .buffered, defer: false)
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 100, height: 20))
+        window.contentView?.addSubview(field)
+        #expect(!MacVoiceKeys.textInputHasFocus(in: window))      // nothing focused yet
+        window.makeFirstResponder(field)
+        #expect(MacVoiceKeys.textInputHasFocus(in: window))      // field editor or the field itself
+        let readOnly = NSTextView(frame: .zero)
+        readOnly.isEditable = false
+        window.contentView?.addSubview(readOnly)
+        window.makeFirstResponder(readOnly)
+        #expect(!MacVoiceKeys.textInputHasFocus(in: window))     // the recording note's locked body
     }
 }

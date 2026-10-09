@@ -12,9 +12,11 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "mac:support-reset": "tsx scripts/mac-support-reset.ts"
   },
   "dependencies": {
+    "@apple/app-store-server-library": "^3.1.0",
     "@fastify/multipart": "^9.0.3",
     "@peculiar/asn1-schema": "^2.9.0",
     "@peculiar/x509": "^2.0.0",

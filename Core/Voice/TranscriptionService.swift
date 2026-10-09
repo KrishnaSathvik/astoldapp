@@ -69,6 +69,20 @@ enum TranscriptionError: Error, Equatable, Sendable {
     case serviceUnavailable
     case invalidResponse
     case cancelled
+    /// This device cannot be set up for transcription yet (Mac, M4.2). Never produced on iPhone,
+    /// where App Attest needs no user-facing setup. Carries the reason so the copy can be honest about
+    /// what the user can do (`docs/m4.0-mac-voice-security.md` §5a, §5e).
+    case setupRequired(VoiceSetupIssue)
+}
+
+/// Why a Mac could not be set up for transcription.
+enum VoiceSetupIssue: Equatable, Sendable {
+    /// No App Store `AppTransaction` (not an App Store install, or signed out of the App Store), or
+    /// Apple no longer recognises it.
+    case appStoreRequired
+    /// Every Mac slot for this Apple Account is in use. `supportCode` is what the user quotes to
+    /// support for a reset — a prefix of an account hash, never an Apple identifier.
+    case tooManyMacs(supportCode: String?)
 }
 
 extension TranscriptionError {
@@ -94,6 +108,10 @@ extension TranscriptionError {
     var isRetryableVoiceFailure: Bool {
         switch self {
         case .offline, .timedOut, .rateLimited, .serviceUnavailable, .invalidResponse:
+            return true
+        // A setup problem is fixed outside the recording — sign in, forget an old Mac, a support
+        // reset — and then the very same audio can be sent. Keep it for its 24 hours.
+        case .setupRequired:
             return true
         case .noSpeech, .monthlyLimitReached, .recordingTooLong, .requestTooLarge,
              .microphonePermissionDenied, .cancelled:

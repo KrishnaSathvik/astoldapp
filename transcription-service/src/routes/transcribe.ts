@@ -7,6 +7,12 @@ import type { RateLimiter } from '../security/rateLimit.js';
 import type { DailyVoiceBudget, Day } from '../security/dailyBudget.js';
 import type { Period, VoiceUsageStore } from '../security/voiceUsage.js';
 import {
+  MacAuthError,
+  macQuotaIdentity,
+  type MacAuthService,
+  type MacPreflight,
+} from '../security/mac/macAuth.js';
+import {
   EmptyTranscriptError,
   type TranscriptionProvider,
 } from '../services/transcription.js';
@@ -19,21 +25,56 @@ interface TranscribeDeps {
   transcribeIpLimiter: RateLimiter;
   usage: VoiceUsageStore;
   dailyBudget: DailyVoiceBudget;
+  /** Present only when `MAC_VOICE_ENABLED=true` (docs/m4.0-mac-voice-security.md §5). */
+  macAuth?: MacAuthService | undefined;
+  /** The Mac sub-budget beneath the global one. Present whenever `macAuth` is. */
+  macDailyBudget?: DailyVoiceBudget | undefined;
 }
 
 export async function transcribeRoutes(
   app: FastifyInstance,
   deps: TranscribeDeps,
 ): Promise<void> {
-  const { config, provider, verifier, limiter, transcribeIpLimiter, usage, dailyBudget } = deps;
+  const { config, provider, verifier, limiter, transcribeIpLimiter, usage, dailyBudget, macAuth, macDailyBudget } =
+    deps;
 
   app.post('/v1/transcriptions', async (req, reply) => {
     const requestId =
       (req.headers['x-request-id'] as string | undefined)?.slice(0, 64) ?? randomUUID();
 
-    // 1) Attestation (anti-abuse). Identity is used for rate limiting.
+    // 1) Who is asking. iPhone: App Attest. Mac: account-bound proof of possession (M4.2), whose
+    //    key and one-time challenge are checked here, *before* the body is read; the signature over
+    //    the audio is checked once the audio exists (step 5b). A request presenting both kinds of
+    //    credential is refused outright rather than having one silently chosen for it.
+    const hasMacProof = req.headers['x-mac-key-id'] !== undefined;
+    const hasAttestProof =
+      req.headers['x-attest-key-id'] !== undefined || req.headers['x-attest-assertion'] !== undefined;
+    if (hasMacProof && hasAttestProof) {
+      return reply.code(400).send({ requestId, error: 'conflicting_credentials' });
+    }
     let identity: string;
-    try {
+    let macPreflight: MacPreflight | undefined;
+    if (hasMacProof) {
+      if (!macAuth) {
+        req.log.warn({ requestId, status: 401, reason: 'mac voice disabled' }, 'mac auth rejected');
+        return reply.code(401).send({ requestId, error: 'mac_auth_failed' });
+      }
+      try {
+        macPreflight = macAuth.preflight({
+          keyId: req.headers['x-mac-key-id'] as string | undefined,
+          challenge: req.headers['x-mac-challenge'] as string | undefined,
+          signature: req.headers['x-mac-signature'] as string | undefined,
+        });
+        identity = macQuotaIdentity(macPreflight.accountHash);
+      } catch (err) {
+        if (err instanceof MacAuthError) {
+          // Metadata only: our own reason text, never the key id, account, or any header value.
+          req.log.warn({ requestId, status: err.status, reason: err.reason }, 'mac auth rejected');
+          return reply.code(err.status).send({ requestId, error: err.code });
+        }
+        throw err;
+      }
+    } else try {
       const result = await verifier.verifyRequest({
         keyId: req.headers['x-attest-key-id'] as string | undefined,
         assertionBase64: req.headers['x-attest-assertion'] as string | undefined,
@@ -102,6 +143,20 @@ export async function transcribeRoutes(
       return reply.code(400).send({ requestId, error: 'empty_audio' });
     }
 
+    // 5b) Mac: the signature must cover these exact bytes — a captured signature cannot carry other
+    //     audio. Checked before measuring or charging anything.
+    if (macPreflight && macAuth) {
+      try {
+        macAuth.verifyAudio(macPreflight, audio);
+      } catch (err) {
+        if (err instanceof MacAuthError) {
+          req.log.warn({ requestId, status: err.status, reason: err.reason }, 'mac auth rejected');
+          return reply.code(err.status).send({ requestId, error: err.code });
+        }
+        throw err;
+      }
+    }
+
     // 6) Duration limit — the authoritative one. The byte cap above does NOT bound minutes (25 MB of
     //    8 kbps AAC is hours of audio), and OpenAI bills per minute, so this is what actually caps
     //    the cost of a single request. Measured from the container here, never taken from the client,
@@ -147,8 +202,15 @@ export async function transcribeRoutes(
         req.log.error({ requestId, ledger, err_kind: (err as Error).name }, 'voice refund failed');
       }
     };
-    const refundDaily = (day: Day) =>
+    // The Mac sub-budget's day, once reserved. Every refund of the global day refunds it too.
+    let macDay: Day | undefined;
+    const refundDaily = (day: Day) => {
       safeRefund('daily', () => dailyBudget.refund(day, durationSeconds));
+      if (macDay !== undefined && macDailyBudget) {
+        const reserved = macDay;
+        safeRefund('daily', () => macDailyBudget.refund(reserved, durationSeconds));
+      }
+    };
     const refundMonthly = (period: Period) =>
       safeRefund('monthly', () => usage.refund(identity, period, durationSeconds));
     // A state store that throws (disk full, locked past busy_timeout, corrupt file) fails CLOSED:
@@ -179,6 +241,28 @@ export async function transcribeRoutes(
       return reply.code(503).send({ requestId, error: 'voice_capacity' });
     }
     const day = daily.day;
+
+    // 7b) Mac sub-budget, beneath the global one, so Mac use can never take the whole relay's day
+    //     from iPhone users (docs/m4.0-mac-voice-security.md §4). Refused → the global seconds go back.
+    if (macPreflight) {
+      if (!macDailyBudget) {
+        safeRefund('daily', () => dailyBudget.refund(day, durationSeconds));
+        return storeFailed('daily', new Error('mac daily budget missing'));
+      }
+      let macDaily: ReturnType<DailyVoiceBudget['reserve']>;
+      try {
+        macDaily = macDailyBudget.reserve(durationSeconds);
+      } catch (err) {
+        safeRefund('daily', () => dailyBudget.refund(day, durationSeconds));
+        return storeFailed('daily', err);
+      }
+      if (!macDaily.allowed) {
+        safeRefund('daily', () => dailyBudget.refund(day, durationSeconds));
+        req.log.warn({ requestId, status: 503, reason: 'mac_daily_voice_budget' }, 'mac daily voice budget reached');
+        return reply.code(503).send({ requestId, error: 'voice_capacity' });
+      }
+      macDay = macDaily.day;
+    }
 
     // 8) Monthly fair-use allowance. The last gate before money is spent, and deliberately after
     //    every free rejection above so a refused request never touches the counter. It charges the

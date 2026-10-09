@@ -26,14 +26,45 @@ enum MacTranscriptionConfig {
     /// Shown where a voice control would be when this build cannot transcribe.
     static let unavailableHelp = "Voice arrives on Mac once secure transcription is ready"
 
+    /// The relay a Debug build talks to, when one is configured: the `transcribeBaseURL` default
+    /// (`defaults write com.astold.app transcribeBaseURL http://127.0.0.1:8787`). Never the iPhone's
+    /// production relay by default — a Mac build has no approved production path yet.
+    static var debugRelayURL: URL? {
+        guard let raw = UserDefaults.standard.string(forKey: "transcribeBaseURL"), !raw.isEmpty else { return nil }
+        return URL(string: raw)
+    }
+
+    /// One `MacRelayAuth` per process, so an install registers once and every request is signed.
+    private static let auth: MacRelayAuth? = debugRelayURL.map { MacRelayAuth(baseURL: $0) }
+
     @MainActor
     static func makeService() -> TranscriptionService {
         #if DEBUG
-        return MacDebugVoice.service() ?? FakeTranscriptionService()
+        if let stand_in = MacDebugVoice.service() { return stand_in }
+        if let url = debugRelayURL, let auth { return makeRelayService(baseURL: url, auth: auth) }
+        return FakeTranscriptionService()
         #else
+        // Release keeps voice off until the full secure flow is validated with a signed App Store /
+        // TestFlight build in the matching environment (M4.2 gate).
         return UnavailableTranscriptionService()
         #endif
     }
+
+    /// The shared relay client with Mac proof of possession attached: every upload is signed over its
+    /// own audio, and a rejected key re-registers once (the same repair App Attest gets on iPhone).
+    static func makeRelayService(baseURL: URL, session: URLSession = .shared, auth: MacRelayAuth) -> RelayTranscriptionService {
+        var service = RelayTranscriptionService(baseURL: baseURL, session: session)
+        service.audioBoundHeaders = { _, audio in try await auth.headers(for: audio) }
+        service.attestationRejected = { await auth.invalidateRegistration() }
+        return service
+    }
+
+    /// "Forget This Mac", when a relay is configured. Frees this Mac's enrollment slot.
+    static func forgetThisMac() async throws {
+        try await auth?.forgetThisMac()
+    }
+
+    static var canForgetThisMac: Bool { auth != nil }
 }
 
 /// A service that refuses, for a build with no approved transcription path.

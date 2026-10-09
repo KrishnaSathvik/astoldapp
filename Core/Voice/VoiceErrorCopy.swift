@@ -99,6 +99,12 @@ enum VoiceErrorCopy {
         case .requestTooLarge: return "That recording is too large to send."
         case .recordingTooLong(let maxSeconds): return lengthLimitMessage(maxSeconds: maxSeconds)
         case .monthlyLimitReached(let resetsAt): return allowanceMessage(resetsAt: resetsAt)
+        case .setupRequired(.appStoreRequired):
+            return "Voice needs the App Store version of As Told, signed in to the App Store."
+        case .setupRequired(.tooManyMacs(let code)):
+            let help = code.map { " or contact support with code \($0)" } ?? " or contact support"
+            return "Voice is already set up on the most Macs this Apple Account can use. "
+                + "Choose Forget This Mac on one you no longer use\(help)."
         default: return "Couldn't transcribe that recording."
         }
     }

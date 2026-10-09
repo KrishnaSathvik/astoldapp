@@ -28,14 +28,22 @@ struct MacVoicePanel: View {
     /// Whether this capture ever got going, so the `idle` it starts in is not read as the `idle` it
     /// ends in — the same guard both iPhone surfaces use.
     @State private var wasActive = false
+    /// In-note only: Space / Return / Escape without stealing keys from text fields (`MacVoiceKeys`).
+    @State private var keys = MacVoiceKeyMonitor()
 
     var body: some View {
         content
             .padding(placement == .quickVoice ? DSSpacing.s6 : DSSpacing.s4)
             .frame(maxWidth: .infinity)
             .background(panelBackground)
-            .onAppear(perform: startTicker)
-            .onDisappear { ticker?.invalidate() }
+            .onAppear {
+                startTicker()
+                if placement == .inNote { keys.start(handleKey) }
+            }
+            .onDisappear {
+                ticker?.invalidate()
+                keys.stop()
+            }
             .onChange(of: model.phase) { old, new in
                 if let said = VoiceCaptureModel.Phase.announcement(from: old, to: new) {
                     MacAccessibility.announce(said)
@@ -115,7 +123,7 @@ struct MacVoicePanel: View {
 
             HStack(spacing: DSSpacing.s3) {
                 Button("Cancel") { stopTicker(); model.cancel(); onClose() }
-                    .keyboardShortcut(.cancelAction)
+                    .voiceShortcut(.cancelAction, in: placement)
                     .accessibilityHint(placement == .quickVoice
                         ? "Discards this recording without creating a note"
                         : "Discards this recording without changing the note")
@@ -123,12 +131,12 @@ struct MacVoicePanel: View {
                 Button(paused ? "Resume" : "Pause") {
                     if paused { model.resume() } else { model.pause() }
                 }
-                .keyboardShortcut(.space, modifiers: [])
+                .voiceShortcut(KeyboardShortcut(.space, modifiers: []), in: placement)
                 .accessibilityHint(paused
                     ? "Continues this recording where it stopped"
                     : "Holds the recording without ending it")
                 Button("Done") { stopTicker(); model.done() }
-                    .keyboardShortcut(.defaultAction)
+                    .voiceShortcut(.defaultAction, in: placement)
                     .accessibilityHint(placement == .quickVoice
                         ? "Stops recording and turns it into a note"
                         : "Stops recording and adds the words to this note")
@@ -162,10 +170,10 @@ struct MacVoicePanel: View {
             HStack {
                 Spacer(minLength: 0)
                 Button("Cancel") { model.discard(); onClose() }
-                    .keyboardShortcut(.cancelAction)
+                    .voiceShortcut(.cancelAction, in: placement)
                     .accessibilityHint("Deletes this recording without sending it")
                 Button("Continue") { model.grantConsent() }
-                    .keyboardShortcut(.defaultAction)
+                    .voiceShortcut(.defaultAction, in: placement)
                     .accessibilityHint("Sends this recording to be transcribed, and doesn't ask again")
             }
         }
@@ -195,22 +203,22 @@ struct MacVoicePanel: View {
                     Button(VoiceErrorCopy.deleteRecordingLabel) { model.deleteRecording(); onClose() }
                         .accessibilityHint("Deletes this recording from this Mac")
                     Button(VoiceErrorCopy.retryLabel) { model.retry() }
-                        .keyboardShortcut(.defaultAction)
+                        .voiceShortcut(.defaultAction, in: placement)
                         .accessibilityHint("Sends this recording to be transcribed again")
                 } else if error == .noSpeech {
                     // No audio to send again, so the second chance is the microphone (§14).
                     Button("Cancel") { model.discard(); onClose() }
-                        .keyboardShortcut(.cancelAction)
+                        .voiceShortcut(.cancelAction, in: placement)
                     Button(VoiceErrorCopy.recordAgainLabel) {
                         startTicker()
                         Task { await model.begin() }
                     }
-                    .keyboardShortcut(.defaultAction)
+                    .voiceShortcut(.defaultAction, in: placement)
                     .accessibilityHint("Starts a new recording")
                 } else {
                     // Sending the same audio again cannot succeed; nothing to offer, nothing to upsell.
                     Button("OK") { model.discard(); onClose() }
-                        .keyboardShortcut(.defaultAction)
+                        .voiceShortcut(.defaultAction, in: placement)
                 }
             }
         }
@@ -231,7 +239,7 @@ struct MacVoicePanel: View {
                 Button(VoiceErrorCopy.deleteRecordingLabel) { model.deleteRecording(); onClose() }
                     .accessibilityHint("Deletes this recording from this Mac")
                 Button(VoiceErrorCopy.transcribeCapturedLabel) { model.transcribeCaptured() }
-                    .keyboardShortcut(.defaultAction)
+                    .voiceShortcut(.defaultAction, in: placement)
                     .accessibilityHint("Transcribes what was recorded before it stopped")
             }
         }
@@ -250,11 +258,31 @@ struct MacVoicePanel: View {
             HStack {
                 Spacer(minLength: 0)
                 Button("Close") { model.discard(); onClose() }
-                    .keyboardShortcut(.cancelAction)
+                    .voiceShortcut(.cancelAction, in: placement)
                 Button("Open System Settings") { MacVoicePanel.openMicrophoneSettings() }
-                    .keyboardShortcut(.defaultAction)
+                    .voiceShortcut(.defaultAction, in: placement)
             }
         }
+    }
+
+    // MARK: Keys (in-note)
+
+    /// What each key does in the in-note panel — exactly what that phase's buttons do, so the keyboard
+    /// never reaches anything the panel is not showing. Returns whether the key was used.
+    private func handleKey(_ action: MacVoiceKeys.Action) -> Bool {
+        switch (action, model.phase) {
+        case (.togglePause, .recording): model.pause()
+        case (.togglePause, .paused): model.resume()
+        case (.done, .recording), (.done, .paused): stopTicker(); model.done()
+        case (.cancel, .recording), (.cancel, .paused): stopTicker(); model.cancel(); onClose()
+        case (.done, .needsConsent): model.grantConsent()
+        case (.cancel, .needsConsent): model.discard(); onClose()
+        case (.done, .failed) where model.retainedRecording != nil: model.retry()
+        case (.done, .stoppedUnexpectedly): model.transcribeCaptured()
+        case (.cancel, .permissionDenied): model.discard(); onClose()
+        default: return false
+        }
+        return true
     }
 
     // MARK: Helpers
@@ -293,5 +321,14 @@ enum MacAccessibility {
         NSAccessibility.post(element: element,
                              notification: .announcementRequested,
                              userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+    }
+}
+
+private extension View {
+    /// A standard SwiftUI shortcut in the modal Quick Voice sheet; nothing in the in-note panel, whose
+    /// keys go through `MacVoiceKeyMonitor` so they never fire while someone is typing elsewhere.
+    @ViewBuilder
+    func voiceShortcut(_ shortcut: KeyboardShortcut, in placement: MacVoicePanel.Placement) -> some View {
+        if placement == .quickVoice { keyboardShortcut(shortcut) } else { self }
     }
 }

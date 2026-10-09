@@ -19,6 +19,10 @@ struct RelayTranscriptionService: TranscriptionService {
     var attestationHeaders: @Sendable (_ requestID: UUID) async throws -> [String: String] = { _ in [:] }
     /// Called when the relay rejects the attestation, so the client can re-register before retrying.
     var attestationRejected: @Sendable () async -> Void = {}
+    /// Mac proof of possession (M4.2): headers whose signature covers **these exact audio bytes**, so a
+    /// captured signature cannot carry other audio. When set, it replaces `attestationHeaders`; iPhone
+    /// leaves it `nil` and is unchanged.
+    var audioBoundHeaders: (@Sendable (_ requestID: UUID, _ audio: Data) async throws -> [String: String])?
 
     private struct Response: Decodable {
         let requestId: String?
@@ -127,7 +131,12 @@ struct RelayTranscriptionService: TranscriptionService {
         // The handshake is deliberately *not* on the upload's clock: it is two tiny round trips with
         // a short deadline (`AppAttestClient.handshakeTimeout`), while the upload below carries
         // minutes of audio and waits on the transcription itself.
-        let headers = try await attestationHeaders(requestID)
+        let headers: [String: String]
+        if let audioBoundHeaders {
+            headers = try await audioBoundHeaders(requestID, audio)
+        } else {
+            headers = try await attestationHeaders(requestID)
+        }
 
         let boundary = "yourly-\(UUID().uuidString)"
         var request = URLRequest(url: baseURL.appending(path: "v1/transcriptions"))
