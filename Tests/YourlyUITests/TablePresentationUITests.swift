@@ -8,6 +8,16 @@ final class EditorPresentationUITests: XCTestCase {
 
     private func body(_ app: XCUIApplication) -> XCUIElement { app.textViews.firstMatch }
 
+    /// The seeded note's row on Home, found by the identifier every note row carries
+    /// (`library-note-<uuid>`, `LibraryNotesList.noteRow`).
+    ///
+    /// Not "the first button that is not chrome": since the Projects + Notes library (`0ba25e0`) the
+    /// toolbar's **Search notes** button comes before any row, and **New Project** sits between the
+    /// toolbar and the notes, so an exclusion list of labels picked Search and never opened the note.
+    private func noteRow(_ app: XCUIApplication) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "library-note-")).firstMatch
+    }
+
     private func openSeededTables() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-resetStore", "-seedTableDemo", "-openSeededNote", "-hasCompletedWelcome", "YES"]
@@ -184,9 +194,8 @@ final class EditorPresentationUITests: XCTestCase {
                                "-exposeSourceForTests", "-hasCompletedWelcome", "YES"]
         app.launch()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
-        guard let row = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
-        }) else { return XCTFail("no note row on Home") }
+        let row = noteRow(app)
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "no note row on Home")
         row.tap()
 
         let field = body(app)
@@ -201,9 +210,8 @@ final class EditorPresentationUITests: XCTestCase {
 
         app.buttons["Back to notes"].tap()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 10), "did not return Home")
-        guard let again = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
-        }) else { return XCTFail("no note row on Home after Back") }
+        let again = noteRow(app)
+        XCTAssertTrue(again.waitForExistence(timeout: 10), "no note row on Home after Back")
         again.tap()
 
         let reopened = body(app)
@@ -214,14 +222,11 @@ final class EditorPresentationUITests: XCTestCase {
 
     /// Back is not a cancel (`RULES.md` §4) — so a cell edit must survive leaving the note.
     ///
-    /// **Known to fail as of 2026-08-27. This is a real defect, not a stale expectation, and it loses
-    /// the writer's words.** Type into a table cell, tap Back, reopen the note: the text is gone. An
-    /// open cell lives in the card's own `UITextField` until something commits it, and the only things
-    /// that do are Return, Tab, tapping another cell, tapping elsewhere in the body, and Share
-    /// (`commitAndRead`). Leaving the note is not on that list, so `body` never receives the edit and
-    /// autosave faithfully persists a note that never contained it.
-    ///
-    /// Left failing deliberately, pending a decision on the fix — no product code was changed.
+    /// History: this caught a real defect on 2026-08-27 — an open cell lived only in the card's text
+    /// field, so leaving the note lost the edit. It has since been fixed (`textFieldDidEndEditing` in
+    /// `BodyTextView` and `EditorView.commitPendingBodyEdits` on leave). From the M2 Home redesign until
+    /// 2026-10-09 the test failed for an unrelated reason — it opened the note by tapping the first
+    /// non-excluded button, which became the new Search button — and now opens it by its row id.
     func testACellEditSurvivesLeavingTheNote() {
         // No `-openSeededNote`: that routes straight into an editor with no Home behind it, so Back
         // has nowhere to go. Launch to Home and open the note by tapping it, like a person would.
@@ -230,9 +235,8 @@ final class EditorPresentationUITests: XCTestCase {
                                "-exposeSourceForTests", "-hasCompletedWelcome", "YES"]
         app.launch()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
-        guard let row = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
-        }) else { return XCTFail("no note row on Home") }
+        let row = noteRow(app)
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "no note row on Home")
         row.tap()
 
         let field = body(app)
@@ -245,9 +249,8 @@ final class EditorPresentationUITests: XCTestCase {
         // Back is not a cancel (RULES.md §4). Leaving the note must keep what was typed.
         app.buttons["Back to notes"].tap()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 10), "did not return Home")
-        guard let again = app.buttons.allElementsBoundByIndex.first(where: {
-            !["New note", "New voice note", "Settings", "Calendar"].contains($0.label)
-        }) else { return XCTFail("no note row on Home after Back") }
+        let again = noteRow(app)
+        XCTAssertTrue(again.waitForExistence(timeout: 10), "no note row on Home after Back")
         again.tap()
 
         let reopened = body(app)
@@ -330,16 +333,12 @@ final class EditorPresentationUITests: XCTestCase {
 
     /// A tap outside a cell **commits** and leaves (`RULES.md`).
     ///
-    /// **Known to fail as of 2026-08-26 — this is a product gap, not a stale expectation.** Unlike the
-    /// four tests rewritten around it, this one is not asserting an old contract: it is asserting the
-    /// rule exactly as written, and the rule is not implemented. `TableCardView`'s delegate has no
-    /// `textFieldDidEndEditing`, and `TableCardPresenter.endCellEditing()` has one caller —
-    /// `commitAndRead`, which only **Share** invokes. So nothing commits an open cell when the writer
-    /// taps away, and the typed text never reaches `body`.
+    /// History: on 2026-08-26 this asserted a rule that was not yet implemented — nothing committed an
+    /// open cell when the writer tapped away. It is now implemented (`textFieldDidEndEditing` in
+    /// `BodyTextView`), and this test passes.
     ///
     /// Asserted on the note's own text rather than on the field disappearing, because losing the edit
-    /// is the harm; a lingering field is only how you notice. Left failing deliberately, pending a
-    /// decision on the fix — no product code was changed to make it pass.
+    /// is the harm; a lingering field is only how you notice.
     func testATapOutsideACellCommitsTheEdit() {
         let app = XCUIApplication()
         app.launchArguments = ["-resetStore", "-seedTableDemo", "-openSeededNote",

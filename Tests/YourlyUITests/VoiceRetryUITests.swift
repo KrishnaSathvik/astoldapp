@@ -32,6 +32,17 @@ final class VoiceRetryUITests: XCTestCase {
         return app
     }
 
+    /// Every note row on Home, and nothing else.
+    ///
+    /// Counted by the row's own identifier (`library-note-<uuid>`, set in `LibraryNotesList.noteRow`)
+    /// rather than by `app.cells`: since the Projects + Notes library (`0ba25e0`), an *empty* Home is
+    /// still a grouped `List` with five cells of its own — the two section headers, "No projects yet",
+    /// **New Project**, and "No standalone notes" — none of which is a note.
+    private func noteRows(_ app: XCUIApplication) -> XCUIElementQuery {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "library-note-"))
+    }
+
     /// The failure a dropped connection produces, and the promise it has to make.
     func testAQuickVoiceFailureKeepsTheRecordingAndSaysSo() {
         let app = startQuickVoice(["-voiceFakeFailure"])
@@ -53,7 +64,9 @@ final class VoiceRetryUITests: XCTestCase {
         XCTAssertTrue(app.buttons["New voice note"].waitForExistence(timeout: 10),
                       "Delete Recording did not return to Home")
         XCTAssertFalse(app.buttons["Retry"].exists, "Retry outlived the recording it retried")
-        XCTAssertEqual(app.cells.count, 0, "a failed capture left a note behind")
+        XCTAssertEqual(noteRows(app).count, 0, "a failed capture left a note behind")
+        XCTAssertTrue(app.staticTexts["library-empty-notes"].exists,
+                      "Home is not showing its empty Notes section")
     }
 
     /// One affordance, used: the same audio goes again, and this time it comes back as a note.
@@ -102,7 +115,9 @@ final class VoiceRetryUITests: XCTestCase {
         XCTAssertTrue(app.buttons["New voice note"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts[Self.recoveryTitle].exists,
                        "the deleted recording was still being offered")
-        XCTAssertEqual(app.cells.count, 0)
+        XCTAssertEqual(noteRows(app).count, 0, "deleting the recovered recording left a note behind")
+        XCTAssertTrue(app.staticTexts["library-empty-notes"].exists,
+                      "Home is not showing its empty Notes section")
     }
 
     /// **Back is navigation, not Delete Recording.** Leaving a note mid-failure keeps the recording,
