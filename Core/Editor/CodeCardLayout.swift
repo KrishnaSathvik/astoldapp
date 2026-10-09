@@ -1,4 +1,9 @@
+#if canImport(UIKit)
 import UIKit
+#else
+import AppKit
+#endif
+
 
 /// The geometry of a code block as it is *read* — how tall the card is, and how wide the code inside it
 /// actually wants to be.
@@ -42,9 +47,9 @@ enum CodeCardLayout {
 
     /// The monospaced face code is set in. Dynamic Type applies — code is still someone's writing, and
     /// a reader who needs larger text needs it here too (RULES.md §4).
-    static func font() -> UIFont {
-        let body = UIFont.preferredFont(forTextStyle: .body)
-        return UIFont.monospacedSystemFont(ofSize: body.pointSize * 0.92, weight: .regular)
+    static func font() -> PlatformFont {
+        let body = PlatformFont.preferredFont(forTextStyle: .body)
+        return PlatformFont.monospacedSystemFont(ofSize: body.pointSize * 0.92, weight: .regular)
     }
 
     /// One entry per code block in `source`, in the order they appear.

@@ -1,4 +1,9 @@
+#if canImport(UIKit)
 import UIKit
+#else
+import AppKit
+#endif
+
 
 /// The geometry of a table as it is *read* — column widths, row heights, and the size of the card the
 /// note reserves for it.
@@ -122,8 +127,8 @@ enum TableCardLayout {
     /// The layout for one table, or `nil` when there is no width to lay it out in yet.
     static func layout(for table: TableBlock, availableWidth: CGFloat) -> Layout? {
         guard availableWidth > Metrics.minColumnWidth * 2, table.width > 0 else { return nil }
-        let body = StructuredTextStyle.bodyFont()
-        let heading = StructuredTextStyle.tableHeaderFont()
+        let body = Self.bodyFont()
+        let heading = Self.headingFont()
 
         if let full = fullLayout(table, availableWidth: availableWidth, body: body, heading: heading) {
             return full
@@ -134,7 +139,7 @@ enum TableCardLayout {
     // MARK: Full
 
     private static func fullLayout(_ table: TableBlock, availableWidth: CGFloat,
-                                   body: UIFont, heading: UIFont) -> Layout? {
+                                   body: PlatformFont, heading: PlatformFont) -> Layout? {
         let header = table.header
         let records = table.records
         guard let widths = columnWidths(header: header, records: records, columns: table.width,
@@ -174,7 +179,7 @@ enum TableCardLayout {
     /// whole table is one tap away and nothing has been lost. Truncating in the *full* presentation
     /// would destroy words, which this app does not do.
     private static func previewLayout(_ table: TableBlock, availableWidth: CGFloat,
-                                      body: UIFont, heading: UIFont) -> Layout? {
+                                      body: PlatformFont, heading: PlatformFont) -> Layout? {
         let columns = min(Metrics.previewColumns, table.width)
         let header = Array(table.header.prefix(columns))
         let records = table.records.prefix(Metrics.previewRows).map { Array($0.prefix(columns)) }
@@ -184,7 +189,7 @@ enum TableCardLayout {
 
         let headerHeight = ceil(heading.lineHeight) + Metrics.rowInsetV * 2
         let rowHeight = ceil(body.lineHeight) + Metrics.rowInsetV * 2
-        let footerHeight = ceil(StructuredTextStyle.tableFooterFont().lineHeight) + Metrics.rowInsetV * 2
+        let footerHeight = ceil(Self.footerFont().lineHeight) + Metrics.rowInsetV * 2
         let footer = "\(count(table.records.count, "row")) · \(count(table.width, "column"))"
 
         return Layout(
@@ -214,7 +219,7 @@ enum TableCardLayout {
     /// over is handed back in the same proportion, so a two-column table of items and prices settles at
     /// roughly 70/30 instead of splitting down the middle.
     static func columnWidths(header: [String], records: [[String]], columns: Int,
-                             availableWidth: CGFloat, body: UIFont, heading: UIFont) -> [CGFloat]? {
+                             availableWidth: CGFloat, body: PlatformFont, heading: PlatformFont) -> [CGFloat]? {
         guard columns > 0 else { return nil }
         let content = availableWidth - Metrics.cardInsetH * 2 - Metrics.columnGap * CGFloat(columns - 1)
         guard content >= Metrics.minColumnWidth * CGFloat(columns) else { return nil }
@@ -294,7 +299,7 @@ enum TableCardLayout {
         column < cells.count ? cells[column] : ""
     }
 
-    private static func rowHeight(cells: [String], widths: [CGFloat], font: UIFont) -> CGFloat {
+    private static func rowHeight(cells: [String], widths: [CGFloat], font: PlatformFont) -> CGFloat {
         var tallest = ceil(font.lineHeight)
         for (column, width) in widths.enumerated() {
             tallest = max(tallest, height(cell(cells, column), font: font, width: width))
@@ -302,12 +307,12 @@ enum TableCardLayout {
         return tallest + Metrics.rowInsetV * 2
     }
 
-    static func width(_ string: String, font: UIFont) -> CGFloat {
+    static func width(_ string: String, font: PlatformFont) -> CGFloat {
         guard !string.isEmpty else { return 0 }
         return ceil((string as NSString).size(withAttributes: [.font: font]).width)
     }
 
-    static func height(_ string: String, font: UIFont, width: CGFloat) -> CGFloat {
+    static func height(_ string: String, font: PlatformFont, width: CGFloat) -> CGFloat {
         guard !string.isEmpty, width > 0 else { return ceil(font.lineHeight) }
         let bounds = (string as NSString).boundingRect(
             with: CGSize(width: width, height: .greatestFiniteMagnitude),
@@ -316,5 +321,34 @@ enum TableCardLayout {
             context: nil
         )
         return ceil(bounds.height)
+    }
+
+    // iPhone keeps measuring with the editor's own faces; Mac uses the same text styles in AppKit.
+    private static func bodyFont() -> PlatformFont {
+        #if canImport(UIKit)
+        StructuredTextStyle.bodyFont()
+        #else
+        NSFont.preferredFont(forTextStyle: .body)
+        #endif
+    }
+
+    private static func headingFont() -> PlatformFont {
+        #if canImport(UIKit)
+        StructuredTextStyle.tableHeaderFont()
+        #else
+        let base = NSFont.preferredFont(forTextStyle: .body)
+        let descriptor = base.fontDescriptor.addingAttributes([
+            .traits: [NSFontDescriptor.TraitKey.weight: NSFont.Weight.semibold]
+        ])
+        return NSFont(descriptor: descriptor, size: 0) ?? base
+        #endif
+    }
+
+    private static func footerFont() -> PlatformFont {
+        #if canImport(UIKit)
+        StructuredTextStyle.tableFooterFont()
+        #else
+        NSFont.preferredFont(forTextStyle: .footnote)
+        #endif
     }
 }

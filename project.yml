@@ -84,10 +84,9 @@ targets:
       - path: Features/Calendar/MonthGrid.swift
       - path: Core
         excludes:
-          # UIKit-backed editor/rendering — Mac structured editor arrives in M3 via AppKit.
+          # UIKit-backed editor/rendering — Mac uses AppKit ports under Mac/.
+          # Layout arithmetic (CodeCardLayout / TableCardLayout) is shared.
           - "Editor/StructuredTextRendering.swift"
-          - "Editor/TableCardLayout.swift"
-          - "Editor/CodeCardLayout.swift"
           - "Editor/RichPasteImport.swift"
           # Voice command parsing / help depends on Core/Voice (M4).
           - "Editor/VoiceStructure.swift"

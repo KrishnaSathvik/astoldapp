@@ -81,6 +81,16 @@ enum MacDebugSeed {
             | 2 | Seward | Cruise |
             | 3 | Denali | Hike |
 
+            Park log
+
+            | Park | State | Month | Miles | Elevation | Weather | Notes |
+            | --- | --- | --- | --- | --- | --- | --- |
+            | Kenai Fjords | AK | June | 8 | 3500 | Rain | Harding Icefield trail |
+            | Denali | AK | July | 12 | 2400 | Clear | Savage River loop |
+            | Glacier | MT | August | 11 | 6646 | Wind | Highline trail |
+            | Zion | UT | October | 5 | 5790 | Clear | Angels Landing permit |
+            | Acadia | ME | September | 4 | 1530 | Fog | Precipice trail |
+
             Link back to the [As Told](https://example.com) product page when sharing.
             """
             let note = Note(

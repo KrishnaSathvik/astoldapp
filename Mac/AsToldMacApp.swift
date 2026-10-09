@@ -11,7 +11,13 @@ struct AsToldMacApp: App {
 
     init() {
         do {
+            #if DEBUG
+            // Screenshot / verification runs seed into memory and never touch the real store.
+            let inMemory = ProcessInfo.processInfo.arguments.contains("-inMemoryStore")
+            container = try NoteStoreContainer.make(inMemory: inMemory)
+            #else
             container = try NoteStoreContainer.make()
+            #endif
         } catch {
             fatalError("Failed to create the note store: \(error)")
         }
@@ -42,6 +48,7 @@ struct AsToldMacApp: App {
                 }
                 .keyboardShortcut(",", modifiers: .command)
             }
+            MacFormatCommands()
         }
     }
 }

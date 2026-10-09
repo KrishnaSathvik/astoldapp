@@ -62,7 +62,7 @@ API key server-side only, no note/transcript logging, autosave, empty-draft disc
 Models/                 Shared SwiftData models + schema versions
 Core/                   Platform-agnostic persistence, structured text, design tokens
   Persistence/
-  Editor/               (UIKit-backed files excluded from Mac until M3)
+  Editor/               (UIKit styler / rich paste excluded from Mac; card layouts shared via PlatformFont)
   DesignSystem/
 Mac/                    Native macOS UI (two-panel)
 App/ + Features/        iOS UI
@@ -81,7 +81,7 @@ No icon rail. No permanent third notes column.
 | M0 Audit + baseline | Existing app understood; tests green | **Done** |
 | M1 Shared foundation + native Mac | Mac create/edit/save/reopen note | **Done** (build + Mac persistence tests) |
 | M2 Unified UI/UX | Shared tokens + redesigned iPhone library | **Done** (`0ba25e0`) |
-| M3 Projects + editor parity | Same structured note on both | **Done locally** (M3.1–M3.4; see `docs/m3*.md`, `docs/m3-screenshots/`) |
+| M3 Projects + editor parity | Same structured note on both | **Done locally** (M3.1–M3.5; see `docs/m3*.md`, `docs/m3-screenshots/`, `docs/m3.5-screenshots/`) — awaiting review |
 | M4 Voice parity + Mac relay security | Voice works on both | Pending |
 | M5 Optional iCloud sync | No silent data loss | Pending |
 | M6 Export, privacy, release | Release-ready | Pending |

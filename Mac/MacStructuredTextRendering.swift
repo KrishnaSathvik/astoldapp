@@ -19,8 +19,6 @@ enum MacStructuredTextStyle {
     static let checkboxStrokeWidth: CGFloat = 1.5
     static let checkboxInset: CGFloat = 2
     static let codeInset: CGFloat = 14
-    static let fenceHeaderHeight: CGFloat = 28
-    static let fenceMargin: CGFloat = 8
 
     static func bodyFont() -> NSFont {
         NSFont.preferredFont(forTextStyle: .body)
@@ -120,7 +118,9 @@ enum MacStructuredTextStyler {
         checkedTextColor: NSColor,
         linkColor: NSColor,
         codeTokens: [CodeHighlighting.Token: NSColor],
-        underlinesLinks: Bool
+        underlinesLinks: Bool,
+        tableCards: [ClosedRange<Int>: CGFloat] = [:],
+        codeCards: [ClosedRange<Int>: CGFloat] = [:]
     ) {
         let text = storage.string
         let doc = MarkupDocument(text)
@@ -171,21 +171,71 @@ enum MacStructuredTextStyler {
             }
         }
 
-        styleTableSource(in: storage, doc: doc, secondaryColor: secondaryColor)
-        styleCodeSource(in: storage, doc: doc, secondaryColor: secondaryColor, tokens: codeTokens, full: full)
+        styleTableSource(
+            in: storage,
+            doc: doc,
+            secondaryColor: secondaryColor,
+            drawnAsCards: Set(tableCards.keys)
+        )
+        reserveCards(in: storage, doc: doc, heights: tableCards, full: full)
+        styleCodeSource(
+            in: storage,
+            doc: doc,
+            secondaryColor: secondaryColor,
+            tokens: codeTokens,
+            full: full,
+            drawnAsCards: Set(codeCards.keys)
+        )
+        reserveCards(in: storage, doc: doc, heights: codeCards, full: full)
         storage.endEditing()
+    }
+
+    private static func reserveCards(
+        in storage: NSTextStorage,
+        doc: MarkupDocument,
+        heights: [ClosedRange<Int>: CGFloat],
+        full: NSRange
+    ) {
+        for (lineRange, height) in heights {
+            let lines: [(line: MarkupDocument.Line, styled: NSRange)] = lineRange.compactMap { index in
+                guard index < doc.lines.count else { return nil }
+                let line = doc.lines[index]
+                let lineEnd = line.sourceRange.location + line.sourceRange.length
+                let styled = NSRange(
+                    location: line.sourceRange.location,
+                    length: line.sourceRange.length + (lineEnd < full.length ? 1 : 0)
+                )
+                guard styled.length > 0 else { return nil }
+                return (line, styled)
+            }
+            guard !lines.isEmpty else { continue }
+            let collapsed: CGFloat = 1
+            let tail = CGFloat(max(0, lines.count - 1)) * collapsed
+            let first = max(1, height - tail)
+            for (offset, entry) in lines.enumerated() {
+                let occupies = offset == 0 ? first : collapsed
+                let paragraph = NSMutableParagraphStyle()
+                paragraph.minimumLineHeight = occupies
+                paragraph.maximumLineHeight = occupies
+                storage.addAttribute(.paragraphStyle, value: paragraph, range: entry.styled)
+                if entry.line.sourceRange.length > 0 {
+                    storage.addAttribute(.astHiddenMarker, value: true, range: entry.line.sourceRange)
+                }
+            }
+        }
     }
 
     private static func styleTableSource(
         in storage: NSTextStorage,
         doc: MarkupDocument,
-        secondaryColor: NSColor
+        secondaryColor: NSColor,
+        drawnAsCards: Set<ClosedRange<Int>> = []
     ) {
         let text = storage.string
         guard text.contains("|") else { return }
         let ns = text as NSString
 
-        for table in TableBlock.tables(in: text) {
+        for table in TableBlock.tables(in: text) where !drawnAsCards.contains(table.lineRange) {
             guard table.lineRange.lowerBound < doc.lines.count else { continue }
             let last = doc.lines[min(table.lineRange.upperBound, doc.lines.count - 1)]
             let start = doc.lines[table.lineRange.lowerBound].sourceRange.location
@@ -234,13 +284,14 @@ enum MacStructuredTextStyler {
         doc: MarkupDocument,
         secondaryColor: NSColor,
         tokens: [CodeHighlighting.Token: NSColor],
-        full: NSRange
+        full: NSRange,
+        drawnAsCards: Set<ClosedRange<Int>> = []
     ) {
         let text = storage.string
         guard text.contains(CodeBlock.fence) else { return }
         let font = MacStructuredTextStyle.codeFont()
 
-        for block in CodeBlock.blocks(in: text) {
+        for block in CodeBlock.blocks(in: text) where !drawnAsCards.contains(block.lineRange) {
             guard block.lineRange.lowerBound < doc.lines.count,
                   block.lineRange.upperBound < doc.lines.count else { continue }
             let opening = doc.lines[block.lineRange.lowerBound]
@@ -303,9 +354,18 @@ enum MacStructuredTextStyler {
                 storage.addAttribute(.paragraphStyle, value: paragraph, range: styled)
             }
 
-            hideFence(opening, in: storage, height: MacStructuredTextStyle.fenceMargin
-                + MacStructuredTextStyle.fenceHeaderHeight, full: full)
-            hideFence(closing, in: storage, height: MacStructuredTextStyle.fenceMargin, full: full)
+            // Same reservation as iOS: the opening fence carries the air above the block, the header
+            // strip and the card's top padding; the closing fence the bottom padding and the air below.
+            // A block then occupies the same space as source or as a card, and the header strip has
+            // room of its own instead of sitting on the first line of code.
+            hideFence(opening, in: storage,
+                      height: CodeCardLayout.Metrics.blockMargin
+                          + CodeCardLayout.Metrics.headerHeight
+                          + CodeCardLayout.Metrics.cardInsetV,
+                      full: full)
+            hideFence(closing, in: storage,
+                      height: CodeCardLayout.Metrics.cardInsetV + CodeCardLayout.Metrics.blockMargin,
+                      full: full)
         }
     }
 

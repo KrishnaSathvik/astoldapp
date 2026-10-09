@@ -1,8 +1,12 @@
 import SwiftUI
 import SwiftData
 
-/// Mac note editor: centered reading column + AppKit structured body (M3.3).
+/// Mac note editor: centered reading column + AppKit structured body (M3.3 / M3.5).
 /// Storage semantics stay plain `title` + `body` — same document format as iPhone.
+///
+/// One editor per note: the workspace gives it `.id(note.id)`, so switching notes tears this view down
+/// (flushing *its own* note) and builds a fresh one, rather than one view's text being saved into the
+/// next note's record.
 struct MacNoteEditorView: View {
     @Bindable var note: Note
     @Environment(\.modelContext) private var context
@@ -10,6 +14,9 @@ struct MacNoteEditorView: View {
     @State private var titleText: String = ""
     @State private var bodyText: String = ""
     @State private var saveTask: Task<Void, Never>?
+    @State private var editorActions = MacBodyEditorActions()
+    @State private var styleTick = 0
+    @State private var readingTable: MacReadingTable?
 
     var body: some View {
         GeometryReader { geo in
@@ -29,12 +36,34 @@ struct MacNoteEditorView: View {
                     Text(note.updatedAt.formatted(date: .abbreviated, time: .omitted))
                         .font(.ds.dateLabel)
                         .foregroundStyle(Color.ds.textTertiary)
-                        .padding(.bottom, DSSpacing.s8)
+                        .padding(.bottom, DSSpacing.s6)
 
-                    // Body scrolls inside AppKit — do not nest another SwiftUI ScrollView.
-                    MacBodyTextView(text: $bodyText, minHeight: 400)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .onChange(of: bodyText) { _, _ in scheduleSave() }
+                    MacWritingToolbar(
+                        current: {
+                            _ = styleTick
+                            return editorActions.current()
+                        }(),
+                        inCode: {
+                            _ = styleTick
+                            return editorActions.inCode()
+                        }(),
+                        onStyle: { style in
+                            editorActions.apply(style)
+                            styleTick &+= 1
+                        }
+                    )
+                    .padding(.bottom, DSSpacing.s4)
+
+                    MacBodyTextView(
+                        text: $bodyText,
+                        minHeight: 400,
+                        actions: editorActions
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .onChange(of: bodyText) { _, _ in
+                        scheduleSave()
+                        styleTick &+= 1
+                    }
                 }
                 .padding(.horizontal, DSSpacing.s6)
                 .padding(.top, DSSpacing.s10)
@@ -49,19 +78,22 @@ struct MacNoteEditorView: View {
         #if os(macOS)
         .navigationSubtitle(note.updatedAt.formatted(date: .abbreviated, time: .omitted))
         #endif
-        .onAppear(perform: loadFromNote)
-        .onChange(of: note.id) { _, _ in
-            flushSave()
+        .onAppear {
             loadFromNote()
+            editorActions.onSelectionChange = { styleTick &+= 1 }
+            editorActions.onOpenTable = { readingTable = MacReadingTable(table: $0) }
         }
         .onChange(of: note.body) { _, newBody in
-            // External seed / store updates can arrive after first appear.
             if bodyText.isEmpty, !newBody.isEmpty { bodyText = newBody }
         }
         .onDisappear {
             flushSave()
             discardIfEmpty()
         }
+        .sheet(item: $readingTable) { item in
+            MacTableReaderView(table: item.table) { readingTable = nil }
+        }
+        .focusedSceneValue(\.macEditorActions, editorActions)
         .accessibilityIdentifier("mac-note-editor")
     }
 
@@ -84,8 +116,10 @@ struct MacNoteEditorView: View {
         }
     }
 
+    /// Commits an open table cell first, so leaving the note never drops the cell being typed in.
     private func flushSave() {
         saveTask?.cancel()
+        if let committed = editorActions.commitPendingEdits() { bodyText = committed }
         persist()
     }
 

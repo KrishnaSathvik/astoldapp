@@ -30,6 +30,7 @@ struct MacWorkspaceView: View {
             case .notes:
                 if let id = selectedNoteID, let note = notes.first(where: { $0.id == id }) {
                     MacNoteEditorView(note: note)
+                        .id(note.id)
                 } else {
                     MacEmptyWorkspace(onNewNote: onNewNote)
                 }

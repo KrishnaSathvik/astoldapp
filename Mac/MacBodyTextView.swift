@@ -2,11 +2,36 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// Handle for Mac writing chrome — style actions land in the live text view.
+/// The Mac twin of iOS `BodyEditorActions`: the toolbar and the Format menu reach the editor through
+/// this, never by holding the text view themselves.
+@MainActor
+final class MacBodyEditorActions {
+    fileprivate var applyStyle: ((BlockStyle) -> Void)?
+    fileprivate var currentStyle: (() -> BlockStyle?)?
+    fileprivate var selectionInCode: (() -> Bool)?
+    fileprivate var commitAndRead: (() -> String?)?
+
+    /// Called whenever the caret or the text moves, so the toolbar can show the style under the caret.
+    var onSelectionChange: (() -> Void)?
+    /// Called when a table preview card asks to show its whole table.
+    var onOpenTable: ((TableBlock) -> Void)?
+
+    func apply(_ style: BlockStyle) { applyStyle?(style) }
+    func current() -> BlockStyle? { currentStyle?() }
+    func inCode() -> Bool { selectionInCode?() ?? false }
+
+    /// Commits any open table cell into the body and returns the body as it now stands — `nil` when no
+    /// editor is attached. Every save / teardown path calls this first, so an open cell is never lost.
+    func commitPendingEdits() -> String? { commitAndRead?() }
+}
+
 /// AppKit NSTextView body editor for Mac.
 /// Backing store holds raw source; DocumentAction owns structural edits; styler paints attributes only.
 struct MacBodyTextView: NSViewRepresentable {
     @Binding var text: String
     var minHeight: CGFloat
+    var actions: MacBodyEditorActions? = nil
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -53,16 +78,21 @@ struct MacBodyTextView: NSViewRepresentable {
         tv.string = text
 
         context.coordinator.textView = tv
+        context.coordinator.bindActions()
         context.coordinator.applyChrome(to: layout)
         context.coordinator.restyle(tv)
 
         scroll.documentView = tv
+        #if DEBUG
+        context.coordinator.placeDebugCaretIfRequested(in: tv)
+        #endif
         return scroll
     }
 
     func updateNSView(_ scroll: NSScrollView, context: Context) {
         guard let tv = scroll.documentView as? MacStructuredTextView else { return }
         context.coordinator.parent = self
+        context.coordinator.bindActions()
         tv.minSize = NSSize(width: 0, height: minHeight)
         if let layout = tv.layoutManager as? MacStructuredLayoutManager {
             context.coordinator.applyChrome(to: layout)
@@ -85,9 +115,32 @@ struct MacBodyTextView: NSViewRepresentable {
         var parent: MacBodyTextView
         weak var textView: MacStructuredTextView?
         var isApplyingEdit = false
+        let codeCards = MacCodeCardPresenter()
+        let tableCards = MacTableCardPresenter()
 
         init(_ parent: MacBodyTextView) {
             self.parent = parent
+        }
+
+        func bindActions() {
+            guard let actions = parent.actions else { return }
+            actions.applyStyle = { [weak self] style in
+                self?.applyStyle(style)
+            }
+            actions.currentStyle = { [weak self] in
+                guard let tv = self?.textView else { return nil }
+                return BlockStyle.current(in: tv.string, selection: tv.selectedRange())
+            }
+            actions.selectionInCode = { [weak self] in
+                guard let tv = self?.textView else { return false }
+                let line = StructuredText.lineIndex(of: tv.selectedRange().location, in: tv.string as NSString)
+                return CodeBlock.blocks(in: tv.string).contains { $0.lineRange.contains(line) }
+            }
+            actions.commitAndRead = { [weak self] in
+                guard let self, let tv = self.textView else { return nil }
+                self.tableCards.commitActiveCellEdits()
+                return tv.string
+            }
         }
 
         func applyChrome(to layout: MacStructuredLayoutManager) {
@@ -98,27 +151,111 @@ struct MacBodyTextView: NSViewRepresentable {
             layout.codeFill = NSColor(Color.ds.codeSurface)
         }
 
-        func restyle(_ tv: NSTextView) {
+        /// What the last restyle rendered as source — the lines the caret was in — so a caret move that
+        /// stays on the same lines does not repaint the note (iOS `renderedSourceLines`).
+        private var renderedSourceLines: ClosedRange<Int>??
+        private var previousCaret = 0
+
+        /// Re-applies structure styling (attributes only) and rebuilds the cards it made room for.
+        /// Only the code block the caret is in shows its source; every other block stays a card.
+        /// - Parameter editing: overrides the first-responder check while focus is mid-change.
+        func restyle(_ tv: NSTextView, editing: Bool? = nil) {
             let selection = tv.selectedRange()
+            let editing = editing ?? (tv.window?.firstResponder === tv)
+            let sourceLines: ClosedRange<Int>? = editing
+                ? StructuredText.lineIndices(touchedBy: selection, in: tv.string as NSString)
+                : nil
+            renderedSourceLines = .some(sourceLines)
+            let tableHeights = tableCards.plan(for: tv, sourceLines: sourceLines)
+            let codeHeights = codeCards.plan(for: tv, sourceLines: sourceLines)
+
             MacStructuredTextStyler.apply(
                 to: tv.textStorage!,
                 textColor: NSColor(Color.ds.textPrimary),
                 secondaryColor: NSColor(Color.ds.textTertiary),
                 checkedTextColor: NSColor(Color.ds.textSecondary),
                 linkColor: NSColor(Color.ds.link),
-                codeTokens: [
-                    .keyword: NSColor(Color.ds.codeKeyword),
-                    .string: NSColor(Color.ds.codeString),
-                    .comment: NSColor(Color.ds.codeComment),
-                    .number: NSColor(Color.ds.codeNumber),
-                    .type: NSColor(Color.ds.codeType)
-                ],
-                underlinesLinks: NSWorkspace.shared.accessibilityDisplayShouldDifferentiateWithoutColor
+                codeTokens: MacCodeBlockView.dsPalette.tokens,
+                underlinesLinks: NSWorkspace.shared.accessibilityDisplayShouldDifferentiateWithoutColor,
+                tableCards: tableHeights,
+                codeCards: codeHeights
             )
             let length = (tv.string as NSString).length
             let location = min(selection.location, length)
             tv.setSelectedRange(NSRange(location: location, length: min(selection.length, length - location)))
             syncTypingAttributes(tv)
+            tableCards.sync(
+                in: tv,
+                palette: MacTableCardView.dsPalette,
+                commit: { [weak self] table, position, text in
+                    self?.commitCell(table, at: position, to: text, in: tv)
+                },
+                openPreview: { [weak self] table in
+                    self?.parent.actions?.onOpenTable?(table)
+                }
+            )
+            codeCards.sync(in: tv, palette: MacCodeBlockView.dsPalette)
+        }
+
+        #if DEBUG
+        /// `-editorCaret <text>`: focus the body with the caret at `<text>` — for capturing the editing
+        /// state of a block in screenshots. DEBUG only.
+        func placeDebugCaretIfRequested(in tv: NSTextView) {
+            let args = ProcessInfo.processInfo.arguments
+            guard let index = args.firstIndex(of: "-editorCaret"), index + 1 < args.count else { return }
+            let needle = args[index + 1]
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak tv] in
+                guard let tv else { return }
+                let found = (tv.string as NSString).range(of: needle)
+                guard found.location != NSNotFound else { return }
+                tv.window?.makeFirstResponder(tv)
+                tv.setSelectedRange(NSRange(location: found.location, length: 0))
+                tv.scrollRangeToVisible(found)
+            }
+        }
+        #endif
+
+        /// Focus moving in or out of the body flips the caret's code block between card and source.
+        func focusChanged(_ tv: NSTextView, isFocused: Bool) {
+            restyle(tv, editing: isFocused)
+            parent.actions?.onSelectionChange?()
+        }
+
+        /// A new column width re-measures every card (window resize, sidebar toggle).
+        func widthChanged(_ tv: NSTextView) {
+            restyle(tv)
+        }
+
+        func applyStyle(_ style: BlockStyle) {
+            guard let tv = textView, tv.isEditable else { return }
+            // The toolbar and the Format menu act on the body even when focus is in the title: the
+            // style lands at the body's own selection, and the body takes focus so the result is seen.
+            if tv.window?.firstResponder !== tv { tv.window?.makeFirstResponder(tv) }
+            let edit = DocumentAction.setBlockKindEdit(
+                style.kind,
+                text: tv.string,
+                selection: tv.selectedRange()
+            )
+            _ = apply(edit, to: tv)
+        }
+
+        private func commitCell(
+            _ table: TableBlock,
+            at position: TableBlock.CellPosition,
+            to text: String,
+            in tv: NSTextView
+        ) {
+            guard let current = TableBlock.tables(in: tv.string)
+                .first(where: { $0.lineRange == table.lineRange }),
+                  let edit = TableBlock.cellEdit(
+                      in: tv.string,
+                      table: current,
+                      at: position,
+                      text: text
+                  )
+            else { return }
+            let caret = tv.selectedRange()
+            _ = apply(edit, to: tv, caret: caret)
         }
 
         func syncTypingAttributes(_ tv: NSTextView) {
@@ -175,13 +312,15 @@ struct MacBodyTextView: NSViewRepresentable {
 
         func textViewDidChangeSelection(_ notification: Notification) {
             guard let tv = notification.object as? NSTextView, !isApplyingEdit else { return }
+            defer { parent.actions?.onSelectionChange?() }
             let selection = tv.selectedRange()
             guard selection.length == 0 else {
                 syncBindings(tv)
                 return
             }
+            let movingForward = selection.location >= previousCaret
             let doc = MarkupDocument(tv.string)
-            if let escape = doc.caretEscapingHiddenSyntax(from: selection.location, movingForward: true) {
+            if let escape = doc.caretEscapingHiddenSyntax(from: selection.location, movingForward: movingForward) {
                 tv.setSelectedRange(NSRange(location: escape, length: 0))
             } else {
                 let line = doc.line(containingSource: selection.location)
@@ -189,8 +328,30 @@ struct MacBodyTextView: NSViewRepresentable {
                     tv.setSelectedRange(NSRange(location: line.contentStart, length: 0))
                 }
             }
+            // A hidden table rule and a hidden code fence are not places: the caret would be invisible
+            // and the next keystroke would break the block back into prose (iOS parity, RULES.md §7).
+            if tv.selectedRange().length == 0,
+               let escape = TableBlock.caretEscape(in: tv.string, from: tv.selectedRange().location,
+                                                   movingForward: movingForward),
+               escape != tv.selectedRange().location {
+                tv.setSelectedRange(NSRange(location: escape, length: 0))
+            }
+            if tv.selectedRange().length == 0,
+               let escape = CodeBlock.caretEscape(in: tv.string, from: tv.selectedRange().location,
+                                                  movingForward: movingForward),
+               escape != tv.selectedRange().location {
+                tv.setSelectedRange(NSRange(location: escape, length: 0))
+            }
+            previousCaret = tv.selectedRange().location
             syncTypingAttributes(tv)
             syncBindings(tv)
+
+            // Moving the caret into or out of a code block flips it between card and source. Narrow on
+            // purpose: only while the body has focus, only in a note holding a block, only on a line change.
+            guard tv.window?.firstResponder === tv,
+                  tv.string.contains(CodeBlock.fence) || tv.string.contains("|") else { return }
+            let lines = StructuredText.lineIndices(touchedBy: tv.selectedRange(), in: tv.string as NSString)
+            if renderedSourceLines != .some(.some(lines)) { restyle(tv) }
         }
 
         func textView(_ textView: NSTextView, shouldChangeTextIn affectedCharRange: NSRange, replacementString: String?) -> Bool {
@@ -260,6 +421,31 @@ struct MacBodyTextView: NSViewRepresentable {
 }
 
 final class MacStructuredTextView: NSTextView {
+    private var coordinator: MacBodyTextView.Coordinator? { delegate as? MacBodyTextView.Coordinator }
+
+    override func becomeFirstResponder() -> Bool {
+        let became = super.becomeFirstResponder()
+        if became { coordinator?.focusChanged(self, isFocused: true) }
+        return became
+    }
+
+    override func resignFirstResponder() -> Bool {
+        let resigned = super.resignFirstResponder()
+        if resigned { coordinator?.focusChanged(self, isFocused: false) }
+        return resigned
+    }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        let widthChanged = abs(newSize.width - frame.width) > 0.5
+        super.setFrameSize(newSize)
+        guard widthChanged else { return }
+        // Deferred: restyling changes the text's height, which would re-enter this mid-layout.
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.coordinator?.widthChanged(self)
+        }
+    }
+
     override func paste(_ sender: Any?) {
         if let structured = MacRichPasteImport.source(), !structured.isEmpty,
            let coordinator = delegate as? MacBodyTextView.Coordinator {
