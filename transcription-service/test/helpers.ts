@@ -1,6 +1,7 @@
 import type { Config } from '../src/config.js';
 import { Writable } from 'node:stream';
-import { buildServer, type Deps } from '../src/server.js';
+import { buildServer, makePerIpLimiters, type Deps } from '../src/server.js';
+import { MemoryDailyVoiceBudget } from '../src/security/dailyBudget.js';
 import { DevBypassVerifier } from '../src/security/attestation.js';
 import { InMemoryRateLimiter } from '../src/security/rateLimit.js';
 import { MemoryVoiceUsageStore } from '../src/security/voiceUsage.js';
@@ -18,6 +19,15 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     RATE_LIMIT_MAX: 3,
     RATE_LIMIT_WINDOW_SECONDS: 60,
     MONTHLY_VOICE_SECONDS: 3600,
+    GLOBAL_DAILY_VOICE_SECONDS: 180_000,
+    // Per-IP ceilings high enough that suites written before them never trip one; the tests that are
+    // about them lower the value or inject their own limiter.
+    CHALLENGE_RATE_PER_IP: 1000,
+    REGISTER_RATE_PER_IP: 1000,
+    TRANSCRIBE_RATE_PER_IP: 1000,
+    RATE_LIMIT_MAX_KEYS: 50_000,
+    CHALLENGE_STORE_MAX: 10_000,
+    TRUST_PROXY_HOPS: 0,
     APP_ATTEST_REQUIRED: false,
     APP_ATTEST_APP_ID: undefined,
     APP_ATTEST_PRODUCTION: false,
@@ -40,7 +50,15 @@ export function buildTestServer(opts: {
     limiter:
       opts.deps?.limiter ??
       new InMemoryRateLimiter(config.RATE_LIMIT_MAX, config.RATE_LIMIT_WINDOW_SECONDS * 1000),
+    ...makePerIpLimiters(config),
+    ...(opts.deps?.challengeLimiter ? { challengeLimiter: opts.deps.challengeLimiter } : {}),
+    ...(opts.deps?.registerLimiter ? { registerLimiter: opts.deps.registerLimiter } : {}),
+    ...(opts.deps?.transcribeIpLimiter
+      ? { transcribeIpLimiter: opts.deps.transcribeIpLimiter }
+      : {}),
     usage: opts.deps?.usage ?? new MemoryVoiceUsageStore(config.MONTHLY_VOICE_SECONDS),
+    dailyBudget:
+      opts.deps?.dailyBudget ?? new MemoryDailyVoiceBudget(config.GLOBAL_DAILY_VOICE_SECONDS),
     ...(opts.deps?.logDestination ? { logDestination: opts.deps.logDestination } : {}),
   };
   return buildServer(deps);

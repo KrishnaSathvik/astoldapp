@@ -4,7 +4,8 @@ import { ALLOWED_AUDIO_MIME, type Config } from '../config.js';
 import { audioDurationSeconds, UnreadableAudioError } from '../media/audioDuration.js';
 import { AttestationError, type AttestationVerifier } from '../security/attestation.js';
 import type { RateLimiter } from '../security/rateLimit.js';
-import type { VoiceUsageStore } from '../security/voiceUsage.js';
+import type { DailyVoiceBudget, Day } from '../security/dailyBudget.js';
+import type { Period, VoiceUsageStore } from '../security/voiceUsage.js';
 import {
   EmptyTranscriptError,
   type TranscriptionProvider,
@@ -15,14 +16,16 @@ interface TranscribeDeps {
   provider: TranscriptionProvider;
   verifier: AttestationVerifier;
   limiter: RateLimiter;
+  transcribeIpLimiter: RateLimiter;
   usage: VoiceUsageStore;
+  dailyBudget: DailyVoiceBudget;
 }
 
 export async function transcribeRoutes(
   app: FastifyInstance,
   deps: TranscribeDeps,
 ): Promise<void> {
-  const { config, provider, verifier, limiter, usage } = deps;
+  const { config, provider, verifier, limiter, transcribeIpLimiter, usage, dailyBudget } = deps;
 
   app.post('/v1/transcriptions', async (req, reply) => {
     const requestId =
@@ -65,6 +68,12 @@ export async function transcribeRoutes(
     // 2) Rate limit (primary key = attested identity; IP as secondary).
     const rateKey = `${identity}|${req.ip}`;
     if (!limiter.take(rateKey)) {
+      return reply.code(429).send({ requestId, error: 'rate_limited' });
+    }
+    // 2b) Per-IP ceiling, independent of identity (hardening A6). The limiter above keys on
+    //     identity|ip, so one address minting fresh attested keys would get a fresh budget per key;
+    //     this one does not care which key is speaking.
+    if (!transcribeIpLimiter.take(req.ip)) {
       return reply.code(429).send({ requestId, error: 'rate_limited' });
     }
 
@@ -129,13 +138,63 @@ export async function transcribeRoutes(
       });
     }
 
-    // 7) Monthly fair-use allowance. The last gate before money is spent, and deliberately after
+    // Refunds must never turn a response into a 500: a store that fails here leaves at most one
+    // recording's seconds charged, which is the safe direction for a spend control. Metadata only.
+    const safeRefund = (ledger: 'daily' | 'monthly', refund: () => void) => {
+      try {
+        refund();
+      } catch (err) {
+        req.log.error({ requestId, ledger, err_kind: (err as Error).name }, 'voice refund failed');
+      }
+    };
+    const refundDaily = (day: Day) =>
+      safeRefund('daily', () => dailyBudget.refund(day, durationSeconds));
+    const refundMonthly = (period: Period) =>
+      safeRefund('monthly', () => usage.refund(identity, period, durationSeconds));
+    // A state store that throws (disk full, locked past busy_timeout, corrupt file) fails CLOSED:
+    // no provider call is made when the relay cannot account for it. 503, not 500, so the client
+    // reads it as "try later", the same as an exhausted daily budget.
+    const storeFailed = (ledger: 'daily' | 'monthly', err: unknown) => {
+      req.log.error(
+        { requestId, status: 503, ledger, err_kind: (err as Error).name },
+        'voice accounting unavailable',
+      );
+      return reply.code(503).send({ requestId, error: 'voice_capacity' });
+    };
+
+    // 7) Global daily budget (hardening A5) — relay-wide, identity-free, measured seconds. Checked
+    //    before the monthly allowance so a refused request never touches the per-install counter.
+    //    An estimated provider-spend control, not a bill ceiling (src/security/dailyBudget.ts).
+    let daily: ReturnType<DailyVoiceBudget['reserve']>;
+    try {
+      daily = dailyBudget.reserve(durationSeconds);
+    } catch (err) {
+      return storeFailed('daily', err);
+    }
+    if (!daily.allowed) {
+      req.log.warn(
+        { requestId, status: 503, reason: 'global_daily_voice_budget' },
+        'global daily voice budget reached',
+      );
+      return reply.code(503).send({ requestId, error: 'voice_capacity' });
+    }
+    const day = daily.day;
+
+    // 8) Monthly fair-use allowance. The last gate before money is spent, and deliberately after
     //    every free rejection above so a refused request never touches the counter. It charges the
     //    duration measured in step 6 — there is no second measurement and never a client-reported
     //    one. Soft ceiling: being *under* the limit admits this recording whole, however long it is
     //    (docs/04-voice-transcription.md §14).
-    const reservation = usage.reserve(identity, durationSeconds);
+    let reservation: ReturnType<VoiceUsageStore['reserve']>;
+    try {
+      reservation = usage.reserve(identity, durationSeconds);
+    } catch (err) {
+      refundDaily(day);
+      return storeFailed('monthly', err);
+    }
     if (!reservation.allowed) {
+      // Nothing will be spent, so the relay-wide budget gets its seconds back too.
+      refundDaily(day);
       req.log.info(
         { requestId, status: 429, reason: 'monthly_voice_limit' },
         'monthly voice allowance reached',
@@ -149,7 +208,7 @@ export async function transcribeRoutes(
       });
     }
 
-    // 8) Relay to the provider. Nothing is persisted; the buffer is dropped after this scope.
+    // 9) Relay to the provider. Nothing is persisted; the buffer is dropped after this scope.
     //    Every exit that does not return a transcript refunds — a user is charged for words they
     //    got back, never for a call that happened to cost us money.
     try {
@@ -182,7 +241,8 @@ export async function transcribeRoutes(
           : {}),
       });
     } catch (err) {
-      usage.refund(identity, reservation.period, durationSeconds);
+      refundMonthly(reservation.period);
+      refundDaily(day);
       if (err instanceof EmptyTranscriptError) {
         // A billed provider call that returned nothing. We absorb the cost; charging a user for
         // silence they got no text from would be indefensible, and repeated-silence abuse is the

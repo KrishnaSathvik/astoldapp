@@ -32,6 +32,21 @@ primary_region = "ord"   # Chicago. Use `fly platform regions` to pick one neare
   # Attested keys + assertion counters, on the mounted volume below. Apple's replay defence is the
   # ever-increasing counter, which only works if it outlives the process.
   APP_ATTEST_DB_PATH = "/data/app-attest.db"
+  # ---- Relay hardening A1–A6 — pending approval — not deployed. ---------------------------------
+  # Values below match the code defaults and are listed so the deploy is explicit about them.
+  # Per-IP requests per minute (src/routes/appAttest.ts, src/routes/transcribe.ts).
+  CHALLENGE_RATE_PER_IP = "30"
+  REGISTER_RATE_PER_IP = "5"
+  TRANSCRIBE_RATE_PER_IP = "30"
+  # Memory bounds for the per-process limiter and challenge store.
+  RATE_LIMIT_MAX_KEYS = "50000"
+  CHALLENGE_STORE_MAX = "10000"
+  # Fly's edge proxy is the socket peer for every request; trust exactly that one hop so per-IP
+  # limits see the real client address instead of one shared proxy address.
+  TRUST_PROXY_HOPS = "1"
+  # Relay-wide measured audio seconds per UTC day (50 h). Estimated provider-spend control, NOT a
+  # bill ceiling. The number itself is pending owner approval.
+  GLOBAL_DAILY_VOICE_SECONDS = "180000"
 
 # Durable storage for the attested-key registry. One volume, one machine — see the scaling note in
 # DEPLOY.md before raising the machine count.

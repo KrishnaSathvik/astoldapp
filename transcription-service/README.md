@@ -44,8 +44,9 @@ curl -s -X POST localhost:8787/v1/transcriptions -F "audio=@note.m4a;type=audio/
 | POST | `/v1/app-attest/register` | Register an attested App Attest key. |
 | POST | `/v1/transcriptions` | multipart `audio` file → `{ requestId, text, languages }`. |
 
-Request flow (`src/routes/transcribe.ts`): attestation → rate limit → multipart read → MIME guard →
-size guard → **duration guard** → provider → validate → respond. The audio buffer lives only for the
+Request flow (`src/routes/transcribe.ts`): attestation → rate limit (identity|ip, then per-IP) →
+multipart read → MIME guard → size guard → **duration guard** → global daily budget → monthly
+allowance → provider → validate → respond. The audio buffer lives only for the
 request and is never persisted.
 
 Every guard runs *before* the provider call, because reaching the provider is what costs money.
@@ -69,8 +70,13 @@ the last of the allowance, so the client can stop the next recording before it s
 have one rejected after it was spoken. A flag and a date only — never a used or remaining figure.
 | 415 | `unsupported_media_type` | Content type outside the allowlist. |
 | 422 | `no_speech` | The provider returned nothing usable. |
-| 429 | `rate_limited` | Over the per-identity rate limit. |
+| 429 | `rate_limited` | Over the per-identity or per-IP rate limit. |
 | 502 | `transcription_failed` | The provider errored. |
+| 503 | `voice_capacity` | Relay-wide `GLOBAL_DAILY_VOICE_SECONDS` spent for this UTC day, or a usage store failed (fails closed — the provider is never called). |
+
+The attestation endpoints answer `{ error }` (no `requestId`): 429 `rate_limited` over
+`CHALLENGE_RATE_PER_IP` / `REGISTER_RATE_PER_IP`, and `/challenge` answers 503 `challenge_capacity`
+when `CHALLENGE_STORE_MAX` unexpired challenges are outstanding.
 
 ### The duration limit
 
@@ -116,6 +122,11 @@ Transcribe headers: `x-request-id` (echoed), and when attestation is required
 | `MAX_DURATION_SECONDS` | 300 | 5 min product limit → 413 `audio_duration_exceeded`. Measured from the container; the cap that actually bounds one request. Mirror any change in `VoiceLimits.maxRecordingSeconds`. |
 | `MONTHLY_VOICE_SECONDS` | 3600 | Monthly fair-use allowance per attested install → 429 `monthly_voice_limit`. A *soft* ceiling: being under it admits the whole recording. Only successful transcripts count. |
 | `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_SECONDS` | 20 / 60 | Per attested-install + IP. |
+| `GLOBAL_DAILY_VOICE_SECONDS` | 180000 | Relay-wide measured audio seconds per UTC day (50 h) → 503 `voice_capacity`. An estimated provider-spend control, **not** a bill ceiling. Value pending owner approval. |
+| `CHALLENGE_RATE_PER_IP` / `REGISTER_RATE_PER_IP` / `TRANSCRIBE_RATE_PER_IP` | 30 / 5 / 30 | Per-IP requests per minute → 429 `rate_limited`. |
+| `RATE_LIMIT_MAX_KEYS` | 50000 | Keys any one in-memory limiter tracks; at the cap new keys are refused. |
+| `CHALLENGE_STORE_MAX` | 10000 | Outstanding challenges; at the cap `/challenge` → 503 `challenge_capacity`. |
+| `TRUST_PROXY_HOPS` | 0 | Proxy hops trusted for the client IP. Must be `1` behind Fly, or every user shares the proxy's address and the per-IP limits become global. |
 | `APP_ATTEST_REQUIRED` | false | **Set `true` in production.** |
 | `APP_ATTEST_APP_ID` | _(unset)_ | `TEAMID.bundleId`. Required when attestation is on. |
 | `APP_ATTEST_PRODUCTION` | false | Must match the build's App Attest entitlement. |

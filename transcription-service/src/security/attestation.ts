@@ -43,16 +43,56 @@ export class AttestationError extends Error {
   }
 }
 
-/** In-memory challenge store (swap for Redis in production). */
-class ChallengeStore {
+/**
+ * Thrown by `issueChallenge` when the challenge store is full of unexpired challenges. The route
+ * answers 503 `challenge_capacity`; the client retries later. Distinct from AttestationError because
+ * nothing about the caller was rejected — the relay is protecting its own memory.
+ */
+export class ChallengeCapacityError extends Error {
+  constructor() {
+    super('challenge store at capacity');
+    this.name = 'ChallengeCapacityError';
+  }
+}
+
+export const DEFAULT_CHALLENGE_STORE_MAX = 10_000;
+
+/**
+ * In-memory, bounded challenge store (swap for Redis in production).
+ *
+ * `/v1/app-attest/challenge` is unauthenticated, so before hardening A1 anyone could grow this map
+ * without limit just by asking. Now it is capped at `maxSize` outstanding challenges and swept of
+ * expired ones on every issue. The sweep is amortised O(1): the TTL is constant and a Map iterates in
+ * insertion order, so expired entries sit at the front and the pass stops at the first live one. When
+ * the store is still full after that (and after a rate-limited full pass, in case the clock stepped
+ * backwards), `issue` throws rather than evicting a live challenge a real client is about to sign.
+ */
+export class ChallengeStore {
   private readonly items = new Map<string, number>();
   private readonly ttlMs: number;
-  constructor(ttlSeconds = 300) {
+  private lastFullSweep = Number.NEGATIVE_INFINITY;
+  constructor(
+    ttlSeconds = 300,
+    private readonly maxSize: number = DEFAULT_CHALLENGE_STORE_MAX,
+    private readonly now: () => number = Date.now,
+  ) {
     this.ttlMs = ttlSeconds * 1000;
   }
   issue(): { challenge: string; expiresAt: number } {
+    const t = this.now();
+    this.sweepFront(t);
+    if (this.items.size >= this.maxSize) {
+      // The full pass only matters if the clock stepped backwards and left an expired entry behind
+      // a live one. Gated to once a second so a flood against a full store costs one scan, not one
+      // scan per request.
+      if (t - this.lastFullSweep >= 1000) {
+        this.sweepAll(t);
+        this.lastFullSweep = t;
+      }
+      if (this.items.size >= this.maxSize) throw new ChallengeCapacityError();
+    }
     const challenge = randomUUID();
-    const expiresAt = Date.now() + this.ttlMs;
+    const expiresAt = t + this.ttlMs;
     this.items.set(challenge, expiresAt);
     return { challenge, expiresAt };
   }
@@ -60,7 +100,22 @@ class ChallengeStore {
     const expiresAt = this.items.get(challenge);
     if (expiresAt === undefined) return false;
     this.items.delete(challenge);
-    return expiresAt >= Date.now();
+    return expiresAt >= this.now();
+  }
+  /** Outstanding challenges — for tests and diagnostics only. */
+  get size(): number {
+    return this.items.size;
+  }
+  private sweepFront(t: number): void {
+    for (const [challenge, expiresAt] of this.items) {
+      if (expiresAt >= t) break;
+      this.items.delete(challenge);
+    }
+  }
+  private sweepAll(t: number): void {
+    for (const [challenge, expiresAt] of this.items) {
+      if (expiresAt < t) this.items.delete(challenge);
+    }
   }
 }
 
@@ -70,7 +125,7 @@ class ChallengeStore {
  * bypass MUST NOT work in production (docs/05-architecture.md §16).
  */
 export class DevBypassVerifier implements AttestationVerifier {
-  private readonly store = new ChallengeStore();
+  constructor(private readonly store: ChallengeStore = new ChallengeStore()) {}
   issueChallenge() {
     return this.store.issue();
   }
@@ -92,12 +147,11 @@ export class DevBypassVerifier implements AttestationVerifier {
  *  counter defends against replay only if it outlives the process (RULES.md §3). Challenges stay
  *  in-process on purpose — they live 5 minutes, and a restart costs at most one retried request. */
 export class AppAttestVerifier implements AttestationVerifier {
-  private readonly store = new ChallengeStore();
-
   constructor(
     private readonly appId: string,
     private readonly productionAAGUID: boolean = false,
     private readonly keys: AttestedKeyStore = new MemoryAttestedKeyStore(),
+    private readonly store: ChallengeStore = new ChallengeStore(),
   ) {}
 
   issueChallenge() {
@@ -161,8 +215,16 @@ export function makeVerifier(
   appId?: string,
   productionAAGUID = false,
   keys?: AttestedKeyStore,
+  challengeStoreMax: number = DEFAULT_CHALLENGE_STORE_MAX,
 ): AttestationVerifier {
-  if (!required) return new DevBypassVerifier();
+  // Both verifiers get the bounded store: the dev bypass serves the same unauthenticated endpoint.
+  const challenges = new ChallengeStore(300, challengeStoreMax);
+  if (!required) return new DevBypassVerifier(challenges);
   if (!appId) throw new Error('APP_ATTEST_APP_ID is required when APP_ATTEST_REQUIRED=true');
-  return new AppAttestVerifier(appId, productionAAGUID, keys ?? new MemoryAttestedKeyStore());
+  return new AppAttestVerifier(
+    appId,
+    productionAAGUID,
+    keys ?? new MemoryAttestedKeyStore(),
+    challenges,
+  );
 }
