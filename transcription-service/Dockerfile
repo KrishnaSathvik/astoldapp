@@ -14,6 +14,8 @@ WORKDIR /app
 COPY --chown=node:node --from=build /app/node_modules ./node_modules
 COPY --chown=node:node --from=build /app/dist ./dist
 COPY --chown=node:node package.json ./
+# Apple's public App Store root. Read only when Mac voice is enabled; not a secret.
+COPY --chown=node:node certs ./certs
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 EXPOSE 8787
 # The entrypoint starts as root only to chown the mounted volume, then drops to `node` via setpriv;
