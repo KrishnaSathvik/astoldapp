@@ -67,9 +67,15 @@ private final class SpyAllowance: VoiceAllowanceStoring, @unchecked Sendable {
 }
 
 @MainActor
-struct VoiceAllowanceStoreTests {
+final class VoiceAllowanceStoreTests {
+    private var suites: [String] = []
+
+    deinit { for name in suites { removeTestDefaultsSuite(name) } }
+
     private func store(_ now: Date = Date()) -> (UserDefaultsVoiceAllowance, UserDefaults) {
-        let defaults = UserDefaults(suiteName: "allowance-\(UUID().uuidString)")!
+        let name = "allowance-\(UUID().uuidString)"
+        suites.append(name)
+        let defaults = UserDefaults(suiteName: name)!
         return (UserDefaultsVoiceAllowance(defaults: defaults, now: { now }), defaults)
     }
 

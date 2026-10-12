@@ -80,7 +80,7 @@ struct WritingEducationTests {
     @Test func userDefaultsStoreRoundTrips() {
         let suite = "writing-education-tests-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
-        defer { defaults.removePersistentDomain(forName: suite) }
+        defer { removeTestDefaultsSuite(suite) }
 
         let store = UserDefaultsVoiceStructureTip(defaults: defaults)
         #expect(!store.hasSeenVoiceStructureTip)

@@ -395,7 +395,10 @@ struct MacVoiceConfigurationTests {
     @Test func debugBuildsOfferVoiceAgainstTheOnDeviceFake() {
         #if DEBUG
         #expect(MacTranscriptionConfig.isVoiceAvailable)
-        #expect(!MacTranscriptionConfig.makeService().sendsAudioOffDevice)
+        // Hosted tests share the real app's defaults, so the owner's local relay (`npm run local:mac`)
+        // may be configured. Either way the service must match it: fake without one, relay with one.
+        let sendsOff = MacTranscriptionConfig.makeService().sendsAudioOffDevice
+        #expect(sendsOff == (MacTranscriptionConfig.debugRelayURL != nil))
         #endif
     }
 

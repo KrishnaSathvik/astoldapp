@@ -99,7 +99,7 @@ struct RetainedRecordingStoreTests {
 
     @Test func aRetainedRecordingSurvivesRelaunch() throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
         let now = Date(timeIntervalSinceReferenceDate: 700_000)
@@ -119,7 +119,7 @@ struct RetainedRecordingStoreTests {
     /// is resolved against wherever temporary audio lives now.
     @Test func theRecordingIsFoundByNameRatherThanByAStalePath() throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
         let stalePath = URL(fileURLWithPath: "/var/mobile/Containers/Data/Application/GONE/tmp")
@@ -135,7 +135,7 @@ struct RetainedRecordingStoreTests {
     /// 24 hours is a ceiling, and the launch that finds an expired recording is where it is enforced.
     @Test func anExpiredRecordingIsNotRecoverableAndIsForgotten() throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
         let retainedAt = Date(timeIntervalSinceReferenceDate: 700_000)
@@ -150,7 +150,7 @@ struct RetainedRecordingStoreTests {
     /// to offer back, and the memory of it goes with it.
     @Test func aMissingFileIsNotRecoverableAndIsForgotten() throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         let now = Date(timeIntervalSinceReferenceDate: 700_000)
         store.remember(RetainedVoiceRecording(url: url, retainedAt: now, origin: .quickVoice))
@@ -162,7 +162,7 @@ struct RetainedRecordingStoreTests {
 
     @Test func forgettingLeavesNothingToRecover() throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
         let now = Date(timeIntervalSinceReferenceDate: 700_000)
@@ -177,7 +177,7 @@ struct RetainedRecordingStoreTests {
     /// starting a collection (`RULES.md` §7 — no audio archive).
     @Test func rememberingASecondRecordingReplacesTheFirst() throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let first = try makeAudioFile(), second = try makeAudioFile()
         defer { for u in [first, second] { try? FileManager.default.removeItem(at: u) } }
         let now = Date(timeIntervalSinceReferenceDate: 700_000)
@@ -211,7 +211,7 @@ struct RetentionPersistenceTests {
 
     @Test func aRetryableFailureIsRememberedForTheNextLaunch() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: recorder.startURL) }
@@ -229,7 +229,7 @@ struct RetentionPersistenceTests {
 
     @Test func aFailureThatKeepsNothingRemembersNothing() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         let model = make(recorder, RecoveryService(failing: .noSpeech), store)
         await model.begin()
@@ -242,7 +242,7 @@ struct RetentionPersistenceTests {
 
     @Test func successForgetsTheRecording() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         let model = make(recorder, RecoveryService([
             .failure(.offline),
@@ -262,7 +262,7 @@ struct RetentionPersistenceTests {
 
     @Test func deleteRecordingForgetsIt() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let model = make(RecoveryRecorder(), RecoveryService(failing: .offline), store)
         await model.begin()
         model.done()
@@ -277,7 +277,7 @@ struct RetentionPersistenceTests {
     /// panel; the recording it was offering back stays on disk and comes back through recovery.
     @Test func leavingTheNoteKeepsTheRetainedRecording() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: recorder.startURL) }
@@ -299,7 +299,7 @@ struct RetentionPersistenceTests {
     /// has to say, before the retry, that its transcript will arrive as a new note.
     @Test func theOriginIsRemembered() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let model = make(RecoveryRecorder(), RecoveryService(failing: .offline), store, origin: .note)
         await model.begin()
         model.done()
@@ -328,7 +328,7 @@ struct RecoveredRecordingTests {
 
     @Test func retryingARecoveredRecordingTranscribesTheSameFile() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         let recording = RetainedVoiceRecording(url: url, retainedAt: .now, origin: .quickVoice)
         store.remember(recording)
@@ -350,7 +350,7 @@ struct RecoveredRecordingTests {
     /// A recovered recording is still one affordance, not one attempt.
     @Test func aFailedRecoveryRetryKeepsTheRecordingAndItsOriginalClock() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
         let retainedAt = Date(timeIntervalSinceReferenceDate: 800_000)
@@ -372,7 +372,7 @@ struct RecoveredRecordingTests {
 
     @Test func deletingARecoveredRecordingRemovesTheFile() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         let recording = RetainedVoiceRecording(url: url, retainedAt: .now, origin: .note)
         store.remember(recording)
@@ -388,7 +388,7 @@ struct RecoveredRecordingTests {
     /// The whole point of recovering it: the words become a note.
     @Test func aRecoveredQuickVoiceRetryCreatesOneOrdinaryNote() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         let context = ModelContext(try ModelContainer(
             for: Note.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true)))
@@ -432,7 +432,7 @@ struct LaunchSweepRecoveryTests {
     @Test func launchKeepsAValidRetainedRecordingAndSweepsEverythingElse() throws {
         let fm = FileManager.default
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let dir = fm.temporaryDirectory.appendingPathComponent("launch-\(UUID().uuidString)")
         try fm.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: dir) }
@@ -455,7 +455,7 @@ struct LaunchSweepRecoveryTests {
     @Test func launchSweepsARecordingPastItsLifetime() throws {
         let fm = FileManager.default
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let dir = fm.temporaryDirectory.appendingPathComponent("launch-\(UUID().uuidString)")
         try fm.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: dir) }
@@ -533,7 +533,7 @@ struct LeavingMidTranscriptionTests {
 
     @Test func leavingWhileTranscribingKeepsTheRecording() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: recorder.startURL) }
@@ -559,7 +559,7 @@ struct LeavingMidTranscriptionTests {
     /// a second note, and must not delete the recording out from under recovery.
     @Test func aLateSuccessFromTheAbandonedAttemptChangesNothing() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: recorder.startURL) }
@@ -582,7 +582,7 @@ struct LeavingMidTranscriptionTests {
     /// abandoned attempt it must do nothing at all.
     @Test func aLateFailureFromTheAbandonedAttemptDoesNotDeleteTheRecording() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: recorder.startURL) }
@@ -604,7 +604,7 @@ struct LeavingMidTranscriptionTests {
     /// the caret it was originally aimed at belongs to an editing session that is gone.
     @Test func theAbandonedRecordingIsRecoveredAsANewNote() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         let context = ModelContext(try ModelContainer(
@@ -641,7 +641,7 @@ struct LeavingMidTranscriptionTests {
     /// Retry after leaving is a *new* attempt, not a resumption of the abandoned one.
     @Test func retryAfterLeavingStartsAFreshAttempt() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: recorder.startURL) }
@@ -667,7 +667,7 @@ struct LeavingMidTranscriptionTests {
     /// to finish and insert into the note — and the second must not turn round and abandon it.
     @Test func leavingTwiceStillTranscribesIntoTheNote() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         var emitted: String?
@@ -686,7 +686,7 @@ struct LeavingMidTranscriptionTests {
     /// And the same for the mid-upload case, from the other direction: two calls, one outcome.
     @Test func leavingTwiceMidTranscriptionRetainsExactlyOnce() async throws {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         defer { try? FileManager.default.removeItem(at: recorder.startURL) }
@@ -711,7 +711,7 @@ struct LeavingMidTranscriptionTests {
     /// unchanged. Leaving with nothing held is still just leaving.
     @Test func leavingWithNothingHeldIsStillHarmless() async {
         let (store, defaults, name) = makeStore()
-        defer { defaults.removePersistentDomain(forName: name) }
+        defer { removeTestDefaultsSuite(name) }
         let model = make(RecoveryRecorder(), SlowService(), store, origin: .quickVoice)
 
         model.finishOnLeave()

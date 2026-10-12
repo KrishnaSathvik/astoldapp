@@ -200,6 +200,7 @@ targets:
       - path: Tests/YourlyTests/VoiceStructureTests.swift
       - path: Tests/YourlyTests/TranscriptInsertionTests.swift
       - path: Tests/YourlyTests/TranscriptionServiceTests.swift
+      - path: Tests/YourlyTests/TestDefaultsSuite.swift
     dependencies:
       - target: AsToldMac
     settings:

@@ -12,8 +12,11 @@ struct AsToldMacApp: App {
     init() {
         do {
             #if DEBUG
-            // Screenshot / verification runs seed into memory and never touch the real store.
+            // Screenshot / verification runs seed into memory and never touch the real store. Neither
+            // does a unit-test run: the test host *is* this app, in the owner's real container, and
+            // its launch purges would otherwise run against the owner's real library.
             let inMemory = ProcessInfo.processInfo.arguments.contains("-inMemoryStore")
+                || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
             container = try NoteStoreContainer.make(inMemory: inMemory)
             #else
             container = try NoteStoreContainer.make()

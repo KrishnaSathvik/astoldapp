@@ -542,7 +542,7 @@ struct TranscriptionConsentTests {
     @Test func theAnswerSurvivesRelaunch() {
         let suite = "consent-test-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
-        defer { defaults.removePersistentDomain(forName: suite) }
+        defer { removeTestDefaultsSuite(suite) }
 
         #expect(UserDefaultsTranscriptionConsent(defaults: defaults).hasConsented == false)
         UserDefaultsTranscriptionConsent(defaults: defaults).grant()
