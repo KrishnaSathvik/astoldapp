@@ -471,3 +471,50 @@ extension FakeDevice {
         coordinator.now = { device.clock }
     }
 }
+
+/// Sync writes through its own context. A note the UI already holds (in the main context) must show the
+/// change, or a list would keep displaying words the store no longer has.
+@MainActor
+struct SyncMainContextVisibilityTests {
+    @Test func aSyncWriteReachesANoteTheMainContextAlreadyHolds() async throws {
+        let container = try NoteStoreContainer.make(inMemory: true)
+        let main = container.mainContext
+        let note = Note(body: "before")
+        main.insert(note)
+        try main.save()
+        #expect(note.body == "before")
+
+        let syncContext = ModelContext(container)
+        syncContext.author = SyncCoordinator.author
+        let id = note.id
+        let same = try #require(try syncContext.fetch(FetchDescriptor<Note>(predicate: #Predicate { $0.id == id })).first)
+        same.body = "after"
+        try syncContext.save()
+
+        // Give the main context its merge turn.
+        try await Task.sleep(for: .milliseconds(200))
+        let refetched = try #require(try main.fetch(FetchDescriptor<Note>(predicate: #Predicate { $0.id == id })).first)
+        #expect(refetched.body == "after")
+        #expect(note.body == "after")
+    }
+}
+
+/// The pending diff runs (debounced) after local saves, so it must stay quick on a large library.
+@MainActor
+struct SyncDiffPerformanceTests {
+    @Test func theDiffOverTwoThousandNotesIsQuick() throws {
+        let cloud = FakeCloud()
+        let device = try FakeDevice(1, cloud: cloud)
+        let ctx = device.context
+        let paragraph = String(repeating: "A thought kept exactly as it came. ", count: 60)
+        for i in 0..<2000 { ctx.insert(Note(title: "Note \(i)", body: paragraph)) }
+        try ctx.save()
+        try device.sync()
+        let clock = ContinuousClock()
+        var pending = PendingChanges()
+        let elapsed = try clock.measure { pending = try device.coordinator.pendingChanges() }
+        #expect(pending.isEmpty)
+        #expect(elapsed < .seconds(2), "full diff took \(elapsed)")
+        print("SYNC-DIFF-2000: \(elapsed)")
+    }
+}
