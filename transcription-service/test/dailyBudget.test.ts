@@ -15,7 +15,7 @@ import {
   makeDailyVoiceBudget,
   type DailyVoiceBudget,
 } from '../src/security/dailyBudget.js';
-import { MemoryVoiceUsageStore, type VoiceUsageStore } from '../src/security/voiceUsage.js';
+import { MemoryVoiceUsageStore, SqliteVoiceUsageStore, type VoiceUsageStore } from '../src/security/voiceUsage.js';
 
 const BUDGET = 600; // ten minutes relay-wide, so tests cross it with a few short recordings
 const BIG = { MAX_AUDIO_BYTES: 1 << 20 };
@@ -355,6 +355,70 @@ describe('POST /v1/transcriptions when a state store fails', () => {
     expect(dailyBudget.usedOn(dayFor(Date.now()))).toBe(0);
     await app.close();
     expect(logs.raw()).not.toContain('secret-detail');
+  });
+
+  it('an aborted SQLite write refuses transcription and leaves both ledgers unchanged', async () => {
+    const path = tempDb();
+    const dailyBudget = new SqliteDailyVoiceBudget(path, BUDGET);
+    const usage = new SqliteVoiceUsageStore(path, 3600);
+    const provider = new FakeTranscriptionProvider();
+    const first = await buildTestServer({ provider, config: BIG, deps: { dailyBudget, usage } });
+    expect((await post(first, 60)).statusCode).toBe(200);
+    expect(provider.calls).toBe(1);
+    await first.close();
+
+    const side = new DatabaseSync(path);
+    const apply = (statement: string) => side.prepare(statement).run();
+    apply(
+      `CREATE TRIGGER fail_budget_write BEFORE UPDATE ON voice_daily_budget
+       BEGIN SELECT RAISE(ABORT, 'injected disk failure'); END`,
+    );
+    apply(
+      `CREATE TRIGGER fail_usage_write BEFORE UPDATE ON voice_usage
+       BEGIN SELECT RAISE(ABORT, 'injected disk failure'); END`,
+    );
+
+    const blocked = new FakeTranscriptionProvider();
+    const during = await buildTestServer({
+      provider: blocked,
+      config: BIG,
+      deps: { dailyBudget, usage },
+    });
+    const refused = await post(during, 60);
+    expect(refused.statusCode).toBe(503);
+    expect(refused.json().error).toBe('voice_capacity');
+    expect(blocked.calls).toBe(0);
+    await during.close();
+
+    const day = dayFor(Date.now());
+    expect(dailyBudget.usedOn(day)).toBe(60);
+    const usageRow = side.prepare('SELECT used_seconds FROM voice_usage').get() as {
+      used_seconds: number;
+    };
+    expect(usageRow.used_seconds).toBe(60);
+
+    apply('DROP TRIGGER fail_budget_write');
+    apply('DROP TRIGGER fail_usage_write');
+    side.close();
+
+    const after = new FakeTranscriptionProvider();
+    const resumed = await buildTestServer({
+      provider: after,
+      config: BIG,
+      deps: { dailyBudget, usage },
+    });
+    expect((await post(resumed, 60)).statusCode).toBe(200);
+    expect(after.calls).toBe(1);
+    expect(dailyBudget.usedOn(day)).toBe(120);
+    await resumed.close();
+    const check = new DatabaseSync(path);
+    const afterUsage = check.prepare('SELECT used_seconds FROM voice_usage').get() as {
+      used_seconds: number;
+    };
+    expect(afterUsage.used_seconds).toBe(120);
+    check.close();
+    dailyBudget.close();
+    usage.close();
   });
 
   it('still answers the client when a refund itself throws', async () => {
