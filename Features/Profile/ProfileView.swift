@@ -44,19 +44,11 @@ struct ProfileView: View {
                 }
 
                 section("iCloud Sync") {
-                    ProfileRow(title: "iCloud Sync") {
-                        Text("Coming later")
-                            .font(.ds.preview)
-                            .foregroundStyle(Color.ds.textTertiary)
-                    }
-                    Text("Optional private sync is not available yet. Your notes stay on this device.")
-                        .font(.ds.caption)
-                        .foregroundStyle(Color.ds.textSecondary)
-                        .padding(.top, DSSpacing.s1)
+                    ICloudSyncSettings()
                 }
 
                 section("Data") {
-                    Text("Notes stay on this device. Export and restore arrive in a later update.")
+                    Text("Export and restore arrive in a later update.")
                         .font(.ds.caption)
                         .foregroundStyle(Color.ds.textSecondary)
                 }

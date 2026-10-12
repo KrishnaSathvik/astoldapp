@@ -11,6 +11,7 @@ import SwiftData
 struct EditorView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(SyncController.self) private var sync: SyncController?
     @Environment(\.dismiss) private var dismiss
     @Environment(ThemeStore.self) private var themeStore
     /// The app's *effective* rendered scheme, already accounting for `AppRootView`'s
@@ -142,6 +143,8 @@ struct EditorView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .onAppear {
+            // Sync waits on this note while it is open, so nothing lands under the person typing.
+            sync?.hold(noteID: note.id)
             if model == nil {
                 model = EditorModel(note: note, context: context)
                 // A note created by the compose button is still an empty draft here — that, and only
@@ -193,6 +196,8 @@ struct EditorView: View {
             voice?.finishOnLeave()
             voice = nil
             model?.finish()
+            // After the final save, so a change that waited is merged against what was written.
+            sync?.release(noteID: note.id)
         }
         .onChange(of: scenePhase) { _, phase in
             // Same order as leaving: commit the open cell, then flush. A note written while the app is

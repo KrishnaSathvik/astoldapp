@@ -326,11 +326,7 @@ struct MacSettingsPane: View {
                 }
 
                 settingsSection("iCloud Sync") {
-                    settingsRow(title: "Status", value: "Coming later")
-                    Text("Optional private iCloud sync is not available yet. Notes stay on this Mac.")
-                        .font(.ds.caption)
-                        .foregroundStyle(Color.ds.textSecondary)
-                        .padding(.top, DSSpacing.s1)
+                    ICloudSyncSettings()
                 }
 
                 settingsSection("Data") {

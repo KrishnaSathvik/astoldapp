@@ -10,6 +10,7 @@ import SwiftData
 struct MacNoteEditorView: View {
     @Bindable var note: Note
     @Environment(\.modelContext) private var context
+    @Environment(SyncController.self) private var sync: SyncController?
 
     @State private var titleText: String = ""
     @State private var bodyText: String = ""
@@ -93,6 +94,8 @@ struct MacNoteEditorView: View {
         .navigationSubtitle(note.updatedAt.formatted(date: .abbreviated, time: .omitted))
         #endif
         .onAppear {
+            // Sync waits on this note while it is open, so nothing lands under the person typing.
+            sync?.hold(noteID: note.id)
             loadFromNote()
             editorActions.onSelectionChange = { styleTick &+= 1 }
             editorActions.onOpenTable = { readingTable = MacReadingTable(table: $0) }
@@ -115,6 +118,8 @@ struct MacNoteEditorView: View {
             voice?.finishOnLeave()
             // A note waiting on its own transcript is not an empty draft yet.
             if voice == nil { discardIfEmpty() }
+            // After the final save, so a change that waited is merged against what was written.
+            sync?.release(noteID: note.id)
         }
         .sheet(item: $readingTable) { item in
             MacTableReaderView(table: item.table) { readingTable = nil }

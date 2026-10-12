@@ -4,6 +4,8 @@ import SwiftData
 /// Two-panel Mac shell: sidebar + workspace. No icon rail, no third notes column.
 struct MacRootView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(SyncController.self) private var sync
     @State private var themeStore = ThemeStore()
     @State private var selection: MacWorkspaceSelection = .notes
     @State private var selectedNoteID: UUID?
@@ -68,6 +70,9 @@ struct MacRootView: View {
             selection = .calendar
             isSearchPresented = false
             selectedNoteID = nil
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await sync.resume() } }
         }
         .onReceive(NotificationCenter.default.publisher(for: .asToldOpenSettings)) { _ in
             selection = .settings

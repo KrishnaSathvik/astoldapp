@@ -4,13 +4,18 @@ import SwiftData
 @main
 struct YourlyApp: App {
     private let container: ModelContainer
+    /// Optional iCloud sync. Off until the person turns it on (`docs/m5.0-icloud-sync-design.md`).
+    @State private var sync: SyncController
 
     init() {
+        let container: ModelContainer
         do {
             container = try NoteStoreContainer.make()
         } catch {
             fatalError("Failed to create the note store: \(error)")
         }
+        self.container = container
+        _sync = State(initialValue: SyncController(library: container))
         // Seeding happens *before* the first render, not from a `.task` after it.
         //
         // It used to run after, and `-openSeededNote` opened whatever note was in the store at that
@@ -27,6 +32,11 @@ struct YourlyApp: App {
     var body: some Scene {
         WindowGroup {
             AppRootView()
+                .environment(sync)
+                .task {
+                    sync.observeAccountChanges()
+                    await sync.startIfEnabled()
+                }
         }
         .modelContainer(container)
     }

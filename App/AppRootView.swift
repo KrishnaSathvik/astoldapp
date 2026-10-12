@@ -6,6 +6,7 @@ import SwiftData
 struct AppRootView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(SyncController.self) private var sync
     @AppStorage("hasCompletedWelcome") private var hasCompletedWelcome = false
 
     @State private var lock = AppLockModel(
@@ -52,6 +53,7 @@ struct AppRootView: View {
             switch phase {
             case .active:
                 Task { await lock.didBecomeActive() }
+                Task { await sync.resume() }
             case .inactive, .background:
                 lock.willResignActive()
             @unknown default:

@@ -24,6 +24,11 @@ settings:
     # the relay's APP_ATTEST_APP_ID (transcription-service/DEPLOY.md).
     DEVELOPMENT_TEAM: "766WG2GGCA"
     CODE_SIGN_STYLE: Automatic
+    # Optional iCloud sync (M5). OFF until the provisioning profiles carry the iCloud container: set
+    # ICLOUD_SYNC_SUFFIX to ".iCloud" and ICLOUD_SYNC_CONDITION to "ICLOUD_SYNC" together. Off, the
+    # app signs with its previous entitlements and Settings says sync isn't set up in this build.
+    ICLOUD_SYNC_SUFFIX: ""
+    ICLOUD_SYNC_CONDITION: ""
 targets:
   Yourly:
     type: application
@@ -47,6 +52,8 @@ targets:
         # SHA-256 over the App Attest challenge, and DeviceCheck. Declaring it here answers the
         # question once instead of on every App Store Connect upload.
         ITSAppUsesNonExemptEncryption: false
+        # iCloud sync (M5): silent CloudKit pushes wake CKSyncEngine to fetch. No alerts, no prompt.
+        UIBackgroundModes: [remote-notification]
         # XcodeGen otherwise bakes literal defaults here, which would shadow the project-level
         # MARKETING_VERSION / CURRENT_PROJECT_VERSION.
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
@@ -68,14 +75,15 @@ targets:
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(ICLOUD_SYNC_CONDITION)"
       configs:
         # App Attest environment must match the relay's APP_ATTEST_PRODUCTION flag.
         Debug:
-          CODE_SIGN_ENTITLEMENTS: App/Yourly.Debug.entitlements
+          CODE_SIGN_ENTITLEMENTS: App/Yourly.Debug$(ICLOUD_SYNC_SUFFIX).entitlements
         Beta:
-          CODE_SIGN_ENTITLEMENTS: App/Yourly.Release.entitlements
+          CODE_SIGN_ENTITLEMENTS: App/Yourly.Release$(ICLOUD_SYNC_SUFFIX).entitlements
         Release:
-          CODE_SIGN_ENTITLEMENTS: App/Yourly.Release.entitlements
+          CODE_SIGN_ENTITLEMENTS: App/Yourly.Release$(ICLOUD_SYNC_SUFFIX).entitlements
 
   # Native macOS companion — not Catalyst, not "Designed for iPhone".
   # Bundle ID is provisional pending App Store Connect universal-purchase linkage approval
@@ -135,20 +143,21 @@ targets:
         INFOPLIST_KEY_CFBundleName: "As Told"
         INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © As Told"
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record your voice to add a note by speaking."
-        CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+        CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
         # iOS-only single-size App Icon; Mac uses a generated placeholder until a Mac iconset lands.
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
         # Debug reads a loopback relay from user defaults instead; Release has no approved relay.
         MAC_VOICE_RELAY_URL: ""
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(ICLOUD_SYNC_CONDITION)"
       configs:
         Debug:
-          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
         Beta:
-          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
           # Isolated staging relay (RELAY_ROLE=beta, Sandbox App Store identity only).
           MAC_VOICE_RELAY_URL: "https://as-told-relay-staging.fly.dev"
         Release:
-          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.entitlements
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
 
   YourlyTests:
     type: bundle.unit-test

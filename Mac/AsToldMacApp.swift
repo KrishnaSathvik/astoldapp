@@ -8,8 +8,11 @@ import SwiftData
 @main
 struct AsToldMacApp: App {
     private let container: ModelContainer
+    /// Optional iCloud sync. Off until the person turns it on (`docs/m5.0-icloud-sync-design.md`).
+    @State private var sync: SyncController
 
     init() {
+        var ephemeral = false
         do {
             #if DEBUG
             // Screenshot / verification runs seed into memory and never touch the real store. Neither
@@ -18,17 +21,24 @@ struct AsToldMacApp: App {
             let inMemory = ProcessInfo.processInfo.arguments.contains("-inMemoryStore")
                 || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
             container = try NoteStoreContainer.make(inMemory: inMemory)
+            ephemeral = inMemory
             #else
             container = try NoteStoreContainer.make()
             #endif
         } catch {
             fatalError("Failed to create the note store: \(error)")
         }
+        _sync = State(initialValue: SyncController(library: container, isEphemeral: ephemeral))
     }
 
     var body: some Scene {
         WindowGroup {
             MacRootView()
+                .environment(sync)
+                .task {
+                    sync.observeAccountChanges()
+                    await sync.startIfEnabled()
+                }
         }
         .modelContainer(container)
         .defaultSize(width: 1100, height: 720)
