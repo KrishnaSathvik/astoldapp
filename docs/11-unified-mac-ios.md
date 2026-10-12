@@ -83,11 +83,27 @@ No icon rail. No permanent third notes column.
 | M1 Shared foundation + native Mac | Mac create/edit/save/reopen note | **Done** (build + Mac persistence tests) |
 | M2 Unified UI/UX | Shared tokens + redesigned iPhone library | **Done** (`0ba25e0`) |
 | M3 Projects + editor parity | Same structured note on both | **Done** (M3.1–M3.5 approved; `ce591e5`) |
-| M4 Voice parity + Mac relay security | Voice works on both | **In progress** — M4.0 architecture accepted with corrections (`docs/m4.0-mac-voice-security.md`); M4.1 Mac recording + UI done locally against the on-device fake (`docs/m4.1-mac-voice-report.md`); M4.2 secure relay not started; relay hardening prepared, not deployed |
-| M5 Optional iCloud sync | Optional Apple Account sync, safe migrations, notes + projects on both, offline conflict handling — no silent data loss | Pending (starts after M4 sign-off) |
-| M6 Complete features | Export/import, backup & restore, privacy settings, remaining parity, data protection | Pending |
+| M4 Voice parity + Mac relay security | Mac voice works **locally** against the real microphone and a loopback relay | **Active** — M4.0 accepted (`docs/m4.0-mac-voice-security.md`); M4.1 recording + UI done (`docs/m4.1-mac-voice-report.md`); M4.2 secure relay access done in code and verified against a local relay (`b4b04d4`). Open: the owner's hands-on run (`docs/m4-local-voice-checklist.md`) |
+| M5 Optional iCloud sync | Optional sync, safe migration, notes + projects on both, offline edits, conflicts and deletions — no silent data loss. Tested from locally installed, development-signed builds against the CloudKit **development** environment only | Pending (next) |
+| M6 Complete features | Sharing, full-library export, import/restore, versioned backups, privacy lock + settings parity, search + calendar, remaining parity | Pending |
 | M7 Complete UI/UX quality pass | One app-wide design + usability pass on the *finished* feature set, both platforms, both themes (see below) | Pending (after M6) |
-| M8 Final QA & release | Real-device testing, regression suites, performance, accessibility, TestFlight, App Store submission | Pending |
+| M8 Owner-led local QA | The owner tests both locally installed apps from a checklist; confirmed bugs are fixed and regressions rerun until the owner approves. Automated tests alone never declare release-ready | Pending |
+| Release | Signed distribution builds, Apple-signed Mac `AppTransaction` gate, App Store + iCloud capability recheck, reviewed production relay deploy, release-only checks, submission | **Owner approval only** — never started automatically |
+
+**Development order (2026-10-12):** both apps are built and tested locally before any distribution.
+Until the owner approves both apps, do not upload to TestFlight, change App Store Connect, request
+the In-App Purchase key, enable production Mac voice, deploy either Fly relay, push the branch, or
+submit. Release preparation already written (`docs/m4.2-release-prep.md`, `HARDENING-ROLLOUT.md`, the
+`Beta` configuration) is kept as-is for the Release phase.
+
+**Deferred release gates.** These are verified only in the Release phase and do not block M4–M8:
+
+1. Apple-signed `AppTransaction` from a distributed Mac build; set `MAC_APP_IDENTITIES` from that
+   evidence (`docs/m4.2-release-prep.md` §2 step 4). Development-signed builds get no transaction.
+2. App Store Server API In-App Purchase key provisioned by the owner (§3 of the same doc).
+3. Live relay hardening: proxy-range probes on a staging app, then the reviewed production deploy
+   (`transcription-service/HARDENING-ROLLOUT.md`).
+4. CloudKit schema promoted from development to production, and sync rechecked on distributed builds.
 
 **Sequencing rule (2026-10-09):** finish core functionality first (M4–M6), then polish once (M7).
 Screens are not redesigned while their features are still changing; M4–M6 fix functional and
@@ -107,8 +123,8 @@ basic-looking screens, no dead controls, no inconsistent themes, no unfinished i
 | Projects | ✅ | ✅ Sidebar folders | ✅ |
 | Search | ✅ | ❌ | ✅ |
 | Calendar | ✅ | Placeholder | ✅ |
-| Quick Voice | ✅ | ✅ Debug only, on-device fake (M4.1) | ✅ + Mac auth |
-| In-note voice | ✅ | ✅ Debug only, on-device fake (M4.1) | ✅ |
+| Quick Voice | ✅ | ✅ Debug, local relay (M4.2) | ✅ + Mac auth |
+| In-note voice | ✅ | ✅ Debug, local relay (M4.2) | ✅ |
 | Optional iCloud | ❌ | ❌ | ✅ opt-in |
 | Export/restore library | ❌ (share one note) | ❌ | ✅ |
 | Privacy lock | ✅ | ❌ | ✅ |

@@ -37,6 +37,12 @@ data-integrity contracts are **not** relaxed.
   App Store record, so the Mac target uses the same bundle id **`com.astold.app`** (changed locally
   from the provisional `com.astold.app.macos`). App Store Connect changes are a separate gate. The
   iOS target name `Yourly` stays unchanged.
+- **Local-first development order (decided 2026-10-12).** Both apps are finished and tested locally
+  (M4 voice → M5 iCloud → M6 features → M7 UI/UX → M8 owner-led QA) before any distribution. Until the
+  owner approves both apps: no TestFlight upload, App Store Connect change, In-App Purchase key,
+  production Mac voice, production relay deploy, branch push, or submission. Apple-signed
+  `AppTransaction` verification is a **deferred release gate**, not a blocker for local work.
+  Milestones: `docs/11-unified-mac-ios.md` §4.
 
 - **Home's library is a monochrome grouped list (changed 2026-08-30).** The note library below Home's
   header was redesigned for scanning density; the **header is untouched** — Profile, Calendar, New
