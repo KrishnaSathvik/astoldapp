@@ -201,6 +201,10 @@ targets:
       - path: Tests/YourlyTests/TranscriptInsertionTests.swift
       - path: Tests/YourlyTests/TranscriptionServiceTests.swift
       - path: Tests/YourlyTests/TestDefaultsSuite.swift
+      # M5 sync: the same suites prove the same semantics on both platforms.
+      - path: Tests/YourlyTests/SyncMergeTests.swift
+      - path: Tests/YourlyTests/SyncTwoDeviceTests.swift
+      - path: Tests/YourlyTests/NoteMigrationV3Tests.swift
     dependencies:
       - target: AsToldMac
     settings:

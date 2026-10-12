@@ -6,11 +6,12 @@ import SwiftData
 /// Proves V1 → V2 lightweight migration preserves populated notes and introduces Projects safely.
 @MainActor
 struct NoteMigrationV2Tests {
-    @Test func migrationPlanDeclaresV1AndV2() {
-        #expect(NoteMigrationPlan.schemas.count == 2)
+    @Test func migrationPlanDeclaresV1ThroughV3() {
+        #expect(NoteMigrationPlan.schemas.count == 3)
         #expect(NoteSchemaV1.versionIdentifier == Schema.Version(1, 0, 0))
         #expect(NoteSchemaV2.versionIdentifier == Schema.Version(2, 0, 0))
-        #expect(NoteMigrationPlan.stages.count == 1)
+        #expect(NoteSchemaV3.versionIdentifier == Schema.Version(3, 0, 0))
+        #expect(NoteMigrationPlan.stages.count == 2)
     }
 
     @Test func onDiskV1StoreMigratesWithoutLosingNotes() throws {
