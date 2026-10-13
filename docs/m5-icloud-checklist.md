@@ -4,18 +4,21 @@
 > only. Nothing is distributed, and the production schema is not touched. Mark each line ✅ / ❌ and
 > send back the ❌ lines with what you saw.
 
-## 0. Unblock (once)
+## 0. Setup (Mac + iPhone Simulator first, decided 2026-10-12)
 
-1. **You:** accept the updated Program License Agreement at developer.apple.com → Account. Xcode cannot
-   create provisioning profiles until you do (`PLA Update available`).
-2. **Agent:** build with `-allowProvisioningUpdates`. That adds iCloud + Push to the `com.astold.app` App
-   ID and registers `iCloud.com.astold.app`. Then the agent switches `ICLOUD_SYNC_SUFFIX=.iCloud` and
-   `ICLOUD_SYNC_CONDITION=ICLOUD_SYNC` in `project.yml`.
-3. Install the Debug build on the iPhone (Xcode → `Yourly` scheme → your device) and run the Mac app
-   (`AsToldMac` scheme). Both devices must be signed in to the **same** Apple Account in iCloud.
+The agreement is accepted, both apps are provisioned, and the iCloud entitlements are on (`c171330`).
+Your physical iPhone is **not** used yet: its App Store library would migrate to the new data format (V3),
+which App Store 1.2.0 cannot open.
 
-**Before turning sync on, keep a copy of your real notes.** Export is M6, so for now Settings shows
-nothing to export. Start with a few test notes on each device.
+1. **Simulator** (iPhone 17 Pro Max, already running As Told Debug): open the Simulator's **Settings
+   app → Sign in to your iPhone**, and sign in with the **same Apple Account** as this Mac. Wait until
+   iCloud shows as on.
+2. **Mac**: the As Told Debug app is running. It uses the Mac's iCloud account and its own Debug library
+   (your earlier test notes), not anything from your iPhone.
+3. Write two or three test notes on each side **before** turning sync on.
+
+The Simulator shares the Mac's network, so "offline" below means: **turn sync off on that device**,
+edit, then turn it back on. To sync, that is the same as being offline.
 
 ## 1. Opt-in and first sync
 
@@ -35,10 +38,9 @@ nothing to export. Start with a few test notes on each device.
 
 ## 3. Offline and conflicts
 
-- [ ] Turn on Airplane Mode on the iPhone, write two notes and edit one. Status shows "N changes waiting
-      to sync". Turn Airplane Mode off: they arrive on the Mac.
-- [ ] Put the iPhone offline. Edit the **same** note differently on both devices. Bring the iPhone back
-      online. **Both versions exist on both devices** (one is a copy). Nothing is lost.
+- [ ] Turn sync off in the Simulator, write two notes and edit one. Turn sync back on: they arrive on the Mac.
+- [ ] Turn sync off in the Simulator. Edit the **same** note differently on both devices. Turn it back
+      on. **Both versions exist on both devices** (one is a copy). Nothing is lost.
 - [ ] Keep a note open on the Mac while you edit it on the iPhone. Keep typing on the Mac, then close
       the note. Both versions are kept, and the text under your cursor never jumped.
 
@@ -52,14 +54,15 @@ nothing to export. Start with a few test notes on each device.
 ## 5. Account safety
 
 - [ ] Turn sync off. Every note is still there. Turn it back on: it resumes, with no duplicates.
-- [ ] Sign out of iCloud on the Mac (System Settings). As Told says iCloud is signed out, and every note
+- [ ] Sign out of iCloud in the **Simulator** (Settings), not on your Mac. As Told says iCloud is signed out, and every note
       is still on the Mac. Sign back in: sync resumes.
 - [ ] (Optional, with a second Apple Account) Sign in with a different account. As Told pauses, says a
       different account is signed in, and uploads nothing until you choose "Sync With This Account…".
 
 ## 6. Reliability
 
-- [ ] Force-quit the iPhone app right after editing a note offline. Reopen it online: the edit syncs.
+- [ ] Turn sync off in the Simulator, edit a note, turn sync on, then immediately quit the app (swipe it
+      away). Reopen it: the edit still syncs.
 - [ ] A long note (several thousand words) syncs intact.
 
 ## Known limits (not M5.3 failures)
