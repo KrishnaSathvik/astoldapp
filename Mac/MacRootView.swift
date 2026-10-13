@@ -16,6 +16,8 @@ struct MacRootView: View {
     @State private var quickVoice: MacQuickVoiceRequest?
     /// The one recording that outlived its capture, offered back once at launch.
     @State private var recovered: RetainedVoiceRecording?
+    /// Soft delete + a short Undo, exactly as on iPhone (`RULES.md` §4, §5).
+    @State private var deletion = NoteDeletion()
 
     var body: some View {
         NavigationSplitView {
@@ -26,7 +28,8 @@ struct MacRootView: View {
                 searchQuery: $searchQuery,
                 isSearchPresented: $isSearchPresented,
                 onNewNote: createNote,
-                onQuickVoice: startQuickVoice
+                onQuickVoice: startQuickVoice,
+                onDeleteNote: deleteNote
             )
             .navigationSplitViewColumnWidth(min: 240, ideal: 280, max: 360)
         } detail: {
@@ -45,6 +48,17 @@ struct MacRootView: View {
         .onReceive(NotificationCenter.default.publisher(for: .asToldNewNote)) { _ in
             createNote()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .asToldDeleteNote)) { _ in
+            deleteSelectedNote()
+        }
+        .overlay(alignment: .bottom) {
+            if deletion.pending != nil {
+                UndoBanner { deletion.undo(in: context) }
+                    .frame(maxWidth: 420)
+                    .padding(.bottom, DSSpacing.s6)
+            }
+        }
+        .animation(DSMotion.fast, value: deletion.pending?.id)
         .onReceive(NotificationCenter.default.publisher(for: .asToldQuickVoice)) { _ in
             startQuickVoice()
         }
@@ -117,6 +131,24 @@ struct MacRootView: View {
         selectedNoteID = note.id
         selection = .notes
         isSearchPresented = false
+    }
+
+    /// Leaves the note first, so its editor saves and lets go, then soft-deletes it with Undo. An
+    /// untouched empty draft has nothing to undo: leaving it is what discards it.
+    private func deleteNote(_ note: Note) {
+        if selectedNoteID == note.id { selectedNoteID = nil }
+        guard !note.isEmptyDraft else {
+            try? SwiftDataNoteStore(context: context).discardIfEmpty(note)
+            return
+        }
+        deletion.delete(note, in: context)
+    }
+
+    private func deleteSelectedNote() {
+        guard selection == .notes, let id = selectedNoteID,
+              let note = try? context.fetch(FetchDescriptor<Note>(predicate: #Predicate { $0.id == id })).first
+        else { return }
+        deleteNote(note)
     }
 
     private func createNote() {

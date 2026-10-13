@@ -148,7 +148,7 @@ struct MacNoteEditorView: View {
             // retried, that its transcript will arrive as a new note.
             origin: .note
         ) { text in
-            MacVoiceDelivery.deliver(text, at: anchor, note: note, context: context)
+            MacVoiceDelivery.deliverKeepingWords(text, at: anchor, note: note, context: context)
         }
         voice = capture
         Task {

@@ -82,6 +82,20 @@ enum MacVoiceDelivery {
         return true
     }
 
+    /// ``deliver(_:at:note:context:registry:)``, except the words are never lost: if the note was deleted
+    /// while this was transcribing, the transcript becomes a note of its own, where the deleted one was
+    /// filed (`RULES.md` §2 — spoken words are not discarded).
+    @discardableResult
+    static func deliverKeepingWords(_ transcript: String,
+                                    at anchor: MacVoiceAnchor,
+                                    note: Note,
+                                    context: ModelContext,
+                                    registry: MacEditorRegistry = .shared) -> Note? {
+        if deliver(transcript, at: anchor, note: note, context: context, registry: registry) { return note }
+        guard note.deletedAt != nil else { return nil }
+        return createQuickVoiceNote(from: transcript, projectID: note.projectID, context: context)
+    }
+
     /// The note a Quick Voice capture earned, filed where the user was when they clicked the
     /// microphone — or nothing at all when the transcript has no visible text (`QuickVoiceNote`).
     @discardableResult

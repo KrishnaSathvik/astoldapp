@@ -48,6 +48,11 @@ struct AsToldMacApp: App {
                     NotificationCenter.default.post(name: .asToldNewNote, object: nil)
                 }
                 .keyboardShortcut("n", modifiers: .command)
+                // No key equivalent: ⌘⌫ is "delete to start of line" in the editor, and a menu shortcut
+                // would take it from someone mid-sentence. Delete in the focused sidebar list instead.
+                Button("Delete Note") {
+                    NotificationCenter.default.post(name: .asToldDeleteNote, object: nil)
+                }
                 Button("Quick Voice") {
                     NotificationCenter.default.post(name: .asToldQuickVoice, object: nil)
                 }
@@ -74,6 +79,7 @@ struct AsToldMacApp: App {
 
 extension Notification.Name {
     static let asToldNewNote = Notification.Name("asToldNewNote")
+    static let asToldDeleteNote = Notification.Name("asToldDeleteNote")
     static let asToldQuickVoice = Notification.Name("asToldQuickVoice")
     static let asToldFocusSearch = Notification.Name("asToldFocusSearch")
     static let asToldOpenCalendar = Notification.Name("asToldOpenCalendar")

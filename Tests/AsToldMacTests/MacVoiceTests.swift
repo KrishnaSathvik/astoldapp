@@ -123,6 +123,35 @@ struct MacVoiceDeliveryTests {
         #expect(try fetch(note.id, in: context)?.body == "Day one. Day two. Day three.")
     }
 
+    @Test func aTranscriptForANoteDeletedMeanwhileBecomesItsOwnNote() throws {
+        let context = try makeContext()
+        let project = UUID()
+        let note = Note(title: "Trip", body: "Day one.", projectID: project)
+        context.insert(note)
+        let anchor = MacVoiceAnchor.capture(noteID: note.id, caret: nil, body: note.body)
+        try SwiftDataNoteStore(context: context).delete(note)   // deleted from the sidebar mid-transcription
+
+        let kept = try #require(MacVoiceDelivery.deliverKeepingWords("Spoken while it was deleted.", at: anchor,
+                                                                       note: note, context: context,
+                                                                       registry: MacEditorRegistry()))
+        #expect(kept.id != note.id)
+        #expect(kept.body == "Spoken while it was deleted.")
+        #expect(kept.projectID == project)
+        #expect(kept.deletedAt == nil)
+        #expect(note.body == "Day one.", "the deleted note is not written into")
+    }
+
+    @Test func aLiveNoteStillGetsItsTranscriptInPlace() throws {
+        let context = try makeContext()
+        let note = Note(title: nil, body: "First.")
+        context.insert(note)
+        let anchor = MacVoiceAnchor.capture(noteID: note.id, caret: nil, body: note.body)
+        let kept = MacVoiceDelivery.deliverKeepingWords("Second.", at: anchor, note: note, context: context,
+                                                        registry: MacEditorRegistry())
+        #expect(kept?.id == note.id)
+        #expect(note.body == "First. Second.")
+    }
+
     @Test func appendsWhenThereWasNoCaret() throws {
         let context = try makeContext()
         let note = Note(title: nil, body: "First thought.")

@@ -21,6 +21,8 @@ struct MacSidebarView: View {
     @Binding var isSearchPresented: Bool
     var onNewNote: () -> Void
     var onQuickVoice: () -> Void = {}
+    /// Soft-deletes with Undo, from the list — never from inside the editor (`RULES.md` §4).
+    var onDeleteNote: (Note) -> Void = { _ in }
 
     @State private var collapsedProjectIDs: Set<UUID> = []
     @State private var renameTarget: Project?
@@ -96,6 +98,10 @@ struct MacSidebarView: View {
             }
             .listStyle(.sidebar)
             .scrollContentBackground(.hidden)
+            // Delete with the list focused (never while typing in a note) removes the selected note.
+            .onDeleteCommand {
+                if let id = selectedNoteID, let note = notes.first(where: { $0.id == id }) { onDeleteNote(note) }
+            }
 
             Divider().overlay(Color.ds.border.opacity(0.7))
 
@@ -257,6 +263,8 @@ struct MacSidebarView: View {
                 collapsedProjectIDs.remove(project.id)
             }
         }
+        Divider()
+        Button("Delete Note", role: .destructive) { onDeleteNote(note) }
     }
 
     private var sidebarInsets: EdgeInsets {
