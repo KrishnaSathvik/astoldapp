@@ -54,8 +54,8 @@ edit, then turn it back on. To sync, that is the same as being offline.
 ## 5. Account safety
 
 - [ ] Turn sync off. Every note is still there. Turn it back on: it resumes, with no duplicates.
-- [ ] Sign out of iCloud in the **Simulator** (Settings), not on your Mac. As Told says iCloud is signed out, and every note
-      is still on the Mac. Sign back in: sync resumes.
+- [ ] Sign out of iCloud in the **Simulator** (Settings), not on your Mac. As Told in the Simulator says
+      iCloud is signed out, and every note is still there. Sign back in: sync resumes.
 - [ ] (Optional, with a second Apple Account) Sign in with a different account. As Told pauses, says a
       different account is signed in, and uploads nothing until you choose "Sync With This Account…".
 
