@@ -6,7 +6,7 @@ import SwiftData
 @MainActor
 struct NoteStoreDeleteTests {
     private func makeStore() throws -> (SwiftDataNoteStore, ModelContext) {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try ModelContainer(for: Note.self, configurations: config)
         let context = ModelContext(container)
         return (SwiftDataNoteStore(context: context), context)

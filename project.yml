@@ -24,11 +24,12 @@ settings:
     # the relay's APP_ATTEST_APP_ID (transcription-service/DEPLOY.md).
     DEVELOPMENT_TEAM: "766WG2GGCA"
     CODE_SIGN_STYLE: Automatic
-    # Optional iCloud sync (M5). OFF until the provisioning profiles carry the iCloud container: set
-    # ICLOUD_SYNC_SUFFIX to ".iCloud" and ICLOUD_SYNC_CONDITION to "ICLOUD_SYNC" together. Off, the
-    # app signs with its previous entitlements and Settings says sync isn't set up in this build.
-    ICLOUD_SYNC_SUFFIX: ""
-    ICLOUD_SYNC_CONDITION: ""
+    # Optional iCloud sync (M5). ON since 2026-10-12, when the development profiles gained the
+    # iCloud.com.astold.app container. Setting both back to "" builds without iCloud entitlements, and
+    # Settings then says sync isn't set up in this build. The Mac file's push environment is
+    # development only; production is a deferred Release gate (docs/11-unified-mac-ios.md §4).
+    ICLOUD_SYNC_SUFFIX: ".iCloud"
+    ICLOUD_SYNC_CONDITION: "ICLOUD_SYNC"
 targets:
   Yourly:
     type: application

@@ -16,7 +16,7 @@ import SwiftData
 @MainActor
 struct NoteVisibilityTests {
     private func makeContext() throws -> ModelContext {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try ModelContainer(for: Note.self, configurations: config)
         return ModelContext(container)
     }

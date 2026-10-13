@@ -391,7 +391,7 @@ struct RecoveredRecordingTests {
         defer { removeTestDefaultsSuite(name) }
         let url = try makeAudioFile()
         let context = ModelContext(try ModelContainer(
-            for: Note.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true)))
+            for: Note.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)))
         let recording = RetainedVoiceRecording(url: url, retainedAt: .now, origin: .quickVoice)
         store.remember(recording)
 
@@ -608,7 +608,7 @@ struct LeavingMidTranscriptionTests {
         let recorder = RecoveryRecorder()
         recorder.startURL = try makeAudioFile()
         let context = ModelContext(try ModelContainer(
-            for: Note.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true)))
+            for: Note.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)))
         let model = make(recorder, SlowService(), store, origin: .note)
 
         await model.begin()

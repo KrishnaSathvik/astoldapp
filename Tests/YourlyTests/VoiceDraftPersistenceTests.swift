@@ -10,7 +10,7 @@ import SwiftData
 @MainActor
 struct VoiceDraftPersistenceTests {
     private func makeContext() throws -> ModelContext {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try ModelContainer(for: Note.self, configurations: config)
         return ModelContext(container)
     }
@@ -20,7 +20,7 @@ struct VoiceDraftPersistenceTests {
     private func makePersistentContext() throws -> ModelContext {
         let url = URL(fileURLWithPath: NSTemporaryDirectory())
             .appendingPathComponent("astold-\(UUID().uuidString).store")
-        let config = ModelConfiguration(url: url)
+        let config = ModelConfiguration(url: url, cloudKitDatabase: .none)
         let container = try ModelContainer(for: Note.self, configurations: config)
         return ModelContext(container)
     }

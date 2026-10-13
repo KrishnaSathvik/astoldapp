@@ -6,7 +6,7 @@ import SwiftData
 @MainActor
 struct EditorModelTests {
     private func makeContext() throws -> ModelContext {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try ModelContainer(for: Note.self, configurations: config)
         return ModelContext(container)
     }
@@ -170,7 +170,7 @@ struct EmptyDraftDurabilityTests {
     /// A fresh container over the same on-disk-shaped store, so "what a relaunch would see" is a
     /// real fetch rather than the in-memory object graph.
     private func makeContext() throws -> ModelContext {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try ModelContainer(for: Note.self, configurations: config)
         return ModelContext(container)
     }

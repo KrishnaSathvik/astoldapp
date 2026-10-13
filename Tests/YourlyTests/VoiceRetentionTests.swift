@@ -844,7 +844,7 @@ struct RetainedAudioSweepTests {
 struct VoiceRetryInNoteTests {
 
     private func makeContext() throws -> ModelContext {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         return ModelContext(try ModelContainer(for: Note.self, configurations: config))
     }
 
