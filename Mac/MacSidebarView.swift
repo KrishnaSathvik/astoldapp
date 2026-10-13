@@ -364,18 +364,27 @@ private struct MacSidebarHeader: View {
             HStack(spacing: DSSpacing.s2) {
                 MacChromeButton(systemImage: "magnifyingglass", label: "Search",
                                 help: "Search notes", enabled: true, action: onSearch)
-                MacChromeButton(systemImage: "square.and.pencil", label: "New Note",
-                                help: "New Note", enabled: true, action: onNewNote)
-                MacChromeButton(
-                    systemImage: "mic",
-                    label: "Quick Voice",
-                    help: MacTranscriptionConfig.isVoiceAvailable
-                        ? "Quick Voice (⇧⌘R)"
-                        : MacTranscriptionConfig.unavailableHelp,
-                    enabled: MacTranscriptionConfig.isVoiceAvailable,
-                    action: onQuickVoice
-                )
-                .accessibilityIdentifier("mac-quick-voice-button")
+                // One control, two ways to start (owner decision 2026-10-12): a click is always a typed
+                // note, straight away; the arrow offers New Voice Note, so voice is findable without
+                // knowing ⇧⌘R. The editor's toolbar mic is the only other mic: it speaks into the open note.
+                Menu {
+                    Button("New Note", systemImage: "square.and.pencil", action: onNewNote)
+                    Button("New Voice Note", systemImage: "mic", action: onQuickVoice)
+                        .disabled(!MacTranscriptionConfig.isVoiceAvailable)
+                        .help(MacTranscriptionConfig.isVoiceAvailable ? "New Voice Note (⇧⌘R)"
+                                                                       : MacTranscriptionConfig.unavailableHelp)
+                } label: {
+                    Image(systemName: "square.and.pencil")
+                } primaryAction: {
+                    onNewNote()
+                }
+                .menuStyle(.button)
+                .menuIndicator(.visible)
+                .fixedSize()
+                .help("New Note — click the arrow for New Voice Note")
+                .accessibilityLabel("New Note")
+                .accessibilityHint("Creates a note. More options include New Voice Note.")
+                .accessibilityIdentifier("mac-new-note-button")
             }
         }
         .padding(.horizontal, DSSpacing.s4)

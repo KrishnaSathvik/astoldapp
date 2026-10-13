@@ -221,6 +221,21 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.astold.macos.tests
 
+  # Mac UI tests drive the real app with the mouse and keyboard, so they live in their own scheme and
+  # never run as part of AsToldMac's unit tests. They launch with -inMemoryStore (no real library, no sync).
+  AsToldMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - Tests/AsToldMacUITests
+    dependencies:
+      - target: AsToldMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.macos.uitests
+        TEST_TARGET_NAME: AsToldMac
+
 schemes:
   Yourly:
     build:
@@ -237,6 +252,15 @@ schemes:
     test:
       targets:
         - AsToldMacTests
+      gatherCoverageData: false
+  AsToldMacUI:
+    build:
+      targets:
+        AsToldMac: all
+        AsToldMacUITests: [test]
+    test:
+      targets:
+        - AsToldMacUITests
       gatherCoverageData: false
   # TestFlight: archive with the Beta configuration (staging relay). Not for App Store submission.
   AsToldMacBeta:

@@ -64,7 +64,9 @@ private struct MacEmptyWorkspace: View {
                 .keyboardShortcut("n", modifiers: .command)
                 .buttonStyle(.borderedProminent)
                 .tint(Color.ds.textPrimary)
-            Text("Quick Voice on Mac arrives with secure transcription.")
+            Text(MacTranscriptionConfig.isVoiceAvailable
+                 ? "Or say it: New Voice Note (⇧⌘R)."
+                 : MacTranscriptionConfig.unavailableHelp + ".")
                 .font(.ds.caption)
                 .foregroundStyle(Color.ds.textTertiary)
         }

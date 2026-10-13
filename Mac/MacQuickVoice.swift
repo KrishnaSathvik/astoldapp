@@ -23,6 +23,7 @@ struct MacQuickVoiceSheet: View {
             }
         }
         .frame(width: 400)
+        .accessibilityIdentifier("mac-quick-voice")
         .task { await start() }
         // Closing the window or the app with the sheet up is leaving, not discarding (RULES.md §2).
         .onDisappear { model?.finishOnLeave() }

@@ -53,7 +53,7 @@ struct AsToldMacApp: App {
                 Button("Delete Note") {
                     NotificationCenter.default.post(name: .asToldDeleteNote, object: nil)
                 }
-                Button("Quick Voice") {
+                Button("New Voice Note") {
                     NotificationCenter.default.post(name: .asToldQuickVoice, object: nil)
                 }
                 .keyboardShortcut("r", modifiers: [.command, .shift])
