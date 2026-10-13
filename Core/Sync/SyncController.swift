@@ -62,10 +62,16 @@ final class SyncController {
     /// throwaway in-memory library (screenshot runs), which must never reach a real iCloud account.
     private let isTestHost: Bool
 
-    init(library: ModelContainer, defaults: UserDefaults = .standard, isEphemeral: Bool = false) {
+    /// Where sync metadata lives; `nil` is the app's real location. Integration tests pass a temp file.
+    private let metadataURL: URL?
+
+    init(library: ModelContainer, defaults: UserDefaults = .standard, isEphemeral: Bool = false,
+         metadataURL: URL? = nil, allowInTestHost: Bool = false) {
         self.library = library
         self.defaults = defaults
-        isTestHost = isEphemeral || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        self.metadataURL = metadataURL
+        let inTestHost = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        isTestHost = isEphemeral || (inTestHost && !allowInTestHost)
         isEnabled = defaults.bool(forKey: Self.enabledKey)
         lastSynced = defaults.object(forKey: Self.lastSyncedKey) as? Date
     }
@@ -225,6 +231,9 @@ final class SyncController {
         }
     }
 
+    /// Tests only: what a quit does to the engine, without recording a choice.
+    func stopForRelaunch() { stopEngine() }
+
     private func stopEngine() {
         engine?.stop()
         engine = nil
@@ -242,7 +251,7 @@ final class SyncController {
 
     private func openMetadata() throws -> SyncMetadataStore {
         if let metadata { return metadata }
-        let store = try SyncMetadataStore(url: SyncMetadataStore.defaultURL())
+        let store = try SyncMetadataStore(url: metadataURL ?? SyncMetadataStore.defaultURL())
         metadata = store
         return store
     }
@@ -353,6 +362,10 @@ final class SyncController {
         enqueuePending()
     }
 
+    func engineCouldNotApply() {
+        issue = .couldNotSaveLocally
+    }
+
     func engineFetched() {
         enqueuePending()
     }
@@ -409,7 +422,11 @@ final class CloudSyncEngine: CKSyncEngineDelegate {
 
     func syncNow() async {
         guard !stopped else { return }
-        try? await engine.fetchChanges()
+        // Scoped to As Told's zone: an explicit sync asks the zone itself rather than waiting for the
+        // database-level change feed, which lags (measured ~90 s+ in CloudKit Development).
+        let zoneOnly = CKSyncEngine.FetchChangesOptions(scope: .zoneIDs([SyncRecordCoding.zoneID]))
+        // Failures here are retried by the engine and reported per record through `handleEvent`.
+        try? await engine.fetchChanges(zoneOnly)
         try? await engine.sendChanges()
     }
 
@@ -442,10 +459,19 @@ final class CloudSyncEngine: CKSyncEngineDelegate {
                 controller.engineSaw(zoneDeletion: deletion.reason)
             }
         case .fetchedRecordZoneChanges(let changes):
-            let records = changes.modifications.map(\.record)
-            let deletions = changes.deletions.map { (id: $0.recordID, type: $0.recordType) }
-            try? coordinator.applyFetched(records: records, deletions: deletions)
-            controller.engineFetched()
+            // Only As Told's own zone. The engine fetches the whole private database, and anything else
+            // in it is not this library's to apply.
+            let zone = SyncRecordCoding.zoneID
+            let records = changes.modifications.map(\.record).filter { $0.recordID.zoneID == zone }
+            let deletions = changes.deletions.filter { $0.recordID.zoneID == zone }
+                .map { (id: $0.recordID, type: $0.recordType) }
+            do {
+                try coordinator.applyFetched(records: records, deletions: deletions)
+                controller.engineFetched()
+            } catch {
+                // Never silent, never logged with content: shown as a sync problem in Settings.
+                controller.engineCouldNotApply()
+            }
         case .sentDatabaseChanges(let sent):
             if let failure = sent.failedZoneSaves.first { controller.engineFailedZoneSave(failure.error) }
         case .sentRecordZoneChanges(let sent):

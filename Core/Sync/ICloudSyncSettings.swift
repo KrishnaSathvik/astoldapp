@@ -114,6 +114,7 @@ struct ICloudSyncSettings: View {
         case .notAuthenticated: "Sign in to iCloud to keep syncing. Notes are saved on this device."
         case .newerAppVersionNeeded: "Update As Told to keep syncing. Notes are saved on this device."
         case .serviceUnavailable: "iCloud is busy. Sync retries on its own; notes are saved on this device."
+        case .couldNotSaveLocally: "Changes from iCloud couldn't be saved on this device. Your notes here are unchanged; sync will try again."
         case .other(let code): "Sync couldn't finish (code \(code)). Notes are saved on this device."
         }
     }

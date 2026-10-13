@@ -27,6 +27,8 @@ enum SyncIssue: Equatable, Sendable {
     case notAuthenticated
     case newerAppVersionNeeded
     case serviceUnavailable
+    /// Changes arrived but could not be written into the library on this device.
+    case couldNotSaveLocally
     case other(code: Int)
 }
 

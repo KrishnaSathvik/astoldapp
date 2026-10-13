@@ -7,7 +7,10 @@ import Foundation
 /// never be duplicated by syncing. Project membership is a plain string, not a `CKReference`, so
 /// nothing on the server can cascade into deleting a note.
 enum SyncRecordCoding {
-    static let zoneID = CKRecordZone.ID(zoneName: "Library", ownerName: CKCurrentUserDefaultName)
+    /// "Library" in the app. Only the CloudKit integration tests change it, to a throwaway zone of their
+    /// own, before any engine starts — so they can never read or write a real library.
+    nonisolated(unsafe) static var zoneName = "Library"
+    static var zoneID: CKRecordZone.ID { CKRecordZone.ID(zoneName: zoneName, ownerName: CKCurrentUserDefaultName) }
     static let noteType = "Note"
     static let projectType = "Project"
     /// Raised only when a record changes shape in a way an older build would misread.
