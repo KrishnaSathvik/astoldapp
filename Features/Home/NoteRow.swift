@@ -86,6 +86,15 @@ struct NoteRow: View {
                     .lineLimit(NoteRowContent.previewLineLimit)
                     .multilineTextAlignment(.leading)
             }
+
+            // A label, not a title: the writer did not name this, and the words are unchanged.
+            // Only a copy sync kept when two devices edited the same note.
+            if note.conflictOf != nil {
+                Text("Another version from another device")
+                    .font(.ds.caption)
+                    .foregroundStyle(Color.ds.textTertiary)
+                    .lineLimit(1)
+            }
         }
         .padding(.vertical, DSSpacing.s3)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -98,6 +107,10 @@ struct NoteRow: View {
     /// have seen on the page; a reader who cannot see them needs the words those glyphs stand for
     /// (`StructuredTextExport.spokenRow`).
     private var accessibilityText: String {
-        StructuredTextExport.spokenRow(title: normalizedTitle(note.title), body: note.body)
+        let spoken = StructuredTextExport.spokenRow(title: normalizedTitle(note.title), body: note.body)
+        guard note.conflictOf != nil else { return spoken }
+        return spoken.isEmpty
+            ? "Another version from another device"
+            : "\(spoken). Another version from another device"
     }
 }

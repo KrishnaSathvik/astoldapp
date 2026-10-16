@@ -127,7 +127,8 @@ final class SyncCoordinator {
         // A server change is waiting for the editor to let go; sending now would only conflict.
         if hasDeferred(row) { return nil }
         guard let base = row.noteBase else { return .save }
-        let differs = s.contentHash != base.contentHash || s.projectID != base.projectID || s.deletedAt != base.deletedAt
+        let differs = s.contentHash != base.contentHash || s.projectID != base.projectID
+            || s.deletedAt != base.deletedAt || s.conflictOf != base.conflictOf
         return differs ? .save : nil
     }
 
@@ -243,6 +244,7 @@ final class SyncCoordinator {
         confirmed.baseContentHash = server.contentHash
         confirmed.baseProjectID = server.projectID
         confirmed.baseDeletedAt = server.deletedAt
+        confirmed.baseConflictOf = server.conflictOf
         confirmed.systemFields = systemFields
     }
 
@@ -286,7 +288,8 @@ final class SyncCoordinator {
         if let local = try fetchNote(id, in: context) {
             let s = local.syncSnapshot
             let unchanged = row?.noteBase.map {
-                s.contentHash == $0.contentHash && s.projectID == $0.projectID && s.deletedAt == $0.deletedAt
+                s.contentHash == $0.contentHash && s.projectID == $0.projectID
+                    && s.deletedAt == $0.deletedAt && s.conflictOf == $0.conflictOf
             } ?? false
             // Unsent edits survive a deletion: dropping the row makes the note a new upload.
             if unchanged { context.delete(local) }
@@ -318,6 +321,7 @@ final class SyncCoordinator {
                     row.baseContentHash = sent.contentHash
                     row.baseProjectID = sent.projectID
                     row.baseDeletedAt = sent.deletedAt
+                    row.baseConflictOf = sent.conflictOf
                 }
             case SyncRecordCoding.projectType:
                 let row = try metadata.rowOrNew(name, kind: .project)

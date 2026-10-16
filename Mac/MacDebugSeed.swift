@@ -11,7 +11,8 @@ enum MacDebugSeed {
         let reset = args.contains("-resetStore")
         let seedSamples = args.contains("-seedSampleNotes")
         let seedStructured = args.contains("-seedStructuredDemo")
-        guard reset || seedSamples || seedStructured else { return nil }
+        let seedConflict = args.contains("-seedConflictCopy")
+        guard reset || seedSamples || seedStructured || seedConflict else { return nil }
 
         if reset {
             for note in (try? context.fetch(FetchDescriptor<Note>())) ?? [] {
@@ -21,6 +22,16 @@ enum MacDebugSeed {
                 context.delete(project)
             }
             try? context.save()
+        }
+
+        if seedConflict && !seedSamples && !seedStructured {
+            let original = Note(title: "Morning list", body: "Buy milk.")
+            let copy = Note(title: "Morning list", body: "Buy milk and bread.")
+            copy.conflictOf = original.id
+            context.insert(original)
+            context.insert(copy)
+            try? context.save()
+            return copy.id
         }
 
         let existing = (try? context.fetchCount(FetchDescriptor<Note>())) ?? 0

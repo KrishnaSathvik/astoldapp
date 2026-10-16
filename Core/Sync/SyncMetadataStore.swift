@@ -16,6 +16,8 @@ final class SyncRecordState {
     var baseProjectID: UUID?
     var baseDeletedAt: Date?
     var baseName: String?
+    /// Last confirmed conflict-copy marker. Optional, so an existing metadata file gains it as nil.
+    var baseConflictOf: UUID?
     /// A server change that arrived while the note was open in an editor, held until the editor lets go
     /// so it is merged rather than written underneath the person typing.
     var deferredSnapshot: Data?
@@ -28,7 +30,10 @@ final class SyncRecordState {
     }
 
     var noteBase: NoteBase? {
-        baseContentHash.map { NoteBase(contentHash: $0, projectID: baseProjectID, deletedAt: baseDeletedAt) }
+        baseContentHash.map {
+            NoteBase(contentHash: $0, projectID: baseProjectID, deletedAt: baseDeletedAt,
+                     conflictOf: baseConflictOf)
+        }
     }
 
     var projectBase: ProjectBase? {

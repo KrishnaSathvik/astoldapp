@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import SwiftData
 
@@ -38,6 +39,14 @@ struct AsToldMacApp: App {
                 .task {
                     sync.observeAccountChanges()
                     await sync.startIfEnabled()
+                    #if DEBUG
+                    // UI tests and screenshot runs launch with -inMemoryStore. Bring the library
+                    // window forward so the accessibility tree contains it; a background launch
+                    // can leave the process idle with no window for XCTest to see.
+                    if ProcessInfo.processInfo.arguments.contains("-inMemoryStore") {
+                        NSApp.activate()
+                    }
+                    #endif
                 }
         }
         .modelContainer(container)

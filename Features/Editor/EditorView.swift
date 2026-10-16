@@ -24,6 +24,9 @@ struct EditorView: View {
     /// Which screen pushed this one, so Back can name where it actually goes (`EditorOrigin`).
     /// Defaults to Home, so every caller that does not say otherwise reads exactly as it always has.
     var origin: EditorOrigin = .notes
+    /// Soft-deletes a conflict copy through the presenting screen, so Undo appears where the
+    /// reader lands. Nil falls back to deleting here and leaving.
+    var onDeleteNote: ((Note) -> Void)? = nil
     @State private var model: EditorModel?
     @State private var voice: VoiceCaptureModel?
     @State private var bodySelection = NSRange(location: 0, length: 0)
@@ -114,6 +117,21 @@ struct EditorView: View {
         }
         model.body = committed
         return true
+    }
+
+    /// Clears the marker only. The title and body stay exactly as they are.
+    private func keepConflictCopy() {
+        note.conflictOf = nil
+        try? context.save()
+    }
+
+    private func deleteConflictCopy() {
+        if let onDeleteNote {
+            onDeleteNote(note)
+        } else {
+            try? SwiftDataNoteStore(context: context).delete(note)
+        }
+        close()
     }
 
     private func close() {
@@ -286,6 +304,13 @@ struct EditorView: View {
             bodyPlaceholder: "Start writing…"
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if note.conflictOf != nil {
+                ConflictCopyNotice(onKeepBoth: keepConflictCopy, onDeleteCopy: deleteConflictCopy)
+                    .padding(.horizontal, DSSpacing.screenH)
+                    .padding(.vertical, DSSpacing.s3)
+            }
+        }
         // `safeAreaInset`, not `overlay`. The bar has to *take* the room it occupies, not float over
         // it: as an overlay the text view still believed it owned the whole screen down to the
         // keyboard, so UIKit lifted the line being typed to a "visible" position that was in fact

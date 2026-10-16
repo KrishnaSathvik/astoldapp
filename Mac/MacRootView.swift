@@ -38,7 +38,8 @@ struct MacRootView: View {
                 selectedNoteID: $selectedNoteID,
                 searchQuery: $searchQuery,
                 isSearchPresented: $isSearchPresented,
-                onNewNote: createNote
+                onNewNote: createNote,
+                onDeleteNote: deleteNote
             )
         }
         .navigationSplitViewStyle(.balanced)

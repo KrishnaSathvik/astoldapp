@@ -449,3 +449,29 @@ final class LibraryUITests: XCTestCase {
         XCTAssertFalse(app.navigationBars["All Notes"].exists)
     }
 }
+
+/// A conflict copy is labeled, and Keep Both clears that label without changing the words.
+final class ConflictCopyUITests: XCTestCase {
+    func testKeepBothClearsTheNoticeAndLeavesTheWords() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedConflictCopy"]
+        app.launch()
+
+        let copy = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
+                        "library-note-", "Another version from another device")
+        ).firstMatch
+        XCTAssertTrue(copy.waitForExistence(timeout: 15), "the conflict copy was not labeled in the library")
+        copy.tap()
+
+        XCTAssertTrue(app.buttons["Keep Both"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Delete This Copy"].exists)
+        let before = app.textViews.firstMatch.value as? String ?? ""
+        XCTAssertTrue(before.contains("Buy milk and bread."), "the copy's words changed before Keep Both: \(before)")
+
+        app.buttons["Keep Both"].tap()
+        XCTAssertTrue(app.buttons["Keep Both"].waitForNonExistence(timeout: 5))
+        let after = app.textViews.firstMatch.value as? String ?? ""
+        XCTAssertTrue(after.contains("Buy milk and bread."), "Keep Both rewrote the words: \(after)")
+    }
+}

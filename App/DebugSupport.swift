@@ -15,6 +15,8 @@ enum DebugLaunch {
     /// be tapped. Seven, because seven untitled captures in one afternoon is the wall the cap was
     /// added for (`HomeLibrary`).
     static var seedCappedToday: Bool { args.contains("-seedCappedToday") }
+    /// Two notes that already diverged: the second is a conflict copy of the first, words unchanged.
+    static var seedConflictCopy: Bool { args.contains("-seedConflictCopy") }
     static var openSampleEditor: Bool { args.contains("-openSampleEditor") }
     /// Seeds a single note exercising every structure type — for verifying live-styled rendering.
     static var seedStructuredDemo: Bool { args.contains("-seedStructuredDemo") }
@@ -345,6 +347,18 @@ enum DebugLaunch {
             AVAudioRecorderService.purgeAbandonedRecordings()
         }
         if seedRetainedRecording { DebugVoice.plantRetainedRecording() }
+        if seedConflictCopy {
+            let existing = (try? context.fetchCount(FetchDescriptor<Note>())) ?? 0
+            if existing == 0 {
+                let original = Note(title: "Morning list", body: "Buy milk.")
+                let copy = Note(title: "Morning list", body: "Buy milk and bread.")
+                copy.conflictOf = original.id
+                context.insert(original)
+                context.insert(copy)
+                try? context.save()
+            }
+            return
+        }
         if seedVoiceDemo {
             let existing = (try? context.fetchCount(FetchDescriptor<Note>())) ?? 0
             if existing == 0 {

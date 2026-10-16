@@ -8,6 +8,7 @@ struct MacWorkspaceView: View {
     @Binding var searchQuery: String
     @Binding var isSearchPresented: Bool
     var onNewNote: () -> Void
+    var onDeleteNote: (Note) -> Void
 
     @Query(
         filter: #Predicate<Note> { $0.deletedAt == nil },
@@ -29,7 +30,7 @@ struct MacWorkspaceView: View {
                 )
             case .notes:
                 if let id = selectedNoteID, let note = notes.first(where: { $0.id == id }) {
-                    MacNoteEditorView(note: note)
+                    MacNoteEditorView(note: note, onDeleteNote: onDeleteNote)
                         .id(note.id)
                 } else {
                     MacEmptyWorkspace(onNewNote: onNewNote)

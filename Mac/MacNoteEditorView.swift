@@ -9,6 +9,7 @@ import SwiftData
 /// next note's record.
 struct MacNoteEditorView: View {
     @Bindable var note: Note
+    var onDeleteNote: (Note) -> Void
     @Environment(\.modelContext) private var context
     @Environment(SyncController.self) private var sync: SyncController?
 
@@ -40,7 +41,12 @@ struct MacNoteEditorView: View {
                     Text(note.updatedAt.formatted(date: .abbreviated, time: .omitted))
                         .font(.ds.dateLabel)
                         .foregroundStyle(Color.ds.textTertiary)
-                        .padding(.bottom, DSSpacing.s6)
+                        .padding(.bottom, note.conflictOf == nil ? DSSpacing.s6 : DSSpacing.s3)
+
+                    if note.conflictOf != nil {
+                        ConflictCopyNotice(onKeepBoth: keepConflictCopy, onDeleteCopy: { onDeleteNote(note) })
+                            .padding(.bottom, DSSpacing.s4)
+                    }
 
                     // While recording, the toolbar's place *is* the recording panel — voice is the other
                     // way to write, not a different screen arriving (the iPhone rule, RecordingPanel).
@@ -162,6 +168,12 @@ struct MacNoteEditorView: View {
     private var displayTitle: String {
         let trimmed = titleText.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? "Untitled" : trimmed
+    }
+
+    /// Clears the conflict-copy marker only. Title and body stay exactly as they are.
+    private func keepConflictCopy() {
+        note.conflictOf = nil
+        persist()
     }
 
     private func loadFromNote() {

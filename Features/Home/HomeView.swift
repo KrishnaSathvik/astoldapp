@@ -32,7 +32,8 @@ struct HomeView: View {
             libraryScreen
                 .navigationDestination(item: $editingRoute) { route in
                     EditorView(note: route.note, onClose: { editingRoute = nil },
-                               origin: route.origin)
+                               origin: route.origin,
+                               onDeleteNote: { deletion.delete($0, in: context) })
                 }
                 .navigationDestination(isPresented: $showingCalendar) {
                     CalendarPage()

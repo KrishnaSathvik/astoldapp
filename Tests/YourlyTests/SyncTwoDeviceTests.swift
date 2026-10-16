@@ -293,6 +293,30 @@ struct SyncTwoDeviceTests {
         #expect(try b.notes.count == 2)
     }
 
+    @Test func keepingAConflictCopyClearsTheMarkerOnBothDevices() throws {
+        let a = try FakeDevice(1, cloud: cloud), b = try FakeDevice(2, cloud: cloud)
+        let id = try a.write("shared start")
+        try a.sync(); try b.sync()
+
+        try a.edit(id, body: "A's version")
+        try b.edit(id, body: "B's version")
+        try a.sync()
+        try b.sync()
+        try a.sync()
+
+        let copyID = try #require(try a.notes.first { $0.conflictOf == id }?.id)
+        let ctx = a.context
+        let copy = try #require(try a.fetch(copyID, in: ctx))
+        copy.conflictOf = nil
+        try ctx.save()
+        try a.sync(); try b.sync()
+
+        #expect(try a.notes.allSatisfy { $0.conflictOf == nil })
+        #expect(try b.notes.allSatisfy { $0.conflictOf == nil })
+        #expect(try a.visibleBodies == ["A's version", "B's version"])
+        #expect(try b.visibleBodies == ["A's version", "B's version"])
+    }
+
     @Test func aDeletionReachesTheOtherDeviceAndSurvivesThePurge() throws {
         let a = try FakeDevice(1, cloud: cloud), b = try FakeDevice(2, cloud: cloud)
         let id = try a.write("to delete")

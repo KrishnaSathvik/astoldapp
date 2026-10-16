@@ -28,16 +28,32 @@ struct MacEditorParityTests {
     """
 
     /// A hosted editor and the source it writes to.
+    ///
+    /// The binding keeps its own source box. An `unowned` harness here crashes the whole test
+    /// process: SwiftUI still lays the window out after the harness is gone, and the next test's
+    /// run-loop sleep (the real-recorder pause) is where that update lands.
     @MainActor
     final class Harness {
-        var text: String
-        let actions = MacBodyEditorActions()
+        final class Source {
+            var text: String
+            init(_ text: String) { self.text = text }
+        }
+
+        let source: Source
+        var text: String {
+            get { source.text }
+            set { source.text = newValue }
+        }
+        let actions: MacBodyEditorActions
         let window: NSWindow
         let host: NSHostingView<MacBodyTextView>
         var textView: MacStructuredTextView!
 
         init(_ text: String, width: CGFloat = 640) {
-            self.text = text
+            let source = Source(text)
+            let actions = MacBodyEditorActions()
+            self.source = source
+            self.actions = actions
             window = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: width, height: 900),
                 styleMask: [.titled, .resizable],
@@ -45,11 +61,17 @@ struct MacEditorParityTests {
                 defer: false
             )
             window.isReleasedWhenClosed = false
-            host = NSHostingView(rootView: MacBodyTextView(text: .constant(""), minHeight: 400))
-            let binding = Binding<String>(get: { [unowned self] in self.text },
-                                          set: { [unowned self] in self.text = $0 })
-            host.rootView = MacBodyTextView(text: binding, minHeight: 400, actions: actions)
+            let binding = Binding<String>(get: { source.text }, set: { source.text = $0 })
+            host = NSHostingView(rootView: MacBodyTextView(text: binding, minHeight: 400, actions: actions))
             window.contentView = host
+        }
+
+        deinit {
+            let window = window
+            MainActor.assumeIsolated {
+                window.orderOut(nil)
+                window.contentView = nil
+            }
         }
 
         func load() async throws {

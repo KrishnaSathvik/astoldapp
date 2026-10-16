@@ -23,6 +23,7 @@ struct CalendarPage: View {
     /// Visible notes per day of `visibleMonth`, for the density dots.
     @State private var noteCounts: [Date: Int] = [:]
     @State private var editingNote: Note?
+    @State private var deletion = NoteDeletion()
     /// Whether the reader has taken the selected day past its cap. Reset whenever the selection
     /// moves — a new day is a new question, and it starts by being asked briefly.
     @State private var dayExpanded = false
@@ -56,12 +57,22 @@ struct CalendarPage: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollIndicators(.hidden)
+
+            if deletion.pending != nil {
+                VStack {
+                    Spacer()
+                    UndoBanner { deletion.undo(in: context) }
+                        .padding(.bottom, DSSpacing.s4)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
         }
         .navigationTitle("Calendar")
         .navigationBarTitleDisplayMode(.inline)
         // Opening a note from here pushes onto the same stack, so Back returns to this screen.
         .navigationDestination(item: $editingNote) { note in
-            EditorView(note: note, onClose: { editingNote = nil }, origin: .calendar)
+            EditorView(note: note, onClose: { editingNote = nil }, origin: .calendar,
+                       onDeleteNote: { deletion.delete($0, in: context) })
         }
         // `.task(id:)` alone would not re-run after returning from a note that changed while open.
         .onAppear { reloadCounts() }

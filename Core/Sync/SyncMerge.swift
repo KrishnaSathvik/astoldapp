@@ -5,6 +5,9 @@ struct NoteBase: Equatable, Sendable {
     var contentHash: String
     var projectID: UUID?
     var deletedAt: Date?
+    /// The conflict-copy marker last confirmed on the server. Clearing it is a syncable change:
+    /// Keep Both has to reach the other device, and the words themselves stay untouched.
+    var conflictOf: UUID? = nil
 }
 
 struct ProjectBase: Equatable, Sendable {
@@ -69,7 +72,8 @@ enum SyncMerge {
         }
         merged.createdAt = min(local.createdAt, server.createdAt)
         merged.updatedAt = max(local.updatedAt, server.updatedAt)
-        merged.conflictOf = local.conflictOf ?? server.conflictOf
+        merged.conflictOf = threeWay(local: local.conflictOf, server: server.conflictOf,
+                                     base: base.map(\.conflictOf), localWins: localWins)
         return .apply(merged)
     }
 

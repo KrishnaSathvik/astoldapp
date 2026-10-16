@@ -13,6 +13,7 @@ struct MacQuickVoiceSheet: View {
     var onClose: () -> Void
 
     @State private var model: VoiceCaptureModel?
+    @FocusState private var isFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,6 +25,15 @@ struct MacQuickVoiceSheet: View {
         }
         .frame(width: 400)
         .accessibilityIdentifier("mac-quick-voice")
+        .focusable()
+        .focused($isFocused)
+        .onAppear { isFocused = true }
+        // Escape is Cancel even when a note's text view had focus a moment ago. Leaving the sheet
+        // any other way still finishes a recording the person already made (`finishOnLeave`).
+        .onExitCommand {
+            model?.cancel()
+            onClose()
+        }
         .task { await start() }
         // Closing the window or the app with the sheet up is leaving, not discarding (RULES.md §2).
         .onDisappear { model?.finishOnLeave() }

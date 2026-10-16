@@ -13,11 +13,25 @@ final class MacNewNoteControlUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments += ["-inMemoryStore", "-macVoiceSimulatedMic"]
-        app.launch()
+        launchUntilTheLibraryWindowAppears()
     }
 
     override func tearDown() {
         app.terminate()
+    }
+
+    /// A background launch can idle with no window. Activate, and relaunch once if it is still missing.
+    private func launchUntilTheLibraryWindowAppears() {
+        app.launch()
+        app.activate()
+        if app.windows.firstMatch.waitForExistence(timeout: 8) { return }
+        app.terminate()
+        app.launch()
+        app.activate()
+        XCTAssertTrue(
+            app.windows.firstMatch.waitForExistence(timeout: 10),
+            "the library window never appeared (windows=\(app.windows.count))"
+        )
     }
 
     // The sidebar container's identifier overrides its children's, so these are found by role and label:
@@ -30,7 +44,10 @@ final class MacNewNoteControlUITests: XCTestCase {
     private var quickVoice: XCUIElement { app.sheets.firstMatch }
 
     func testTheSidebarHasNoStandaloneMicrophone() {
-        XCTAssertTrue(newNote.waitForExistence(timeout: 10))
+        XCTAssertTrue(
+            newNote.waitForExistence(timeout: 10),
+            "New Note was not a pop-up button (windows=\(app.windows.count))"
+        )
         XCTAssertFalse(app.buttons["Quick Voice"].exists)
         XCTAssertFalse(app.buttons["New Voice Note"].exists, "voice is in the dropdown, not a separate button")
     }
@@ -64,6 +81,23 @@ final class MacNewNoteControlUITests: XCTestCase {
         XCTAssertTrue(quickVoice.waitForExistence(timeout: 5), "⇧⌘R opens Quick Voice")
         app.typeKey(.escape, modifierFlags: [])
         XCTAssertTrue(quickVoice.waitForNonExistence(timeout: 5))
+    }
+
+    func testAConflictCopyOffersKeepBothWithoutRewritingTheWords() {
+        app.terminate()
+        app.launchArguments += ["-seedConflictCopy"]
+        launchUntilTheLibraryWindowAppears()
+        XCTAssertTrue(
+            app.staticTexts["Another version from another device"].waitForExistence(timeout: 10)
+        )
+        XCTAssertTrue(app.buttons["Keep Both"].exists)
+        XCTAssertTrue(app.buttons["Delete This Copy"].exists)
+        let before = app.textViews.firstMatch.value as? String ?? ""
+        XCTAssertTrue(before.contains("Buy milk and bread."), "the copy's words were not in the editor: \(before)")
+        app.buttons["Keep Both"].click()
+        XCTAssertTrue(app.buttons["Keep Both"].waitForNonExistence(timeout: 5))
+        let after = app.textViews.firstMatch.value as? String ?? ""
+        XCTAssertTrue(after.contains("Buy milk and bread."), "Keep Both rewrote the words: \(after)")
     }
 
     func testTheFileMenuOffersNewVoiceNote() {

@@ -84,7 +84,7 @@ No icon rail. No permanent third notes column.
 | M2 Unified UI/UX | Shared tokens + redesigned iPhone library | **Done** (`0ba25e0`) |
 | M3 Projects + editor parity | Same structured note on both | **Done** (M3.1–M3.5 approved; `ce591e5`) |
 | M4 Voice parity + Mac relay security | Mac voice works **locally** against the real microphone and a loopback relay | **Done locally (owner-reported 2026-10-12)** — M4.0–M4.2 built; the owner ran the Debug Mac app with the real microphone against `npm run local:mac -- --real` and reports voice works. Item-by-item results for `docs/m4-local-voice-checklist.md` were not recorded; anything found later goes to M8. Apple-signed `AppTransaction` stays a deferred release gate |
-| M5 Optional iCloud sync | Optional sync, safe migration, notes + projects on both, offline edits, conflicts and deletions — no silent data loss. Tested from locally installed, development-signed builds against the CloudKit **development** environment only | **Active** — M5.0 design (`docs/m5.0-icloud-sync-design.md`), M5.1 sync core + two-device tests, M5.2 `CKSyncEngine` adapter + Settings on both, done locally. Blocked for devices: the developer Program License Agreement (owner) before iCloud provisioning; then M5.3 (`docs/m5-icloud-checklist.md`) and M5.4 |
+| M5 Optional iCloud sync | Optional sync, safe migration, notes + projects on both, offline edits, conflicts and deletions — no silent data loss. Tested from locally installed, development-signed builds against the CloudKit **development** environment only | **Active** — M5.0–M5.2 built. Development profiles carry `iCloud.com.astold.app` (`c171330`); the Program License Agreement block is closed. One-Mac CloudKit Development integration test passed 2026-10-12 in a throwaway zone. Conflict copies are labeled, and Keep Both syncs the cleared marker. Still open: owner checklist `docs/m5-icloud-checklist.md` (Mac + Simulator; physical iPhone deferred) and the rest of M5.4 |
 | M6 Complete features | Sharing, full-library export, import/restore, versioned backups, privacy lock + settings parity, search + calendar, remaining parity | Pending |
 | M7 Complete UI/UX quality pass | One app-wide design + usability pass on the *finished* feature set, both platforms, both themes (see below) | Pending (after M6) |
 | M8 Owner-led local QA | The owner tests both locally installed apps from a checklist; confirmed bugs are fixed and regressions rerun until the owner approves. Automated tests alone never declare release-ready | Pending |
@@ -121,11 +121,11 @@ basic-looking screens, no dead controls, no inconsistent themes, no unfinished i
 | Two-panel Mac shell | n/a | ✅ | ✅ |
 | Structured editor | ✅ | ✅ AppKit NSTextView (shared DocumentAction) | ✅ AppKit/UIKit shared semantics |
 | Projects | ✅ | ✅ Sidebar folders | ✅ |
-| Search | ✅ | ❌ | ✅ |
-| Calendar | ✅ | Placeholder | ✅ |
+| Search | ✅ | ✅ | ✅ |
+| Calendar | ✅ | ✅ | ✅ |
 | Quick Voice | ✅ | ✅ Debug, local relay (M4.2) | ✅ + Mac auth |
 | In-note voice | ✅ | ✅ Debug, local relay (M4.2) | ✅ |
-| Optional iCloud | Built, off until provisioned (M5.2) | Built, off until provisioned (M5.2) | ✅ opt-in |
+| Optional iCloud | Built, opt-in, Development entitlements on (`c171330`) | Built, opt-in, Development entitlements on | ✅ opt-in |
 | Export/restore library | ❌ (share one note) | ❌ | ✅ |
 | Privacy lock | ✅ | ❌ | ✅ |
 

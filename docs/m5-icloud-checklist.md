@@ -67,8 +67,29 @@ edit, then turn it back on. To sync, that is the same as being offline.
 
 ## Known limits (not M5.3 failures)
 
-- Conflict copies are plain notes for now. A clear "another version" label and Keep / Delete actions
-  come in M5.4.
+- Conflict copies are labeled "Another version from another device", in the list and in the open note,
+  with Keep Both and Delete This Copy. Keep Both clears the marker on both devices and does not change
+  the words.
 - Deleting the server record waits 24 hours after a deletion (the safety window). Nothing visible
   depends on it.
 - Production CloudKit and distributed builds are a deferred release gate.
+- Automatic background sync needs a remote push. The Simulator cannot register for that
+  (Apple's CKSyncEngine sample). It stays a physical-iPhone check, and only after a V3 migration
+  and rollback procedure — App Store 1.2.0 cannot open a library this build has migrated.
+- Foreground sync (`syncNow` / bringing the app forward) is what the Mac and Simulator can prove.
+
+## Recorded 2026-10-16, before the checklist above
+
+The Simulator's Apple Account store is empty, so none of the Mac↔Simulator lines are checked.
+What did run, on isolated libraries only:
+
+- Mac unit suite: 282 passed, 1 skipped (the local-relay test; no relay was running). Includes the
+  real-microphone pause/resume test and the CloudKit Development integration test (throwaway zone,
+  deleted afterwards): upload, a second library's download, a real change-tag conflict copy,
+  relaunch, and turning sync off without deleting notes. 8 seconds. That is foreground sync.
+- iOS unit suite: 1,419 passed.
+- Mac UI: 6 passed, including New Note, New Voice Note, and Keep Both on a seeded conflict copy.
+- iOS UI: 95 passed, including Keep Both on a seeded conflict copy.
+- Conflict copies: Keep Both clears the marker and leaves the words. The seeded UI libraries are
+  in-memory, not iCloud.
+

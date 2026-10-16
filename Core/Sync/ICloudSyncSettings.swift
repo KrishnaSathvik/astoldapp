@@ -127,3 +127,33 @@ struct ICloudSyncSettings: View {
         #endif
     }
 }
+
+/// What a conflict copy says about itself. The words of the note are never altered to mark it,
+/// and no title is invented (`docs/m5.0-icloud-sync-design.md` §5).
+///
+/// Keep Both clears the marker and leaves the note. Delete This Copy is the ordinary soft delete,
+/// with Undo owned by the screen that presented the note.
+struct ConflictCopyNotice: View {
+    var onKeepBoth: () -> Void
+    var onDeleteCopy: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.s2) {
+            Text("Another version from another device")
+                .font(.ds.caption)
+                .foregroundStyle(Color.ds.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: DSSpacing.s4) {
+                Button("Keep Both", action: onKeepBoth)
+                    .accessibilityHint("Keeps this version as its own note")
+                Button("Delete This Copy", role: .destructive, action: onDeleteCopy)
+                    .accessibilityHint("Removes this version. The other version stays.")
+            }
+            .font(.ds.caption)
+            .buttonStyle(.borderless)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("conflict-copy-notice")
+    }
+}

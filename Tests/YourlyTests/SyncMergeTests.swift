@@ -51,6 +51,20 @@ struct SyncMergeTests {
         #expect(copy.deletedAt == nil)
     }
 
+    @Test func aClearedConflictMarkerReplacesTheOneStillOnTheOtherSide() {
+        let copyID = UUID()
+        var marked = note("mine", id: copyID)
+        marked.conflictOf = fixedID
+        var cleared = marked
+        cleared.conflictOf = nil
+        let remembered = NoteBase(contentHash: marked.contentHash, projectID: nil, deletedAt: nil,
+                                  conflictOf: fixedID)
+        let result = SyncMerge.resolve(local: marked, server: cleared, base: remembered)
+        guard case .apply(let merged) = result else { Issue.record("expected apply"); return }
+        #expect(merged.body == "mine")
+        #expect(merged.conflictOf == nil)
+    }
+
     @Test func bothEditedToTheSameWordsIsNotAConflict() {
         let b = note("draft")
         let result = SyncMerge.resolve(local: note("same", updated: 5), server: note("same", updated: 6), base: base(b))
