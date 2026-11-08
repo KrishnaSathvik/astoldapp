@@ -1,0 +1,578 @@
+[
+  {
+    "capture": "light-2026-11-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-11-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-11-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-11-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-11-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-11-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-11-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-11-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-11-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-11-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-11-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-11-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-folder-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-folder-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-calendar-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-calendar-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-folder-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-folder-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-calendar-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-calendar-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-02-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-02-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-02-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-02-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-02-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-02-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-02-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-02-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-02-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-02-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-02-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-02-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-09-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-09-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-09-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2026-09-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-09-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2026-09-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-09-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-09-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-09-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2026-09-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-09-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2026-09-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-long-folder-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-sidebar-last-row-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-long-folder-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-sidebar-last-row-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-long-folder-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-sidebar-last-row-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-long-folder-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-sidebar-last-row-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2027-05-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2027-05-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2027-05-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "light-2027-05-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2027-05-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "light-2027-05-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2027-05-grid-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2027-05-empty-day-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2027-05-last-note-640",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      640.0,
+      452.0
+    ]
+  },
+  {
+    "capture": "dark-2027-05-grid-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2027-05-empty-day-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  },
+  {
+    "capture": "dark-2027-05-last-note-1180",
+    "outer_window_frame": [
+      40.0,
+      40.0,
+      1180.0,
+      788.0
+    ]
+  }
+]

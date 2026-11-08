@@ -22,8 +22,8 @@ edit, then turn it back on. To sync, that is the same as being offline.
 
 ## 1. Opt-in and first sync
 
-- [ ] With sync off, Settings → iCloud Sync says "Notes are stored on this device only."
-- [ ] Turning it on asks first ("Sync with iCloud?"). Cancel leaves it off.
+- [ ] With sync off, Settings → iCloud is only the switch. No second list of where notes live.
+- [ ] Turning it on asks first, full screen ("Sync with iCloud?"). It says there is no As Told account: sync uses the Apple Account already signed in to iCloud, and an unsigned device signs in from Settings. Cancel leaves it off.
 - [ ] Turn it on (Mac first, then iPhone). Notes written on each device beforehand now appear on both,
       with no duplicates. Projects and project membership match on both.
 - [ ] Status moves from "Syncing…" to "Synced with iCloud · now".
@@ -70,8 +70,9 @@ edit, then turn it back on. To sync, that is the same as being offline.
 - Conflict copies are labeled "Another version from another device", in the list and in the open note,
   with Keep Both and Delete This Copy. Keep Both clears the marker on both devices and does not change
   the words.
-- Deleting the server record waits 24 hours after a deletion (the safety window). Nothing visible
-  depends on it.
+- Deleting the server record waits 30 days after a deletion (the same window as Recently Deleted).
+  Nothing visible depends on the server delete itself. A deleted note can be restored from Settings
+  until then.
 - Production CloudKit and distributed builds are a deferred release gate.
 - Automatic background sync needs a remote push. The Simulator cannot register for that
   (Apple's CKSyncEngine sample). It stays a physical-iPhone check, and only after a V3 migration

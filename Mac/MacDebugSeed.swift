@@ -12,7 +12,8 @@ enum MacDebugSeed {
         let seedSamples = args.contains("-seedSampleNotes")
         let seedStructured = args.contains("-seedStructuredDemo")
         let seedConflict = args.contains("-seedConflictCopy")
-        guard reset || seedSamples || seedStructured || seedConflict else { return nil }
+        let seedLibrary = args.contains("-seedLibrary")
+        guard reset || seedSamples || seedStructured || seedConflict || seedLibrary else { return nil }
 
         if reset {
             for note in (try? context.fetch(FetchDescriptor<Note>())) ?? [] {
@@ -36,6 +37,31 @@ enum MacDebugSeed {
 
         let existing = (try? context.fetchCount(FetchDescriptor<Note>())) ?? 0
         guard existing == 0 else { return nil }
+
+        // Layout-only fixture, gated to an ephemeral store so it cannot replace a real library.
+        if seedLibrary && args.contains("-seedCompactLayout") && args.contains("-inMemoryStore") {
+            let folder = Project(name: "Learning about languages and thoughtful writing")
+            context.insert(folder)
+            for name in ["Ideas", "Learning", "Personal", "Work"] { context.insert(Project(name: name)) }
+            let previousDay = Calendar.current.date(byAdding: .day, value: -1, to: AppClock.now)!
+            let member = Note(title: "Folder layout note", body: "Synthetic folder layout content.",
+                              createdAt: previousDay, updatedAt: previousDay)
+            member.projectID = folder.id
+            context.insert(member)
+            for index in 1...11 {
+                let date = AppClock.now.addingTimeInterval(Double(index))
+                context.insert(Note(title: String(format: "Layout note %02d", index),
+                                    body: "Synthetic calendar layout content.", createdAt: date, updatedAt: date))
+            }
+            try? context.save()
+            return nil
+        }
+
+        if seedLibrary {
+            seedPopulatedLibrary(in: context)
+            try? context.save()
+            return nil
+        }
 
         var selectID: UUID?
         let seedProjects = args.contains("-seedProjects") || seedSamples
@@ -148,6 +174,110 @@ enum MacDebugSeed {
 
         try? context.save()
         return selectID
+    }
+
+    /// `-openFolder <name>` / `-openNote <title>`: where a screenshot run's window starts.
+    @MainActor
+    static func applyNavigation(to navigation: MacNavigation, in context: ModelContext) {
+        let defaults = UserDefaults.standard
+        if let name = defaults.string(forKey: "openFolder"),
+           let project = ((try? context.fetch(FetchDescriptor<Project>())) ?? []).first(where: { $0.name == name }) {
+            navigation.showFolder(project.id)
+        }
+        if let title = defaults.string(forKey: "openNote"),
+           let note = ((try? context.fetch(FetchDescriptor<Note>())) ?? []).first(where: { $0.title == title }) {
+            navigation.openNote(note.id, projectID: note.projectID)
+        }
+        if let place = defaults.string(forKey: "openPlace") {
+            switch place {
+            case "calendar": navigation.showCalendar()
+            case "settings": navigation.showSettings()
+            default: break
+            }
+        }
+        if let query = defaults.string(forKey: "openSearch") {
+            navigation.searchQuery = query
+        }
+    }
+
+    /// A believable library: four folders, notes in three of them, and a few standalone notes.
+    private static func seedPopulatedLibrary(in context: ModelContext) {
+        let cal = Calendar.current
+        func at(_ daysAgo: Int, _ hour: Int, _ minute: Int) -> Date {
+            let day = cal.date(byAdding: .day, value: -daysAgo, to: AppClock.now)!
+            return cal.date(bySettingHour: hour, minute: minute, second: 0, of: day)!
+        }
+        let learning = Project(name: "Learning")
+        let work = Project(name: "Work")
+        let personal = Project(name: "Personal")
+        let ideas = Project(name: "Ideas")
+        [learning, work, personal, ideas].forEach(context.insert)
+
+        let yellowstone = """
+        # Why winter feels different
+
+        I visited in January and the first thing I noticed was how quiet it felt. The geysers steam harder in the cold, and the boardwalks are almost empty by four.
+
+        ## What to pack
+
+        - warm layers
+        - waterproof boots
+        - a thermos for the long drive in
+
+        ## Before the trip
+
+        - [x] Book the snow coach
+        - [ ] Check road closures
+        - [ ] Charge the camera batteries
+
+        Route
+
+        1. Bozeman
+        2. Gardiner
+        3. Mammoth Hot Springs
+
+        ```swift
+        let days = trip.filter { $0.month == .january }
+        print(days.count)
+        ```
+
+        | Day | Place | Focus |
+        | --- | --- | --- |
+        | 1 | Mammoth | Terraces |
+        | 2 | Lamar Valley | Wolves |
+        | 3 | Old Faithful | Snow coach |
+        """
+
+        let entries: [(String, String, Date, Project?)] = [
+            ("Yellowstone notes", yellowstone, at(0, 9, 40), learning),
+            ("SwiftData migration notes",
+             "Optional project membership keeps CloudKit simpler. Existing notes stay standalone after the upgrade, and nothing about a note's words changes when it moves.",
+             at(1, 16, 5), learning),
+            ("Alaska trip idea",
+             "Thinking about a winter trip — instead of staying the whole week in Anchorage we could rent a car and drive down toward Seward for a couple of nights.",
+             at(3, 21, 12), learning),
+            ("Quarterly planning",
+             "Three things that matter this quarter: ship the Mac app, keep the iPhone app steady, and write the release notes as we go.",
+             at(0, 11, 20), work),
+            ("Call with the printer",
+             "They can do the run in two weeks if the files are in by Friday. Ask about the paper weight again.",
+             at(2, 14, 0), work),
+            ("Gift ideas",
+             "A good field notebook, the hiking guide she mentioned, maybe a print from the gallery on Main Street.",
+             at(5, 19, 30), personal),
+            ("Quick thoughts",
+             "It's strange how some songs take you back to a place you didn't even realise you missed.",
+             at(0, 7, 55), nil),
+            ("Weekend plans",
+             "Farmers market early, then the long trail if the weather holds. Dinner with the neighbours on Sunday.",
+             at(1, 18, 45), nil),
+            ("Book list",
+             "The Overstory. A Psalm for the Wild-Built. Braiding Sweetgrass — finally.",
+             at(6, 22, 10), nil),
+        ]
+        for (title, body, date, project) in entries {
+            context.insert(Note(title: title, body: body, createdAt: date, updatedAt: date, projectID: project?.id))
+        }
     }
 }
 #endif

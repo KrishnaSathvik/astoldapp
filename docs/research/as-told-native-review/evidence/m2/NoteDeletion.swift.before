@@ -1,0 +1,53 @@
+import SwiftUI
+import SwiftData
+
+/// The short reversible-delete window: soft-delete now, offer Undo for a moment, then let the
+/// record age out to the launch purge (RULES.md §4 core rule 8, §5).
+///
+/// Owned by each screen that can delete a note — Home and Calendar — so the Undo banner appears
+/// where the user actually is, rather than on a screen they have already left. The timer lives here
+/// instead of being written twice.
+@Observable @MainActor
+final class NoteDeletion {
+    /// Notes awaiting Undo. A batch delete restores every note in the batch.
+    private(set) var pendingNotes: [Note] = []
+
+    /// The first note in the current Undo, for screens that only need to know one is waiting.
+    var pending: Note? { pendingNotes.first }
+
+    private let window: Duration
+    private var dismissal: Task<Void, Never>?
+
+    init(window: Duration = .seconds(4)) {
+        self.window = window
+    }
+
+    func delete(_ note: Note, in context: ModelContext) {
+        delete([note], in: context)
+    }
+
+    func delete(_ notes: [Note], in context: ModelContext) {
+        guard !notes.isEmpty else { return }
+        let store = SwiftDataNoteStore(context: context)
+        for note in notes {
+            try? store.delete(note)
+        }
+        pendingNotes = notes
+        dismissal?.cancel()
+        dismissal = Task { [window] in
+            try? await Task.sleep(for: window)
+            guard !Task.isCancelled else { return }
+            pendingNotes = []
+        }
+    }
+
+    func undo(in context: ModelContext) {
+        dismissal?.cancel()
+        dismissal = nil
+        let store = SwiftDataNoteStore(context: context)
+        for note in pendingNotes {
+            try? store.undoDelete(note)
+        }
+        pendingNotes = []
+    }
+}

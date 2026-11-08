@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 @main
 struct YourlyApp: App {
@@ -27,6 +28,23 @@ struct YourlyApp: App {
         #if DEBUG
         DebugLaunch.seedIfRequested(container.mainContext)
         #endif
+        Self.applyLibraryChrome()
+    }
+
+    /// Every screen uses the library ground. The system bar otherwise stays a gray material.
+    private static func applyLibraryChrome() {
+        let ground = UIColor(named: "GroupedCanvas") ?? .systemBackground
+        let ink = UIColor(named: "TextPrimary") ?? .label
+        let bar = UINavigationBarAppearance()
+        bar.configureWithOpaqueBackground()
+        bar.backgroundColor = ground
+        bar.shadowColor = .clear
+        bar.titleTextAttributes = [.foregroundColor: ink]
+        bar.largeTitleTextAttributes = [.foregroundColor: ink]
+        UINavigationBar.appearance().standardAppearance = bar
+        UINavigationBar.appearance().scrollEdgeAppearance = bar
+        UINavigationBar.appearance().compactAppearance = bar
+        UINavigationBar.appearance().tintColor = ink
     }
 
     var body: some Scene {

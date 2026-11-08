@@ -1,0 +1,63 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "modelName" : "MacBook Pro",
+        "osBuildNumber" : "25G83",
+        "osVersion" : "26.6.2",
+        "platform" : "macOS"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 2,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "AsToldMacUI · Built with macOS 26.6.2",
+  "expectedFailures" : 0,
+  "failedTests" : 2,
+  "finishTime" : 1793859610.703,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior."
+    }
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1793859523.27,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Failed to get matching snapshot: No matches found for Descendants matching type ScrollView from input {(\n    Application, pid: 14291, title: 'As Told'\n)}",
+      "targetName" : "AsToldMacUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "MacCompactLayoutUITests/testFiveWeekCalendar()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testFiveWeekCalendar",
+      "testName" : "testFiveWeekCalendar()"
+    },
+    {
+      "failureText" : "XCTAssertLessThanOrEqual failed: (\"396.0\") is greater than (\"381.0\")",
+      "targetName" : "AsToldMacUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "MacCompactLayoutUITests/testSidebarBoundaryAndLongFolder()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testSidebarBoundaryAndLongFolder",
+      "testName" : "testSidebarBoundaryAndLongFolder()"
+    }
+  ],
+  "title" : "Test - AsToldMacUI",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 2
+}

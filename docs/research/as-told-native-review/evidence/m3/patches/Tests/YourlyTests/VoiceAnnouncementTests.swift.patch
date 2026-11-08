@@ -1,0 +1,20 @@
+--- before/Tests/YourlyTests/VoiceAnnouncementTests.swift
++++ after/Tests/YourlyTests/VoiceAnnouncementTests.swift
+@@ -9,7 +9,7 @@
+ /// What VoiceOver is told as a capture changes state (`docs/10-voice-v2.md` §6).
+ ///
+ /// The spec names the transitions out loud: *Recording started · Paused · Recording resumed ·
+-/// Transcribing · Transcript added*. Pause and resume make this a release-blocking gap rather than a
++/// Transcribing · Transcription complete*. Pause and resume make this a release-blocking gap rather than a
+ /// nicety — a paused recorder and a running one differ by a word and a glyph, and a reader who cannot
+ /// see either has no way to know which one they are in (`RULES.md` §4).
+ ///
+@@ -39,7 +39,7 @@
+     @Test func theUploadAndItsResultAreAnnounced() {
+         #expect(Phase.announcement(from: .finishing, to: .transcribing) == "Transcribing")
+         #expect(Phase.announcement(from: .needsConsent, to: .transcribing) == "Transcribing")
+-        #expect(Phase.announcement(from: .transcribing, to: .idle) == "Transcript added")
++        #expect(Phase.announcement(from: .transcribing, to: .idle) == "Transcription complete")
+     }
+ 
+     /// Phase 2B, `docs/10-voice-v2.md` §13: a failure that **kept** the recording says so out loud.

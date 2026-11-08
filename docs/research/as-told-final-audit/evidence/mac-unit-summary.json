@@ -1,0 +1,298 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "modelName" : "MacBook Pro",
+        "osBuildNumber" : "25G83",
+        "osVersion" : "26.6.2",
+        "platform" : "macOS"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 351,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "AsToldMac · Built with macOS 26.6.2",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1793814416.583,
+  "passedTests" : 319,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    },
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Modifying state during view update, this will cause undefined behavior.",
+      "sourceURL" : "file:///Users/krishnasathvikmantripragada/iOS%20apps/as%20told/Tests/AsToldMacTests/MacNotePersistenceTests.swift"
+    }
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1793814280.424,
+  "statistics" : [
+    {
+      "subtitle" : "44 test runs",
+      "title" : "12 tests ran with dynamic parameters"
+    }
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Expectation failed: try a.fetch(id) == nil",
+      "targetName" : "AsToldMacTests",
+      "testIdentifier" : 152,
+      "testIdentifierString" : "SyncTwoDeviceTests/aDeletionReachesTheOtherDeviceAndSurvivesThePurge()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacTests/SyncTwoDeviceTests/aDeletionReachesTheOtherDeviceAndSurvivesThePurge()",
+      "testName" : "aDeletionReachesTheOtherDeviceAndSurvivesThePurge()"
+    }
+  ],
+  "title" : "Test - AsToldMac",
+  "topInsights" : [
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "54% of duration",
+      "text" : "3 longest test runs with outlier durations exceeding 3.73s (three standard deviations)"
+    }
+  ],
+  "totalTestCount" : 320
+}

@@ -1,0 +1,95 @@
+--- before/Tests/AsToldMacTests/MacNotePersistenceTests.swift
++++ after/Tests/AsToldMacTests/MacNotePersistenceTests.swift
+@@ -601,3 +601,92 @@
+         return view.subviews.lazy.compactMap { findBody($0) }.first
+     }
+ }
++
++@MainActor
++struct MacTranscriptLifecycleTests {
++    private enum Failure: Error { case injected }
++
++    @Test(arguments: ["delivery", "background", "navigation", "handoff"])
++    func activeCellAcrossDeliveryAndLifecycle(route: String) async throws {
++        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AsTold-M3-Lifecycle-\(UUID())")
++        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++        // Hosted graphs can outlive teardown; remove this fixture only after the test host exits.
++        let url = directory.appendingPathComponent("library.store")
++        try await exercise(url: url, route: route)
++        let fresh = try NoteStoreContainer.make(inMemory: false, url: url)
++        let note = try #require(ModelContext(fresh).fetch(FetchDescriptor<Note>()).first)
++        #expect(note.body.contains("| Edited | AK |"))
++        #expect(note.body.contains("తెలుగు") == ["delivery", "handoff"].contains(route))
++    }
++
++    private func exercise(url: URL, route: String) async throws {
++        let container = try NoteStoreContainer.make(inMemory: false, url: url)
++        let context = ModelContext(container); context.autosaveEnabled = false
++        let note = Note(title: "  Cell  ", body: "Intro\n\n| Park | State |\n| --- | --- |\n| Denali | AK |")
++        context.insert(note); try context.save()
++        var fails = true
++        let saves = EditorSaveRegistry { note, context in
++            EditorSaveSession(note: note, write: {
++                if fails { throw Failure.injected }
++                try SwiftDataNoteStore(context: context).save($0)
++            }, removeEmpty: SwiftDataNoteStore(context: context).discardIfEmpty)
++        }
++        func root(_ phase: ScenePhase = .active) -> AnyView {
++            AnyView(MacNoteEditorView(note: note, onDeleteNote: { _ in })
++                .environment(\.modelContext, context).environment(saves).environment(\.scenePhase, phase))
++        }
++        func window() -> (NSWindow, NSHostingView<AnyView>) {
++            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 850, height: 750),
++                                  styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
++            window.isReleasedWhenClosed = false
++            let host = NSHostingView(rootView: root()); window.contentView = host
++            window.makeKeyAndOrderFront(nil)
++            return (window, host)
++        }
++        let (first, host) = window()
++        defer { first.close(); host.rootView = AnyView(Text("Left")); first.contentView = nil }
++        try await settle(host)
++        first.makeFirstResponder(nil)
++        try await settle(host)
++        let card = try #require(find(MacTableCardView.self, host).first)
++        #expect(card.beginEditing(TableBlock.CellPosition(row: 1, column: 0)))
++        let field = try #require(find(NSTextField.self, card).first { !$0.isHidden })
++        field.stringValue = "Edited"
++        let delivery = TranscriptDelivery()
++        var retryHost = host
++        var second: NSWindow?
++        defer { second?.close(); second?.contentView = nil }
++        if route == "handoff" {
++            let (peer, peerHost) = window(); second = peer
++            try await settle(peerHost)
++            first.close()
++            try await settle(peerHost)
++            retryHost = peerHost
++        }
++        if ["delivery", "handoff"].contains(route) {
++            #expect(delivery.deliver("తెలుగు", to: note, atUTF16: Int.max,
++                                     context: context, saves: saves) == .failed)
++        } else if route == "background" {
++            host.rootView = root(.inactive)
++        } else {
++            host.rootView = AnyView(Text("Library"))
++            try await settle(host)
++            #expect(saves.hasDetachedFailures)
++            host.rootView = root()
++        }
++        try await settle(retryHost)
++        #expect(note.body.contains("| Edited | AK |"))
++        fails = false
++        #expect(saves.flushBeforeMutation(note.id).succeeded)
++        try await settle(retryHost)
++        #expect(!saves.sessionForDelivery(note, context: context).hasUnsavedChanges)
++        #expect(!context.hasChanges)
++    }
++
++    private func settle(_ host: NSView) async throws {
++        for _ in 0..<6 { host.layoutSubtreeIfNeeded(); try await Task.sleep(for: .milliseconds(30)) }
++    }
++    private func find<T: NSView>(_ type: T.Type, _ view: NSView) -> [T] {
++        (view as? T).map { [$0] } ?? view.subviews.flatMap { find(type, $0) }
++    }
++}

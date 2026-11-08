@@ -32,9 +32,9 @@ struct PrivacyView: View {
 
     private let points: [Point] = [
         .init(title: "Your notes stay on your device",
-              body: "Notes are stored locally on your iPhone. There is no cloud copy and no sync. The name and settings on your profile are local too."),
+              body: "Notes are stored on this iPhone. iCloud Sync is off until you turn it on. When it is on, your notes also live in your private iCloud, and a deletion can reach your other devices. The name and settings on your profile stay on this iPhone."),
         .init(title: "If you delete As Told",
-              body: "Because your notes live only in the app's own storage, removing As Told removes them with it. Offloading the app instead, from iPhone Storage in Settings, keeps them. A device backup or a transfer to a new iPhone may bring them back too, depending on how your backups are set up."),
+              body: "Removing As Told removes the notes stored in the app. If iCloud Sync is on, the copy in your private iCloud can come back when you install As Told again and turn sync on. Offloading the app instead, from iPhone Storage in Settings, keeps the copy on this iPhone."),
         .init(title: "No sign-in",
               body: "As Told never asks you to create an account or sign in. There is nothing tying your notes to an identity."),
         .init(title: "Voice leaves the device only when you ask",
@@ -44,7 +44,7 @@ struct PrivacyView: View {
         .init(title: "Your words stay yours",
               body: "Speech is transcribed in the words you actually said. Punctuation and capitalization are added so it reads naturally — nothing is translated, summarized, rewritten, or grammar-corrected."),
         .init(title: "Lock it down",
-              body: "You can optionally require Face ID, or your device passcode, to open the app. It uses Apple's own authentication and never sees your biometrics. When it's on, your notes are covered in the app switcher and revealed only after you unlock."),
+              body: "You can optionally require Face ID or Touch ID to open the app. That uses Apple's own authentication, including your device passcode if biometrics don't succeed, and As Told never sees your biometrics. On a device without either, As Told asks for a six-digit code you choose, stored on this device. When the lock is on, your notes are covered in the app switcher and revealed only after you unlock."),
         .init(title: "No ads, no tracking",
               body: "As Told carries no advertising, no tracking, and no analytics SDK. Nothing you write is used to build a profile of you."),
     ]
@@ -89,7 +89,7 @@ struct PrivacyView: View {
             .padding(.horizontal, DSSpacing.screenH)
         }
         .scrollIndicators(.hidden)
-        .background(Color.ds.canvas.ignoresSafeArea())
+        .libraryPage()
         .navigationTitle("Privacy")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -139,7 +139,7 @@ struct VoiceTranscriptionView: View {
             .padding(.horizontal, DSSpacing.screenH)
         }
         .scrollIndicators(.hidden)
-        .background(Color.ds.canvas.ignoresSafeArea())
+        .libraryPage()
         .navigationTitle("Voice Transcription")
         .navigationBarTitleDisplayMode(.inline)
     }

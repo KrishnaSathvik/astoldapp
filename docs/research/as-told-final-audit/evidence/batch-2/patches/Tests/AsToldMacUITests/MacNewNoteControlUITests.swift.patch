@@ -1,0 +1,86 @@
+--- before/Tests/AsToldMacUITests/MacNewNoteControlUITests.swift
++++ after/Tests/AsToldMacUITests/MacNewNoteControlUITests.swift
+@@ -18,19 +18,12 @@
+         app.terminate()
+     }
+ 
+-    /// A background launch can idle with no window. Activate, and relaunch once if it is still missing.
+     private func launch(_ extra: [String] = []) {
+         app.launchArguments += extra
+         app.launch()
+         app.activate()
+-        if app.windows.firstMatch.waitForExistence(timeout: 8) { return }
+-        app.terminate()
+-        app.launch()
+-        app.activate()
+-        XCTAssertTrue(
+-            app.windows.firstMatch.waitForExistence(timeout: 10),
+-            "the library window never appeared (windows=\(app.windows.count))"
+-        )
++        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 10),
++                      "the library window never appeared (windows=\(app.windows.count))")
+     }
+ 
+     // SwiftUI's outer container identifiers can replace child identifiers in the AX tree.
+@@ -133,7 +126,7 @@
+     }
+ 
+     func testTheFileMenuOffersNewNoteVoiceNoteAndFolder() {
+-        launch()
++        launch(["-seedLibrary"])
+         XCTAssertTrue(newNote.waitForExistence(timeout: 10))
+         app.menuBars.menuBarItems["File"].click()
+         XCTAssertTrue(app.menuItems["New Note"].waitForExistence(timeout: 5))
+@@ -171,6 +164,9 @@
+         launch(["-seedLibrary"])
+         let work = app.outlines.staticTexts["Work"].firstMatch
+         XCTAssertTrue(work.waitForExistence(timeout: 10))
++        // The newest seeded note already belongs to Work. Select another folder first:
++        // clicking an already-selected native List row does not change its selection.
++        app.outlines.staticTexts["Learning"].firstMatch.click()
+         work.click()
+         XCTAssertTrue(app.staticTexts["2 notes"].waitForExistence(timeout: 5))
+         app.typeKey("n", modifierFlags: .command)
+@@ -191,7 +187,7 @@
+         XCTAssertTrue(name.waitForExistence(timeout: 5))
+         name.typeText("Trips")
+         app.typeKey(.return, modifierFlags: [])
+-        XCTAssertTrue(app.staticTexts["No notes in Trips yet."].waitForExistence(timeout: 5))
++        XCTAssertTrue(app.staticTexts["No notes in Trips yet"].waitForExistence(timeout: 5))
+         XCTAssertTrue(app.outlines.staticTexts["Trips"].exists)
+         XCTAssertEqual(app.windows.count, 1)
+     }
+@@ -282,7 +278,11 @@
+     }
+ 
+     func testTheStyleChooserShowsAllThreeTextStyles() {
+-        launch(["-seedLibrary", "-openNote", "Yellowstone notes"])
++        launch(["-seedLibrary"])
++        app.outlines.staticTexts["Learning"].firstMatch.click()
++        let note = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Yellowstone notes'")).firstMatch
++        XCTAssertTrue(note.waitForExistence(timeout: 5))
++        note.click()
+         XCTAssertTrue(editor.waitForExistence(timeout: 10))
+         let aa = element("mac-style-button")
+         XCTAssertTrue(aa.waitForExistence(timeout: 5))
+@@ -319,17 +319,17 @@
+         field.click()
+         field.typeText("geysers")
+         XCTAssertTrue(app.staticTexts["1 Result"].waitForExistence(timeout: 5))
+-        let result = element("mac-search").cells.firstMatch
++        let result = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "mac-search-result-")).firstMatch
+         XCTAssertTrue(result.exists)
+         result.click()
+         XCTAssertTrue(editor.waitForExistence(timeout: 5))
+-        XCTAssertTrue(element("mac-back").exists, "the note opened inside Learning")
++        XCTAssertTrue(app.buttons["Back to Learning"].exists, "the note opened inside Learning")
+     }
+ 
+     /// Mac Settings mirrors the iPhone's (changed 2026-10-19): the optional name at the top, and no
+     /// device housekeeping in the page — Forget This Mac is in the app menu.
+     func testSettingsMatchesTheIPhoneAndKeepsForgetThisMacInTheMenu() {
+-        launch()
++        launch(["-seedLibrary"])
+         let settings = element("mac-open-settings")
+         XCTAssertTrue(settings.waitForExistence(timeout: 10))
+         settings.click()

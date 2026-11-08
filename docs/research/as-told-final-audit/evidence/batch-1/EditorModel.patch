@@ -1,0 +1,39 @@
+--- EditorModel.before.swift
++++ Features/Editor/EditorModel.swift
+@@ -71,7 +71,8 @@
+         return cursor
+     }
+ 
+-    /// Persist current content (normalizing the title). Bumps updatedAt, never createdAt.
++    /// Persist content that differs from the acknowledged baseline, or retry a failed write.
++    /// Only an actual write bumps updatedAt; createdAt never changes.
+     ///
+     /// **A flush never discards.** Backgrounding, an interruption, or a permission alert is a
+     /// temporary scene transition, not abandonment — the editor still owns this note, and the user
+@@ -87,9 +88,12 @@
+     func flush() -> EditorSaveOutcome {
+         guard !saveSession.isDiscarded else { return .discarded }
+         saveTask?.cancel()
++        // The session compares with a value acknowledged by the store, not the mutable Note.
++        // New drafts and failed writes remain dirty. A clean read must not rewrite even tolerated
++        // legacy markers merely because the scene became inactive or the reader tapped Back.
++        guard saveSession.hasUnsavedChanges else { return .unchanged }
+         canonicalizeBody()
+-        // Preserve iOS's existing save timing; no-op timestamp optimization is the separate M4.
+-        return saveSession.save(title: note.title, body: note.body, force: true)
++        return saveSession.save(title: note.title, body: note.body)
+     }
+ 
+     /// Drops a queued autosave without running it — for a note that is being deleted.
+@@ -104,7 +108,10 @@
+     func finish() -> EditorSaveOutcome {
+         saveTask?.cancel()
+         guard !saveSession.isDiscarded else { return .discarded }
+-        note.title = storedTitle(note.title)
++        if saveSession.hasUnsavedChanges {
++            let normalizedTitle = storedTitle(note.title)
++            if note.title != normalizedTitle { note.title = normalizedTitle }
++        }
+         let result = flush()
+         // A failed save never authorizes discarding pending edits, even when they look empty.
+         guard result.succeeded else { return result }

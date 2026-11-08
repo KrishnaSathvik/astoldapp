@@ -1,0 +1,68 @@
+--- before/Core/Persistence/EditorSaveSession.swift
++++ after/Core/Persistence/EditorSaveSession.swift
+@@ -128,12 +128,25 @@
+         var editors: Int
+         var releaseHold: (() -> Void)?
+         var flushEditor: (() -> EditorSaveOutcome)?
++        var insertTranscript: ((String, Int) -> EditorSaveOutcome)?
+     }
+     private var entries: [UUID: Entry] = [:]
+     private let makeSession: (Note, ModelContext) -> EditorSaveSession
+ 
+     init(makeSession: @escaping (Note, ModelContext) -> EditorSaveSession = {
+-        EditorSaveSession(note: $0, context: $1)
++        #if DEBUG
++        // UI verification only: never enabled for a disk-backed library or a release build.
++        if ProcessInfo.processInfo.arguments.contains("-failNextEditorSaveForTests"),
++           $1.container.configurations.allSatisfy({ $0.isStoredInMemoryOnly }) {
++            let store = SwiftDataNoteStore(context: $1)
++            var failNext = true
++            return EditorSaveSession(note: $0, write: { note in
++                if failNext { failNext = false; throw CocoaError(.fileWriteUnknown) }
++                try store.save(note)
++            }, removeEmpty: { try store.discardIfEmpty($0) })
++        }
++        #endif
++        return EditorSaveSession(note: $0, context: $1)
+     }) { self.makeSession = makeSession }
+ 
+     func acquire(_ note: Note, context: ModelContext, existing: EditorSaveSession? = nil) -> EditorSaveSession {
+@@ -154,6 +167,7 @@
+         entry.editors = max(0, entry.editors - 1)
+         if entry.editors > 0 { entries[id] = entry; return }
+         entry.flushEditor = nil
++        entry.insertTranscript = nil
+         if entry.session.hasUnsavedChanges {
+             entry.releaseHold = releaseHold
+             entries[id] = entry
+@@ -167,6 +181,30 @@
+         guard var entry = entries[id] else { return }
+         entry.flushEditor = flush
+         entries[id] = entry
++    }
++
++    func registerTranscriptInsertion(for id: UUID, _ insert: @escaping (String, Int) -> EditorSaveOutcome) {
++        guard var entry = entries[id] else { return }
++        entry.insertTranscript = insert
++        entries[id] = entry
++    }
++
++    func insertTranscript(_ text: String, atUTF16 offset: Int, into id: UUID) -> EditorSaveOutcome? {
++        entries[id]?.insertTranscript?(text, offset)
++    }
++
++    /// A delivery is not a new editor lease: preserve any existing sync hold and current owner.
++    func sessionForDelivery(_ note: Note, context: ModelContext) -> EditorSaveSession {
++        if let entry = entries[note.id] { return entry.session }
++        let session = makeSession(note, context)
++        entries[note.id] = Entry(session: session, editors: 0)
++        return session
++    }
++
++    func finishDelivery(_ id: UUID) {
++        guard let entry = entries[id], entry.editors == 0, !entry.session.hasUnsavedChanges else { return }
++        entries[id] = nil
++        entry.releaseHold?()
+     }
+ 
+     func hasActiveEditor(_ id: UUID) -> Bool { (entries[id]?.editors ?? 0) > 0 }

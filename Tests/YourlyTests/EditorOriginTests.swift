@@ -27,7 +27,7 @@ struct EditorOriginTests {
         // The chevron carries nothing for a VoiceOver reader, so "Back" alone would not say back to
         // *what*. Each origin must name a screen, and no two origins that lead somewhere different
         // may say the same thing (RULES.md §4).
-        let labels = [EditorOrigin.notes, .calendar].map(\.backAccessibilityLabel)
+        let labels = [EditorOrigin.notes, .calendar, .folder("Trips")].map(\.backAccessibilityLabel)
         for label in labels {
             #expect(label.hasPrefix("Back to "))
             #expect(label != "Back to ")

@@ -1,0 +1,23 @@
+--- Features/Calendar/MonthGrid.swift (Batch 4)
++++ Features/Calendar/MonthGrid.swift (Batch 5)
+@@ -24,9 +24,9 @@
+     /// Fill the space offered: rows stretch to the height, and the day circle sizes itself to the
+     /// cells. The Mac uses this; iPhone keeps the compact 36-point grid.
+     var fillsSpace = false
++    var calendar: Calendar = .current
++    var now: Date = AppClock.now
+     var onSelect: (Date) -> Void
+-
+-    private let calendar = Calendar.current
+     private let columns = Array(repeating: GridItem(.flexible(), spacing: DSSpacing.s2), count: 7)
+ 
+     /// Tallest a week may get in fill mode.
+@@ -112,7 +112,7 @@
+ 
+     @ViewBuilder private func dayCell(_ date: Date) -> some View {
+         let isSelected = selectedDay.map { calendar.isDate($0, inSameDayAs: date) } ?? false
+-        let isToday = calendar.isDate(date, inSameDayAs: AppClock.now)
++        let isToday = calendar.isDate(date, inSameDayAs: now)
+         let count = noteCounts[calendar.startOfDay(for: date)] ?? 0
+         let dots = CalendarDayDensity.dotCount(forNotes: count)
+ 

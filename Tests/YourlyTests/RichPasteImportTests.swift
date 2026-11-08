@@ -428,6 +428,58 @@ struct RichPasteMarkdownTests {
         #expect(RichPasteMarkdown.source(from: "just a sentence") == nil)
     }
 
+    @Test func aPlainTextMarkdownNoteDropsMarksAndKeepsWords() {
+        let pasted = """
+        **Lists and tuples:** Make a list, then pick `items[n]`.
+        **Dictionaries and sets:** Look up a key with `items[key]`.
+        """
+        #expect(RichPasteMarkdown.noteIfPlainText(pasted) == """
+        Lists and tuples: Make a list, then pick items[n].
+        Dictionaries and sets: Look up a key with items[key].
+        """)
+    }
+
+    @Test func aPlainTextNoteWithAHeadingKeepsTheHeadingAndDropsTheMarks() {
+        #expect(RichPasteMarkdown.noteIfPlainText("# Notes\nA **bold** word and `code`.")
+                == "# Notes\nA bold word and code.")
+    }
+
+    @Test func aFenceKeepsMarksThatSitInsideIt() {
+        let pasted = """
+        See `len` below.
+
+        ```
+        print("**keep**")
+        ```
+        """
+        #expect(RichPasteMarkdown.noteIfPlainText(pasted) == """
+        See len below.
+
+        ```
+        print("**keep**")
+        ```
+        """)
+    }
+
+    @Test func aSentenceWithOneAsteriskStaysPlainText() {
+        #expect(RichPasteMarkdown.noteIfPlainText("2 * 3 = 6") == nil)
+        #expect(RichPasteMarkdown.noteIfPlainText("just a sentence") == nil)
+    }
+
+    @Test func oneBoldSpanDropsTheMarksIncludingABarePair() {
+        let pasted = """
+        drops the ** and backticks.
+        **Lists and tuples:** and items[n]
+        2 * 3 stays.
+        """
+        #expect(RichPasteMarkdown.noteIfPlainText(pasted) == """
+        drops the and backticks.
+        Lists and tuples: and items[n]
+        2 * 3 stays.
+        """)
+        #expect(RichPasteMarkdown.noteIfPlainText("use `append` once") == "use append once")
+    }
+
     // A table is a header row *and* the delimiter row under it. A line that merely contains a pipe is
     // a line that contains a pipe — reading one as a table meant inventing the delimiter row As Told
     // then wrote into the note, which is the one thing paste must never do (RULES.md §4).

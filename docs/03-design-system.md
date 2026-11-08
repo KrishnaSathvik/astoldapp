@@ -195,6 +195,13 @@ Note, Quick Voice, `.searchable` — is unchanged in position, order and behavio
 library below it changed. The four header glyphs keep their **own muted accent tints** (§5.2): the
 monochrome rule is about content and surfaces, not about navigation._
 
+**Unified iPhone library placement (2026-11-04):** keep Profile, Calendar, New Folder,
+New Note and Quick Voice in the top action row. Place the three-dot More menu beside the
+Folders heading below it, with Done replacing it in place during selection. The selection
+menu does not occupy the top navigation bar or add a separate floating button above the header.
+Home hides its empty navigation bar and uses 8 pt above the action row and 4 pt below it,
+bringing the actions and Folders heading together without adding a page title.
+
 ### Top region
 
 The subtle current date, sitting directly above the **first period heading**, and appearing exactly
@@ -403,6 +410,20 @@ surfaces and no way to tell which one a drag would move. A nested notes list is 
 
 - current month/year
 - month step controls (previous / next), in `calendarAccent`
+
+### Visit and freshness (Batch 5, 2026-11-05)
+
+Both platforms observe the displayed month's live, nonempty notes by **createdAt**, keeping activity
+counts and selected-day rows current after local or synced create/delete/restore. No whole-library
+refetch is triggered by typing. Month stepping selects today if entering today's month, otherwise
+the first day of that month. Mac's existing Today control selects today and its month; iOS retains
+its existing arrows without adding a Today control. Opening a note and returning preserves the visit.
+
+Data changes and midnight do not advance the selected day or collapse its expansion. Native day,
+clock and timezone notifications, plus appearance/foreground activation, refresh today's marker and
+date-dependent presentation. A timezone change preserves the selected civil year/month/day while
+recomputing note membership in the new local timezone. This may correctly move a note to another
+local day; its stored createdAt never changes. Window restoration remains a separate release gate.
 
 ### The calendar's own accent
 
@@ -812,14 +833,11 @@ No appearance setting in V1 because appearance follows system.
 
 ## 4.12 Locked state
 
-Keep minimal.
+Keep it on the app canvas, with the mark and the name.
 
-- app mark
-- app name
-- system authentication
-- optional Unlock action if system flow was canceled
-
-Do not show blurred readable note text behind it.
+- Face ID or Touch ID: Apple's authentication prompt, with Cancel. If that prompt is canceled, the lock screen stays up and offers Unlock.
+- No Face ID or Touch ID: a six-digit code on this screen. Cancel before a code is saved turns the lock off. Once a code is saved, opening the app asks for it. Do not present the system passcode page.
+- Do not show blurred readable note text behind it.
 
 ---
 

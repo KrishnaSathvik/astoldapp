@@ -1,0 +1,37 @@
+--- before/Tests/AsToldMacUITests/MacNewNoteControlUITests.swift
++++ after/Tests/AsToldMacUITests/MacNewNoteControlUITests.swift
+@@ -207,6 +207,34 @@
+         XCTAssertEqual(editor.value as? String, "M1 synthetic body edit")
+     }
+ 
++    @MainActor
++    func testSaveFailureBannerRetryPreservesTheEditedTitle() {
++        app.launchArguments += ["-seedLibrary", "-failNextEditorSaveForTests"]
++        app.launch(); app.activate()
++        if !app.windows.firstMatch.waitForExistence(timeout: 8) {
++            app.typeKey("n", modifierFlags: .command)
++        }
++        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 10))
++        let learning = app.outlines.staticTexts["Learning"].firstMatch
++        XCTAssertTrue(learning.waitForExistence(timeout: 5)); learning.click()
++        let original = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Yellowstone notes'")).firstMatch
++        XCTAssertTrue(original.waitForExistence(timeout: 5)); original.click()
++        let title = app.textFields.matching(NSPredicate(format: "placeholderValue == 'Title'")).firstMatch
++        XCTAssertTrue(title.waitForExistence(timeout: 10)); title.click()
++        app.typeKey("a", modifierFlags: .command)
++        title.typeText(" M3 Retry ")
++        let retry = app.buttons["Retry"].firstMatch
++        XCTAssertTrue(retry.waitForExistence(timeout: 8), "Injected failure must show the production Retry banner")
++        XCTAssertEqual(title.value as? String, " M3 Retry ")
++        retry.click()
++        XCTAssertTrue(retry.waitForNonExistence(timeout: 5))
++        app.buttons["Back to Learning"].click()
++        let saved = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'M3 Retry'")).firstMatch
++        XCTAssertTrue(saved.waitForExistence(timeout: 5)); saved.click()
++        XCTAssertTrue(title.waitForExistence(timeout: 5))
++        XCTAssertEqual(title.value as? String, " M3 Retry ")
++    }
++
+     func testTheStyleChooserShowsAllThreeTextStyles() {
+         launch(["-seedLibrary", "-openNote", "Yellowstone notes"])
+         XCTAssertTrue(editor.waitForExistence(timeout: 10))

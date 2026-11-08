@@ -1,0 +1,59 @@
+--- before/Tests/YourlyTests/EditorModelTests.swift
++++ after/Tests/YourlyTests/EditorModelTests.swift
+@@ -408,21 +408,21 @@
+ struct EditorSaveLifecycleTests {
+     private enum Injected: Error { case write }
+ 
+-    @Test
+-    func failedNavigationRetainsEditsForRetryAndDiskReopen() async throws {
++    @Test(arguments: ["typed", "active", "closed", "reopened", "reading"])
++    func failedNavigationRetainsEditsForRetryAndDiskReopen(route: String) async throws {
+         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AsTold-M2-iOS-Lifecycle-\(UUID())")
+         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+         // SwiftUI can retain the old hosting graph; clean up only after the test host exits.
+         let url = directory.appendingPathComponent("library.store")
+-        try await exerciseEditor(url: url)
++        try await exerciseEditor(url: url, route: route)
+         let container = try NoteStoreContainer.make(inMemory: false, url: url)
+         let context = ModelContext(container)
+         let note = try #require(context.fetch(FetchDescriptor<Note>()).first)
+         #expect(note.title == "  Original  ")
+-        #expect(note.body == "Pending body")
+-    }
+-
+-    private func exerciseEditor(url: URL) async throws {
++        #expect(note.body == (route == "typed" ? "Pending body" : "Pending body తెలుగు"))
++    }
++
++    private func exerciseEditor(url: URL, route: String) async throws {
+         let container = try NoteStoreContainer.make(inMemory: false, url: url)
+         let context = ModelContext(container)
+         context.autosaveEnabled = false
+@@ -463,11 +463,25 @@
+         body.becomeFirstResponder()
+         body.selectedRange = NSRange(location: 0, length: body.text.utf16.count)
+         body.insertText("Pending body")
++        let delivery = TranscriptDelivery()
++        func deliver() {
++            #expect(delivery.deliver("తెలుగు", to: note, atUTF16: Int.max,
++                                     context: context, saves: registry) == .failed)
++        }
++        if route == "active" { deliver() }
++        if route == "reading" {
++            body.resignFirstResponder()
++            body.isEditable = false
++            deliver()
++            #expect(!body.isFirstResponder)
++        }
+         try await leave()
+-        #expect(note.body == "Pending body")
++        if route == "closed" { deliver() }
++        #expect(note.body == (["active", "closed", "reading"].contains(route) ? "Pending body తెలుగు" : "Pending body"))
+         try #require(registry.hasDetachedFailures)
+         try await open()
+-        #expect(findBody(controller.view)?.text == "Pending body")
++        if route == "reopened" { deliver(); try await settle(controller.view) }
++        #expect(findBody(controller.view)?.text == (route == "typed" ? "Pending body" : "Pending body తెలుగు"))
+         #expect(!registry.hasDetachedFailures)
+         try await leave()
+         #expect(registry.hasDetachedFailures)

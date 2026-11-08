@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-10-24T00:34:20.187564+00:00",
+  "operations": [
+    {
+      "argv": [
+        "rea",
+        "doctor",
+        "--provider",
+        "ghidra",
+        "--json"
+      ],
+      "error": "timed out after 20 seconds"
+    },
+    {
+      "argv": [
+        "file",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "file-5.41\nmagic file from /usr/share/file/magic\n",
+      "stderr": ""
+    }
+  ]
+}

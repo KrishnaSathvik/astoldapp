@@ -1,0 +1,28 @@
+--- before/Mac/MacRootView.swift
++++ after/Mac/MacRootView.swift
+@@ -96,8 +96,8 @@
+         .animation(DSMotion.fast, value: lock.phase)
+         .sheet(item: $recovered) { recording in
+             MacRecoveredRecordingSheet(recording: recording,
+-                                       onTranscribed: { text in
+-                                           captureQuickVoiceNote(text, projectID: nil)
++                                       onTranscribed: { text, delivery in
++                                           captureQuickVoiceNote(text, projectID: nil, delivery: delivery)
+                                            recovered = nil
+                                        },
+                                        onClose: { recovered = nil })
+@@ -213,10 +213,10 @@
+         quickVoice = MacQuickVoiceRequest(projectID: projectID)
+     }
+ 
+-    private func captureQuickVoiceNote(_ transcript: String, projectID: UUID?) {
+-        guard let note = MacVoiceDelivery.createQuickVoiceNote(from: transcript,
+-                                                               projectID: projectID,
+-                                                               context: context) else { return }
++    private func captureQuickVoiceNote(_ transcript: String, projectID: UUID?, delivery: TranscriptDelivery) {
++        guard let editorSaves else { return }
++        delivery.deliver(transcript, projectID: projectID, context: context, saves: editorSaves)
++        guard let note = delivery.note else { return }
+         navigation.noteCreated(note.id, projectID: note.projectID)
+     }
+ 

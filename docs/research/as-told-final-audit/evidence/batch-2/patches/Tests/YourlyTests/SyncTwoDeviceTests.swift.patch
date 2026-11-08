@@ -1,0 +1,144 @@
+--- before/Tests/YourlyTests/SyncTwoDeviceTests.swift
++++ after/Tests/YourlyTests/SyncTwoDeviceTests.swift
+@@ -95,8 +95,8 @@
+     private let files: [URL]
+     let metadataURL: URL
+ 
+-    /// The clock starts at real time: the app's own stores stamp `deletedAt` with `.now`.
+-    init(_ id: Int, cloud: FakeCloud, clock: Date = .now) throws {
++    /// Persistence and sync use the same controllable clock, including deletion and purge.
++    init(_ id: Int, cloud: FakeCloud, clock: Date = Date(timeIntervalSince1970: 1_800_000_000)) throws {
+         self.id = id
+         self.cloud = cloud
+         self.clock = clock
+@@ -132,7 +132,7 @@
+     @discardableResult
+     func write(_ body: String, title: String? = nil, project: UUID? = nil) throws -> UUID {
+         let ctx = context
+-        let store = SwiftDataNoteStore(context: ctx)
++        let store = SwiftDataNoteStore(context: ctx, now: { self.clock })
+         let note = try store.createDraft(projectID: project)
+         note.title = title
+         note.body = body
+@@ -145,16 +145,16 @@
+         let ctx = context
+         let note = try #require(try fetch(id, in: ctx))
+         note.body = body
+-        try SwiftDataNoteStore(context: ctx).save(note)
++        try SwiftDataNoteStore(context: ctx, now: { self.clock }).save(note)
+     }
+ 
+     func softDelete(_ id: UUID) throws {
+         let ctx = context
+-        try SwiftDataNoteStore(context: ctx).delete(try #require(try fetch(id, in: ctx)))
++        try SwiftDataNoteStore(context: ctx, now: { self.clock }).delete(try #require(try fetch(id, in: ctx)))
+     }
+ 
+     func purge() throws {
+-        let store = SwiftDataNoteStore(context: context)
++        let store = SwiftDataNoteStore(context: context, now: { self.clock })
+         try store.purgeDeleted()
+         try store.purgeEmptyDrafts()
+     }
+@@ -317,43 +317,86 @@
+         #expect(try b.visibleBodies == ["A's version", "B's version"])
+     }
+ 
+-    @Test func aDeletionReachesTheOtherDeviceAndSurvivesThePurge() throws {
++    @Test(arguments: [-1.0, 0.0, 1.0])
++    func aDeletionReachesTheOtherDeviceAndSurvivesThePurge(boundaryOffset: TimeInterval) throws {
+         let a = try FakeDevice(1, cloud: cloud), b = try FakeDevice(2, cloud: cloud)
+         let id = try a.write("to delete")
+         try a.sync(); try b.sync()
+-
+         try a.softDelete(id)
+-        try a.sync(); try b.sync()
+-        #expect(try b.fetch(id)?.deletedAt != nil)
+-
+-        // Both relaunch and purge; the tombstone outlives the local row.
++        let deletedAt = try #require(try a.fetch(id)?.deletedAt)
++        try a.sync(); try b.sync()
++        #expect(try b.fetch(id)?.deletedAt == deletedAt)
++
++        // Relaunch does not reset the acknowledged retention date.
++        try a.relaunch(); try b.relaunch()
++        a.clock = deletedAt.addingTimeInterval(DeletionRetention.interval + boundaryOffset)
++        b.clock = a.clock
+         try a.purge(); try b.purge()
++        if boundaryOffset < 0 {
++            #expect(try a.fetch(id)?.deletedAt == deletedAt)
++            #expect(try b.fetch(id)?.deletedAt == deletedAt)
++            try a.sync(); try b.sync()
++            #expect(cloud.record(id.uuidString) != nil)
++            #expect(try a.metadata.row(id.uuidString) != nil)
++            return
++        }
+         #expect(try a.fetch(id) == nil)
++        #expect(try b.fetch(id) == nil)
+         #expect(try a.metadata.row(id.uuidString) != nil)
+-        try a.sync()
+-        #expect(cloud.record(id.uuidString) != nil, "the hard delete waits out the grace period")
+-
+-        a.clock.addTimeInterval(a.coordinator.hardDeleteGrace + 1)
+-        try a.sync()
++        try a.sync(); try b.sync()
+         #expect(cloud.record(id.uuidString) == nil)
+         #expect(try a.metadata.row(id.uuidString) == nil)
+-        b.clock = a.clock
+-        try b.sync()
+         #expect(try b.metadata.row(id.uuidString) == nil)
+         #expect(try b.fetch(id) == nil)
+     }
+ 
++    @Test func restoringJustBeforeRetentionExpiresPropagatesAndSurvivesLaterPurge() throws {
++        let a = try FakeDevice(1, cloud: cloud), b = try FakeDevice(2, cloud: cloud)
++        let id = try a.write("recoverable words")
++        try a.sync(); try b.sync()
++        try a.softDelete(id)
++        try a.sync(); try b.sync()
++        a.clock.addTimeInterval(DeletionRetention.interval - 1)
++        b.clock = a.clock
++        try a.purge(); try b.purge()
++        let ctx = b.context
++        let note = try #require(try b.fetch(id, in: ctx))
++        try SwiftDataNoteStore(context: ctx, now: { b.clock }).undoDelete(note)
++        try b.sync(); try a.sync()
++        #expect(try a.fetch(id)?.deletedAt == nil)
++        #expect(try a.visibleBodies == ["recoverable words"])
++        a.clock.addTimeInterval(2); b.clock = a.clock
++        try a.purge(); try b.purge()
++        try a.sync(); try b.sync()
++        #expect(try a.visibleBodies == ["recoverable words"])
++        #expect(try b.visibleBodies == ["recoverable words"])
++        #expect(cloud.record(id.uuidString) != nil)
++    }
++
+     @Test func aDeletionPurgedBeforeItWasEverSentStillPropagates() throws {
+         let a = try FakeDevice(1, cloud: cloud), b = try FakeDevice(2, cloud: cloud)
+         let id = try a.write("offline delete")
+         try a.sync(); try b.sync()
+ 
+         try a.softDelete(id)   // offline: not sent
+-        try a.purge()          // next launch purges it locally
++        a.clock.addTimeInterval(DeletionRetention.interval)
++        b.clock = a.clock
++        try a.purge()          // the next launch after retention expires purges locally
++        #expect(try a.fetch(id) == nil)
+         try a.relaunch()
+         #expect(try a.coordinator.pendingChanges().saves == [id.uuidString], "the tombstone is pending, from disk")
+         try a.sync(); try b.sync()
+-        #expect(try b.fetch(id)?.deletedAt != nil)
++        // With no acknowledged deletion snapshot, the existing coordinator reconstructs a
++        // tombstone at send time. The remote copy is hidden immediately and retained from then.
++        #expect(try b.fetch(id)?.deletedAt == a.clock)
++        #expect(try b.visibleBodies.isEmpty)
++        #expect(cloud.record(id.uuidString) != nil)
++        a.clock.addTimeInterval(DeletionRetention.interval)
++        b.clock = a.clock
++        try b.purge()
++        try a.sync(); try b.sync()
++        #expect(try b.fetch(id) == nil)
++        #expect(cloud.record(id.uuidString) == nil)
+     }
+ 
+     @Test func anEditElsewhereBeatsADeletionHere() throws {

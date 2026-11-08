@@ -25,7 +25,7 @@ struct AboutView: View {
             .padding(.horizontal, DSSpacing.screenH)
         }
         .scrollIndicators(.hidden)
-        .background(Color.ds.canvas.ignoresSafeArea())
+        .libraryPage()
         .navigationTitle("What is As Told")
         .navigationBarTitleDisplayMode(.inline)
     }

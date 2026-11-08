@@ -2,6 +2,7 @@ import Testing
 import Foundation
 import UIKit
 import SwiftUI
+import SwiftData
 @testable import Yourly
 
 // Share sends what is on screen, not what was last saved.
@@ -16,6 +17,32 @@ import SwiftUI
 // is a test here for that too, because "it already works" is worth a line that fails if it stops.
 @MainActor
 struct ShareLatestEditTests {
+
+    @Test func aPendingNativeCellStillSavesAfterTheNoOpGuard() throws {
+        let context = ModelContext(try NoteStoreContainer.make(inMemory: true))
+        context.autosaveEnabled = false
+        let note = Note(body: table)
+        context.insert(note)
+        try context.save()
+        let model = EditorModel(note: note, context: context)
+        let (actions, coordinator, tv, _, window) = editor(table)
+        defer {
+            window.endEditing(true)
+            tv.removeFromSuperview()
+            window.isHidden = true
+        }
+        coordinator.restyle(tv)
+        let cell = try #require(card(in: tv))
+        _ = cell.beginEditing(.init(row: 1, column: 0))
+        cell.setCellTextForTesting("Fairbanks")
+        #expect(!model.hasUnsavedChanges, "The native field has not committed to the model yet")
+        // EditorView commits native buffers before flushing on Back/background/share.
+        model.body = try #require(actions.commitPendingEdits())
+        #expect(model.finish() == .saved)
+        #expect(model.note.body.contains("Fairbanks"))
+        #expect(!model.note.body.contains("Anchorage"))
+        #expect(model.flush() == .unchanged)
+    }
 
     private let table = "| Stop | Day |\n| --- | --- |\n| Anchorage | Mon |"
 

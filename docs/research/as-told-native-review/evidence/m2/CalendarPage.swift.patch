@@ -1,0 +1,43 @@
+--- before/Features/Calendar/CalendarPage.swift
++++ after/Features/Calendar/CalendarPage.swift
+@@ -16,6 +16,7 @@
+ /// top of each other and no way to tell which one a drag would move. The month, the heading, the
+ /// notes, and the way past the cap are all in the same `ScrollView` now.
+ struct CalendarPage: View {
++    @Environment(EditorSaveRegistry.self) private var editorSaves: EditorSaveRegistry?
+     @Environment(\.modelContext) private var context
+ 
+     @State private var visibleMonth = AppClock.now
+@@ -67,17 +68,31 @@
+                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+             }
+         }
++        .safeAreaInset(edge: .top) {
++            if deletion.hasFailure {
++                SaveFailureBanner(message: deletion.failureMessage) { deletion.retry(in: context) }
++            }
++        }
+         .libraryPage()
+         .navigationTitle("Calendar")
+         .navigationBarTitleDisplayMode(.inline)
+         // Opening a note from here pushes onto the same stack, so Back returns to this screen.
+         .navigationDestination(item: $editingNote) { note in
+             EditorView(note: note, onClose: { editingNote = nil }, origin: .calendar,
+-                       onDeleteNote: { deletion.delete($0, in: context) })
++                       onDeleteNote: { delete($0) })
+         }
+         // `.task(id:)` alone would not re-run after returning from a note that changed while open.
+         .onAppear { reloadCounts() }
+         .onChange(of: visibleMonth) { _, _ in reloadCounts() }
++    }
++
++    private func delete(_ note: Note) { delete([note]) }
++
++    private func delete(_ notes: [Note]) {
++        deletion.delete(notes, in: context) { [editorSaves] requested in
++            requested.allSatisfy { editorSaves?.flushBeforeMutation($0.id).succeeded != false }
++                ? requested : nil
++        }
+     }
+ 
+     // MARK: Month

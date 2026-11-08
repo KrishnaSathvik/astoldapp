@@ -1,0 +1,230 @@
+--- before/Mac/MacNoteEditorView.swift
++++ after/Mac/MacNoteEditorView.swift
+@@ -13,19 +13,22 @@
+ 
+     @State private var token = UUID()
+     @State private var hasClaim = false
++    @State private var contentMounted = false
+     @State private var window: NSWindow?
+     private var claims: MacEditorClaims { .shared }
+ 
+     var body: some View {
++        let noteID = note.id
+         Group {
+             if hasClaim {
+-                MacNoteEditorContent(note: note, backTitle: backTitle, onBack: onBack,
++                MacNoteEditorContent(note: note, owningWindow: window, backTitle: backTitle, onBack: onBack,
+                                      onDeleteNote: onDeleteNote) {
+                     // After the editor's final save, so a window waiting on this note loads it saved.
+-                    claims.release(note.id, token: token)
++                    claims.release(noteID, token: token)
+                 }
+-            } else if claims.isClaimedElsewhere(note.id, token: token) {
+-                MacNoteOpenElsewhere(note: note) { claims.showEditor(of: note.id) }
++                .onAppear { contentMounted = true }
++            } else if claims.isClaimedElsewhere(noteID, token: token) {
++                MacNoteOpenElsewhere(note: note) { claims.showEditor(of: noteID) }
+             } else {
+                 Color.ds.canvas
+             }
+@@ -33,13 +36,17 @@
+         .background(MacWindowReader { found in
+             guard window !== found else { return }
+             window = found
+-            if hasClaim { claims.claim(note.id, token: token, window: found) }
++            if hasClaim { claims.claim(noteID, token: token, window: found) }
+         })
+-        .onAppear { hasClaim = claims.claim(note.id, token: token, window: window) }
+-        .onChange(of: claims.isClaimedElsewhere(note.id, token: token)) { _, elsewhere in
+-            if !elsewhere, !hasClaim { hasClaim = claims.claim(note.id, token: token, window: window) }
+-        }
+-        .onDisappear { claims.release(note.id, token: token) }
++        .onAppear { hasClaim = claims.claim(noteID, token: token, window: window) }
++        .onChange(of: claims.isClaimedElsewhere(noteID, token: token)) { _, elsewhere in
++            if !elsewhere, !hasClaim { hasClaim = claims.claim(noteID, token: token, window: window) }
++        }
++        .onDisappear {
++            // A mounted content view releases only after its final flush. This fallback covers
++            // a claim acquired just before navigation, before its content could appear.
++            if !contentMounted { claims.release(noteID, token: token) }
++        }
+     }
+ }
+ 
+@@ -82,6 +89,7 @@
+ /// next note's record.
+ private struct MacNoteEditorContent: View {
+     @Bindable var note: Note
++    var owningWindow: NSWindow?
+     var backTitle: String?
+     var onBack: () -> Void
+     var onDeleteNote: (Note) -> Void
+@@ -90,6 +98,11 @@
+ 
+     @Environment(\.modelContext) private var context
+     @Environment(SyncController.self) private var sync: SyncController?
++    @Environment(EditorSaveRegistry.self) private var editorSaves: EditorSaveRegistry?
++    @Environment(\.scenePhase) private var scenePhase
++    @State private var saveSession: EditorSaveSession?
++    @State private var hasSaveLease = false
++    @State private var didFinish = false
+ 
+     @State private var titleText: String = ""
+     @State private var bodyText: String = ""
+@@ -186,6 +199,11 @@
+             .frame(width: geo.size.width, height: geo.size.height)
+         }
+         .background(Color.ds.canvas)
++        .safeAreaInset(edge: .top) {
++            if saveSession?.hasSaveFailure == true {
++                SaveFailureBanner { flushSave() }
++            }
++        }
+         // A compact capsule floating over the page: the note stays in view underneath.
+         .overlay(alignment: .bottom) {
+             if let voice {
+@@ -196,9 +214,17 @@
+         }
+         .animation(DSMotion.fast, value: voice == nil)
+         .onAppear {
++            didFinish = false
++            if !hasSaveLease, let editorSaves {
++                saveSession = editorSaves.acquire(note, context: context, existing: saveSession)
++                hasSaveLease = true
++            } else if saveSession == nil {
++                saveSession = EditorSaveSession(note: note, context: context)
++            }
+             // Sync waits on this note while it is open, so nothing lands under the person typing.
+             sync?.hold(noteID: note.id)
+             loadFromNote()
++            editorSaves?.registerFlush(for: note.id) { flushSave() }
+             editorActions.onSelectionChange = { styleTick &+= 1 }
+             editorActions.onOpenTable = { readingTable = MacReadingTable(table: $0) }
+             editorActions.startVoice = startVoice
+@@ -210,25 +236,44 @@
+             #endif
+         }
+         .onChange(of: note.body) { _, newBody in
+-            if bodyText.isEmpty, !newBody.isEmpty { bodyText = newBody }
+-        }
+-        .onDisappear {
+-            flushSave()
+-            MacEditorRegistry.shared.unregister(editorActions, for: note.id)
+-            // Leaving mid-recording finishes and transcribes; the transcript is still delivered to this
+-            // note after the editor is gone (`RULES.md` §2, `MacVoiceDelivery`).
+-            voice?.finishOnLeave()
+-            // A note waiting on its own transcript is not an empty draft yet.
+-            if voice == nil { discardIfEmpty() }
+-            // After the final save, so a change that waited is merged against what was written.
+-            sync?.release(noteID: note.id)
+-            onClosed()
+-        }
++            if !didFinish, bodyText.isEmpty, !newBody.isEmpty { bodyText = newBody }
++        }
++        .onChange(of: scenePhase) { _, phase in
++            if phase != .active { flushSave() }
++        }
++        .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { event in
++            guard let closing = event.object as? NSWindow, closing === owningWindow else { return }
++            finishEditing()
++        }
++        .onDisappear { finishEditing() }
+         .sheet(item: $readingTable) { item in
+             MacTableReaderView(table: item.table) { readingTable = nil }
+         }
+         .focusedSceneValue(\.macEditorActions, editorActions)
+         .accessibilityIdentifier("mac-note-editor")
++    }
++
++    /// AppKit window closure is not a reliable SwiftUI disappearance boundary. Both routes use
++    /// one idempotent finish, before a different window can take over the note.
++    private func finishEditing() {
++        guard !didFinish else { return }
++        let noteID = note.id
++        let outcome = flushSave()
++        didFinish = true
++        MacEditorRegistry.shared.unregister(editorActions, for: noteID)
++        // Leaving mid-recording finishes and transcribes; the transcript is still delivered to this
++        // note after the editor is gone (`RULES.md` §2, `MacVoiceDelivery`).
++        voice?.finishOnLeave()
++        // A note waiting on its own transcript is not an empty draft yet.
++        if voice == nil, outcome.succeeded { saveSession?.discardIfEmpty() }
++        // Retain a failed session and sync hold before another window acquires the claim.
++        if hasSaveLease, let editorSaves {
++            editorSaves.release(noteID) { sync?.release(noteID: noteID) }
++            hasSaveLease = false
++        } else if saveSession?.hasUnsavedChanges != true {
++            sync?.release(noteID: noteID)
++        }
++        onClosed()
+     }
+ 
+     /// Start in-note voice. Where the words will land is decided **now**, before recording: the body's
+@@ -274,6 +319,7 @@
+     }
+ 
+     private func scheduleSave() {
++        guard !didFinish else { return }
+         saveTask?.cancel()
+         saveTask = Task { @MainActor in
+             try? await Task.sleep(for: .milliseconds(400))
+@@ -283,38 +329,37 @@
+     }
+ 
+     /// Commits an open table cell first, so leaving the note never drops the cell being typed in.
+-    private func flushSave() {
++    @discardableResult
++    private func flushSave() -> EditorSaveOutcome {
++        guard !didFinish else { return .unchanged }
+         saveTask?.cancel()
+         if let committed = editorActions.commitPendingEdits() { bodyText = committed }
+-        persist()
++        return persist()
+     }
+ 
+     /// Saves only a real change. Opening a note — or leaving it untouched — must not stamp it as
+     /// edited, reorder it in every list, or send it to sync.
+-    private func persist(force: Bool = false) {
+-        try? MacNoteEditorPersistence.persist(note, titleText: titleText, bodyText: bodyText,
+-                                              context: context, force: force)
+-    }
+-
+-    private func discardIfEmpty() {
+-        let store = SwiftDataNoteStore(context: context)
+-        try? store.discardIfEmpty(note)
++    @discardableResult
++    private func persist(force: Bool = false) -> EditorSaveOutcome {
++        guard !didFinish else { return .unchanged }
++        let session = saveSession ?? EditorSaveSession(note: note, context: context)
++        if saveSession == nil { saveSession = session }
++        return MacNoteEditorPersistence.persist(session, titleText: titleText, bodyText: bodyText,
++                                                force: force)
+     }
+ }
+ 
+-/// The editor's save path, shared by its debounce and final flush. Kept outside the view so tests
+-/// can exercise the actual write against an isolated disk store, without a second implementation.
++/// The actual Mac save path. The baseline belongs to the session, not the already-mutated Note.
+ @MainActor
+ enum MacNoteEditorPersistence {
+-    static func persist(_ note: Note, titleText: String, bodyText: String,
+-                        context: ModelContext, force: Bool = false) throws {
+-        // Reading or editing only the body must not normalize an existing title (including an old
+-        // empty/whitespace-only value). Only changed title text uses the shared storage contract.
+-        let titleChanged = titleText != (note.title ?? "")
+-        let newTitle = titleChanged ? storedTitle(titleText) : note.title
+-        guard force || note.title != newTitle || note.body != bodyText else { return }
+-        note.title = newTitle
+-        note.body = bodyText
+-        try SwiftDataNoteStore(context: context).save(note)
++    @discardableResult
++    static func persist(_ session: EditorSaveSession, titleText: String, bodyText: String,
++                        force: Bool = false) -> EditorSaveOutcome {
++        let originalTitle: String?
++        if let baseline = session.baseline { originalTitle = baseline.title }
++        else { originalTitle = session.initialTitle }
++        let titleChanged = !titleText.utf8.elementsEqual((originalTitle ?? "").utf8)
++        let newTitle = titleChanged ? storedTitle(titleText) : originalTitle
++        return session.save(title: newTitle, body: bodyText, force: force)
+     }
+ }

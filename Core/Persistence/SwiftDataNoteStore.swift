@@ -4,7 +4,11 @@ import SwiftData
 @MainActor
 final class SwiftDataNoteStore: NoteStore {
     private let context: ModelContext
-    init(context: ModelContext) { self.context = context }
+    private let now: () -> Date
+    init(context: ModelContext, now: @escaping () -> Date = Date.init) {
+        self.context = context
+        self.now = now
+    }
 
     @discardableResult
     func createDraft(projectID: UUID?) throws -> Note {
@@ -17,12 +21,12 @@ final class SwiftDataNoteStore: NoteStore {
     /// mid-sentence, 400 ms after a keystroke, and a store that edits the words on its way past is a
     /// store that types for the user. `EditorModel` normalizes when the edit ends instead.
     func save(_ note: Note) throws {
-        note.updatedAt = .now
+        note.updatedAt = now()
         if context.hasChanges { try context.save() }
     }
 
     func delete(_ note: Note) throws {
-        note.deletedAt = .now
+        note.deletedAt = now()
         if context.hasChanges { try context.save() }
     }
 
@@ -31,12 +35,17 @@ final class SwiftDataNoteStore: NoteStore {
         if context.hasChanges { try context.save() }
     }
 
-    /// Hard-delete any soft-deleted notes left from a prior session/undo window. See RULES.md §5.
+    /// Hard-delete soft-deleted notes whose retention window has passed. A note deleted today stays
+    /// recoverable until then (`DeletionRetention`).
     func purgeDeleted() throws {
+        let cutoff = now().addingTimeInterval(-DeletionRetention.interval)
         let deleted = try context.fetch(
             FetchDescriptor<Note>(predicate: #Predicate { $0.deletedAt != nil })
         )
-        for note in deleted { context.delete(note) }
+        for note in deleted {
+            guard let deletedAt = note.deletedAt, deletedAt <= cutoff else { continue }
+            context.delete(note)
+        }
         if context.hasChanges { try context.save() }
     }
 

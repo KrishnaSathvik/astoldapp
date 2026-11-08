@@ -13,6 +13,7 @@ import UniformTypeIdentifiers
 final class BodyEditorActions {
     fileprivate var applyStyle: ((BlockStyle) -> Void)?
     fileprivate var commitAndRead: (() -> String?)?
+    fileprivate var insertVoice: ((String, Int) -> Int?)?
 
     /// Applies `style` to every line the body's current selection touches. A no-op before the text
     /// view exists, or while the body is not editable (a recording owns the anchor).
@@ -30,6 +31,10 @@ final class BodyEditorActions {
     /// Returns `nil` before the text view exists. Committing a cell is the writer's own edit landing
     /// through the ordinary undoable path; nothing here is a change Share invented.
     func commitPendingEdits() -> String? { commitAndRead?() ?? nil }
+
+    /// Update the native buffer synchronously, so immediate navigation cannot commit its old text
+    /// over a transcript that has only reached the model. Does not request keyboard focus.
+    func insertTranscript(_ text: String, atUTF16 offset: Int) -> Int? { insertVoice?(text, offset) ?? nil }
 }
 
 /// UITextView-backed body editor. The backing store holds the raw source string (with lightweight
@@ -434,7 +439,12 @@ struct BodyTextView: UIViewRepresentable {
             // The caret stays where the writer put it: it is in a table cell's field, not in the note's
             // text, and moving the note's selection would fight the field for the keyboard.
             let caret = tv.selectedRange
-            _ = apply(edit, to: tv, caret: caret)
+            // Replacing the entire serialized row lets UIKit's smart-punctuation scan reach
+            // the hidden delimiter row. Apply only the changed cell span, preserving the
+            // surrounding source and the range used by its inverse.
+            let updated = edit.applied(to: tv.text).text
+            let minimal = TextEdit.diff(from: tv.text, to: updated, caret: caret)
+            _ = apply(minimal, to: tv, caret: caret)
         }
 
         /// Where the caret sits in the note's content, or `nil` when there is no caret to hold on to.
@@ -516,7 +526,21 @@ struct BodyTextView: UIViewRepresentable {
             let undoManager = tv.undoManager
             undoManager?.disableUndoRegistration()
             isApplyingEdit = true
+            // UIKit caches smart-punctuation traits for the active input controller. Updating
+            // the property alone still rewrites hidden table rules during Undo. Refresh the
+            // active controller for this programmatic replacement, then restore typing policy.
+            let smartDashes = tv.smartDashesType
+            let activeField = firstResponder(in: tv.window ?? tv) as? UITextField
+            let fieldSmartDashes = activeField?.smartDashesType
+            tv.smartDashesType = .no
+            activeField?.smartDashesType = .no
+            if tv.isFirstResponder { tv.reloadInputViews() }
+            activeField?.reloadInputViews()
             tv.replace(range, withText: edit.string)
+            tv.smartDashesType = smartDashes
+            if let fieldSmartDashes { activeField?.smartDashesType = fieldSmartDashes }
+            if tv.isFirstResponder { tv.reloadInputViews() }
+            activeField?.reloadInputViews()
             isApplyingEdit = false
             undoManager?.enableUndoRegistration()
 
@@ -541,6 +565,14 @@ struct BodyTextView: UIViewRepresentable {
             return true
         }
 
+        private func firstResponder(in view: UIView) -> UIView? {
+            if view.isFirstResponder { return view }
+            for child in view.subviews {
+                if let responder = firstResponder(in: child) { return responder }
+            }
+            return nil
+        }
+
         /// Gives the editor a way to apply a block style to the live selection. Read straight off the
         /// text view rather than from the SwiftUI binding: the binding is a copy of the selection as of
         /// the last update, and this runs against whatever the writer has selected right now.
@@ -549,6 +581,14 @@ struct BodyTextView: UIViewRepresentable {
                 guard let self, let tv, tv.isEditable else { return }
                 let edit = DocumentAction.setBlockKindEdit(style.kind, text: tv.text, selection: tv.selectedRange)
                 self.apply(edit, to: tv)
+            }
+            actions?.insertVoice = { [weak self, weak tv] text, offset in
+                guard let self, let tv else { return nil }
+                self.tableCards.commitActiveCellEdits()
+                let (body, cursor) = VoiceStructureParser.apply(text, into: tv.text, atUTF16: offset)
+                self.applyExternalChange(body, caret: NSRange(location: cursor, length: 0), to: tv)
+                self.syncBindings(tv)
+                return cursor
             }
             actions?.commitAndRead = { [weak self, weak tv] in
                 // `nil`, never `""`. An empty string here would be indistinguishable from an empty
@@ -589,6 +629,13 @@ struct BodyTextView: UIViewRepresentable {
         func textView(_ tv: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
             // Our own structural edit is already the user's single action; let it through untouched.
             guard !isApplyingEdit else { return true }
+
+            // A paste can arrive here without `paste(_:)` — the keyboard and the system paste menu both
+            // do. One paired `**` or backtick span is enough to drop those marks (RULES.md §4).
+            if text.utf16.count > 1, let note = RichPasteMarkdown.noteIfPlainText(text) {
+                let edit = DocumentAction.pasteEdit(note, text: tv.text, selection: range)
+                if apply(edit, to: tv) { return false }
+            }
 
             // The second lock on "a marker is not a place" (the first is in `textViewDidChangeSelection`).
             // Text can arrive at a range no caret was ever drawn at — a drag and drop into the gutter,
@@ -1131,6 +1178,12 @@ final class StructuredTextView: UITextView {
                                                                      selection: selectedRange),
                    coordinator.apply(edit, to: self) {
                     return
+                }
+                // A Markdown note pasted as plain text: drop `**` and backticks, keep the words,
+                // and keep the headings, lists, and code the note already stated (RULES.md §4).
+                if let note = RichPasteMarkdown.noteIfPlainText(plain) {
+                    let edit = DocumentAction.pasteEdit(note, text: text, selection: selectedRange)
+                    if coordinator.apply(edit, to: self) { return }
                 }
             }
             super.paste(sender)

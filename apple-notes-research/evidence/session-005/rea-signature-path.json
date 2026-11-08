@@ -1,0 +1,2180 @@
+{
+  "timestamp_utc": "2026-10-24T06:33:27.085223+00:00",
+  "operation": "Read package files as text and retain line-numbered excerpts surrounding exact tokens; no JavaScript evaluation or subprocess execution",
+  "files": [
+    {
+      "path": "/opt/homebrew/lib/node_modules/rea-agents/dist/native/NativeMacOSProvider.js",
+      "sha256": "0e2b6c6929004fac0201a23d168cc47b7f6d1f184480d301b99a526e25a6c7c2",
+      "excerpts": [
+        {
+          "line": 24,
+          "text": "import { createPlistNumberProjection } from \"../domain/apple/plistNumbers.js\";"
+        },
+        {
+          "line": 25,
+          "text": "import { omittedPrototypeKeysLimitation, parseXmlPropertyList, } from \"../domain/propertyListKeys.js\";"
+        },
+        {
+          "line": 26,
+          "text": "import { demangleSwiftSchema, inspectPlistSchema, inspectSignatureSchema, listArchitecturesSchema, } from \"../domain/native/nativeInspection.js\";"
+        },
+        {
+          "line": 27,
+          "text": "import { err, ok } from \"../domain/result.js\";"
+        },
+        {
+          "line": 28,
+          "text": "import { NATIVE_COMMAND_TIMEOUT_MS, NATIVE_COMMAND_OUTPUT_BUDGET_BYTES, NativeCommandFailure, XcrunCommandRunner, failureCapture, } from \"./CommandRunner.js\";"
+        },
+        {
+          "line": 29,
+          "text": "import { withSignatureTarget, verifySignatureTarget, } from \"./SignatureTargetBinding.js\";"
+        },
+        {
+          "line": 30,
+          "text": "import { parseCodeSignature } from \"./parsers/codesign.js\";"
+        },
+        {
+          "line": 31,
+          "text": "import { parseDemangledSymbols } from \"./parsers/demangle.js\";"
+        },
+        {
+          "line": 32,
+          "text": "import { parseLipoOutput } from \"./parsers/lipo.js\";"
+        },
+        {
+          "line": 33,
+          "text": "import { parsePlistJson, parsePlistXml, plistJsonNeedsNumberTypes, } from \"./parsers/plist.js\";"
+        },
+        {
+          "line": 34,
+          "text": "import { architectureLocations, inspectNativeMacho, } from \"./NativeMachoInspection.js\";"
+        },
+        {
+          "line": 35,
+          "text": "import { analysisErrorWithCleanupFailure } from \"../domain/analysisErrorCleanup.js\";"
+        },
+        {
+          "line": 36,
+          "text": "import { ArtifactResourceScope } from \"../artifacts/ArtifactResourceScope.js\";"
+        },
+        {
+          "line": 37,
+          "text": "import { ArtifactReaderFailure } from \"../artifacts/ArtifactReader.js\";"
+        },
+        {
+          "line": 254,
+          "text": "                return this.#inspectMacho(signal);"
+        },
+        {
+          "line": 255,
+          "text": "            case \"inspect_signature\":"
+        },
+        {
+          "line": 256,
+          "text": "                return this.#inspectSignature(signal);"
+        },
+        {
+          "line": 257,
+          "text": "            case \"inspect_plist\":"
+        },
+        {
+          "line": 258,
+          "text": "                return this.#inspectPlist(parameters, signal);"
+        },
+        {
+          "line": 259,
+          "text": "            case \"list_architectures\":"
+        },
+        {
+          "line": 260,
+          "text": "                return this.#listArchitectures(signal);"
+        },
+        {
+          "line": 261,
+          "text": "            case \"demangle_swift\":"
+        },
+        {
+          "line": 262,
+          "text": "                return this.#demangle(parameters, signal);"
+        },
+        {
+          "line": 263,
+          "text": "        }"
+        },
+        {
+          "line": 264,
+          "text": "    }"
+        },
+        {
+          "line": 310,
+          "text": "        });"
+        },
+        {
+          "line": 311,
+          "text": "    }"
+        },
+        {
+          "line": 312,
+          "text": "    async #inspectSignature(signal) {"
+        },
+        {
+          "line": 313,
+          "text": "        // This provider's signature inspection covers Mach-O code signatures"
+        },
+        {
+          "line": 314,
+          "text": "        // only. On another container, codesign's \"not signed\" verdict cannot"
+        },
+        {
+          "line": 315,
+          "text": "        // see a format-level signature such as a xar pkg signature, so"
+        },
+        {
+          "line": 316,
+          "text": "        // reporting it would claim unsigned for a layer that was never"
+        },
+        {
+          "line": 317,
+          "text": "        // evaluated."
+        },
+        {
+          "line": 318,
+          "text": "        if (this.target.kind !== \"executable\" || !isMachOFormat(this.target.format))"
+        },
+        {
+          "line": 319,
+          "text": "            return err(new AnalysisCapabilityUnavailableError(IDENTITY.id, \"inspect_signature\", \"Active artifact is not Mach-O; its container-level signature layer is not evaluated by codesign.\"));"
+        },
+        {
+          "line": 320,
+          "text": "        const inspected = await withSignatureTarget(this.target, this.#signatureResources, (binding) => this.#inspectBoundSignature(binding, signal), signal, this.privateRuntimeRootFactory);"
+        },
+        {
+          "line": 321,
+          "text": "        return inspected.ok"
+        },
+        {
+          "line": 322,
+          "text": "            ? ok({"
+        },
+        {
+          "line": 323,
+          "text": "                result: inspected.value,"
+        },
+        {
+          "line": 324,
+          "text": "                limitations: inspected.value.limitations,"
+        },
+        {
+          "line": 325,
+          "text": "                locations: [],"
+        },
+        {
+          "line": 326,
+          "text": "            })"
+        },
+        {
+          "line": 327,
+          "text": "            : inspected;"
+        },
+        {
+          "line": 328,
+          "text": "    }"
+        },
+        {
+          "line": 329,
+          "text": "    async #inspectBoundSignature(binding, signal) {"
+        },
+        {
+          "line": 330,
+          "text": "        const display = await this.#captureSignature(binding, [\"-d\", \"--verbose=4\"], signal);"
+        },
+        {
+          "line": 331,
+          "text": "        if (!display.ok)"
+        },
+        {
+          "line": 332,
+          "text": "            return display;"
+        },
+        {
+          "line": 333,
+          "text": "        const unsigned = isNonzeroUnsignedObservation(display.value);"
+        },
+        {
+          "line": 334,
+          "text": "        const displayFailure = codeSignCaptureFailure(display.value);"
+        },
+        {
+          "line": 335,
+          "text": "        if (displayFailure !== null)"
+        },
+        {
+          "line": 336,
+          "text": "            return err(displayFailure);"
+        },
+        {
+          "line": 337,
+          "text": "        const requirements = await this.#captureSignature(binding, [\"-d\", \"-r-\"], signal);"
+        },
+        {
+          "line": 338,
+          "text": "        if (!requirements.ok)"
+        },
+        {
+          "line": 339,
+          "text": "            return requirements;"
+        },
+        {
+          "line": 340,
+          "text": "        const requirementsFailure = codeSignCaptureFailure(requirements.value);"
+        },
+        {
+          "line": 341,
+          "text": "        if (requirementsFailure !== null)"
+        },
+        {
+          "line": 342,
+          "text": "            return err(requirementsFailure);"
+        },
+        {
+          "line": 343,
+          "text": "        const entitlements = await this.#captureSignature(binding, [\"-d\", \"--entitlements\", \":-\"], signal);"
+        },
+        {
+          "line": 344,
+          "text": "        if (!entitlements.ok)"
+        },
+        {
+          "line": 345,
+          "text": "            return entitlements;"
+        },
+        {
+          "line": 346,
+          "text": "        const entitlementsFailure = codeSignCaptureFailure(entitlements.value);"
+        },
+        {
+          "line": 347,
+          "text": "        if (entitlementsFailure !== null)"
+        },
+        {
+          "line": 348,
+          "text": "            return err(entitlementsFailure);"
+        },
+        {
+          "line": 349,
+          "text": "        // codesign echoes the resolved executable path in its diagnostics."
+        },
+        {
+          "line": 350,
+          "text": "        const parsed = parseCodeSignature(display.value.stderr, unsigned, ["
+        },
+        {
+          "line": 351,
+          "text": "            binding.snapshotPath,"
+        },
+        {
+          "line": 360,
+          "text": "            ...parsed.limitations,"
+        },
+        {
+          "line": 361,
+          "text": "            ...entitlementValue.limitations.map((note) => `Entitlements: ${note}`),"
+        },
+        {
+          "line": 362,
+          "text": "            \"Inspected a digest-verified Mach-O byte snapshot; filesystem-bound signing context and trust validation are not examined.\","
+        },
+        {
+          "line": 363,
+          "text": "            ...(entitlementValue.omittedPrototypeKeys === 0"
+        },
+        {
+          "line": 364,
+          "text": "                ? []"
+        },
+        {
+          "line": 365,
+          "text": "                : ["
+        },
+        {
+          "line": 366,
+          "text": "                    `Entitlements: ${omittedPrototypeKeysLimitation(entitlementValue.omittedPrototypeKeys)}`,"
+        },
+        {
+          "line": 367,
+          "text": "                ]),"
+        },
+        {
+          "line": 368,
+          "text": "        ];"
+        },
+        {
+          "line": 369,
+          "text": "        const mixedSigning = !unsigned &&"
+        },
+        {
+          "line": 370,
+          "text": "            (isNonzeroUnsignedObservation(requirements.value) ||"
+        },
+        {
+          "line": 381,
+          "text": "        }"
+        },
+        {
+          "line": 382,
+          "text": "        const provenance = captures.map((capture) => invocation(capture, binding.snapshotPath));"
+        },
+        {
+          "line": 383,
+          "text": "        const version = await verifySignatureTarget(this.target, binding, signal);"
+        },
+        {
+          "line": 384,
+          "text": "        if (!version.ok)"
+        },
+        {
+          "line": 385,
+          "text": "            return version;"
+        },
+        {
+          "line": 386,
+          "text": "        const result = inspectSignatureSchema.parse({"
+        },
+        {
+          "line": 387,
+          "text": "            ...parsed,"
+        },
+        {
+          "line": 388,
+          "text": "            designated_requirement: requirementText,"
+        },
+        {
+          "line": 389,
+          "text": "            entitlements: entitlementValue.value,"
+        },
+        {
+          "line": 390,
+          "text": "            provenance,"
+        },
+        {
+          "line": 391,
+          "text": "            limitations,"
+        },
+        {
+          "line": 392,
+          "text": "        });"
+        },
+        {
+          "line": 393,
+          "text": "        return ok(result);"
+        },
+        {
+          "line": 394,
+          "text": "    }"
+        },
+        {
+          "line": 398,
+          "text": "        const unclassified = [];"
+        },
+        {
+          "line": 399,
+          "text": "        for (const architecture of codeSignArchitectures(format, this.target)) {"
+        },
+        {
+          "line": 400,
+          "text": "            const slice = await this.#captureSignature(binding, [\"-d\", \"-a\", architecture, \"--verbose=4\"], signal);"
+        },
+        {
+          "line": 401,
+          "text": "            if (!slice.ok)"
+        },
+        {
+          "line": 402,
+          "text": "                return slice;"
+        },
+        {
+          "line": 403,
+          "text": "            captures.push(slice.value);"
+        },
+        {
+          "line": 404,
+          "text": "            if (slice.value.exitCode === 0)"
+        },
+        {
+          "line": 405,
+          "text": "                continue;"
+        },
+        {
+          "line": 406,
+          "text": "            if (isNonzeroUnsignedObservation(slice.value))"
+        },
+        {
+          "line": 407,
+          "text": "                unsigned.push(architecture);"
+        },
+        {
+          "line": 408,
+          "text": "            else"
+        },
+        {
+          "line": 422,
+          "text": "        return ok({ captures, limitations });"
+        },
+        {
+          "line": 423,
+          "text": "    }"
+        },
+        {
+          "line": 424,
+          "text": "    async #captureSignature(binding, args, signal) {"
+        },
+        {
+          "line": 425,
+          "text": "        const before = await verifySignatureTarget(this.target, binding, signal);"
+        },
+        {
+          "line": 426,
+          "text": "        if (!before.ok)"
+        },
+        {
+          "line": 427,
+          "text": "            return before;"
+        },
+        {
+          "line": 428,
+          "text": "        let capture;"
+        },
+        {
+          "line": 429,
+          "text": "        try {"
+        },
+        {
+          "line": 430,
+          "text": "            capture = await this.#run(\"inspect_signature\", \"codesign\", [...args, binding.snapshotPath], {"
+        },
+        {
+          "line": 431,
+          "text": "                signal,"
+        },
+        {
+          "line": 432,
+          "text": "                acceptNonZero: true,"
+        },
+        {
+          "line": 433,
+          "text": "            });"
+        },
+        {
+          "line": 445,
+          "text": "        // Verify failed captures too: a disappearing target is not a codesign"
+        },
+        {
+          "line": 446,
+          "text": "        // execution failure, and later captures must never use another version."
+        },
+        {
+          "line": 447,
+          "text": "        const after = await verifySignatureTarget(this.target, binding, signal);"
+        },
+        {
+          "line": 448,
+          "text": "        return after.ok ? capture : after;"
+        },
+        {
+          "line": 449,
+          "text": "    }"
+        },
+        {
+          "line": 450,
+          "text": "    async #inspectPlist(parameters, signal) {"
+        },
+        {
+          "line": 451,
+          "text": "        const requested = parameters.path;"
+        },
+        {
+          "line": 452,
+          "text": "        if (requested !== undefined && typeof requested !== \"string\")"
+        },
+        {
+          "line": 453,
+          "text": "            return err(new AnalysisOutputError(\"inspect_plist\", \"path was not a string\"));"
+        },
+        {
+          "line": 454,
+          "text": "        try {"
+        },
+        {
+          "line": 455,
+          "text": "            return await this.#plistResources.run(async () => {"
+        },
+        {
+          "line": 641,
+          "text": "            ? new ProviderAdapterError(IDENTITY.id, operation, options)"
+        },
+        {
+          "line": 642,
+          "text": "            : failure.reason === \"timeout\""
+        },
+        {
+          "line": 643,
+          "text": "                ? new AnalysisTimeoutError(operation, NATIVE_COMMAND_TIMEOUT_MS, {"
+        },
+        {
+          "line": 644,
+          "text": "                    ...options,"
+        },
+        {
+          "line": 645,
+          "text": "                    cause: preparation.cancellation.reason,"
+        },
+        {
+          "line": 646,
+          "text": "                })"
+        },
+        {
+          "line": 647,
+          "text": "                : new AnalysisCancelledError(operation, {"
+        },
+        {
+          "line": 648,
+          "text": "                    ...options,"
+        },
+        {
+          "line": 649,
+          "text": "                    cause: preparation.cancellation.reason,"
+        },
+        {
+          "line": 650,
+          "text": "                });"
+        },
+        {
+          "line": 651,
+          "text": "        return marker === undefined"
+        },
+        {
+          "line": 681,
+          "text": "        return new AnalysisCancelledError(operation, errorOptions);"
+        },
+        {
+          "line": 682,
+          "text": "    if (failure.reason === \"timeout\")"
+        },
+        {
+          "line": 683,
+          "text": "        return new AnalysisTimeoutError(operation, NATIVE_COMMAND_TIMEOUT_MS, errorOptions);"
+        },
+        {
+          "line": 684,
+          "text": "    if (failure.reason === \"output-limit\")"
+        },
+        {
+          "line": 685,
+          "text": "        return new AnalysisResourceConstraintError(operation, \"memory\", `Native command output exceeded ${String(NATIVE_COMMAND_OUTPUT_BUDGET_BYTES)} bytes; complete output is required for analysis.`, { max_output_bytes: NATIVE_COMMAND_OUTPUT_BUDGET_BYTES }, errorOptions);"
+        },
+        {
+          "line": 686,
+          "text": "    return new ProviderAdapterError(IDENTITY.id, operation, {"
+        },
+        {
+          "line": 687,
+          "text": "        cause: failure,"
+        },
+        {
+          "line": 688,
+          "text": "        ...errorOptions,"
+        },
+        {
+          "line": 689,
+          "text": "        diagnostics: {"
+        },
+        {
+          "line": 690,
+          "text": "            tool: failure.tool,"
+        },
+        {
+          "line": 691,
+          "text": "            reason: failure.reason,"
+        }
+      ]
+    },
+    {
+      "path": "/opt/homebrew/lib/node_modules/rea-agents/dist/native/CommandRunner.js",
+      "sha256": "f6050e5109444747719fafa10bd504b6e9dff4525869cf261371cc68f25bd3b2",
+      "excerpts": [
+        {
+          "line": 8,
+          "text": "import { boundedUtf8Text } from \"../process/boundedUtf8Text.js\";"
+        },
+        {
+          "line": 9,
+          "text": "/** Maximum wall-clock duration for one native command. */"
+        },
+        {
+          "line": 10,
+          "text": "export const NATIVE_COMMAND_TIMEOUT_MS = 60_000;"
+        },
+        {
+          "line": 11,
+          "text": "/** Retain complete command output up to a bounded aggregate size. */"
+        },
+        {
+          "line": 12,
+          "text": "export const NATIVE_COMMAND_OUTPUT_BUDGET_BYTES = 64 * 1024 * 1024;"
+        },
+        {
+          "line": 13,
+          "text": "/**"
+        },
+        {
+          "line": 14,
+          "text": " * Failure diagnostics keep only an excerpt of each stream. Successful"
+        },
+        {
+          "line": 15,
+          "text": " * analysis needs complete output, but a failed command's error would"
+        },
+        {
+          "line": 16,
+          "text": " * otherwise repeat up to the whole output budget to the caller."
+        },
+        {
+          "line": 17,
+          "text": " */"
+        },
+        {
+          "line": 18,
+          "text": "export const NATIVE_FAILURE_DIAGNOSTIC_BYTES = 64 * 1024;"
+        },
+        {
+          "line": 56,
+          "text": "    #pendingCleanup = new Set();"
+        },
+        {
+          "line": 57,
+          "text": "    #cleanupAttempt;"
+        },
+        {
+          "line": 58,
+          "text": "    constructor(environment, resolveTool = (tool, signal) => resolveXcrunTool(tool, this.environment, signal, this.launcher), launcher) {"
+        },
+        {
+          "line": 59,
+          "text": "        this.resolveTool = resolveTool;"
+        },
+        {
+          "line": 60,
+          "text": "        this.launcher = launcher;"
+        },
+        {
+          "line": 61,
+          "text": "        this.environment = snapshotEnvironment(environment);"
+        },
+        {
+          "line": 62,
+          "text": "    }"
+        },
+        {
+          "line": 63,
+          "text": "    run(tool, arguments_, options) {"
+        },
+        {
+          "line": 64,
+          "text": "        if (!ALLOWED_TOOLS.has(tool))"
+        },
+        {
+          "line": 65,
+          "text": "            return Promise.resolve(err(new NativeCommandFailure(tool, \"unavailable\")));"
+        },
+        {
+          "line": 66,
+          "text": "        return this.#runAfterCleanup(tool, arguments_, options);"
+        },
+        {
+          "line": 87,
+          "text": "            return resolved;"
+        },
+        {
+          "line": 88,
+          "text": "        }"
+        },
+        {
+          "line": 89,
+          "text": "        const captured = await captureProcess(resolved.value.path, arguments_, tool, options, this.environment, this.launcher);"
+        },
+        {
+          "line": 90,
+          "text": "        if (!captured.ok && captured.error.cleanupOwner !== undefined)"
+        },
+        {
+          "line": 91,
+          "text": "            this.#pendingCleanup.add(captured.error.cleanupOwner);"
+        },
+        {
+          "line": 92,
+          "text": "        return captured.ok"
+        },
+        {
+          "line": 93,
+          "text": "            ? ok({"
+        },
+        {
+          "line": 94,
+          "text": "                ...captured.value,"
+        },
+        {
+          "line": 95,
+          "text": "                tool,"
+        },
+        {
+          "line": 96,
+          "text": "                executable: resolved.value.path,"
+        },
+        {
+          "line": 97,
+          "text": "                executableSha256: resolved.value.sha256,"
+        },
+        {
+          "line": 159,
+          "text": "]);"
+        },
+        {
+          "line": 160,
+          "text": "/** Locate an Xcode tool through `xcrun --find` and sample its executable digest. */"
+        },
+        {
+          "line": 161,
+          "text": "export const resolveXcrunTool = async (tool, environment, signal, launcher) => {"
+        },
+        {
+          "line": 162,
+          "text": "    const found = await captureProcess(\"/usr/bin/xcrun\", [\"--find\", tool], \"xcrun\", signal === undefined ? {} : { signal }, environment, launcher);"
+        },
+        {
+          "line": 163,
+          "text": "    if (!found.ok) {"
+        },
+        {
+          "line": 164,
+          "text": "        return err(new NativeCommandFailure(tool, found.error.reason === \"nonzero-exit\" ||"
+        },
+        {
+          "line": 165,
+          "text": "            found.error.reason === \"unavailable\""
+        },
+        {
+          "line": 166,
+          "text": "            ? \"unavailable\""
+        },
+        {
+          "line": 167,
+          "text": "            : found.error.reason, found.error.exitCode, {"
+        },
+        {
+          "line": 168,
+          "text": "            cause: found.error,"
+        },
+        {
+          "line": 169,
+          "text": "            ...(found.error.cleanupOwner === undefined"
+        },
+        {
+          "line": 170,
+          "text": "                ? {}"
+        },
+        {
+          "line": 209,
+          "text": "    };"
+        },
+        {
+          "line": 210,
+          "text": "};"
+        },
+        {
+          "line": 211,
+          "text": "const captureProcess = async (executable, arguments_, tool, options, environment, launcher) => {"
+        },
+        {
+          "line": 212,
+          "text": "    const runId = `rea-native-command-${randomUUID()}`;"
+        },
+        {
+          "line": 213,
+          "text": "    try {"
+        },
+        {
+          "line": 214,
+          "text": "        const snapshot = await runOwnedCommand({"
+        },
+        {
+          "line": 215,
+          "text": "            command: executable,"
+        },
+        {
+          "line": 216,
+          "text": "            arguments: [...arguments_],"
+        },
+        {
+          "line": 217,
+          "text": "            runId,"
+        },
+        {
+          "line": 218,
+          "text": "            env: {"
+        },
+        {
+          "line": 219,
+          "text": "                LC_ALL: \"C\","
+        },
+        {
+          "line": 223,
+          "text": "            ...(options.signal === undefined ? {} : { signal: options.signal }),"
+        },
+        {
+          "line": 224,
+          "text": "        }, {"
+        },
+        {
+          "line": 225,
+          "text": "            timeoutMs: NATIVE_COMMAND_TIMEOUT_MS,"
+        },
+        {
+          "line": 226,
+          "text": "            diagnosticBytes: NATIVE_COMMAND_OUTPUT_BUDGET_BYTES,"
+        },
+        {
+          "line": 227,
+          "text": "            acceptNonZeroExit: options.acceptNonZero === true,"
+        },
+        {
+          "line": 228,
+          "text": "        }, launcher === undefined ? {} : { launcher });"
+        },
+        {
+          "line": 229,
+          "text": "        return ok(processCaptureFromSnapshot(snapshot));"
+        },
+        {
+          "line": 230,
+          "text": "    }"
+        },
+        {
+          "line": 231,
+          "text": "    catch (cause) {"
+        },
+        {
+          "line": 232,
+          "text": "        if (cause instanceof OwnedCommandFailure) {"
+        },
+        {
+          "line": 233,
+          "text": "            const capture = cause.snapshot === null"
+        }
+      ]
+    },
+    {
+      "path": "/opt/homebrew/lib/node_modules/rea-agents/dist/process/DarwinProcessRunTokenReader.js",
+      "sha256": "35aa8d783aa8719e0460ecd96ec45447ea3a1eccfb0c69a64884f3f6c827f678",
+      "excerpts": [
+        {
+          "line": 62,
+          "text": " * admission."
+        },
+        {
+          "line": 63,
+          "text": " */"
+        },
+        {
+          "line": 64,
+          "text": "export const resolveSwiftcCompileTimeoutMs = (options = {}) => {"
+        },
+        {
+          "line": 65,
+          "text": "    if (options.compileTimeoutMs !== undefined)"
+        },
+        {
+          "line": 66,
+          "text": "        return options.compileTimeoutMs;"
+        },
+        {
+          "line": 67,
+          "text": "    const raw = (options.environment ?? process.env)"
+        },
+        {
+          "line": 68,
+          "text": "        .REA_SWIFTC_COMPILE_TIMEOUT_MS;"
+        },
+        {
+          "line": 69,
+          "text": "    if (raw === undefined)"
+        },
+        {
+          "line": 70,
+          "text": "        return DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS;"
+        },
+        {
+          "line": 71,
+          "text": "    const parsed = providerStartupTimeoutSchema.safeParse(raw);"
+        },
+        {
+          "line": 72,
+          "text": "    return parsed.success ? parsed.data : DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS;"
+        },
+        {
+          "line": 180,
+          "text": "        : \"the selected Swift compiler (REA_DARWIN_SWIFTC_PATH)\";"
+        },
+        {
+          "line": 181,
+          "text": "    const prefix = code === \"ENOENT\""
+        },
+        {
+          "line": 182,
+          "text": "        ? `macOS process ownership inspection requires the Apple Swift compiler via ${launcher}`"
+        },
+        {
+          "line": 183,
+          "text": "        : `macOS process ownership helper compilation failed via ${launcher}`;"
+        },
+        {
+          "line": 184,
+          "text": "    const stderr = boundedUtf8Text(outcome?.stderr ?? \"\", STDERR_EXCERPT_LIMIT);"
+        },
+        {
+          "line": 185,
+          "text": "    const diagnostics = stderr.text.trim();"
+        },
+        {
+          "line": 186,
+          "text": "    const truncated = stderr.truncated ||"
+        },
+        {
+          "line": 187,
+          "text": "        outcome?.stderrTruncated === true ||"
+        },
+        {
+          "line": 188,
+          "text": "        outcome?.outputTruncated === true;"
+        },
+        {
+          "line": 189,
+          "text": "    const suffix = diagnostics"
+        },
+        {
+          "line": 190,
+          "text": "        ? `: ${diagnostics}${truncated ? \"\u2026 [diagnostics truncated]\" : \"\"}`"
+        },
+        {
+          "line": 238,
+          "text": "/** Compile and retain the narrow Darwin sysctl reader for this REA process. */"
+        },
+        {
+          "line": 239,
+          "text": "export const createDarwinProcessRunTokenReader = (options = {}) => {"
+        },
+        {
+          "line": 240,
+          "text": "    const compiler = options.compiler ?? {"
+        },
+        {
+          "line": 241,
+          "text": "        kind: \"xcrun\","
+        },
+        {
+          "line": 242,
+          "text": "        executable: \"/usr/bin/xcrun\","
+        },
+        {
+          "line": 243,
+          "text": "    };"
+        },
+        {
+          "line": 244,
+          "text": "    const compilerTimeoutMs = resolveSwiftcCompileTimeoutMs(options);"
+        },
+        {
+          "line": 245,
+          "text": "    const moduleCachePath = options.moduleCachePath ?? \"\";"
+        },
+        {
+          "line": 246,
+          "text": "    let root;"
+        },
+        {
+          "line": 247,
+          "text": "    let executable;"
+        },
+        {
+          "line": 248,
+          "text": "    let compilation;"
+        },
+        {
+          "line": 249,
+          "text": "    let closePromise;"
+        },
+        {
+          "line": 250,
+          "text": "    let closed = false;"
+        },
+        {
+          "line": 251,
+          "text": "    let exitCleanupInstalled = false;"
+        },
+        {
+          "line": 252,
+          "text": "    const cleanupAtExit = () => {"
+        }
+      ]
+    },
+    {
+      "path": "/opt/homebrew/lib/node_modules/rea-agents/dist/cli-runtime/lipo-DPQ6qurH.js",
+      "sha256": "5831f4936616daf152b36a4f4c9e35f6116ba77013ac67e3f228dfa768c2ee84",
+      "excerpts": [
+        {
+          "line": 9,
+          "text": ""
+        },
+        {
+          "line": 10,
+          "text": "//#region dist/native/CommandRunner.js"
+        },
+        {
+          "line": 11,
+          "text": "var NATIVE_COMMAND_TIMEOUT_MS, NATIVE_COMMAND_OUTPUT_BUDGET_BYTES, NATIVE_FAILURE_DIAGNOSTIC_BYTES, NativeCommandFailure, XcrunCommandRunner, commandProcessResources, commandCleanupFailure, ALLOWED_TOOLS, resolveXcrunTool, failureCapture, captureProcess, processFailureReason, processCaptureFromSnapshot, hashFile;"
+        },
+        {
+          "line": 12,
+          "text": "function init_CommandRunner() {"
+        },
+        {
+          "line": 13,
+          "text": "\treturn (init_CommandRunner = __esmMin((() => {"
+        },
+        {
+          "line": 14,
+          "text": "\t\tinit_snapshotEnvironment();"
+        },
+        {
+          "line": 15,
+          "text": "\t\tinit_result();"
+        },
+        {
+          "line": 16,
+          "text": "\t\tinit_DarwinProcessRunTokenReader();"
+        },
+        {
+          "line": 17,
+          "text": "\t\tinit_OwnedCommand();"
+        },
+        {
+          "line": 18,
+          "text": "\t\tinit_boundedUtf8Text();"
+        },
+        {
+          "line": 19,
+          "text": "\t\tNATIVE_COMMAND_TIMEOUT_MS = 6e4;"
+        },
+        {
+          "line": 20,
+          "text": "\t\tNATIVE_COMMAND_OUTPUT_BUDGET_BYTES = 64 * 1024 * 1024;"
+        },
+        {
+          "line": 21,
+          "text": "\t\tNATIVE_FAILURE_DIAGNOSTIC_BYTES = 64 * 1024;"
+        },
+        {
+          "line": 22,
+          "text": "\t\tNativeCommandFailure = class NativeCommandFailure extends Error {"
+        },
+        {
+          "line": 23,
+          "text": "\t\t\ttool;"
+        },
+        {
+          "line": 24,
+          "text": "\t\t\treason;"
+        },
+        {
+          "line": 25,
+          "text": "\t\t\texitCode;"
+        },
+        {
+          "line": 26,
+          "text": "\t\t\tcapture;"
+        },
+        {
+          "line": 27,
+          "text": "\t\t\tcleanupFailure;"
+        },
+        {
+          "line": 51,
+          "text": "\t\t\t#pendingCleanup = new Set();"
+        },
+        {
+          "line": 52,
+          "text": "\t\t\t#cleanupAttempt;"
+        },
+        {
+          "line": 53,
+          "text": "\t\t\tconstructor(environment, resolveTool = (tool, signal) => resolveXcrunTool(tool, this.environment, signal, this.launcher), launcher) {"
+        },
+        {
+          "line": 54,
+          "text": "\t\t\t\tthis.resolveTool = resolveTool;"
+        },
+        {
+          "line": 55,
+          "text": "\t\t\t\tthis.launcher = launcher;"
+        },
+        {
+          "line": 56,
+          "text": "\t\t\t\tthis.environment = snapshotEnvironment(environment);"
+        },
+        {
+          "line": 57,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 58,
+          "text": "\t\t\trun(tool, arguments_, options) {"
+        },
+        {
+          "line": 59,
+          "text": "\t\t\t\tif (!ALLOWED_TOOLS.has(tool)) return Promise.resolve(err(new NativeCommandFailure(tool, \"unavailable\")));"
+        },
+        {
+          "line": 60,
+          "text": "\t\t\t\treturn this.#runAfterCleanup(tool, arguments_, options);"
+        },
+        {
+          "line": 61,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 77,
+          "text": "\t\t\t\t\treturn resolved;"
+        },
+        {
+          "line": 78,
+          "text": "\t\t\t\t}"
+        },
+        {
+          "line": 79,
+          "text": "\t\t\t\tconst captured = await captureProcess(resolved.value.path, arguments_, tool, options, this.environment, this.launcher);"
+        },
+        {
+          "line": 80,
+          "text": "\t\t\t\tif (!captured.ok && captured.error.cleanupOwner !== undefined) this.#pendingCleanup.add(captured.error.cleanupOwner);"
+        },
+        {
+          "line": 81,
+          "text": "\t\t\t\treturn captured.ok ? ok({"
+        },
+        {
+          "line": 82,
+          "text": "\t\t\t\t\t...captured.value,"
+        },
+        {
+          "line": 83,
+          "text": "\t\t\t\t\ttool,"
+        },
+        {
+          "line": 84,
+          "text": "\t\t\t\t\texecutable: resolved.value.path,"
+        },
+        {
+          "line": 85,
+          "text": "\t\t\t\t\texecutableSha256: resolved.value.sha256,"
+        },
+        {
+          "line": 86,
+          "text": "\t\t\t\t\ttoolVersion: null,"
+        },
+        {
+          "line": 87,
+          "text": "\t\t\t\t\tversionReason: \"Tool exposes no uniform stable version flag; executable SHA-256 is a prelaunch file sample and does not prove atomic OS image binding.\","
+        },
+        {
+          "line": 137,
+          "text": "\t\t\t\"vtool\""
+        },
+        {
+          "line": 138,
+          "text": "\t\t]);"
+        },
+        {
+          "line": 139,
+          "text": "\t\tresolveXcrunTool = async (tool, environment, signal, launcher) => {"
+        },
+        {
+          "line": 140,
+          "text": "\t\t\tconst found = await captureProcess(\"/usr/bin/xcrun\", [\"--find\", tool], \"xcrun\", signal === undefined ? {} : { signal }, environment, launcher);"
+        },
+        {
+          "line": 141,
+          "text": "\t\t\tif (!found.ok) {"
+        },
+        {
+          "line": 142,
+          "text": "\t\t\t\treturn err(new NativeCommandFailure(tool, found.error.reason === \"nonzero-exit\" || found.error.reason === \"unavailable\" ? \"unavailable\" : found.error.reason, found.error.exitCode, {"
+        },
+        {
+          "line": 143,
+          "text": "\t\t\t\t\tcause: found.error,"
+        },
+        {
+          "line": 144,
+          "text": "\t\t\t\t\t...found.error.cleanupOwner === undefined ? {} : { cleanupOwner: found.error.cleanupOwner },"
+        },
+        {
+          "line": 145,
+          "text": "\t\t\t\t\t...found.error.cleanupFailures.length === 0 ? {} : { cleanupFailures: found.error.cleanupFailures },"
+        },
+        {
+          "line": 146,
+          "text": "\t\t\t\t\t...found.error.detail === null ? {} : { detail: found.error.detail }"
+        },
+        {
+          "line": 147,
+          "text": "\t\t\t\t}, found.error.capture, found.error.cleanupFailure, found.error.cleanupResources));"
+        },
+        {
+          "line": 148,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 175,
+          "text": "\t\t\t};"
+        },
+        {
+          "line": 176,
+          "text": "\t\t};"
+        },
+        {
+          "line": 177,
+          "text": "\t\tcaptureProcess = async (executable, arguments_, tool, options, environment, launcher) => {"
+        },
+        {
+          "line": 178,
+          "text": "\t\t\tconst runId = `rea-native-command-${randomUUID()}`;"
+        },
+        {
+          "line": 179,
+          "text": "\t\t\ttry {"
+        },
+        {
+          "line": 180,
+          "text": "\t\t\t\tconst snapshot = await runOwnedCommand({"
+        },
+        {
+          "line": 181,
+          "text": "\t\t\t\t\tcommand: executable,"
+        },
+        {
+          "line": 182,
+          "text": "\t\t\t\t\targuments: [...arguments_],"
+        },
+        {
+          "line": 183,
+          "text": "\t\t\t\t\trunId,"
+        },
+        {
+          "line": 184,
+          "text": "\t\t\t\t\tenv: {"
+        },
+        {
+          "line": 185,
+          "text": "\t\t\t\t\t\tLC_ALL: \"C\","
+        },
+        {
+          "line": 189,
+          "text": "\t\t\t\t\t...options.signal === undefined ? {} : { signal: options.signal }"
+        },
+        {
+          "line": 190,
+          "text": "\t\t\t\t}, {"
+        },
+        {
+          "line": 191,
+          "text": "\t\t\t\t\ttimeoutMs: NATIVE_COMMAND_TIMEOUT_MS,"
+        },
+        {
+          "line": 192,
+          "text": "\t\t\t\t\tdiagnosticBytes: NATIVE_COMMAND_OUTPUT_BUDGET_BYTES,"
+        },
+        {
+          "line": 193,
+          "text": "\t\t\t\t\tacceptNonZeroExit: options.acceptNonZero === true"
+        },
+        {
+          "line": 194,
+          "text": "\t\t\t\t}, launcher === undefined ? {} : { launcher });"
+        },
+        {
+          "line": 195,
+          "text": "\t\t\t\treturn ok(processCaptureFromSnapshot(snapshot));"
+        },
+        {
+          "line": 196,
+          "text": "\t\t\t} catch (cause) {"
+        },
+        {
+          "line": 197,
+          "text": "\t\t\t\tif (cause instanceof OwnedCommandFailure) {"
+        },
+        {
+          "line": 198,
+          "text": "\t\t\t\t\tconst capture = cause.snapshot === null ? null : failureCapture(processCaptureFromSnapshot(cause.snapshot), cause.snapshot.diagnosticTruncated === true);"
+        },
+        {
+          "line": 199,
+          "text": "\t\t\t\t\treturn err(new NativeCommandFailure(tool, cause.reason === \"process\" ? processFailureReason(capture) : cause.reason, capture?.exitCode ?? null, {"
+        },
+        {
+          "line": 392,
+          "text": ""
+        },
+        {
+          "line": 393,
+          "text": "//#endregion"
+        },
+        {
+          "line": 394,
+          "text": "export { NATIVE_COMMAND_OUTPUT_BUDGET_BYTES, NATIVE_COMMAND_TIMEOUT_MS, NativeCommandFailure, XcrunCommandRunner, failureCapture, init_CommandRunner, init_lipo, parseLipoOutput, resolveXcrunTool };"
+        }
+      ]
+    },
+    {
+      "path": "/opt/homebrew/lib/node_modules/rea-agents/dist/cli-runtime/native__NativeMacOSProvider-DTcRhuGA.js",
+      "sha256": "e7c46f05f31e11287061e478d75916b28d7bf424592991f160de7d30d8987955",
+      "excerpts": [
+        {
+          "line": 20,
+          "text": "import { init_snapshotEnvironment, snapshotEnvironment } from \"./snapshotEnvironment-Yvx5qwsl.js\";"
+        },
+        {
+          "line": 21,
+          "text": "import { PrivateRuntimeRoot, init_PrivateRuntimeRoot } from \"./PrivateRuntimeRoot-Cd23u6jd.js\";"
+        },
+        {
+          "line": 22,
+          "text": "import { demangleSwiftSchema, init_nativeCallObservation, init_nativeInspection, init_nativeUiObservation, init_plistValue, inspectMachoSchema, inspectPlistSchema, inspectSignatureSchema, listArchitecturesSchema, nativeCallEventSchema, nativeCallObservationInputSchema, nativeCallObservationResultSchema, nativeCapturedOutputSchema, nativeCodeLocationSchema, nativeUiObservationInputSchema, nativeUiResultSchema, nativeUiScenarioInputSchema, nativeUiSnapshotSchema, negativeZeroReal, negativeZeroRealLimitation, nonFiniteRealLimitation, projectPlistValue, unknownDateLimitation, unknownRealLimitation } from \"./toolOutputSchemaGroups-BqdSzySu.js\";"
+        },
+        {
+          "line": 23,
+          "text": "import { init_BoundedFileBytes, readBoundedFileBytes } from \"./BoundedFileBytes-DRtiQNAQ.js\";"
+        },
+        {
+          "line": 24,
+          "text": "import { hashStableFile, init_StableFileHash, stableFileHashCause } from \"./StableFileHash-Ame_h3lY.js\";"
+        },
+        {
+          "line": 25,
+          "text": "import { init_machoContainer, readFatSliceDeclarations, validateFatSlice } from \"./machoContainer-Cy98bkFm.js\";"
+        },
+        {
+          "line": 26,
+          "text": "import { init_propertyListKeys, omitPrototypeKeys, omittedPrototypeKeysLimitation, parseXmlPropertyList } from \"./propertyListKeys-D5dSASEy.js\";"
+        },
+        {
+          "line": 27,
+          "text": "import { init_toolContracts, toolContract } from \"./toolContracts-CJzEyZ38.js\";"
+        },
+        {
+          "line": 28,
+          "text": "import { NATIVE_COMMAND_OUTPUT_BUDGET_BYTES, NATIVE_COMMAND_TIMEOUT_MS, NativeCommandFailure, XcrunCommandRunner, failureCapture, init_CommandRunner, init_lipo, parseLipoOutput, resolveXcrunTool } from \"./lipo-DPQ6qurH.js\";"
+        },
+        {
+          "line": 29,
+          "text": "import { NATIVE_MACOS_PROVIDER_IDENTITY, init_NativeMacOSProviderMetadata, nativeMacOSCapabilities } from \"./binary-CWVNJhAC.js\";"
+        },
+        {
+          "line": 30,
+          "text": "import { z } from \"zod\";"
+        },
+        {
+          "line": 31,
+          "text": "import { basename, dirname, isAbsolute, join, resolve } from \"node:path\";"
+        },
+        {
+          "line": 32,
+          "text": "import { createHash, randomUUID } from \"node:crypto\";"
+        },
+        {
+          "line": 33,
+          "text": "import { constants } from \"node:fs\";"
+        },
+        {
+          "line": 34,
+          "text": "import { tmpdir } from \"node:os\";"
+        },
+        {
+          "line": 35,
+          "text": "import { lstat, mkdir, mkdtemp, open, realpath, rm, stat, symlink, writeFile } from \"node:fs/promises\";"
+        },
+        {
+          "line": 36,
+          "text": "import { fileURLToPath } from \"node:url\";"
+        },
+        {
+          "line": 2164,
+          "text": "\t\t\t\tconst compilerTemporary = join(root, \"tmp\");"
+        },
+        {
+          "line": 2165,
+          "text": "\t\t\t\tawait mkdir(compilerTemporary);"
+        },
+        {
+          "line": 2166,
+          "text": "\t\t\t\tawait execFileOutput(\"/usr/bin/xcrun\", ["
+        },
+        {
+          "line": 2167,
+          "text": "\t\t\t\t\t\"swiftc\","
+        },
+        {
+          "line": 2168,
+          "text": "\t\t\t\t\t\"-module-cache-path\","
+        },
+        {
+          "line": 2169,
+          "text": "\t\t\t\t\tjoin(root, \"modules\"),"
+        },
+        {
+          "line": 2170,
+          "text": "\t\t\t\t\tfileURLToPath(new URL(\"../../bridge/native/NativeUIChildren.swift\", new URL(\"../native/NativeUiHelperRuntime.js\", import.meta.url).href)),"
+        },
+        {
+          "line": 2171,
+          "text": "\t\t\t\t\tmain,"
+        },
+        {
+          "line": 2172,
+          "text": "\t\t\t\t\t\"-o\","
+        },
+        {
+          "line": 2173,
+          "text": "\t\t\t\t\toutput"
+        },
+        {
+          "line": 2174,
+          "text": "\t\t\t\t], {"
+        },
+        {
+          "line": 2936,
+          "text": "\t\t\t#tail = Promise.resolve();"
+        },
+        {
+          "line": 2937,
+          "text": "\t\t\t#pendingCleanup;"
+        },
+        {
+          "line": 2938,
+          "text": "\t\t\tconstructor(environment, launch = runLldb, resolveTool = (tool, signal) => resolveXcrunTool(tool, this.environment, signal)) {"
+        },
+        {
+          "line": 2939,
+          "text": "\t\t\t\tthis.launch = launch;"
+        },
+        {
+          "line": 2940,
+          "text": "\t\t\t\tthis.resolveTool = resolveTool;"
+        },
+        {
+          "line": 2941,
+          "text": "\t\t\t\tthis.environment = snapshotEnvironment(environment);"
+        },
+        {
+          "line": 2942,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 2943,
+          "text": "\t\t\tasync trace(request, signal) {"
+        },
+        {
+          "line": 2944,
+          "text": "\t\t\t\treturn this.#serialize(() => this.#trace(request, signal));"
+        },
+        {
+          "line": 2945,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 2946,
+          "text": "\t\t\tasync #trace(request, signal) {"
+        },
+        {
+          "line": 3463,
+          "text": "//#endregion"
+        },
+        {
+          "line": 3464,
+          "text": "//#region dist/native/SignatureTargetBinding.js"
+        },
+        {
+          "line": 3465,
+          "text": "var identity, changedTarget, signatureReadFailure, withSignatureTarget, combineCleanupFailure, signatureCleanupFailure, snapshotFailure, snapshotIO, copySignatureBytes, bindSignatureTarget, verifySignatureTarget;"
+        },
+        {
+          "line": 3466,
+          "text": "function init_SignatureTargetBinding() {"
+        },
+        {
+          "line": 3467,
+          "text": "\treturn (init_SignatureTargetBinding = __esmMin((() => {"
+        },
+        {
+          "line": 3468,
+          "text": "\t\tinit_RegularFile();"
+        },
+        {
+          "line": 3469,
+          "text": "\t\tinit_analysisErrorBase();"
+        },
+        {
+          "line": 3470,
+          "text": "\t\tinit_analysisErrorCore();"
+        },
+        {
+          "line": 3471,
+          "text": "\t\tinit_providerAdapterError();"
+        },
+        {
+          "line": 3472,
+          "text": "\t\tinit_providerCleanupError();"
+        },
+        {
+          "line": 3473,
+          "text": "\t\tinit_analysisErrorCleanup();"
+        },
+        {
+          "line": 3504,
+          "text": "\t\t\t});"
+        },
+        {
+          "line": 3505,
+          "text": "\t\t};"
+        },
+        {
+          "line": 3506,
+          "text": "\t\twithSignatureTarget = async (target, resources, inspect, signal, createRoot = () => PrivateRuntimeRoot.create({ prefix: \"rea-signature-\" })) => {"
+        },
+        {
+          "line": 3507,
+          "text": "\t\t\ttry {"
+        },
+        {
+          "line": 3508,
+          "text": "\t\t\t\treturn await resources.run(async () => {"
+        },
+        {
+          "line": 3509,
+          "text": "\t\t\t\t\tlet root;"
+        },
+        {
+          "line": 3510,
+          "text": "\t\t\t\t\ttry {"
+        },
+        {
+          "line": 3511,
+          "text": "\t\t\t\t\t\tassertRegularFileActive(signal);"
+        },
+        {
+          "line": 3512,
+          "text": "\t\t\t\t\t\troot = await createRoot();"
+        },
+        {
+          "line": 3513,
+          "text": "\t\t\t\t\t} catch (cause) {"
+        },
+        {
+          "line": 3514,
+          "text": "\t\t\t\t\t\treturn err(cause instanceof RegularFileOperationCancelled ? signatureReadFailure(target, cause) : snapshotFailure(target, \"create\", cause));"
+        },
+        {
+          "line": 3666,
+          "text": "\t\t\treturn result;"
+        },
+        {
+          "line": 3667,
+          "text": "\t\t};"
+        },
+        {
+          "line": 3668,
+          "text": "\t\tverifySignatureTarget = async (target, binding, signal) => {"
+        },
+        {
+          "line": 3669,
+          "text": "\t\t\ttry {"
+        },
+        {
+          "line": 3670,
+          "text": "\t\t\t\tassertRegularFileActive(signal);"
+        },
+        {
+          "line": 3671,
+          "text": "\t\t\t\tconst current = await lstat(target.path, { bigint: true });"
+        },
+        {
+          "line": 3672,
+          "text": "\t\t\t\tassertRegularFileActive(signal);"
+        },
+        {
+          "line": 3673,
+          "text": "\t\t\t\treturn current.isFile() && identity(current) === binding.identity ? ok(undefined) : changedTarget(target, `Signature target changed during inspection: ${target.path}`);"
+        },
+        {
+          "line": 3674,
+          "text": "\t\t\t} catch (cause) {"
+        },
+        {
+          "line": 3675,
+          "text": "\t\t\t\treturn err(signatureReadFailure(target, cause));"
+        },
+        {
+          "line": 3676,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 3703,
+          "text": "\t\t\t\telse values.set(key, value);"
+        },
+        {
+          "line": 3704,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 3705,
+          "text": "\t\t\tconst parsed = inspectSignatureSchema.omit({ provenance: true }).parse({"
+        },
+        {
+          "line": 3706,
+          "text": "\t\t\t\tsigned: !unsigned,"
+        },
+        {
+          "line": 3707,
+          "text": "\t\t\t\tidentifier: identifier ?? null,"
+        },
+        {
+          "line": 3708,
+          "text": "\t\t\t\tteam_identifier: nullableCodeSignValue(values.get(\"TeamIdentifier\")),"
+        },
+        {
+          "line": 3709,
+          "text": "\t\t\t\tformat: values.get(\"Format\") ?? null,"
+        },
+        {
+          "line": 3710,
+          "text": "\t\t\t\tcdhashes,"
+        },
+        {
+          "line": 3711,
+          "text": "\t\t\t\thash_algorithms: splitAlgorithms(values.get(\"Hash choices\")),"
+        },
+        {
+          "line": 3712,
+          "text": "\t\t\t\tauthorities,"
+        },
+        {
+          "line": 3713,
+          "text": "\t\t\t\tdesignated_requirement: values.get(\"designated\") ?? null,"
+        },
+        {
+          "line": 5048,
+          "text": "\t\t\t\t\tcase \"observe_native_calls\": return Promise.resolve(err(new AnalysisCapabilityUnavailableError(NATIVE_MACOS_PROVIDER_IDENTITY.id, operation, \"UI observation uses its explicit authority boundary\")));"
+        },
+        {
+          "line": 5049,
+          "text": "\t\t\t\t\tcase \"inspect_macho\": return this.#inspectMacho(signal);"
+        },
+        {
+          "line": 5050,
+          "text": "\t\t\t\t\tcase \"inspect_signature\": return this.#inspectSignature(signal);"
+        },
+        {
+          "line": 5051,
+          "text": "\t\t\t\t\tcase \"inspect_plist\": return this.#inspectPlist(parameters, signal);"
+        },
+        {
+          "line": 5052,
+          "text": "\t\t\t\t\tcase \"list_architectures\": return this.#listArchitectures(signal);"
+        },
+        {
+          "line": 5053,
+          "text": "\t\t\t\t\tcase \"demangle_swift\": return this.#demangle(parameters, signal);"
+        },
+        {
+          "line": 5054,
+          "text": "\t\t\t\t}"
+        },
+        {
+          "line": 5055,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5056,
+          "text": "\t\t\tasync #listArchitectures(signal) {"
+        },
+        {
+          "line": 5057,
+          "text": "\t\t\t\tif (!isMachOFormat(this.target.format)) return err(new AnalysisCapabilityUnavailableError(NATIVE_MACOS_PROVIDER_IDENTITY.id, \"list_architectures\", \"Active artifact is not Mach-O.\"));"
+        },
+        {
+          "line": 5058,
+          "text": "\t\t\t\tconst capture = await this.#run(\"list_architectures\", \"lipo\", [\"-detailed_info\", this.target.path], { signal });"
+        },
+        {
+          "line": 5097,
+          "text": "\t\t\t\t});"
+        },
+        {
+          "line": 5098,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5099,
+          "text": "\t\t\tasync #inspectSignature(signal) {"
+        },
+        {
+          "line": 5100,
+          "text": "\t\t\t\tif (this.target.kind !== \"executable\" || !isMachOFormat(this.target.format)) return err(new AnalysisCapabilityUnavailableError(NATIVE_MACOS_PROVIDER_IDENTITY.id, \"inspect_signature\", \"Active artifact is not Mach-O; its container-level signature layer is not evaluated by codesign.\"));"
+        },
+        {
+          "line": 5101,
+          "text": "\t\t\t\tconst inspected = await withSignatureTarget(this.target, this.#signatureResources, (binding) => this.#inspectBoundSignature(binding, signal), signal, this.privateRuntimeRootFactory);"
+        },
+        {
+          "line": 5102,
+          "text": "\t\t\t\treturn inspected.ok ? ok({"
+        },
+        {
+          "line": 5103,
+          "text": "\t\t\t\t\tresult: inspected.value,"
+        },
+        {
+          "line": 5104,
+          "text": "\t\t\t\t\tlimitations: inspected.value.limitations,"
+        },
+        {
+          "line": 5105,
+          "text": "\t\t\t\t\tlocations: []"
+        },
+        {
+          "line": 5106,
+          "text": "\t\t\t\t}) : inspected;"
+        },
+        {
+          "line": 5107,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5108,
+          "text": "\t\t\tasync #inspectBoundSignature(binding, signal) {"
+        },
+        {
+          "line": 5109,
+          "text": "\t\t\t\tconst display = await this.#captureSignature(binding, [\"-d\", \"--verbose=4\"], signal);"
+        },
+        {
+          "line": 5110,
+          "text": "\t\t\t\tif (!display.ok) return display;"
+        },
+        {
+          "line": 5111,
+          "text": "\t\t\t\tconst unsigned = isNonzeroUnsignedObservation(display.value);"
+        },
+        {
+          "line": 5112,
+          "text": "\t\t\t\tconst displayFailure = codeSignCaptureFailure(display.value);"
+        },
+        {
+          "line": 5113,
+          "text": "\t\t\t\tif (displayFailure !== null) return err(displayFailure);"
+        },
+        {
+          "line": 5114,
+          "text": "\t\t\t\tconst requirements = await this.#captureSignature(binding, [\"-d\", \"-r-\"], signal);"
+        },
+        {
+          "line": 5115,
+          "text": "\t\t\t\tif (!requirements.ok) return requirements;"
+        },
+        {
+          "line": 5116,
+          "text": "\t\t\t\tconst requirementsFailure = codeSignCaptureFailure(requirements.value);"
+        },
+        {
+          "line": 5117,
+          "text": "\t\t\t\tif (requirementsFailure !== null) return err(requirementsFailure);"
+        },
+        {
+          "line": 5118,
+          "text": "\t\t\t\tconst entitlements = await this.#captureSignature(binding, ["
+        },
+        {
+          "line": 5119,
+          "text": "\t\t\t\t\t\"-d\","
+        },
+        {
+          "line": 5120,
+          "text": "\t\t\t\t\t\"--entitlements\","
+        },
+        {
+          "line": 5121,
+          "text": "\t\t\t\t\t\":-\""
+        },
+        {
+          "line": 5122,
+          "text": "\t\t\t\t], signal);"
+        },
+        {
+          "line": 5123,
+          "text": "\t\t\t\tif (!entitlements.ok) return entitlements;"
+        },
+        {
+          "line": 5124,
+          "text": "\t\t\t\tconst entitlementsFailure = codeSignCaptureFailure(entitlements.value);"
+        },
+        {
+          "line": 5125,
+          "text": "\t\t\t\tif (entitlementsFailure !== null) return err(entitlementsFailure);"
+        },
+        {
+          "line": 5126,
+          "text": "\t\t\t\tconst parsed = parseCodeSignature(display.value.stderr, unsigned, [binding.snapshotPath, ...await canonicalPath(binding.snapshotPath)]);"
+        },
+        {
+          "line": 5127,
+          "text": "\t\t\t\tconst requirementText = /designated\\s*=>\\s*(.+)$/mu.exec(requirements.value.stdout)?.[1] ?? null;"
+        },
+        {
+          "line": 5128,
+          "text": "\t\t\t\tconst entitlementValue = parseEntitlements(entitlements.value.stdout);"
+        },
+        {
+          "line": 5135,
+          "text": "\t\t\t\t\t...parsed.limitations,"
+        },
+        {
+          "line": 5136,
+          "text": "\t\t\t\t\t...entitlementValue.limitations.map((note) => `Entitlements: ${note}`),"
+        },
+        {
+          "line": 5137,
+          "text": "\t\t\t\t\t\"Inspected a digest-verified Mach-O byte snapshot; filesystem-bound signing context and trust validation are not examined.\","
+        },
+        {
+          "line": 5138,
+          "text": "\t\t\t\t\t...entitlementValue.omittedPrototypeKeys === 0 ? [] : [`Entitlements: ${omittedPrototypeKeysLimitation(entitlementValue.omittedPrototypeKeys)}`]"
+        },
+        {
+          "line": 5139,
+          "text": "\t\t\t\t];"
+        },
+        {
+          "line": 5140,
+          "text": "\t\t\t\tconst mixedSigning = !unsigned && (isNonzeroUnsignedObservation(requirements.value) || isNonzeroUnsignedObservation(entitlements.value));"
+        },
+        {
+          "line": 5141,
+          "text": "\t\t\t\tif (mixedSigning) {"
+        },
+        {
+          "line": 5142,
+          "text": "\t\t\t\t\tconst slices = await this.#inspectMixedSignatureSlices(binding, parsed.format, {"
+        },
+        {
+          "line": 5143,
+          "text": "\t\t\t\t\t\trequirements: requirements.value.exitCode,"
+        },
+        {
+          "line": 5144,
+          "text": "\t\t\t\t\t\tentitlements: entitlements.value.exitCode"
+        },
+        {
+          "line": 5145,
+          "text": "\t\t\t\t\t}, signal);"
+        },
+        {
+          "line": 5149,
+          "text": "\t\t\t\t}"
+        },
+        {
+          "line": 5150,
+          "text": "\t\t\t\tconst provenance = captures.map((capture) => invocation(capture, binding.snapshotPath));"
+        },
+        {
+          "line": 5151,
+          "text": "\t\t\t\tconst version = await verifySignatureTarget(this.target, binding, signal);"
+        },
+        {
+          "line": 5152,
+          "text": "\t\t\t\tif (!version.ok) return version;"
+        },
+        {
+          "line": 5153,
+          "text": "\t\t\t\tconst result = inspectSignatureSchema.parse({"
+        },
+        {
+          "line": 5154,
+          "text": "\t\t\t\t\t...parsed,"
+        },
+        {
+          "line": 5155,
+          "text": "\t\t\t\t\tdesignated_requirement: requirementText,"
+        },
+        {
+          "line": 5156,
+          "text": "\t\t\t\t\tentitlements: entitlementValue.value,"
+        },
+        {
+          "line": 5157,
+          "text": "\t\t\t\t\tprovenance,"
+        },
+        {
+          "line": 5158,
+          "text": "\t\t\t\t\tlimitations"
+        },
+        {
+          "line": 5159,
+          "text": "\t\t\t\t});"
+        },
+        {
+          "line": 5160,
+          "text": "\t\t\t\treturn ok(result);"
+        },
+        {
+          "line": 5161,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5165,
+          "text": "\t\t\t\tconst unclassified = [];"
+        },
+        {
+          "line": 5166,
+          "text": "\t\t\t\tfor (const architecture of codeSignArchitectures(format, this.target)) {"
+        },
+        {
+          "line": 5167,
+          "text": "\t\t\t\t\tconst slice = await this.#captureSignature(binding, ["
+        },
+        {
+          "line": 5168,
+          "text": "\t\t\t\t\t\t\"-d\","
+        },
+        {
+          "line": 5169,
+          "text": "\t\t\t\t\t\t\"-a\","
+        },
+        {
+          "line": 5170,
+          "text": "\t\t\t\t\t\tarchitecture,"
+        },
+        {
+          "line": 5171,
+          "text": "\t\t\t\t\t\t\"--verbose=4\""
+        },
+        {
+          "line": 5172,
+          "text": "\t\t\t\t\t], signal);"
+        },
+        {
+          "line": 5173,
+          "text": "\t\t\t\t\tif (!slice.ok) return slice;"
+        },
+        {
+          "line": 5174,
+          "text": "\t\t\t\t\tcaptures.push(slice.value);"
+        },
+        {
+          "line": 5175,
+          "text": "\t\t\t\t\tif (slice.value.exitCode === 0) continue;"
+        },
+        {
+          "line": 5186,
+          "text": "\t\t\t\t});"
+        },
+        {
+          "line": 5187,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5188,
+          "text": "\t\t\tasync #captureSignature(binding, args, signal) {"
+        },
+        {
+          "line": 5189,
+          "text": "\t\t\t\tconst before = await verifySignatureTarget(this.target, binding, signal);"
+        },
+        {
+          "line": 5190,
+          "text": "\t\t\t\tif (!before.ok) return before;"
+        },
+        {
+          "line": 5191,
+          "text": "\t\t\t\tlet capture;"
+        },
+        {
+          "line": 5192,
+          "text": "\t\t\t\ttry {"
+        },
+        {
+          "line": 5193,
+          "text": "\t\t\t\t\tcapture = await this.#run(\"inspect_signature\", \"codesign\", [...args, binding.snapshotPath], {"
+        },
+        {
+          "line": 5194,
+          "text": "\t\t\t\t\t\tsignal,"
+        },
+        {
+          "line": 5195,
+          "text": "\t\t\t\t\t\tacceptNonZero: true"
+        },
+        {
+          "line": 5196,
+          "text": "\t\t\t\t\t});"
+        },
+        {
+          "line": 5197,
+          "text": "\t\t\t\t} catch (cause) {"
+        },
+        {
+          "line": 5205,
+          "text": "\t\t\t\t\t}));"
+        },
+        {
+          "line": 5206,
+          "text": "\t\t\t\t}"
+        },
+        {
+          "line": 5207,
+          "text": "\t\t\t\tconst after = await verifySignatureTarget(this.target, binding, signal);"
+        },
+        {
+          "line": 5208,
+          "text": "\t\t\t\treturn after.ok ? capture : after;"
+        },
+        {
+          "line": 5209,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5210,
+          "text": "\t\t\tasync #inspectPlist(parameters, signal) {"
+        },
+        {
+          "line": 5211,
+          "text": "\t\t\t\tconst requested = parameters.path;"
+        },
+        {
+          "line": 5212,
+          "text": "\t\t\t\tif (requested !== undefined && typeof requested !== \"string\") return err(new AnalysisOutputError(\"inspect_plist\", \"path was not a string\"));"
+        },
+        {
+          "line": 5213,
+          "text": "\t\t\t\ttry {"
+        },
+        {
+          "line": 5214,
+          "text": "\t\t\t\t\treturn await this.#plistResources.run(async () => {"
+        },
+        {
+          "line": 5215,
+          "text": "\t\t\t\t\t\ttry {"
+        },
+        {
+          "line": 5381,
+          "text": "\t\t\t\t\t}"
+        },
+        {
+          "line": 5382,
+          "text": "\t\t\t\t};"
+        },
+        {
+          "line": 5383,
+          "text": "\t\t\t\tconst error = preparation.cancellation === undefined ? new ProviderAdapterError(NATIVE_MACOS_PROVIDER_IDENTITY.id, operation, options) : failure.reason === \"timeout\" ? new AnalysisTimeoutError(operation, NATIVE_COMMAND_TIMEOUT_MS, {"
+        },
+        {
+          "line": 5384,
+          "text": "\t\t\t\t\t...options,"
+        },
+        {
+          "line": 5385,
+          "text": "\t\t\t\t\tcause: preparation.cancellation.reason"
+        },
+        {
+          "line": 5386,
+          "text": "\t\t\t\t}) : new AnalysisCancelledError(operation, {"
+        },
+        {
+          "line": 5387,
+          "text": "\t\t\t\t\t...options,"
+        },
+        {
+          "line": 5388,
+          "text": "\t\t\t\t\tcause: preparation.cancellation.reason"
+        },
+        {
+          "line": 5389,
+          "text": "\t\t\t\t});"
+        },
+        {
+          "line": 5390,
+          "text": "\t\t\t\treturn marker === undefined ? error : error.bindCleanupDependencies([marker]);"
+        },
+        {
+          "line": 5391,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5415,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 5416,
+          "text": "\t\t\tif (failure.reason === \"cancelled\") return new AnalysisCancelledError(operation, errorOptions);"
+        },
+        {
+          "line": 5417,
+          "text": "\t\t\tif (failure.reason === \"timeout\") return new AnalysisTimeoutError(operation, NATIVE_COMMAND_TIMEOUT_MS, errorOptions);"
+        },
+        {
+          "line": 5418,
+          "text": "\t\t\tif (failure.reason === \"output-limit\") return new AnalysisResourceConstraintError(operation, \"memory\", `Native command output exceeded ${String(NATIVE_COMMAND_OUTPUT_BUDGET_BYTES)} bytes; complete output is required for analysis.`, { max_output_bytes: NATIVE_COMMAND_OUTPUT_BUDGET_BYTES }, errorOptions);"
+        },
+        {
+          "line": 5419,
+          "text": "\t\t\treturn new ProviderAdapterError(NATIVE_MACOS_PROVIDER_IDENTITY.id, operation, {"
+        },
+        {
+          "line": 5420,
+          "text": "\t\t\t\tcause: failure,"
+        },
+        {
+          "line": 5421,
+          "text": "\t\t\t\t...errorOptions,"
+        },
+        {
+          "line": 5422,
+          "text": "\t\t\t\tdiagnostics: {"
+        },
+        {
+          "line": 5423,
+          "text": "\t\t\t\t\ttool: failure.tool,"
+        },
+        {
+          "line": 5424,
+          "text": "\t\t\t\t\treason: failure.reason,"
+        },
+        {
+          "line": 5425,
+          "text": "\t\t\t\t\texit_code: failure.capture?.exitCode ?? failure.exitCode,"
+        }
+      ]
+    }
+  ]
+}

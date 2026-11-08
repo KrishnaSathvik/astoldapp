@@ -100,11 +100,16 @@ targets:
       - path: Features/Home/NoteRow.swift
       - path: Features/Search/SearchResultRow.swift
       - path: Features/Calendar/MonthGrid.swift
+      # Privacy lock is shared. The iPhone lock screen and the Mac one are the same state machine.
+      - path: Features/AppLock
+      # One-note share payload. The iPhone sheet stays iOS; the Mac presents the system picker itself.
+      - path: Core/Sharing/NoteSharePayload.swift
       # One voice state machine for both platforms (docs/10-voice-v2.md §1, M4.1). The iPhone
-      # presentations (RecordingPanel, QuickVoiceCaptureView) stay iOS; the Mac draws its own.
+      # presentations stay per platform; the capsule itself is shared.
       - path: Features/Voice/VoiceCaptureModel.swift
       - path: Features/Voice/QuickVoiceNote.swift
       - path: Features/Voice/WaveformView.swift
+      - path: Features/Voice/VoiceCapsule.swift
       - path: Core
         excludes:
           # UIKit-backed editor/rendering — Mac uses AppKit ports under Mac/.
@@ -131,6 +136,31 @@ targets:
         # The only relay a non-Debug Mac build may send audio to; empty means voice is off
         # (Mac/MacTranscriptionConfig.swift). Set per configuration below.
         MacVoiceRelayURL: "$(MAC_VOICE_RELAY_URL)"
+        # A note dragged onto a folder in the sidebar. Not a text type, so it never drops into a note.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.astold.app.note-reference
+            UTTypeDescription: As Told note
+            UTTypeConformsTo: [public.data]
+    # Xcode writes CFBundleName from PRODUCT_NAME (AsToldMac). The menu and profile
+    # should show the product name. The executable name stays AsToldMac.
+    postBuildScripts:
+      - name: Visible app name
+        basedOnDependencyAnalysis: false
+        script: |
+          APP="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleName As Told' "${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
+          IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:--}"
+          find "$APP/Contents" -type f \( -name '*.dylib' -o -perm +111 \) -print0 | while IFS= read -r -d '' bin; do
+            codesign --force --sign "$IDENTITY" "$bin"
+          done
+          # A test build embeds the test bundle after this phase runs, so the app cannot be sealed yet;
+          # Xcode signs the test host itself once the bundle is complete.
+          if ls "$APP/Contents/PlugIns/"*.xctest >/dev/null 2>&1; then
+            codesign --force --sign "$IDENTITY" --entitlements "${SRCROOT}/${CODE_SIGN_ENTITLEMENTS}" "$APP" \
+              || echo "warning: test host not re-signed here; Xcode signs it after embedding the tests"
+          else
+            codesign --force --sign "$IDENTITY" --entitlements "${SRCROOT}/${CODE_SIGN_ENTITLEMENTS}" "$APP"
+          fi
     settings:
       base:
         # Universal purchase: the native Mac build shares the iPhone app's bundle id and App Store
@@ -140,6 +170,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.astold.app
         # Executable/product name stays identifier-safe for TEST_HOST; display name is As Told.
         PRODUCT_NAME: AsToldMac
+        # The name script re-signs the app after setting CFBundleName, and has to read entitlements.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         INFOPLIST_KEY_CFBundleDisplayName: "As Told"
         INFOPLIST_KEY_CFBundleName: "As Told"
         INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © As Told"
@@ -214,6 +246,7 @@ targets:
       # M5 sync: the same suites prove the same semantics on both platforms.
       - path: Tests/YourlyTests/SyncMergeTests.swift
       - path: Tests/YourlyTests/SyncTwoDeviceTests.swift
+      - path: Tests/YourlyTests/CalendarFreshnessTests.swift
       - path: Tests/YourlyTests/NoteMigrationV3Tests.swift
     dependencies:
       - target: AsToldMac

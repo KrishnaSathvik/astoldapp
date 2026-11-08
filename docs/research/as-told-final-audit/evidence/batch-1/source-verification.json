@@ -1,0 +1,16 @@
+{
+  "files_checked": 273,
+  "changed_since_audit": [
+    "Features/Editor/EditorModel.swift",
+    "Tests/YourlyTests/EditorModelTests.swift",
+    "Tests/YourlyTests/ShareLatestEditTests.swift",
+    "Tests/YourlyUITests/NavigationHandoffUITests.swift"
+  ],
+  "expected_changes": [
+    "Features/Editor/EditorModel.swift",
+    "Tests/YourlyTests/EditorModelTests.swift",
+    "Tests/YourlyTests/ShareLatestEditTests.swift",
+    "Tests/YourlyUITests/NavigationHandoffUITests.swift"
+  ],
+  "unexpected_changes": []
+}

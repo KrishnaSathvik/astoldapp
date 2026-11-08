@@ -6,11 +6,29 @@ struct ProfileView: View {
     @Bindable var lock: AppLockModel
     @Environment(ThemeStore.self) private var themeStore
     @AppStorage("profileName") private var name = ""
+    @State private var choosingCode = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.s8) {
-                section("Appearance") {
+                VStack(spacing: DSSpacing.s3) {
+                    ProfileAvatar(name: name, size: 72)
+                    TextField("Your name", text: $name)
+                        .font(.ds.groupTitle)
+                        .foregroundStyle(Color.ds.textPrimary)
+                        .multilineTextAlignment(.center)
+                        .textInputAutocapitalization(.words)
+                        .submitLabel(.done)
+                        .accessibilityLabel("Display name, optional")
+                    Text("Stored on this device. As Told does not require an account.")
+                        .font(.ds.caption)
+                        .foregroundStyle(Color.ds.textTertiary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, DSSpacing.s2)
+
+                section(.appearance) {
                     NavigationLink { ThemeView() } label: {
                         ProfileRow(title: "Theme") {
                             HStack(spacing: DSSpacing.s2) {
@@ -24,36 +42,32 @@ struct ProfileView: View {
                     .buttonStyle(.plain)
                 }
 
-                section("Privacy") {
-                    ProfileRow(title: "Lock with Face ID") {
+                section(.lock) {
+                    ProfileRow(title: AppLockCopy.title) {
                         Toggle("", isOn: Binding(
                             get: { lock.enabled },
                             set: { on in
-                                if on { Task { _ = await lock.enable() } } else { lock.disable() }
+                                if on {
+                                    if lock.usesDeviceAuthentication {
+                                        Task { _ = await lock.enable() }
+                                    } else {
+                                        choosingCode = true
+                                    }
+                                } else {
+                                    lock.disable()
+                                }
                             }
                         ))
                         .labelsHidden()
                     }
                 }
 
-                section("Voice") {
-                    NavigationLink { PrivacyView() } label: {
-                        ProfileRow(title: "Transcription & privacy") { Chevron() }
-                    }
-                    .buttonStyle(.plain)
-                }
-
-                section("iCloud Sync") {
+                section(.iCloud) {
                     ICloudSyncSettings()
+                    RecentlyDeletedNotes()
                 }
 
-                section("Data") {
-                    Text("Export and restore arrive in a later update.")
-                        .font(.ds.caption)
-                        .foregroundStyle(Color.ds.textSecondary)
-                }
-
-                section("About") {
+                section(.about) {
                     NavigationLink { AboutView() } label: {
                         ProfileRow(title: "What is As Told") { Chevron() }
                     }
@@ -81,40 +95,33 @@ struct ProfileView: View {
                     .accessibilityLabel("Version \(appVersion)")
                 }
 
-                // Optional local preference only — never an account wall.
-                section("Optional") {
-                    TextField("Display name", text: $name)
-                        .font(.ds.editorBody)
-                        .foregroundStyle(Color.ds.textPrimary)
-                        .textInputAutocapitalization(.words)
-                        .submitLabel(.done)
-                        .accessibilityLabel("Display name, optional")
-                    Text("Stored on this device. As Told does not require an account.")
-                        .font(.ds.caption)
-                        .foregroundStyle(Color.ds.textTertiary)
-                        .padding(.top, DSSpacing.s1)
-                }
-
                 Spacer(minLength: DSSpacing.s10)
             }
             .padding(.horizontal, DSSpacing.screenH)
             .padding(.top, DSSpacing.s5)
         }
         .scrollIndicators(.hidden)
-        .background(Color.ds.groupedCanvas.ignoresSafeArea())
+        .libraryPage()
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
+        .fullScreenCover(isPresented: $choosingCode) {
+            ChosenCodeSetup(showsCancel: true, onCancel: { choosingCode = false }) { code in
+                let saved = lock.enable(withPasscode: code)
+                if saved { choosingCode = false }
+                return saved
+            }
+        }
     }
 
     // MARK: Section helpers
 
-    @ViewBuilder private func section<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
+    @ViewBuilder private func section<Content: View>(_ kind: SettingsSectionKind, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.s2) {
-            Text(title.uppercased())
-                .font(.ds.dateLabel)
-                .foregroundStyle(Color.ds.textTertiary)
-                .padding(.bottom, DSSpacing.s1)
+            // The same tile-and-capitals label the Mac's Settings uses (`SettingsSectionHeader`).
+            SettingsSectionHeader(kind: kind)
+                .padding(.top, DSSpacing.s4)
+                .padding(.bottom, DSSpacing.s2)
             content()
         }
     }
@@ -152,8 +159,4 @@ private struct Chevron: View {
     }
 }
 
-private struct Separator: View {
-    var body: some View {
-        Rectangle().fill(Color.ds.textTertiary.opacity(0.12)).frame(height: 0.5)
-    }
-}
+private typealias Separator = SettingsSeparator

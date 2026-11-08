@@ -1,0 +1,5 @@
+$ xcodebuild test -project Yourly.xcodeproj -scheme AsToldMac -destination platform=macOS -only-testing:AsToldMacTests/MacNavigationTests -derivedDataPath /private/tmp/as-told-native-review-mac
+exit=69
+2026-10-30 15:43:50.939 xcodebuild[58209:5392394]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-10-30 15:43:51.240 xcodebuild[58209:5392385] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.

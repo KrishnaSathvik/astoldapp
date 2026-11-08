@@ -1,0 +1,988 @@
+{
+  "timestamp": "2026-10-24T00:34:01.102421+00:00",
+  "method": "Python struct: fat architecture headers and LC_LOAD_DYLIB family strings; no execution",
+  "slices": [
+    {
+      "cpu": "0x1000007",
+      "subtype": "0x3",
+      "offset": 16384,
+      "size": 7289872,
+      "dependencies": [
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/Recap.framework/Versions/A/Recap"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AccountsUI.framework/Versions/A/AccountsUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AppleAccount.framework/Versions/A/AppleAccount"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AuthKitUI.framework/Versions/A/AuthKitUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AVKit.framework/Versions/A/AVKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CloudKitCode.framework/Versions/A/CloudKitCode"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CloudKitCodeProtobuf.framework/Versions/A/CloudKitCodeProtobuf"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/ContactsFoundation.framework/Versions/A/ContactsFoundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CoreEmoji.framework/Versions/A/CoreEmoji"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/ExchangeSyncExpress.framework/Versions/A/ExchangeSyncExpress"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesSiriUI.framework/Versions/A/NotesSiriUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/iCloudQuotaUI.framework/Versions/A/iCloudQuotaUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/IconServices.framework/Versions/A/IconServices"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/LocalAuthenticationUI.framework/Versions/A/LocalAuthenticationUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/MarkupUI.framework/Versions/A/MarkupUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesEditor.framework/Versions/A/NotesEditor"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesHTML.framework/Versions/A/NotesHTML"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesShared.framework/Versions/A/NotesShared"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesAnalytics.framework/Versions/A/NotesAnalytics"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesUI.framework/Versions/A/NotesUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/PaperKit.framework/Versions/A/PaperKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/SecurityInterface.framework/Versions/A/SecurityInterface"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/SidecarCore.framework/Versions/A/SidecarCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/Synapse.framework/Versions/A/Synapse"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/TextComposer.framework/Versions/A/TextComposer"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/VisionKit.framework/Versions/A/VisionKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/VisionKitCore.framework/Versions/A/VisionKitCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/libobjc.A.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/libSystem.B.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Accounts.framework/Versions/A/Accounts"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Combine.framework/Versions/A/Combine"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Contacts.framework/Versions/A/Contacts"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/GroupActivities.framework/Versions/A/GroupActivities"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/ImageCaptureCore.framework/Versions/A/ImageCaptureCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Intents.framework/Versions/A/Intents"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/LinkPresentation.framework/Versions/A/LinkPresentation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/SharedWithYou.framework/Versions/A/SharedWithYou"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Speech.framework/Versions/A/Speech"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/TabularData.framework/Versions/A/TabularData"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/_AppIntents_AppKit.framework/Versions/A/_AppIntents_AppKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CoreCDPUI.framework/Versions/A/CoreCDPUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/DocumentCamera.framework/Versions/A/DocumentCamera"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesSupport.framework/Versions/A/NotesSupport"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/TelephonyUtilities.framework/Versions/A/TelephonyUtilities"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftAVFoundation.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftAccelerate.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCompression.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftCore.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreAudio.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftCoreFoundation.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreImage.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreLocation.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreMIDI.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreMedia.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreMediaIO.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftDispatch.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftIOKit.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftIntents.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftMapKit.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftMetal.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftNaturalLanguage.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftOSLog.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftObjectiveC.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftQuartzCore.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftQuickLookUI.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftRegexBuilder.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftSpatial.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftSystem.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftXPC.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswift_Builtin_float.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswift_Concurrency.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswift_StringProcessing.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftos.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftsimd.dylib"
+        }
+      ]
+    },
+    {
+      "cpu": "0x100000c",
+      "subtype": "0x80000002",
+      "offset": 7307264,
+      "size": 7698768,
+      "dependencies": [
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/Recap.framework/Versions/A/Recap"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AccountsUI.framework/Versions/A/AccountsUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AppleAccount.framework/Versions/A/AppleAccount"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/AuthKitUI.framework/Versions/A/AuthKitUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AVKit.framework/Versions/A/AVKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CloudKitCode.framework/Versions/A/CloudKitCode"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CloudKitCodeProtobuf.framework/Versions/A/CloudKitCodeProtobuf"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/ContactsFoundation.framework/Versions/A/ContactsFoundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CoreEmoji.framework/Versions/A/CoreEmoji"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/ExchangeSyncExpress.framework/Versions/A/ExchangeSyncExpress"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesSiriUI.framework/Versions/A/NotesSiriUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/iCloudQuotaUI.framework/Versions/A/iCloudQuotaUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/IconServices.framework/Versions/A/IconServices"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/LocalAuthenticationUI.framework/Versions/A/LocalAuthenticationUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/MarkupUI.framework/Versions/A/MarkupUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesEditor.framework/Versions/A/NotesEditor"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesHTML.framework/Versions/A/NotesHTML"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesShared.framework/Versions/A/NotesShared"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesAnalytics.framework/Versions/A/NotesAnalytics"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesUI.framework/Versions/A/NotesUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/PaperKit.framework/Versions/A/PaperKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/SecurityInterface.framework/Versions/A/SecurityInterface"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/SidecarCore.framework/Versions/A/SidecarCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/Synapse.framework/Versions/A/Synapse"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/TextComposer.framework/Versions/A/TextComposer"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/VisionKit.framework/Versions/A/VisionKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/VisionKitCore.framework/Versions/A/VisionKitCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/libobjc.A.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/libSystem.B.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Accounts.framework/Versions/A/Accounts"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Combine.framework/Versions/A/Combine"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Contacts.framework/Versions/A/Contacts"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/GroupActivities.framework/Versions/A/GroupActivities"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/ImageCaptureCore.framework/Versions/A/ImageCaptureCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Intents.framework/Versions/A/Intents"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/LinkPresentation.framework/Versions/A/LinkPresentation"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/SharedWithYou.framework/Versions/A/SharedWithYou"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/Speech.framework/Versions/A/Speech"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/TabularData.framework/Versions/A/TabularData"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/Frameworks/_AppIntents_AppKit.framework/Versions/A/_AppIntents_AppKit"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/CoreCDPUI.framework/Versions/A/CoreCDPUI"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/DocumentCamera.framework/Versions/A/DocumentCamera"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/NotesSupport.framework/Versions/A/NotesSupport"
+        },
+        {
+          "command": "0xc",
+          "path": "/System/Library/PrivateFrameworks/TelephonyUtilities.framework/Versions/A/TelephonyUtilities"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftAVFoundation.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftAccelerate.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCompression.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftCore.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreAudio.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftCoreFoundation.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreImage.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreLocation.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreMIDI.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreMedia.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftCoreMediaIO.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftDispatch.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftIOKit.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftIntents.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftMapKit.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftMetal.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftNaturalLanguage.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftOSLog.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftObjectiveC.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftQuartzCore.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftQuickLookUI.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftRegexBuilder.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftSpatial.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftSystem.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftXPC.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswift_Builtin_float.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswift_Concurrency.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswift_StringProcessing.dylib"
+        },
+        {
+          "command": "0xc",
+          "path": "/usr/lib/swift/libswiftos.dylib"
+        },
+        {
+          "command": "0x80000018",
+          "path": "/usr/lib/swift/libswiftsimd.dylib"
+        }
+      ]
+    }
+  ],
+  "component_plists": [
+    {
+      "path": "Contents/Info.plist",
+      "values": {
+        "CFBundleIdentifier": "com.apple.Notes",
+        "CFBundleExecutable": "Notes",
+        "CFBundlePackageType": "APPL"
+      }
+    },
+    {
+      "path": "Contents/Resources/Base.lproj/ICObjectSelection.storyboardc/Info.plist",
+      "values": {}
+    },
+    {
+      "path": "Contents/Resources/Base.lproj/Settings.storyboardc/Info.plist",
+      "values": {}
+    },
+    {
+      "path": "Contents/Resources/Base.lproj/ICMDebugStatusWindowController.storyboardc/Info.plist",
+      "values": {}
+    },
+    {
+      "path": "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/Info.plist",
+      "values": {
+        "CFBundleIdentifier": "com.apple.Notes.IntentsExtension",
+        "CFBundleExecutable": "com.apple.Notes.IntentsExtension",
+        "CFBundlePackageType": "XPC!",
+        "NSExtension": {
+          "NSExtensionAttributes": {
+            "IntentsRestrictedWhileLocked": [
+              "INAppendToNoteIntent",
+              "INSearchForNotebookItemsIntent"
+            ],
+            "IntentsRestrictedWhileProtectedDataUnavailable": [],
+            "IntentsSupported": [
+              "ICNoteIntent",
+              "ICNotesFolderIntent",
+              "INAppendToNoteIntent",
+              "INCreateNoteIntent",
+              "INSearchForNotebookItemsIntent"
+            ]
+          },
+          "NSExtensionPointIdentifier": "com.apple.intents-service",
+          "NSExtensionPrincipalClass": "ICIntentsExtension"
+        }
+      }
+    },
+    {
+      "path": "Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/Info.plist",
+      "values": {
+        "CFBundleIdentifier": "com.apple.Notes.SpotlightIndexExtension",
+        "CFBundleExecutable": "com.apple.Notes.SpotlightIndexExtension",
+        "CFBundlePackageType": "XPC!",
+        "NSExtension": {
+          "NSExtensionPointIdentifier": "com.apple.spotlight.index",
+          "NSExtensionPrincipalClass": "ICIndexRequestHandler"
+        }
+      }
+    },
+    {
+      "path": "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Info.plist",
+      "values": {
+        "CFBundleIdentifier": "com.apple.Notes.SharingExtension",
+        "CFBundleExecutable": "com.apple.Notes.SharingExtension",
+        "CFBundlePackageType": "XPC!",
+        "NSExtension": {
+          "NSExtensionAttributes": {
+            "NSExtensionActivationRule": "SUBQUERY (\n    extensionItems,\n    $extensionItem,\n\n    SUBQUERY(\n        $extensionItem.attachments,\n        $attachment,\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.url\" ||\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.active-webpage\" ||\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.file-url\" ||\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.image\" ||\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.plain-text\" ||\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.rtf\" ||\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.movie\" ||\n        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"com.apple.mapkit.map-item\"\n    ).@count == $extensionItem.attachments.@count\n\n    AND SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.image\").@count <= 250\n    AND SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.movie\").@count <= 10\n    AND SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.file-url\").@count <= 1\n    AND SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.url\").@count <= 1\n    AND SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.active-webpage\").@count <= 1\n    AND SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.mapkit.map-item\").@count <= 1\n).@count == 1",
+            "NSExtensionPointName": "com.apple.share-services",
+            "NSExtensionPointVersion": "1.0"
+          },
+          "NSExtensionPointIdentifier": "com.apple.share-services",
+          "NSExtensionPrincipalClass": "ICSEMacViewController"
+        }
+      }
+    },
+    {
+      "path": "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Info.plist",
+      "values": {
+        "CFBundleIdentifier": "com.apple.Notes.QuickLookExtension",
+        "CFBundleExecutable": "com.apple.Notes.QuickLookExtension",
+        "CFBundlePackageType": "XPC!",
+        "NSExtension": {
+          "NSExtensionAttributes": {
+            "QLSupportedContentTypes": [
+              "com.apple.notes.archive"
+            ],
+            "QLSupportsSearchableItems": true
+          },
+          "NSExtensionPointIdentifier": "com.apple.quicklook.preview",
+          "NSExtensionPrincipalClass": "ICMNoteQuickLookViewController",
+          "com.apple.showsInExtensionsManager": false
+        }
+      }
+    },
+    {
+      "path": "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Info.plist",
+      "values": {
+        "CFBundleIdentifier": "com.apple.Notes.WidgetExtension",
+        "CFBundleExecutable": "com.apple.Notes.WidgetExtension",
+        "CFBundlePackageType": "XPC!",
+        "NSExtension": {
+          "NSExtensionAttributes": {
+            "NSExtensionPointVersion": "3.0"
+          },
+          "NSExtensionPointIdentifier": "com.apple.widgetkit-extension"
+        }
+      }
+    }
+  ]
+}

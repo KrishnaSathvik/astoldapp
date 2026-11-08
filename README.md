@@ -5,7 +5,7 @@
 > **Platform:** iPhone / iOS + native macOS (unified product direction locked 2026-10-08)  
 > **Product style:** Quiet Editorial → Premium Minimal monochrome (shared across platforms)  
 > **Status:** V1 shipped on iOS; unified Mac + iOS rebuild in progress (`docs/11-unified-mac-ios.md`)  
-> **Last updated:** 2026-10-08
+> **Last updated:** 2026-10-16
 
 ## 1. Product in one sentence
 
@@ -25,14 +25,24 @@ data-integrity contracts are **not** relaxed.
 
 - Native **macOS** app (separate Xcode target `AsToldMac`) + existing iOS app; **not** Catalyst.
 - Same core capabilities on both platforms; no mandatory As Told account.
-- Library navigation is **Projects** (flat, expandable) + standalone **Notes** — one list, not
-  duplicated Home / Recent / All Notes browsers.
+- Library navigation is **Folders** (flat; stored as projects) + standalone **Notes** —
+  one list, not duplicated Home / Recent / All Notes browsers. Called Folders as of 2026-10-16.
+  On Mac a folder opens its notes in the workspace rather than expanding in the sidebar, with
+  optional Open in New Window (2026-10-17; `RULES.md` §0a, `docs/11-unified-mac-ios.md` §3).
+  The Mac welcome screen hides the sidebar until a note is started or a folder created; then it
+  stays fixed, with the same canvas color as the workspace and no hide/show control (2026-11-04).
 - Optional **user-enabled** private iCloud sync; Local Mode remains the default.
 - Voice remains a primary feature on both devices. Mac relay access (App Attest is unavailable on
   Mac) is account-bound proof of possession over an Apple-signed `AppTransaction`, with bounded
   enrollment and a Mac daily budget (`RULES.md` §3, amended 2026-10-09;
   `docs/m4.0-mac-voice-security.md`).
-- Full local library export/restore is in scope; no Pro paywall without a separate decision.
+- **No full-library backup in the first release (decided 2026-10-16).** Full-library export, import,
+  a custom backup file, and a manual restore screen are out. Optional iCloud is how notes move to
+  another device; it is not a history of deletions. Undo and Recently Deleted stay for 30 days.
+  One-note Share stays. One note as Markdown or plain text may be
+  added if it stays small. Engineering migration and diagnostic copies stay. No Pro paywall without a
+  separate decision. M6 does not start until the M5 cross-device sync check passes. M7 is still the
+  one UI/UX pass, after M6.
 - **Universal purchase (decided 2026-10-09):** iPhone and Mac ship under the one existing As Told
   App Store record, so the Mac target uses the same bundle id **`com.astold.app`** (changed locally
   from the provisional `com.astold.app.macos`). App Store Connect changes are a separate gate. The
@@ -154,6 +164,10 @@ data-integrity contracts are **not** relaxed.
   Backspace at the start of the first row joins that row to the header.
 - Voice and typing are two input methods for the same note.
 - Voice transcript becomes ordinary editable text.
+- **Voice capture is a compact floating capsule** (locked 2026-10-17), the same object on iPhone and
+  Mac, for Quick Voice and for speaking into a note. The library or the note stays visible. Words are
+  saved from the final transcript only — a live preview is not shown until it is accurate for English,
+  Telugu, Hindi, and mixed speech. See `docs/10-voice-v2.md`.
 - **Voice is free, with a quiet fair-use ceiling** (locked 2026-08-21). No subscription and no Pro
   tier, so no upsell appears anywhere. One recording is capped at **5 minutes** (changed from 10) and
   auto-finishes into a transcript rather than being discarded. An attested install gets **60 minutes
@@ -174,7 +188,7 @@ data-integrity contracts are **not** relaxed.
 - A new note opens with the keyboard; an existing note opens for reading with the keyboard hidden
   (locked 2026-08-18). No Read/Edit mode toggle.
 - No audio is retained after successful transcription in V1.
-- Face ID / device authentication lock is optional.
+- Face ID / device authentication lock is optional. A device with neither Face ID nor Touch ID asks for a six-digit code on As Told's own lock screen (amended 2026-10-17).
 - App content is obscured in the app switcher when privacy lock is enabled.
 - Appearance is user-selectable in Profile → Settings → Theme: Light, Dark, or Use device settings (default). (The original spec locked system-only; the picker was added intentionally.)
 - SF Symbols for system icons; no emoji-as-interface.

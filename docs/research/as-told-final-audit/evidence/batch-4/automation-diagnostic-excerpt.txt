@@ -1,0 +1,7 @@
+Observed from /usr/bin/log show --last 3m --style compact --predicate 'process == "testmanagerd"' after before2.xcresult failed:
+2026-11-04 18:16:45.120 testmanagerd: Test session with pid 35585 requesting automation mode
+2026-11-04 18:16:45.166 testmanagerd: Writer daemon requires authentication to enable automation mode.
+2026-11-04 18:16:45.202 testmanagerd: evaluatePolicy:2 options:{ 2 = "Enable UI Automation"; }
+2026-11-04 18:17:45.167 testmanagerd: tracking for pid 35585 cancelled after runner timeout.
+/usr/sbin/DevToolsSecurity -status: Developer mode is currently disabled.
+This is a diagnostic excerpt, not an application-content log. No authentication setting was changed.

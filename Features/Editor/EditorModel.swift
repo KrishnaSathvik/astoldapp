@@ -6,15 +6,19 @@ import SwiftData
 @Observable @MainActor
 final class EditorModel {
     let note: Note
-    private let store: NoteStore
+    let saveSession: EditorSaveSession
     private var saveTask: Task<Void, Never>?
-    /// True once the draft has been discarded on the way out, so a late autosave cannot write it back.
-    private var isDiscarded = false
-
-    init(note: Note, context: ModelContext, store: NoteStore? = nil) {
-        self.note = note
-        self.store = store ?? SwiftDataNoteStore(context: context)
+    init(note: Note, context: ModelContext, store: NoteStore? = nil,
+         session: EditorSaveSession? = nil) {
+        let store = store ?? SwiftDataNoteStore(context: context)
+        let session = session ?? EditorSaveSession(note: note, write: store.save,
+                                                   removeEmpty: store.discardIfEmpty)
+        self.note = session.note
+        self.saveSession = session
     }
+
+    var hasSaveFailure: Bool { saveSession.hasSaveFailure }
+    var hasUnsavedChanges: Bool { saveSession.hasUnsavedChanges }
 
     var title: String {
         get { note.title ?? "" }
@@ -67,7 +71,8 @@ final class EditorModel {
         return cursor
     }
 
-    /// Persist current content (normalizing the title). Bumps updatedAt, never createdAt.
+    /// Persist content that differs from the acknowledged baseline, or retry a failed write.
+    /// Only an actual write bumps updatedAt; createdAt never changes.
     ///
     /// **A flush never discards.** Backgrounding, an interruption, or a permission alert is a
     /// temporary scene transition, not abandonment — the editor still owns this note, and the user
@@ -79,10 +84,16 @@ final class EditorModel {
     /// So an empty draft is simply saved like any other state. `finish()` discards it when the user
     /// actually leaves the editor, and `purgeEmptyDrafts` at the next launch clears one stranded by a
     /// termination — which is exactly what RULES.md §4 asks for ("on exit").
-    func flush() {
-        guard !isDiscarded else { return }
+    @discardableResult
+    func flush() -> EditorSaveOutcome {
+        guard !saveSession.isDiscarded else { return .discarded }
+        saveTask?.cancel()
+        // The session compares with a value acknowledged by the store, not the mutable Note.
+        // New drafts and failed writes remain dirty. A clean read must not rewrite even tolerated
+        // legacy markers merely because the scene became inactive or the reader tapped Back.
+        guard saveSession.hasUnsavedChanges else { return .unchanged }
         canonicalizeBody()
-        try? store.save(note)
+        return saveSession.save(title: note.title, body: note.body)
     }
 
     /// Drops a queued autosave without running it — for a note that is being deleted.
@@ -93,24 +104,17 @@ final class EditorModel {
 
     /// Call when leaving the editor: the one moment an empty draft is genuinely abandoned, and so
     /// the only place it is discarded (RULES.md §4, "on exit").
-    func finish() {
+    @discardableResult
+    func finish() -> EditorSaveOutcome {
         saveTask?.cancel()
-        if note.isEmptyDraft {
-            discard()
-        } else {
-            note.title = storedTitle(note.title)
-            canonicalizeBody()
-            try? store.save(note)
+        guard !saveSession.isDiscarded else { return .discarded }
+        if saveSession.hasUnsavedChanges {
+            let normalizedTitle = storedTitle(note.title)
+            if note.title != normalizedTitle { note.title = normalizedTitle }
         }
-    }
-
-    /// Removes the abandoned empty draft. Reached only from `finish()`, once the editor is done with
-    /// the note — nothing resurrects it afterwards, because a committed SwiftData deletion cannot be
-    /// undone by re-inserting the same model instance. Safe to call repeatedly.
-    private func discard() {
-        guard !isDiscarded else { return }
-        isDiscarded = true
-        saveTask?.cancel()
-        try? store.discardIfEmpty(note)
+        let result = flush()
+        // A failed save never authorizes discarding pending edits, even when they look empty.
+        guard result.succeeded else { return result }
+        return note.isEmptyDraft ? saveSession.discardIfEmpty() : result
     }
 }

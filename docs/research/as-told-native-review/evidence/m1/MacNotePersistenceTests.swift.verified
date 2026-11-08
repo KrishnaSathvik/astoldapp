@@ -1,0 +1,284 @@
+import Foundation
+import AppKit
+import SwiftUI
+import SwiftData
+import Testing
+@testable import AsToldMac
+
+/// Shared-store smoke coverage. The title regressions below also reopen a fresh disk container.
+@Suite
+struct MacNotePersistenceTests {
+    @MainActor
+    @Test
+    func createEditSaveAndReopenPreservesContent() throws {
+        let container = try NoteStoreContainer.make(inMemory: true)
+        let context = ModelContext(container)
+        let store = SwiftDataNoteStore(context: context)
+
+        let note = try store.createDraft()
+        let id = note.id
+        note.title = "Architecture"
+        note.body = "Two panels only. Sidebar and workspace."
+        try store.save(note)
+
+        let reloaded = try context.fetch(
+            FetchDescriptor<Note>(predicate: #Predicate { $0.id == id })
+        )
+        #expect(reloaded.count == 1)
+        #expect(reloaded[0].title == "Architecture")
+        #expect(reloaded[0].body == "Two panels only. Sidebar and workspace.")
+        #expect(reloaded[0].deletedAt == nil)
+    }
+
+    @MainActor
+    @Test
+    func emptyDraftIsDiscarded() throws {
+        let container = try NoteStoreContainer.make(inMemory: true)
+        let context = ModelContext(container)
+        let store = SwiftDataNoteStore(context: context)
+
+        let note = try store.createDraft()
+        let id = note.id
+        try store.discardIfEmpty(note)
+
+        let remaining = try context.fetch(
+            FetchDescriptor<Note>(predicate: #Predicate { $0.id == id })
+        )
+        #expect(remaining.isEmpty)
+    }
+}
+
+/// Calls the same persistence function as MacNoteEditorContent's debounce and leave flush.
+/// These are persistence-path tests, not SwiftUI lifecycle/keyboard tests. No CloudKit engine runs.
+@MainActor
+@Suite
+struct MacEditorTitlePersistenceTests {
+    private static let originalDate = Date(timeIntervalSince1970: 1_700_000_000)
+    private static let noteID = UUID(uuidString: "00000000-0000-0000-0000-000000000101")!
+    private static let titles: [String?] = [
+        nil, "", "   ", "\t\n ", "  Alaska  ", "My  Summer Plan",
+        "  నమస్తే తెలుగు  ", "  नमस्ते हिन्दी  ", "  👩🏽‍💻 family 👨‍👩‍👧‍👦  "
+    ]
+
+    @Test
+    func untouchedOpenAndLeavePreserveTitleAndTimestamp() throws {
+        for title in Self.titles {
+            try withReopenedNote(title: title) { note, context in
+                let before = note.syncSnapshot
+                let editorTitle = note.title ?? ""
+                // Display formatting is read-only, even for legacy whitespace-only titles.
+                _ = normalizedTitle(note.title)
+                try MacNoteEditorPersistence.persist(note, titleText: editorTitle,
+                                                      bodyText: note.body, context: context)
+                // A later leave flush must also remain a no-op.
+                try MacNoteEditorPersistence.persist(note, titleText: editorTitle,
+                                                      bodyText: note.body, context: context)
+                #expect(note.syncSnapshot == before)
+                #expect(note.title.map { Array($0.utf8) } == title.map { Array($0.utf8) })
+                #expect(!context.hasChanges)
+            }
+        }
+    }
+
+    @Test
+    func bodyOnlyEditPreservesOriginalTitleIncludingLegacyBlankValues() throws {
+        for title in Self.titles {
+            try withReopenedNote(title: title) { note, context in
+                try MacNoteEditorPersistence.persist(note, titleText: note.title ?? "",
+                                                      bodyText: "Changed body — మాట / शब्द",
+                                                      context: context)
+                #expect(note.title.map { Array($0.utf8) } == title.map { Array($0.utf8) })
+                #expect(note.body == "Changed body — మాట / शब्द")
+                #expect(note.createdAt == Self.originalDate)
+                #expect(note.updatedAt > Self.originalDate)
+                #expect(!context.hasChanges)
+            }
+        }
+    }
+
+    @Test
+    func deliberateTitleEditsPreserveNonemptyTextAndNormalizeOnlyBlankEdits() throws {
+        let edits: [(String, String?)] = [
+            (" leading", " leading"), ("trailing ", "trailing "),
+            ("My  Summer Plan", "My  Summer Plan"), ("  Alaska  ", "  Alaska  "),
+            ("  నమస్తే తెలుగు  ", "  నమస్తే తెలుగు  "),
+            ("  नमस्ते हिन्दी  ", "  नमस्ते हिन्दी  "),
+            ("  👩🏽‍💻 family 👨‍👩‍👧‍👦  ", "  👩🏽‍💻 family 👨‍👩‍👧‍👦  "),
+            ("", nil), ("   ", nil), ("\t\n ", nil)
+        ]
+        for (edited, expected) in edits {
+            try withReopenedNote(title: "Original title") { note, context in
+                try MacNoteEditorPersistence.persist(note, titleText: edited,
+                                                      bodyText: note.body, context: context)
+                #expect(note.title.map { Array($0.utf8) } == expected.map { Array($0.utf8) })
+                #expect(note.createdAt == Self.originalDate)
+                #expect(note.updatedAt > Self.originalDate)
+                #expect(!context.hasChanges)
+                let savedAt = note.updatedAt
+                try MacNoteEditorPersistence.persist(note, titleText: edited,
+                                                      bodyText: note.body, context: context)
+                #expect(note.updatedAt == savedAt)
+            }
+        }
+    }
+
+    @Test
+    func forcedMetadataSaveDoesNotNormalizeUntouchedTitle() throws {
+        try withReopenedNote(title: " \t ") { note, context in
+            note.conflictOf = Self.noteID
+            try context.save()
+            note.conflictOf = nil
+            try MacNoteEditorPersistence.persist(note, titleText: note.title ?? "",
+                                                  bodyText: note.body, context: context, force: true)
+            #expect(note.title == " \t ")
+            #expect(note.conflictOf == nil)
+            #expect(!context.hasChanges)
+        }
+    }
+
+    /// The first container/context/model die before the second opens; context autosave is disabled
+    /// so a missing explicit save cannot be hidden by a later automatic save. Nonempty body keeps
+    /// blank-title fixtures distinct from abandoned empty drafts.
+    private func withReopenedNote(title: String?,
+                                  edit: (Note, ModelContext) throws -> Void) throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AsTold-M1-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("library.store")
+
+        let saved: NoteSnapshot = try autoreleasepool {
+            let container = try NoteStoreContainer.make(inMemory: false, url: url)
+            let context = ModelContext(container)
+            context.autosaveEnabled = false
+            let note = Note(id: Self.noteID, title: title, body: "Synthetic body",
+                            createdAt: Self.originalDate, updatedAt: Self.originalDate)
+            context.insert(note)
+            try context.save()
+            try edit(note, context)
+            return note.syncSnapshot
+        }
+
+        try autoreleasepool {
+            let container = try NoteStoreContainer.make(inMemory: false, url: url)
+            let context = ModelContext(container)
+            context.autosaveEnabled = false
+            let notes = try context.fetch(FetchDescriptor<Note>())
+            #expect(notes.count == 1)
+            let reopened = try #require(notes.first)
+            #expect(reopened.syncSnapshot == saved)
+            #expect(reopened.title.map { Array($0.utf8) } == saved.title.map { Array($0.utf8) })
+            // Encoding/decoding a local CKRecord is pure transfer validation, not a cloud operation.
+            let record = SyncRecordCoding.baseRecord(type: SyncRecordCoding.noteType,
+                                                     id: reopened.id, systemFields: nil)
+            try SyncRecordCoding.write(reopened.syncSnapshot, into: record, assetDirectory: directory)
+            let decoded = try #require(SyncRecordCoding.noteSnapshot(from: record))
+            #expect(decoded == saved)
+            #expect(decoded.title.map { Array($0.utf8) } == saved.title.map { Array($0.utf8) })
+        }
+    }
+}
+
+/// Drives the actual SwiftUI editor through native controls and removes it from its host to leave.
+/// No direct persistence calls: the view must flush its own buffer on disappearance.
+@MainActor
+@Suite(.serialized)
+struct MacEditorTitleLifecycleTests {
+    @Test
+    func openEditLeaveAndReopen() async throws {
+        for title in ["   ", "  Alaska  "] {
+            let directory = FileManager.default.temporaryDirectory
+                .appendingPathComponent("AsTold-M1-Lifecycle-\(UUID().uuidString)")
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            // SwiftUI may retain the hosting graph after removal. Leave these synthetic-only
+            // stores in the test process's temporary directory; remove them after the host exits,
+            // never unlink SQLite files while a delayed view release still holds a connection.
+            let url = directory.appendingPathComponent("library.store")
+            let expected = try await exerciseEditor(title: title, url: url)
+            // Reopen a separate disk container after the editor has left its hosting window.
+            try autoreleasepool {
+                let container = try NoteStoreContainer.make(inMemory: false, url: url)
+                let context = ModelContext(container)
+                context.autosaveEnabled = false
+                let reopened = try #require(context.fetch(FetchDescriptor<Note>()).first)
+                #expect(reopened.syncSnapshot == expected)
+                #expect(reopened.title == "  New  title 👩🏽‍💻  ")
+                #expect(reopened.body == "Changed synthetic body")
+            }
+        }
+    }
+
+    private func exerciseEditor(title: String, url: URL) async throws -> NoteSnapshot {
+        let container = try NoteStoreContainer.make(inMemory: false, url: url)
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let note = Note(id: UUID(uuidString: "00000000-0000-0000-0000-000000000102")!,
+                        title: title, body: "Synthetic body", createdAt: date, updatedAt: date)
+        context.insert(note)
+        try context.save()
+        let before = note.syncSnapshot
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 700),
+                              styleMask: [.titled, .resizable], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        let host = NSHostingView(rootView: AnyView(Text("Library")))
+        window.contentView = host
+        defer { window.orderOut(nil); window.contentView = nil }
+        window.makeKeyAndOrderFront(nil)
+
+        func open() async throws {
+            host.rootView = AnyView(MacNoteEditorView(note: note, onDeleteNote: { _ in })
+                .environment(\.modelContext, context))
+            try await settle(host)
+            #expect(!descendants(MacStructuredTextView.self, in: host).isEmpty)
+        }
+        func leave() async throws {
+            host.rootView = AnyView(Text("Library"))
+            try await settle(host)
+        }
+
+        try await open()
+        try await leave()
+        #expect(note.syncSnapshot == before)
+        #expect(!context.hasChanges)
+
+        try await open()
+        let body = try #require(descendants(MacStructuredTextView.self, in: host).first)
+        window.makeFirstResponder(body)
+        body.setSelectedRange(NSRange(location: 0, length: body.string.utf16.count))
+        body.insertText("Changed synthetic body", replacementRange: body.selectedRange())
+        try await leave()
+        #expect(note.body == "Changed synthetic body")
+        #expect(note.title == title)
+        #expect(!context.hasChanges)
+
+        try await open()
+        let titles = descendants(NSTextField.self, in: host)
+        let field = try #require(titles.first { $0.isEditable })
+        window.makeFirstResponder(field)
+        let titleEditor = try #require(field.currentEditor() as? NSTextView)
+        titleEditor.selectAll(nil)
+        titleEditor.insertText("  New  title 👩🏽‍💻  ", replacementRange: titleEditor.selectedRange())
+        try await leave()
+        #expect(note.title == "  New  title 👩🏽‍💻  ")
+        #expect(!context.hasChanges)
+        let saved = note.syncSnapshot
+        try await open()
+        #expect(descendants(MacStructuredTextView.self, in: host).first?.string == "Changed synthetic body")
+        try await leave()
+        #expect(note.syncSnapshot == saved)
+        return saved
+    }
+
+    private func settle(_ host: NSView) async throws {
+        for _ in 0..<5 {
+            host.layoutSubtreeIfNeeded()
+            try await Task.sleep(for: .milliseconds(30))
+        }
+    }
+
+    private func descendants<T: NSView>(_ type: T.Type, in view: NSView) -> [T] {
+        ((view as? T).map { [$0] } ?? [])
+            + view.subviews.flatMap { descendants(type, in: $0) }
+    }
+}

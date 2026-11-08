@@ -1,0 +1,103 @@
+--- before/Features/Editor/EditorView.swift
++++ after/Features/Editor/EditorView.swift
+@@ -12,6 +12,7 @@
+     @Environment(\.modelContext) private var context
+     @Environment(\.scenePhase) private var scenePhase
+     @Environment(SyncController.self) private var sync: SyncController?
++    @Environment(EditorSaveRegistry.self) private var editorSaves: EditorSaveRegistry?
+     @Environment(\.dismiss) private var dismiss
+     @Environment(ThemeStore.self) private var themeStore
+     /// The app's *effective* rendered scheme, already accounting for `AppRootView`'s
+@@ -28,6 +29,8 @@
+     /// reader lands. Nil falls back to deleting here and leaving.
+     var onDeleteNote: ((Note) -> Void)? = nil
+     @State private var model: EditorModel?
++    @State private var fallbackDeletion = NoteDeletion()
++    @State private var hasSaveLease = false
+     @State private var voice: VoiceCaptureModel?
+     @State private var bodySelection = NSRange(location: 0, length: 0)
+     @State private var bodyFocused = false
+@@ -126,10 +129,14 @@
+     }
+ 
+     private func deleteConflictCopy() {
++        if let model {
++            commitPendingBodyEdits(model)
++            guard model.flush().succeeded else { return }
++        }
+         if let onDeleteNote {
+             onDeleteNote(note)
+         } else {
+-            try? SwiftDataNoteStore(context: context).delete(note)
++            guard fallbackDeletion.delete(note, in: context) else { return }
+         }
+         close()
+     }
+@@ -158,17 +165,45 @@
+                 editor(model)
+             }
+         }
++        .safeAreaInset(edge: .top) {
++            if fallbackDeletion.hasFailure {
++                SaveFailureBanner(message: fallbackDeletion.failureMessage) {
++                    fallbackDeletion.retry(in: context)
++                    if !fallbackDeletion.hasFailure { close() }
++                }
++            }
++            if let model, model.hasSaveFailure {
++                SaveFailureBanner {
++                    commitPendingBodyEdits(model)
++                    model.flush()
++                }
++            }
++        }
+         .libraryPage()
+         .navigationBarTitleDisplayMode(.inline)
+         .navigationBarBackButtonHidden(true)
+         .onAppear {
+             // Sync waits on this note while it is open, so nothing lands under the person typing.
+             sync?.hold(noteID: note.id)
++            if !hasSaveLease, let editorSaves {
++                let session = editorSaves.acquire(note, context: context, existing: model?.saveSession)
++                if model?.saveSession !== session {
++                    model = EditorModel(note: note, context: context, session: session)
++                }
++                hasSaveLease = true
++                if note.isEmptyDraft { bodyFocused = true }
++            }
+             if model == nil {
+                 model = EditorModel(note: note, context: context)
+                 // A note created by the compose button is still an empty draft here — that, and only
+                 // that, means "the user came to write", so only that opens the keyboard.
+                 if note.isEmptyDraft { bodyFocused = true }
++            }
++            if let model {
++                editorSaves?.registerFlush(for: note.id) {
++                    commitPendingBodyEdits(model)
++                    return model.flush()
++                }
+             }
+             #if DEBUG
+             if DebugLaunch.caretAtEnd {
+@@ -203,6 +238,7 @@
+             #endif
+         }
+         .onDisappear {
++            let noteID = note.id
+             // Back is not a cancel — for a half-typed table cell exactly as much as for a running
+             // recording (RULES.md §4). The open cell is folded back into `body` *before* `finish()`
+             // flushes, because `finish()` writes whatever `body` holds and would otherwise persist a
+@@ -216,7 +252,12 @@
+             voice = nil
+             model?.finish()
+             // After the final save, so a change that waited is merged against what was written.
+-            sync?.release(noteID: note.id)
++            if hasSaveLease, let editorSaves {
++                editorSaves.release(noteID) { sync?.release(noteID: noteID) }
++                hasSaveLease = false
++            } else if model?.hasUnsavedChanges != true {
++                sync?.release(noteID: noteID)
++            }
+         }
+         .onChange(of: scenePhase) { _, phase in
+             // Same order as leaving: commit the open cell, then flush. A note written while the app is

@@ -220,6 +220,24 @@ Use native iOS conventions wherever they improve familiarity, accessibility, mot
 > Note: a manual theme selector (Light / Dark / Use device settings) was
 > originally excluded but has since been added — see §12.
 
+### First Mac + iPhone release (decided 2026-10-16)
+
+`RULES.md` §0a wins where this older iPhone-only list disagrees. For that release, also out of scope:
+
+- full-library export
+- full-library import
+- a custom backup file
+- a manual library-restore screen
+
+Notes follow a person to another device through optional private iCloud, which is not a history of
+deletions. Undo and Recently Deleted stay for 30 days, on the device and as an iCloud tombstone.
+No schema change: a deleted note is already marked. People who leave sync off must be told that notes
+stay on that device. Sharing one note stays. Exporting one note as Markdown or plain text may be
+added if it reuses the existing exporter. Engineering migration and diagnostic copies stay.
+Full-library portability can return later if people need it. The milestone order is
+`docs/11-unified-mac-ios.md`: finish the M5 cross-device sync check, then M6 (privacy, sharing,
+deletion recovery, settings, remaining behavior), then one UI/UX pass in M7.
+
 ---
 
 ## 7. Core user flows

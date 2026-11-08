@@ -130,6 +130,33 @@ Transcribing…
 an ordinary note opens
 ```
 
+The capture is a **compact floating capsule** over the library (2026-10-17), not a screen of its own.
+On iPhone and Mac, it sits in a bottom safe-area inset (2026-11-04), leaving
+the header actions clear and reserving space so the last content row can scroll above it.
+On Mac it is centered beneath the workspace, leaving the sidebar in place.
+The library stays visible. A visible X discards the recording directly; pause, resume, and
+Done (stop and transcribe) remain on the capsule. The X replaces the three-dot Cancel menu
+on iPhone and Mac (2026-11-04). A live word preview
+is not part of this surface yet — see below.
+
+### Live preview
+
+Not shipped (2026-10-17). The capsule shows the timer and the microphone level, then **Transcribing…**,
+then the final transcript. Partial words are not written into a note while someone is speaking.
+
+Two paths were checked against the languages As Told has to keep (English, Telugu, Hindi, and
+Telugu/Hindi ↔ English):
+
+- **Apple `SpeechTranscriber`.** It can return volatile text and then a final result, on device.
+  The installed locales have to be read on a real device. It is not safe to assume those locales
+  include Telugu, Hindi, or mixed speech at the quality the verbatim contract requires.
+- **OpenAI realtime transcription.** It can stream text as audio arrives, but only through the
+  existing relay, with the same Mac authorization, and only after a local prototype measures
+  accuracy, latency, and cost. No production relay and no client API key.
+
+Until one of those is measured and still preserves the words, the batch transcription already in
+the relay remains the only path that saves text.
+
 ### What it MUST NOT do
 
 ```text
@@ -277,7 +304,8 @@ Nothing celebratory, nothing repeated, nothing on every second of the timer.
 
 - Every recording control has a VoiceOver label.
 - State transitions are announced: *Recording started · Paused · Recording resumed · Transcribing ·
-  Transcript added*.
+  Transcription complete*. Completion acknowledges the transcription only; delivery persistence
+  is acknowledged by the editor save session, with an error-only Retry when saving fails.
 - The timer is announced sensibly — on demand and at state changes, **never every second**.
 - No control communicates its state through color alone.
 - Dynamic Type is honored; touch targets meet the minimum.
@@ -350,10 +378,13 @@ reading a note  →  tap 🎙  →  speak  →  Done  →  appended
 
 No tap-into-body, no keyboard, no hunting for a caret.
 
-### The toolbar morphs; the note stays visible
+### The capsule floats; the note stays visible
 
-Unlike Home Quick Capture, in-note recording does **not** take over the screen — the user is already
-inside a note and needs to see it.
+Unlike a full-screen recorder, in-note recording does **not** take over the screen — the user is already
+inside a note and needs to see it. The same capsule used for Quick Voice sits above the writing
+toolbar's place (2026-10-17). It takes its own room so it does not cover the line being written.
+The transcript is inserted once, when it is final, as one undoable edit. Provisional words are not
+written into the note while the person is still speaking.
 
 ```text
 NORMAL     [Aa]  [•]  [1.]  [☑︎]                    🎙

@@ -1,0 +1,409 @@
+--- before/Core/Sync/SyncCoordinator.swift
++++ after/Core/Sync/SyncCoordinator.swift
+@@ -43,7 +43,22 @@
+ 
+     let container: ModelContainer
+     let metadata: SyncMetadataStore
++    private var transactionMetadata: SyncMetadataStore?
++    private var state: SyncMetadataStore { transactionMetadata ?? metadata }
++    private final class PendingWrite {
++        let apply: (ModelContext) throws -> SyncSendOutcome
++        var savedLibraryMetadata: SyncMetadataStore?
++        var outcome = SyncSendOutcome()
++        init(_ apply: @escaping (ModelContext) throws -> SyncSendOutcome) { self.apply = apply }
++    }
++    private var pendingWrites: [PendingWrite] = []
++    private var completedOutcomes: [SyncSendOutcome] = []
++    var hasPendingLocalWrites: Bool { !pendingWrites.isEmpty }
++    enum PersistenceError: Error { case retryRequired }
++
+     let assetDirectory: URL
++    /// Fault injection at the real library-write boundary; production uses the default no-op.
++    var beforeLibrarySave: () throws -> Void = {}
+     var now: () -> Date
+     /// How long a confirmed soft delete waits before the CloudKit record is really deleted. Same
+     /// window as local Recently Deleted (`DeletionRetention`).
+@@ -72,10 +87,11 @@
+     // MARK: - Pending (the diff)
+ 
+     func pendingChanges() throws -> PendingChanges {
++        guard !hasPendingLocalWrites else { throw PersistenceError.retryRequired }
+         let context = makeContext()
+         let notes = try context.fetch(FetchDescriptor<Note>())
+         let projects = try context.fetch(FetchDescriptor<Project>())
+-        var rows = Dictionary(try metadata.allRows().map { ($0.recordName, $0) }, uniquingKeysWith: { a, _ in a })
++        var rows = Dictionary(try state.allRows().map { ($0.recordName, $0) }, uniquingKeysWith: { a, _ in a })
+         var pending = PendingChanges()
+         for note in notes {
+             let name = note.id.uuidString
+@@ -93,6 +109,7 @@
+ 
+     /// The same diff for just these records.
+     func pendingChanges(for names: Set<String>) throws -> PendingChanges {
++        guard !hasPendingLocalWrites else { throw PersistenceError.retryRequired }
+         let context = makeContext()
+         var pending = PendingChanges()
+         for name in names {
+@@ -113,7 +130,7 @@
+ 
+     private func pendingChange(_ name: String, in context: ModelContext) throws -> Change? {
+         guard let id = UUID(uuidString: name) else { return nil }
+-        let row = try metadata.row(name)
++        let row = try state.row(name)
+         if let note = try fetchNote(id, in: context) { return notePending(note.syncSnapshot, row: row) }
+         if let project = try fetchProject(id, in: context) { return projectPending(project.syncSnapshot, row: row) }
+         return row.flatMap(tombstonePending)
+@@ -153,10 +170,11 @@
+ 
+     /// The record to send for a pending save, or `nil` if it no longer needs sending.
+     func recordToSave(_ name: String) throws -> CKRecord? {
++        guard !hasPendingLocalWrites else { throw PersistenceError.retryRequired }
+         guard let id = UUID(uuidString: name) else { return nil }
+         let context = makeContext()
+         guard try pendingChange(name, in: context) == .save else { return nil }
+-        let row = try metadata.row(name)
++        let row = try state.row(name)
+         if let note = try fetchNote(id, in: context) {
+             let record = SyncRecordCoding.baseRecord(type: SyncRecordCoding.noteType, id: id, systemFields: row?.systemFields)
+             try SyncRecordCoding.write(note.syncSnapshot, into: record, assetDirectory: assetDirectory)
+@@ -176,15 +194,16 @@
+     // MARK: - Applying what the server sent
+ 
+     func applyFetched(records: [CKRecord], deletions: [(id: CKRecord.ID, type: String)]) throws {
+-        let context = makeContext()
+-        for record in records {
+-            try applyServerRecord(record, in: context)
+-        }
+-        for deletion in deletions {
+-            try applyRemoteDeletion(deletion.id.recordName, type: deletion.type, in: context)
+-        }
+-        try detachNotesFromDeletedProjects(in: context)
+-        try commit(context)
++        // Own the words even if an engine-provided CKAsset file goes away before Retry.
++        let records = retained(records)
++        _ = try enqueue { [unowned self] context in
++            for record in records { try applyServerRecord(record, in: context) }
++            for deletion in deletions {
++                try applyRemoteDeletion(deletion.id.recordName, type: deletion.type, in: context)
++            }
++            try detachNotesFromDeletedProjects(in: context)
++            return SyncSendOutcome()
++        }
+     }
+ 
+     /// A note must never point at a project that is gone, or it would vanish from the library: members
+@@ -212,7 +231,7 @@
+         case SyncRecordCoding.noteType:
+             guard let server = SyncRecordCoding.noteSnapshot(from: record) else { return }
+             if heldNoteIDs.contains(server.id) {
+-                let row = try metadata.rowOrNew(name, kind: .note)
++                let row = try state.rowOrNew(name, kind: .note)
+                 row.deferredSnapshot = try JSONEncoder().encode(server)
+                 row.deferredSystemFields = systemFields
+                 row.deferredDeletion = false
+@@ -230,7 +249,7 @@
+     private func resolveNote(_ server: NoteSnapshot, systemFields: Data, in context: ModelContext) throws {
+         let name = server.id.uuidString
+         let local = try fetchNote(server.id, in: context)
+-        let row = try metadata.row(name)
++        let row = try state.row(name)
+         switch SyncMerge.resolve(local: local?.syncSnapshot, server: server, base: row?.noteBase, now: now()) {
+         case .apply(let merged):
+             if let local { local.apply(merged) } else { context.insert(Note(merged)) }
+@@ -240,7 +259,7 @@
+             if let local { local.apply(original) } else { context.insert(Note(original)) }
+             context.insert(Note(copy))
+         }
+-        let confirmed = try metadata.rowOrNew(name, kind: .note)
++        let confirmed = try state.rowOrNew(name, kind: .note)
+         confirmed.baseContentHash = server.contentHash
+         confirmed.baseProjectID = server.projectID
+         confirmed.baseDeletedAt = server.deletedAt
+@@ -251,14 +270,14 @@
+     private func resolveProject(_ server: ProjectSnapshot, systemFields: Data, in context: ModelContext) throws {
+         let name = server.id.uuidString
+         let local = try fetchProject(server.id, in: context)
+-        let row = try metadata.row(name)
++        let row = try state.row(name)
+         switch SyncMerge.resolve(local: local?.syncSnapshot, server: server, base: row?.projectBase) {
+         case .apply(let merged):
+             if let local { local.apply(merged) } else { context.insert(Project(merged)) }
+         case .stayDeleted:
+             break
+         }
+-        let confirmed = try metadata.rowOrNew(name, kind: .project)
++        let confirmed = try state.rowOrNew(name, kind: .project)
+         confirmed.baseName = server.name
+         confirmed.baseDeletedAt = server.deletedAt
+         confirmed.systemFields = systemFields
+@@ -266,7 +285,7 @@
+ 
+     private func applyRemoteDeletion(_ name: String, type: String, in context: ModelContext) throws {
+         guard let id = UUID(uuidString: name) else { return }
+-        let row = try metadata.row(name)
++        let row = try state.row(name)
+         if type == SyncRecordCoding.projectType {
+             if let project = try fetchProject(id, in: context) {
+                 // Deleting a project never deletes a note: members become standalone, as `ProjectStore` does.
+@@ -277,7 +296,7 @@
+                 }
+                 context.delete(project)
+             }
+-            try metadata.remove(name)
++            try state.remove(name)
+             return
+         }
+         if heldNoteIDs.contains(id), let row {
+@@ -294,7 +313,7 @@
+             // Unsent edits survive a deletion: dropping the row makes the note a new upload.
+             if unchanged { context.delete(local) }
+         }
+-        try metadata.remove(name)
++        try state.remove(name)
+     }
+ 
+     // MARK: - Send results
+@@ -302,74 +321,82 @@
+     func handleSent(saved: [CKRecord], deleted: [CKRecord.ID],
+                     failedSaves: [(record: CKRecord, error: CKError)],
+                     failedDeletes: [(id: CKRecord.ID, error: CKError)]) throws -> SyncSendOutcome {
+-        let context = makeContext()
+-        var outcome = SyncSendOutcome()
+-        for record in saved {
+-            let name = record.recordID.recordName
+-            outcome.touched.insert(name)
+-            guard let id = UUID(uuidString: name) else { continue }
+-            let systemFields = SyncRecordCoding.encodeSystemFields(of: record)
+-            switch record.recordType {
+-            case SyncRecordCoding.noteType:
+-                let row = try metadata.rowOrNew(name, kind: .note)
+-                row.systemFields = systemFields
+-                if try fetchNote(id, in: context) == nil {
+-                    // A tombstone: only the soft-delete marker was sent; the words' base is unchanged.
+-                    row.baseDeletedAt = record[SyncRecordCoding.Key.deletedAt] as? Date
+-                    if row.baseContentHash == nil { row.baseContentHash = "" }
+-                } else if let sent = SyncRecordCoding.noteSnapshot(from: record) {
+-                    row.baseContentHash = sent.contentHash
+-                    row.baseProjectID = sent.projectID
+-                    row.baseDeletedAt = sent.deletedAt
+-                    row.baseConflictOf = sent.conflictOf
++        let saved = retained(saved)
++        let failedSaves = failedSaves.map { failure in
++            var info = failure.error.userInfo
++            if let server = failure.error.serverRecord {
++                info[CKRecordChangedErrorServerRecordKey] = retained([server])[0]
++            }
++            return (record: failure.record, error: CKError(failure.error.code, userInfo: info))
++        }
++        return try enqueue { [unowned self] context in
++            var outcome = SyncSendOutcome()
++            for record in saved {
++                let name = record.recordID.recordName
++                outcome.touched.insert(name)
++                guard let id = UUID(uuidString: name) else { continue }
++                let systemFields = SyncRecordCoding.encodeSystemFields(of: record)
++                switch record.recordType {
++                case SyncRecordCoding.noteType:
++                    let row = try state.rowOrNew(name, kind: .note)
++                    row.systemFields = systemFields
++                    if try fetchNote(id, in: context) == nil {
++                        // A tombstone: only the soft-delete marker was sent; the words' base is unchanged.
++                        row.baseDeletedAt = record[SyncRecordCoding.Key.deletedAt] as? Date
++                        if row.baseContentHash == nil { row.baseContentHash = "" }
++                    } else if let sent = SyncRecordCoding.noteSnapshot(from: record) {
++                        row.baseContentHash = sent.contentHash
++                        row.baseProjectID = sent.projectID
++                        row.baseDeletedAt = sent.deletedAt
++                        row.baseConflictOf = sent.conflictOf
++                    }
++                case SyncRecordCoding.projectType:
++                    let row = try state.rowOrNew(name, kind: .project)
++                    row.systemFields = systemFields
++                    if try fetchProject(id, in: context) == nil {
++                        row.baseDeletedAt = record[SyncRecordCoding.Key.deletedAt] as? Date
++                        if row.baseName == nil { row.baseName = "" }
++                    } else if let sent = SyncRecordCoding.projectSnapshot(from: record) {
++                        row.baseName = sent.name
++                        row.baseDeletedAt = sent.deletedAt
++                    }
++                default:
++                    break
+                 }
+-            case SyncRecordCoding.projectType:
+-                let row = try metadata.rowOrNew(name, kind: .project)
+-                row.systemFields = systemFields
+-                if try fetchProject(id, in: context) == nil {
+-                    row.baseDeletedAt = record[SyncRecordCoding.Key.deletedAt] as? Date
+-                    if row.baseName == nil { row.baseName = "" }
+-                } else if let sent = SyncRecordCoding.projectSnapshot(from: record) {
+-                    row.baseName = sent.name
+-                    row.baseDeletedAt = sent.deletedAt
++            }
++            for id in deleted {
++                outcome.touched.insert(id.recordName)
++                try state.remove(id.recordName)
++            }
++            for failure in failedSaves {
++                let name = failure.record.recordID.recordName
++                outcome.touched.insert(name)
++                switch failure.error.code {
++                case .serverRecordChanged:
++                    if let server = failure.error.serverRecord { try applyServerRecord(server, in: context) }
++                case .unknownItem:
++                    // The server no longer has it. A local note with edits is sent again as new; a tombstone
++                    // has nothing left to delete.
++                    try state.remove(name)
++                case .zoneNotFound:
++                    outcome.needsZone = true
++                case .userDeletedZone:
++                    outcome.zoneDeletedByUser = true
++                default:
++                    outcome.errors.append(Self.issue(for: failure.error))
+                 }
+-            default:
+-                break
+-            }
+-        }
+-        for id in deleted {
+-            outcome.touched.insert(id.recordName)
+-            try metadata.remove(id.recordName)
+-        }
+-        for failure in failedSaves {
+-            let name = failure.record.recordID.recordName
+-            outcome.touched.insert(name)
+-            switch failure.error.code {
+-            case .serverRecordChanged:
+-                if let server = failure.error.serverRecord { try applyServerRecord(server, in: context) }
+-            case .unknownItem:
+-                // The server no longer has it. A local note with edits is sent again as new; a tombstone
+-                // has nothing left to delete.
+-                try metadata.remove(name)
+-            case .zoneNotFound:
+-                outcome.needsZone = true
+-            case .userDeletedZone:
+-                outcome.zoneDeletedByUser = true
+-            default:
+-                outcome.errors.append(Self.issue(for: failure.error))
+-            }
+-        }
+-        for failure in failedDeletes {
+-            outcome.touched.insert(failure.id.recordName)
+-            switch failure.error.code {
+-            case .unknownItem: try metadata.remove(failure.id.recordName)
+-            case .zoneNotFound: outcome.needsZone = true
+-            case .userDeletedZone: outcome.zoneDeletedByUser = true
+-            default: outcome.errors.append(Self.issue(for: failure.error))
+-            }
+-        }
+-        try commit(context)
+-        return outcome
++            }
++            for failure in failedDeletes {
++                outcome.touched.insert(failure.id.recordName)
++                switch failure.error.code {
++                case .unknownItem: try state.remove(failure.id.recordName)
++                case .zoneNotFound: outcome.needsZone = true
++                case .userDeletedZone: outcome.zoneDeletedByUser = true
++                default: outcome.errors.append(Self.issue(for: failure.error))
++                }
++            }
++            return outcome
++        }
+     }
+ 
+     static func issue(for error: CKError) -> SyncIssue {
+@@ -395,26 +422,74 @@
+     /// another device meanwhile becomes a conflict copy rather than being lost.
+     func release(noteID: UUID) throws {
+         heldNoteIDs.remove(noteID)
+-        let name = noteID.uuidString
+-        guard let row = try metadata.row(name), hasDeferred(row) else { return }
+-        let context = makeContext()
+-        if row.deferredDeletion {
+-            row.deferredDeletion = false
+-            try applyRemoteDeletion(name, type: SyncRecordCoding.noteType, in: context)
+-        } else if let data = row.deferredSnapshot, let fields = row.deferredSystemFields {
+-            let server = try JSONDecoder().decode(NoteSnapshot.self, from: data)
+-            row.deferredSnapshot = nil
+-            row.deferredSystemFields = nil
+-            try resolveNote(server, systemFields: fields, in: context)
+-        }
+-        try commit(context)
+-    }
+-
+-    // MARK: - Helpers
+-
+-    private func commit(_ context: ModelContext) throws {
+-        if context.hasChanges { try context.save() }
+-        try metadata.save()
++        _ = try enqueue { [unowned self] context in
++            // A newly opened editor owns this note again; leave its remote change deferred.
++            guard !heldNoteIDs.contains(noteID) else { return SyncSendOutcome() }
++            let name = noteID.uuidString
++            guard let row = try state.row(name), hasDeferred(row) else { return SyncSendOutcome() }
++            if row.deferredDeletion {
++                row.deferredDeletion = false
++                try applyRemoteDeletion(name, type: SyncRecordCoding.noteType, in: context)
++            } else if let data = row.deferredSnapshot, let fields = row.deferredSystemFields {
++                let server = try JSONDecoder().decode(NoteSnapshot.self, from: data)
++                row.deferredSnapshot = nil
++                row.deferredSystemFields = nil
++                try resolveNote(server, systemFields: fields, in: context)
++            }
++            return SyncSendOutcome()
++        }
++    }
++
++    // MARK: - Local persistence boundary
++
++    private func enqueue(_ apply: @escaping (ModelContext) throws -> SyncSendOutcome) throws -> SyncSendOutcome {
++        let wasBlocked = hasPendingLocalWrites
++        pendingWrites.append(PendingWrite(apply))
++        // Later engine callbacks remain ordered and cannot acknowledge past a failed write.
++        guard !wasBlocked else { throw PersistenceError.retryRequired }
++        return try retryPendingWrites().last ?? SyncSendOutcome()
++    }
++
++    /// Library failure re-merges against current disk state. Metadata failure resumes *after* the
++    /// successful library write, so Retry cannot manufacture another conflict copy.
++    @discardableResult
++    func retryPendingWrites() throws -> [SyncSendOutcome] {
++        while let write = pendingWrites.first {
++            if write.savedLibraryMetadata == nil {
++                let staged = metadata.transaction()
++                transactionMetadata = staged
++                defer { transactionMetadata = nil }
++                let context = makeContext()
++                write.outcome = try write.apply(context)
++                if context.hasChanges { try beforeLibrarySave(); try context.save() }
++                write.savedLibraryMetadata = staged
++            }
++            try write.savedLibraryMetadata!.save()
++            metadata.refreshAfterTransaction()
++            completedOutcomes.append(write.outcome)
++            pendingWrites.removeFirst()
++        }
++        let outcomes = completedOutcomes
++        completedOutcomes = []
++        return outcomes
++    }
++
++    /// Deferred changes are already durable; a relaunch has no editor holds to release them.
++    func releaseUnheldDeferredChanges() throws {
++        let ids = try metadata.allRows().filter { hasDeferred($0) }
++            .compactMap { UUID(uuidString: $0.recordName) }.filter { !heldNoteIDs.contains($0) }
++        for id in ids { try release(noteID: id) }
++    }
++
++    private func retained(_ records: [CKRecord]) -> [CKRecord] {
++        records.map { record in
++            let copy = record.copy() as! CKRecord
++            if let note = SyncRecordCoding.noteSnapshot(from: record) {
++                copy[SyncRecordCoding.Key.body] = note.body as CKRecordValue
++                copy[SyncRecordCoding.Key.bodyAsset] = nil
++            }
++            return copy
++        }
+     }
+ 
+     private func fetchNote(_ id: UUID, in context: ModelContext) throws -> Note? {

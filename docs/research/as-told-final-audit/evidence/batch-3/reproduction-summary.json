@@ -1,0 +1,83 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "modelName" : "MacBook Pro",
+        "osBuildNumber" : "25G83",
+        "osVersion" : "26.6.2",
+        "platform" : "macOS"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 7,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "AsToldMac · Built with macOS 26.6.2",
+  "expectedFailures" : 0,
+  "failedTests" : 4,
+  "finishTime" : 1793827499.37,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1793827476.618,
+  "statistics" : [
+    {
+      "subtitle" : "4 test runs",
+      "title" : "1 test ran with dynamic parameters"
+    }
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Expectation failed: controller.issue == .couldNotSaveLocally\ncontroller.issue → nil",
+      "targetName" : "AsToldMacTests",
+      "testIdentifier" : 3,
+      "testIdentifierString" : "SyncPersistenceFailureTests/anUnrelatedSuccessfulEventCannotEraseLocalWriteFailure()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacTests/SyncPersistenceFailureTests/anUnrelatedSuccessfulEventCannotEraseLocalWriteFailure()",
+      "testName" : "anUnrelatedSuccessfulEventCannotEraseLocalWriteFailure()"
+    },
+    {
+      "failureText" : "Expectation failed: try device.metadata.row(id.uuidString)?.baseContentHash == nil",
+      "targetName" : "AsToldMacTests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "SyncPersistenceFailureTests/failedMetadataAcknowledgementDoesNotHidePendingUpload()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacTests/SyncPersistenceFailureTests/failedMetadataAcknowledgementDoesNotHidePendingUpload()",
+      "testName" : "failedMetadataAcknowledgementDoesNotHidePendingUpload()"
+    },
+    {
+      "failureText" : "Expectation failed: try good.projects().map(\\.name) == [\"Learning\"]",
+      "targetName" : "AsToldMacTests",
+      "testIdentifier" : 4,
+      "testIdentifierString" : "FolderPersistenceFailureTests/failedMutationDoesNotPublishSuccess(operation:)",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacTests/FolderPersistenceFailureTests/failedMutationDoesNotPublishSuccess(operation:)",
+      "testName" : "failedMutationDoesNotPublishSuccess(operation:)"
+    },
+    {
+      "failureText" : "Expectation failed: try b.metadata.row(id.uuidString)?.deferredSnapshot != nil",
+      "targetName" : "AsToldMacTests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "SyncPersistenceFailureTests/failedReleaseKeepsDeferredServerWordsAndAcknowledgedBase()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacTests/SyncPersistenceFailureTests/failedReleaseKeepsDeferredServerWordsAndAcknowledgedBase()",
+      "testName" : "failedReleaseKeepsDeferredServerWordsAndAcknowledgedBase()"
+    }
+  ],
+  "title" : "Test - AsToldMac",
+  "topInsights" : [
+    {
+      "category" : "Common Failures",
+      "impact" : "25% of failures",
+      "text" : "3 runs of 1 test failed with Expectation failed: try good.projects().map(\\.name) == [\"Learning\"]"
+    }
+  ],
+  "totalTestCount" : 4
+}

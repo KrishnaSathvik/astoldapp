@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-10-24T06:28:52.503397+00:00",
+  "command": [
+    "/opt/homebrew/bin/node",
+    "/opt/homebrew/lib/node_modules/rea-agents/scripts/rea.mjs",
+    "inspect-signature",
+    "--help"
+  ],
+  "exit_code": 0,
+  "stdout": "rea inspect-signature \u2014 Run inspect_signature without launching Hopper\n\nUsage: rea inspect-signature <path>\n\nArguments:\n  path  Mach-O or app path\n\nGlobal Options:\n  --filter-output <keys>              Filter output by key paths (e.g. foo,bar.baz,a[0,3])\n  --format <toon|json|yaml|md|jsonl>  Output format\n  --full-output                       Show full output envelope\n  --help                              Show help\n  --llms, --llms-full                 Print LLM-readable manifest\n  --schema                            Show JSON Schema for command\n  --token-count                       Print token count of output (instead of output)\n  --token-limit <n>                   Limit output to n tokens\n  --token-offset <n>                  Skip first n tokens of output\n",
+  "stderr": ""
+}

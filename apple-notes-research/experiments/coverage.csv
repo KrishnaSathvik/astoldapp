@@ -1,0 +1,13 @@
+feature_id,feature,priority,experiment,status,owner,evidence_ids,reason
+FT-01,Create/edit/reopen,P0,EXP-01,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-02,Sidebar/list/editor navigation,P0,EXP-02,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-03,Search,P0,EXP-04,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-04,Attachments,P0,EXP-05,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-05,Rich text and paste,P1,EXP-03,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-06,Lists/checklists/tables,P1,EXP-03,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-07,Storage mapping,P1,EXP-06,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-08,Folders/pin/tag/delete/recover,P1,EXP-09,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-09,Offline and sync,P2,EXP-07,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope. Designated test devices/collaborator also not established.
+FT-10,Sharing/concurrent editing,P2,EXP-08,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope. Designated test devices/collaborator also not established.
+FT-11,Performance/relaunch,P1,EXP-10,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope.
+FT-12,System integrations/advanced features,P2,DISCOVER,BLOCKED,coordinator,,Personal Notes account confirmed; UI and store inspection excluded from current scope. Extension declarations recorded in F-004; behavior remains untested.

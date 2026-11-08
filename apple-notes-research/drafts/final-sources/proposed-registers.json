@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "S-D5-01",
+      "title": "Secure features in the Notes app",
+      "url": "https://support.apple.com/en-ca/guide/security/sec1782bcab1/web",
+      "accessed": "2026-10-24",
+      "version_scope": "Apple Platform Security page published 2024-12-19; not pinned to Notes4.13/macOS26",
+      "section": "Secure notes, paragraphs 1-2",
+      "limitations": "Documented passphrase-based design, not inspection of installed Notes, device-login-password key derivation, or server implementation. Page predates macOS26."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-D5-01",
+      "classification": "documented",
+      "claim": "Apple Platform Security describes passphrase-protected secure notes as end-to-end encrypted, with a 16-byte key derived using PBKDF2 and SHA-256 and note/attachment encryption using AES-GCM. This describes the published passphrase design, not verified behavior of this installed build.",
+      "scope": "Apple Platform Security page published 2024-12-19; not pinned to Notes4.13/macOS26",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D5-01"
+      ],
+      "alternatives": [],
+      "next_probe": "Compare current version-specific security documentation before extending this design to device-login-password locking; runtime verification needs isolated synthetic data."
+    }
+  ],
+  "evidence": [],
+  "completed_experiments": []
+}

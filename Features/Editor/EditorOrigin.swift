@@ -21,6 +21,8 @@ enum EditorOrigin: Hashable {
     case notes
     /// The calendar, with a day selected. Back returns to it with that day still chosen.
     case calendar
+    /// A folder. Back returns to that folder's notes.
+    case folder(String)
 
     init() { self = .notes }
 
@@ -34,6 +36,9 @@ enum EditorOrigin: Hashable {
         switch self {
         case .notes: return "Back to notes"
         case .calendar: return "Back to calendar"
+        case .folder(let name):
+            let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? "Back to folder" : "Back to \(trimmed)"
         }
     }
 }

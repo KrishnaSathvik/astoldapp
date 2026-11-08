@@ -1,0 +1,21 @@
+--- before/Mac/MacFolderView.swift
++++ after/Mac/MacFolderView.swift
+@@ -12,6 +12,7 @@
+     var onDeleteNotes: ([Note]) -> Void
+ 
+     @Environment(\.modelContext) private var context
++    @Environment(FolderMutations.self) private var folderMutations
+     @Environment(\.openWindow) private var openWindow
+ 
+     @Query(filter: #Predicate<Note> { $0.deletedAt == nil },
+@@ -130,7 +131,8 @@
+     }
+ 
+     private func move(_ note: Note, to destination: Project?) {
+-        try? SwiftDataProjectStore(context: context).move(note, to: destination)
+-        navigation.noteMoved(note.id, to: destination?.id)
++        folderMutations.move(note, to: destination, in: context) {
++            navigation.noteMoved(note.id, to: destination?.id)
++        }
+     }
+ }

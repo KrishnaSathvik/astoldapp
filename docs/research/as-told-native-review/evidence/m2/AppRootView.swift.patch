@@ -1,0 +1,29 @@
+--- before/App/AppRootView.swift
++++ after/App/AppRootView.swift
+@@ -15,10 +15,17 @@
+         usesDeviceAuthentication: AppLockCopy.hasBiometry
+     )
+     @State private var themeStore = ThemeStore()
++    @State private var editorSaves = EditorSaveRegistry()
+ 
+     var body: some View {
+         ZStack {
+             main
++                .safeAreaInset(edge: .top) {
++                    if editorSaves.hasDetachedFailures {
++                        SaveFailureBanner { editorSaves.retryDetached() }
++                    }
++                }
++                .environment(editorSaves)
+                 .environment(lock)
+                 .environment(themeStore)
+ 
+@@ -90,7 +97,7 @@
+                     let store = SwiftDataNoteStore(context: context)
+                     try? store.purgeDeleted()
+                     // Drafts stranded by a termination while an editor was open (RULES.md §4).
+-                    try? store.purgeEmptyDrafts()
++                    if !editorSaves.hasSessions { try? store.purgeEmptyDrafts() }
+                 }
+         } else {
+             WelcomeView(onContinue: { hasCompletedWelcome = true })

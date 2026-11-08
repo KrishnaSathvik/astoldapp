@@ -442,8 +442,8 @@ before the recorder opens.
 - authenticate when enabling
 - cover content when leaving active state
 - authenticate on return
-- use system authentication UI
-- allow system passcode fallback where appropriate
+- Face ID or Touch ID uses Apple's authentication, with Cancel, and the device passcode if biometrics do not succeed
+- a device with neither asks for a six-digit code on As Told's own lock screen, and does not present the system passcode page
 
 ### Acceptance
 
@@ -789,10 +789,11 @@ structure As Told already has wins:
   as a table meant `Option A | Option B` came back as a two-cell grid *and* As Told wrote the
   `| --- | --- |` under it — a whole line the source never showed, which is precisely the inventing
   that paste must not do. A line that opens no table is read as the prose, heading, or list item it is.
-- **Markdown is read only when the pasteboard says it is Markdown** (`net.daringfireball.markdown`,
-  `public.markdown`, `text/markdown`). A declared format states its structure exactly as HTML does.
-  Text that merely *looks* like Markdown is text and reaches step 5 untouched — `**Overview**` in a
-  plain-text clipboard stays those characters, and `- Jacket` is not read as a bullet by this reader.
+- **Markdown is read when the pasteboard says it is Markdown** (`net.daringfireball.markdown`,
+  `public.markdown`, `text/markdown`), and, since 2026-10-16, when plain text holds one paired
+  `**word**` or backtick span (`RichPasteMarkdown.noteIfPlainText`, RULES.md §4). A sentence that
+  merely contains an asterisk still reaches step 5 untouched. `- Jacket` alone is still not read as
+  a bullet by this reader.
   Markup for styling As Told does not have loses the markup and keeps every word: `**bold**` → `bold`,
   `[Major Marine](https://…)` → `Major Marine`. The address goes with the styling; writing it into the
   note would be adding text the source never showed.

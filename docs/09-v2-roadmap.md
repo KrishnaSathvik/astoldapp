@@ -146,6 +146,10 @@ when — relevant precisely because sync is entitlement-gated here. Evaluate bot
 
 ### 2.2 📤 Export & Restore
 
+> **Not the first Mac + iPhone release.** On 2026-10-16 the owner removed full-library export, import,
+> a custom backup file, and a manual restore UI from that release (`RULES.md` §0a,
+> `docs/11-unified-mac-ios.md`). This section stays as a later idea. Do not build it during M6.
+
 Separate from iCloud because it solves a different problem.
 
 - **iCloud Sync & Backup** = automatic continuity.

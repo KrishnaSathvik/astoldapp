@@ -1,0 +1,33 @@
+[
+  {
+    "name": "ios-focused",
+    "command": [
+      "xcodebuild",
+      "test-without-building",
+      "-project",
+      "/private/tmp/as-told-audit-harness/Yourly.xcodeproj",
+      "-scheme",
+      "Yourly",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580",
+      "-derivedDataPath",
+      "/private/tmp/as-told-final-audit-ios",
+      "-parallel-testing-enabled",
+      "NO",
+      "-test-timeouts-enabled",
+      "YES",
+      "-maximum-test-execution-time-allowance",
+      "120",
+      "-resultBundlePath",
+      "/private/tmp/as-told-final-audit-ios-focused.xcresult",
+      "-only-testing:YourlyTests/TableCellEditingFlowTests",
+      "-only-testing:YourlyTests/TableCellCommitLifecycleTests",
+      "-only-testing:YourlyTests/SyncTwoDeviceTests/aDeletionReachesTheOtherDeviceAndSurvivesThePurge",
+      "-only-testing:YourlyTests/AuditNoOpProbe"
+    ],
+    "exit": 0,
+    "elapsed": 44.08976888656616
+  }
+]

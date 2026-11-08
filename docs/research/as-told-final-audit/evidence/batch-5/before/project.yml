@@ -1,0 +1,309 @@
+name: Yourly
+options:
+  bundleIdPrefix: com.astold
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+  createIntermediateGroups: true
+# Beta is a release-type build (no DEBUG, so no development bypass is compiled in) for TestFlight.
+# It differs from Release only in where Mac voice may connect: the staging relay (M4.2,
+# docs/m4.2-release-prep.md §2). Release stays without a Mac relay until production is approved.
+configs:
+  Debug: debug
+  Beta: release
+  Release: release
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "3"
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # Apple Developer team (paid Individual membership). Required for the App Attest entitlement —
+    # a free personal team cannot use DeviceCheck/App Attest at all. Must match the TEAMID half of
+    # the relay's APP_ATTEST_APP_ID (transcription-service/DEPLOY.md).
+    DEVELOPMENT_TEAM: "766WG2GGCA"
+    CODE_SIGN_STYLE: Automatic
+    # Optional iCloud sync (M5). ON since 2026-10-12, when the development profiles gained the
+    # iCloud.com.astold.app container. Setting both back to "" builds without iCloud entitlements, and
+    # Settings then says sync isn't set up in this build. The Mac file's push environment is
+    # development only; production is a deferred Release gate (docs/11-unified-mac-ios.md §4).
+    ICLOUD_SYNC_SUFFIX: ".iCloud"
+    ICLOUD_SYNC_CONDITION: "ICLOUD_SYNC"
+targets:
+  Yourly:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - App
+      - Features
+      - Core
+      - Models
+      - Resources
+    # Custom (non-Apple) Info.plist keys cannot be set via INFOPLIST_KEY_* build settings — Xcode
+    # only honors that prefix for keys on its own allowlist and silently drops the rest. The relay
+    # URL therefore has to live in a real Info.plist; Xcode merges the generated keys into it
+    # because GENERATE_INFOPLIST_FILE stays YES. See Core/Voice/TranscriptionConfig.swift.
+    info:
+      path: App/Info.plist
+      properties:
+        TranscribeBaseURL: "https://as-told-relay.fly.dev"   # Fly relay (transcription-service/DEPLOY.md)
+        # Export compliance. The app uses only exempt cryptography: HTTPS to the relay, CryptoKit's
+        # SHA-256 over the App Attest challenge, and DeviceCheck. Declaring it here answers the
+        # question once instead of on every App Store Connect upload.
+        ITSAppUsesNonExemptEncryption: false
+        # iCloud sync (M5): silent CloudKit pushes wake CKSyncEngine to fetch. No alerts, no prompt.
+        UIBackgroundModes: [remote-notification]
+        # XcodeGen otherwise bakes literal defaults here, which would shadow the project-level
+        # MARKETING_VERSION / CURRENT_PROJECT_VERSION.
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.app
+        INFOPLIST_KEY_CFBundleDisplayName: "As Told"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "Use Face ID to keep your notes private when you reopen the app."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record your voice to add a note by speaking."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        # Portrait only: one column of text, no landscape layouts to review (README.md §2).
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        # iPhone only for the iOS target. Native Mac is a separate target (AsToldMac).
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(ICLOUD_SYNC_CONDITION)"
+      configs:
+        # App Attest environment must match the relay's APP_ATTEST_PRODUCTION flag.
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: App/Yourly.Debug$(ICLOUD_SYNC_SUFFIX).entitlements
+        Beta:
+          CODE_SIGN_ENTITLEMENTS: App/Yourly.Release$(ICLOUD_SYNC_SUFFIX).entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: App/Yourly.Release$(ICLOUD_SYNC_SUFFIX).entitlements
+
+  # Native macOS companion — not Catalyst, not "Designed for iPhone".
+  # Bundle ID is provisional pending App Store Connect universal-purchase linkage approval
+  # (docs/11-unified-mac-ios.md). Do not create a second commercial listing without owner approval.
+  AsToldMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Mac
+      - path: Models
+      # Shared presentation used by the Mac workspace (calendar grid, note/search rows).
+      - path: Features/Home/NoteRow.swift
+      - path: Features/Search/SearchResultRow.swift
+      - path: Features/Calendar/MonthGrid.swift
+      # Privacy lock is shared. The iPhone lock screen and the Mac one are the same state machine.
+      - path: Features/AppLock
+      # One-note share payload. The iPhone sheet stays iOS; the Mac presents the system picker itself.
+      - path: Core/Sharing/NoteSharePayload.swift
+      # One voice state machine for both platforms (docs/10-voice-v2.md §1, M4.1). The iPhone
+      # presentations stay per platform; the capsule itself is shared.
+      - path: Features/Voice/VoiceCaptureModel.swift
+      - path: Features/Voice/QuickVoiceNote.swift
+      - path: Features/Voice/WaveformView.swift
+      - path: Features/Voice/VoiceCapsule.swift
+      - path: Core
+        excludes:
+          # UIKit-backed editor/rendering — Mac uses AppKit ports under Mac/.
+          # Layout arithmetic (CodeCardLayout / TableCardLayout) is shared.
+          - "Editor/StructuredTextRendering.swift"
+          - "Editor/RichPasteImport.swift"
+          - "Editor/WritingHelp.swift"
+          - "DesignSystem/VoiceButton.swift"
+          - "Diagnostics/**"
+          # The voice engine is shared (M4.1); only the iPhone relay wiring is not. App Attest is
+          # unsupported on Mac, so the Mac must never build the App Attest client or its config —
+          # Mac transcription access is `Mac/MacTranscriptionConfig.swift` (docs/m4.0-mac-voice-security.md).
+          - "Voice/TranscriptionConfig.swift"
+          - "Security/**"
+          - "Sharing/**"
+      - path: Resources
+    info:
+      path: Mac/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        # The only relay a non-Debug Mac build may send audio to; empty means voice is off
+        # (Mac/MacTranscriptionConfig.swift). Set per configuration below.
+        MacVoiceRelayURL: "$(MAC_VOICE_RELAY_URL)"
+        # A note dragged onto a folder in the sidebar. Not a text type, so it never drops into a note.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.astold.app.note-reference
+            UTTypeDescription: As Told note
+            UTTypeConformsTo: [public.data]
+    # Xcode writes CFBundleName from PRODUCT_NAME (AsToldMac). The menu and profile
+    # should show the product name. The executable name stays AsToldMac.
+    postBuildScripts:
+      - name: Visible app name
+        basedOnDependencyAnalysis: false
+        script: |
+          APP="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleName As Told' "${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
+          IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:--}"
+          find "$APP/Contents" -type f \( -name '*.dylib' -o -perm +111 \) -print0 | while IFS= read -r -d '' bin; do
+            codesign --force --sign "$IDENTITY" "$bin"
+          done
+          # A test build embeds the test bundle after this phase runs, so the app cannot be sealed yet;
+          # Xcode signs the test host itself once the bundle is complete.
+          if ls "$APP/Contents/PlugIns/"*.xctest >/dev/null 2>&1; then
+            codesign --force --sign "$IDENTITY" --entitlements "${SRCROOT}/${CODE_SIGN_ENTITLEMENTS}" "$APP" \
+              || echo "warning: test host not re-signed here; Xcode signs it after embedding the tests"
+          else
+            codesign --force --sign "$IDENTITY" --entitlements "${SRCROOT}/${CODE_SIGN_ENTITLEMENTS}" "$APP"
+          fi
+    settings:
+      base:
+        # Universal purchase: the native Mac build shares the iPhone app's bundle id and App Store
+        # record (approved for local development 2026-10-09; App Store Connect is a separate gate).
+        # Changed from the provisional `com.astold.app.macos` — the old sandbox container
+        # (~/Library/Containers/com.astold.app.macos) is left in place, not migrated automatically.
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.app
+        # Executable/product name stays identifier-safe for TEST_HOST; display name is As Told.
+        PRODUCT_NAME: AsToldMac
+        # The name script re-signs the app after setting CFBundleName, and has to read entitlements.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        INFOPLIST_KEY_CFBundleDisplayName: "As Told"
+        INFOPLIST_KEY_CFBundleName: "As Told"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © As Told"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record your voice to add a note by speaking."
+        CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
+        # iOS-only single-size App Icon; Mac uses a generated placeholder until a Mac iconset lands.
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        # Debug reads a loopback relay from user defaults instead; Release has no approved relay.
+        MAC_VOICE_RELAY_URL: ""
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(ICLOUD_SYNC_CONDITION)"
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
+        Beta:
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
+          # Isolated staging relay (RELAY_ROLE=beta, Sandbox App Store identity only).
+          MAC_VOICE_RELAY_URL: "https://as-told-relay-staging.fly.dev"
+        Release:
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
+
+  YourlyTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - Tests/YourlyTests
+    dependencies:
+      - target: Yourly
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.tests
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+
+  YourlyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - Tests/YourlyUITests
+    dependencies:
+      - target: Yourly
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.uitests
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+
+  AsToldMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - Tests/AsToldMacTests
+      # The platform-neutral iPhone voice suites, compiled against the Mac build of the same state
+      # machine — the evidence that Mac voice is the shared engine and not a fork (M4.1).
+      - path: Tests/YourlyTests/QuickVoiceTests.swift
+      - path: Tests/YourlyTests/RecordedDurationTests.swift
+      - path: Tests/YourlyTests/VoiceAllowanceTests.swift
+      - path: Tests/YourlyTests/VoiceAnnouncementTests.swift
+      - path: Tests/YourlyTests/VoiceCaptureModelTests.swift
+      - path: Tests/YourlyTests/VoiceCommandCorpusTests.swift
+      - path: Tests/YourlyTests/VoicePauseResumeTests.swift
+      - path: Tests/YourlyTests/VoiceRecorderLifecycleTests.swift
+      - path: Tests/YourlyTests/VoiceRecoveryTests.swift
+      - path: Tests/YourlyTests/VoiceStructureTests.swift
+      - path: Tests/YourlyTests/TranscriptInsertionTests.swift
+      - path: Tests/YourlyTests/TranscriptionServiceTests.swift
+      - path: Tests/YourlyTests/TestDefaultsSuite.swift
+      # M5 sync: the same suites prove the same semantics on both platforms.
+      - path: Tests/YourlyTests/SyncMergeTests.swift
+      - path: Tests/YourlyTests/SyncTwoDeviceTests.swift
+      - path: Tests/YourlyTests/NoteMigrationV3Tests.swift
+    dependencies:
+      - target: AsToldMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.macos.tests
+
+  # Mac UI tests drive the real app with the mouse and keyboard, so they live in their own scheme and
+  # never run as part of AsToldMac's unit tests. They launch with -inMemoryStore (no real library, no sync).
+  AsToldMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - Tests/AsToldMacUITests
+    dependencies:
+      - target: AsToldMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.astold.macos.uitests
+        TEST_TARGET_NAME: AsToldMac
+
+schemes:
+  Yourly:
+    build:
+      targets:
+        Yourly: all
+    test:
+      targets:
+        - YourlyTests
+        - YourlyUITests
+  AsToldMac:
+    build:
+      targets:
+        AsToldMac: all
+    test:
+      targets:
+        - AsToldMacTests
+      gatherCoverageData: false
+  AsToldMacUI:
+    build:
+      targets:
+        AsToldMac: all
+        AsToldMacUITests: [test]
+    test:
+      targets:
+        - AsToldMacUITests
+      gatherCoverageData: false
+  # TestFlight: archive with the Beta configuration (staging relay). Not for App Store submission.
+  AsToldMacBeta:
+    build:
+      targets:
+        AsToldMac: all
+    run:
+      config: Beta
+    profile:
+      config: Beta
+    analyze:
+      config: Beta
+    archive:
+      config: Beta

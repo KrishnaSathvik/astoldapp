@@ -1,0 +1,101 @@
+--- Mac/MacWorkspaceView.swift (Batch 4)
++++ Mac/MacWorkspaceView.swift (Batch 5)
+@@ -133,16 +133,34 @@
+ /// The month and day live on the window's navigation, so coming back from a note lands on the same day.
+ struct MacCalendarPane: View {
+     @Bindable var navigation: MacNavigation
++    var dateSource = CalendarDateSource()
++    private var calendar: Calendar { navigation.calendarBasis }
++    private var now: Date { navigation.calendarNow }
++
++    var body: some View {
++        CalendarMonthQuery(month: navigation.calendarMonth, calendar: calendar) { notes, counts in
++            MacCalendarLayout(navigation: navigation, noteCounts: counts,
++                              dayNotes: notes.filter { calendar.isDate($0.createdAt, inSameDayAs: navigation.calendarDay) },
++                              calendar: calendar, now: now)
++        }
++        .calendarDateUpdates {
++            navigation.refreshCalendarDate(now: dateSource.now(), calendar: dateSource.calendar())
++        }
++    }
++}
++
++private struct MacCalendarLayout: View {
++    @Bindable var navigation: MacNavigation
+     @Environment(\.modelContext) private var context
+ 
+     @Query(filter: #Predicate<Project> { $0.deletedAt == nil },
+            sort: \Project.name, order: .forward)
+     private var projects: [Project]
+ 
+-    @State private var noteCounts: [Date: Int] = [:]
+-    @State private var dayNotes: [Note] = []
+-
+-    private let calendar = Calendar.current
++    let noteCounts: [Date: Int]
++    let dayNotes: [Note]
++    let calendar: Calendar
++    let now: Date
+ 
+     @State private var headerHeight: CGFloat = 0
+ 
+@@ -194,15 +212,9 @@
+         .frame(maxWidth: .infinity)
+         .background(Color.ds.canvas)
+         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+-        .onAppear {
+-            reloadCounts()
+-            reloadDay()
+-        }
+-        .onChange(of: navigation.calendarMonth) { _, _ in
+-            reloadCounts()
+-        }
+         .accessibilityElement(children: .contain)
+         .accessibilityIdentifier("mac-calendar")
++        .calendarRenderEvidence(CalendarRenderEvidence(counts: noteCounts, day: navigation.calendarDay, rows: dayNotes.map(\.id), today: calendar.startOfDay(for: now)))
+     }
+ 
+     private var separator: some View {
+@@ -217,10 +229,11 @@
+                 month: navigation.calendarMonth,
+                 noteCounts: noteCounts,
+                 selectedDay: navigation.calendarDay,
+-                fillsSpace: true
++                fillsSpace: true,
++                calendar: calendar,
++                now: now
+             ) { day in
+                 navigation.calendarDay = calendar.startOfDay(for: day)
+-                reloadDay()
+             }
+             .frame(height: gridHeight)
+         }
+@@ -312,24 +325,13 @@
+     }
+ 
+     private func step(_ delta: Int) {
+-        if let next = calendar.date(byAdding: .month, value: delta, to: navigation.calendarMonth) {
+-            navigation.calendarMonth = next
+-        }
++        navigation.stepCalendar(delta, now: now, calendar: calendar)
+     }
+ 
+     private func goToToday() {
+-        navigation.calendarMonth = AppClock.now
+-        navigation.calendarDay = calendar.startOfDay(for: AppClock.now)
+-        reloadDay()
+-    }
+-
+-    private func reloadCounts() {
+-        noteCounts = (try? SwiftDataNoteStore(context: context).noteDayCounts(in: navigation.calendarMonth)) ?? [:]
+-    }
+-
+-    private func reloadDay() {
+-        dayNotes = (try? SwiftDataNoteStore(context: context).notes(on: navigation.calendarDay)) ?? []
+-    }
++        navigation.showToday(now: now, calendar: calendar)
++    }
++
+ }
+ 
+ // MARK: - Search

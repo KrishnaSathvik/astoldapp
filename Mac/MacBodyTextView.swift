@@ -60,6 +60,7 @@ struct MacBodyTextView: NSViewRepresentable {
         scroll.hasVerticalScroller = true
         scroll.hasHorizontalScroller = false
         scroll.autohidesScrollers = true
+        scroll.scrollerStyle = .overlay
         scroll.borderType = .noBorder
         scroll.drawsBackground = false
 
@@ -398,6 +399,11 @@ struct MacBodyTextView: NSViewRepresentable {
             let text = replacementString ?? ""
             let range = affectedCharRange
 
+            if text.utf16.count > 1, let note = RichPasteMarkdown.noteIfPlainText(text) {
+                let edit = DocumentAction.pasteEdit(note, text: textView.string, selection: range)
+                if apply(edit, to: textView) { return false }
+            }
+
             if range.length == 0, !text.isEmpty, textView.markedRange().location == NSNotFound {
                 let doc = MarkupDocument(textView.string)
                 let line = doc.line(containingSource: range.location)
@@ -512,6 +518,10 @@ final class MacStructuredTextView: NSTextView {
                ),
                coordinator.apply(edit, to: self) {
                 return
+            }
+            if let note = RichPasteMarkdown.noteIfPlainText(plain) {
+                let edit = DocumentAction.pasteEdit(note, text: string, selection: selectedRange())
+                if coordinator.apply(edit, to: self) { return }
             }
         }
 

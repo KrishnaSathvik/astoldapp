@@ -1,0 +1,764 @@
+{
+  "timestamp": "2026-10-24T00:33:07.808318+00:00",
+  "operations": [
+    {
+      "argv": [
+        "sw_vers"
+      ],
+      "exit_code": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6.2\nBuildVersion:\t\t25G83\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uname",
+        "-m"
+      ],
+      "exit_code": 0,
+      "stdout": "arm64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "file",
+        "/System/Applications/Notes.app/Contents/MacOS/Notes"
+      ],
+      "exit_code": 0,
+      "stdout": "/System/Applications/Notes.app/Contents/MacOS/Notes: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e]\n/System/Applications/Notes.app/Contents/MacOS/Notes (for architecture x86_64):\tMach-O 64-bit executable x86_64\n/System/Applications/Notes.app/Contents/MacOS/Notes (for architecture arm64e):\tMach-O 64-bit executable arm64e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "otool",
+        "-L",
+        "/System/Applications/Notes.app/Contents/MacOS/Notes"
+      ],
+      "error": "timed out after 12 seconds"
+    },
+    {
+      "argv": [
+        "codesign",
+        "-d",
+        "--entitlements",
+        ":-",
+        "/System/Applications/Notes.app"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Executable=/System/Applications/Notes.app/Contents/MacOS/Notes\nwarning: Specifying ':' in the path is deprecated and will not work in a future release\nwarning: binary contains an invalid entitlements blob. The OS will ignore these entitlements.\n"
+    },
+    {
+      "argv": [
+        "codesign",
+        "-dv",
+        "/System/Applications/Notes.app"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Executable=/System/Applications/Notes.app/Contents/MacOS/Notes\nIdentifier=com.apple.Notes\nFormat=app bundle with Mach-O universal (x86_64 arm64e)\nCodeDirectory v=20400 size=15272 flags=0x0(none) hashes=467+7 location=embedded\nPlatform identifier=26\nSignature size=4567\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources version=2 rules=2 files=0\nInternal requirements count=1 size=64\n"
+    },
+    {
+      "argv": [
+        "rea",
+        "--help"
+      ],
+      "error": "timed out after 12 seconds"
+    }
+  ],
+  "target": {
+    "path": "/System/Applications/Notes.app",
+    "plist": {
+      "BuildMachineOSBuild": "23A344017",
+      "CFBundleDailyBuildNumber": "",
+      "CFBundleDevelopmentRegion": "en",
+      "CFBundleDisplayName": "Notes",
+      "CFBundleDocumentTypes": [
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Notes Archive",
+          "CFBundleTypeRole": "Editor",
+          "LSHandlerRank": "Owner",
+          "LSItemContentTypes": [
+            "com.apple.notes.archive"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Notes AirDrop Document",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Owner",
+          "LSItemContentTypes": [
+            "com.apple.notes.airdrop.document"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Evernote Archive",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Alternate",
+          "LSItemContentTypes": [
+            "com.evernote.enex"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Plain text",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Alternate",
+          "LSItemContentTypes": [
+            "public.text"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "HTML",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Alternate",
+          "LSItemContentTypes": [
+            "public.html"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Rich text file",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Alternate",
+          "LSItemContentTypes": [
+            "public.rtf"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Rich text format directory",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Alternate",
+          "LSItemContentTypes": [
+            "com.apple.rtfd"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Stickies Export",
+          "CFBundleTypeRole": "Viewer",
+          "LSHandlerRank": "Default",
+          "LSItemContentTypes": [
+            "com.apple.stickies.appexport"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Note",
+          "CFBundleTypeRole": "Editor",
+          "LSHandlerRank": "Owner",
+          "LSItemContentTypes": [
+            "com.apple.notes.note"
+          ]
+        },
+        {
+          "CFBundleTypeIconSystemGenerated": 1,
+          "CFBundleTypeName": "Generic",
+          "CFBundleTypeRole": "Editor",
+          "LSHandlerRank": "Default",
+          "LSItemContentTypes": [
+            "public.data",
+            "public.directory"
+          ],
+          "role": "None"
+        }
+      ],
+      "CFBundleExecutable": "Notes",
+      "CFBundleGitHash": "",
+      "CFBundleHelpBookFolder": "Notes.help",
+      "CFBundleHelpBookName": "com.apple.Notes.help",
+      "CFBundleIconFile": "AppIcon",
+      "CFBundleIconName": "AppIcon",
+      "CFBundleIdentifier": "com.apple.Notes",
+      "CFBundleInfoDictionaryVersion": "6.0",
+      "CFBundleName": "Notes",
+      "CFBundlePackageType": "APPL",
+      "CFBundleShortVersionString": "4.13",
+      "CFBundleSignature": "????",
+      "CFBundleSupportedPlatforms": [
+        "MacOSX"
+      ],
+      "CFBundleURLTypes": [
+        {
+          "CFBundleTypeRole": "Editor",
+          "CFBundleURLName": "com.apple.Notes",
+          "CFBundleURLSchemes": [
+            "notes",
+            "applenotes"
+          ]
+        }
+      ],
+      "CFBundleVersion": "3146.141.6",
+      "CKSharingSupported": true,
+      "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+      "DTPlatformBuild": "",
+      "DTPlatformName": "macosx",
+      "DTPlatformVersion": "26.6.1",
+      "DTSDKBuild": "25G74",
+      "DTSDKName": "macosx26.6.internal",
+      "DTXcode": "2630",
+      "DTXcodeBuild": "17E6107",
+      "HPDHelpProjectIdentifier": "notes",
+      "LSApplicationCategoryType": "public.app-category.productivity",
+      "LSMinimumSystemVersion": "26.6",
+      "NSAccentColorName": "Accent",
+      "NSAppleScriptEnabled": true,
+      "NSContactsUsageDescription": "Notes uses Contacts to show names when interacting with others.",
+      "NSHumanReadableCopyright": "Copyright \u00a9 2011\u20132026 Apple Inc.\nAll rights reserved.",
+      "NSMainNibFile": "MainMenu",
+      "NSMicrophoneUsageDescription": "This will let you add recorded audio to notes.",
+      "NSPhotoLibraryUsageDescription": "Add photos to notes.",
+      "NSPrincipalClass": "ICMApplication",
+      "NSSupportsAutomaticGraphicsSwitching": true,
+      "NSUserActivityTypes": [
+        "ICNoteIntent",
+        "ICNotesFolderIntent",
+        "com.apple.Notes",
+        "com.apple.notes.activity.edit-note"
+      ],
+      "NSUserNotificationsUsageDescription": "Notes uses notifications to let you know when a shared note has been edited or you\u2019ve been mentioned.",
+      "OSAScriptingDefinition": "Notes.sdef",
+      "UTExportedTypeDeclarations": [
+        {
+          "UTTypeConformsTo": [
+            "public.content"
+          ],
+          "UTTypeDescription": "Notes Text Attachment",
+          "UTTypeIdentifier": "com.apple.notes.textattachment",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.notes.inlinetextattachment"
+          ],
+          "UTTypeDescription": "Mentions inline attachments of Notes",
+          "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.mention",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.notes.inlinetextattachment"
+          ],
+          "UTTypeDescription": "Tag inline attachments of Notes",
+          "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.hashtag",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.notes.inlinetextattachment"
+          ],
+          "UTTypeDescription": "Link inline attachments of Notes",
+          "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.link",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.notes.inlinetextattachment"
+          ],
+          "UTTypeDescription": "Calculate result inline attachments of Notes",
+          "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.calculateresult",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.notes.inlinetextattachment"
+          ],
+          "UTTypeDescription": "Calculate graph expression inline attachments of Notes",
+          "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.calculategraphexpression",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.content"
+          ],
+          "UTTypeDescription": "Base type of inline attachments of Notes",
+          "UTTypeIdentifier": "com.apple.notes.inlinetextattachment",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.package",
+            "public.composite-content"
+          ],
+          "UTTypeDescription": "Notes Archive",
+          "UTTypeIcons": {},
+          "UTTypeIdentifier": "com.apple.notes.archive",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": [
+              "notesarchive"
+            ]
+          }
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.content",
+            "public.data"
+          ],
+          "UTTypeDescription": "Notes AirDrop Document",
+          "UTTypeIdentifier": "com.apple.notes.airdrop.document",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": [
+              "notesairdropdocument"
+            ]
+          }
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.composite-content"
+          ],
+          "UTTypeDescription": "Note",
+          "UTTypeIcons": {},
+          "UTTypeIdentifier": "com.apple.notes.note",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": []
+          }
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.content",
+            "public.data"
+          ],
+          "UTTypeDescription": "Note",
+          "UTTypeIdentifier": "com.apple.notes.spotlightrecord",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": [
+              "notesspotlightrecord"
+            ]
+          }
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.content"
+          ],
+          "UTTypeDescription": "Notes table attachment",
+          "UTTypeIcons": {},
+          "UTTypeIdentifier": "com.apple.notes.table",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.content"
+          ],
+          "UTTypeDescription": "Notes todo attachment",
+          "UTTypeIcons": {},
+          "UTTypeIdentifier": "com.apple.notes.todo",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.content"
+          ],
+          "UTTypeDescription": "Notes gallery attachment",
+          "UTTypeIcons": {},
+          "UTTypeIdentifier": "com.apple.notes.gallery",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.composite-content"
+          ],
+          "UTTypeDescription": "Notes rich text pasteboard data",
+          "UTTypeIcons": {},
+          "UTTypeIdentifier": "com.apple.notes.richtext",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.content"
+          ],
+          "UTTypeDescription": "Notes fullscreen drawing attachment",
+          "UTTypeIcons": {},
+          "UTTypeIdentifier": "com.apple.notes.sketch",
+          "UTTypeTagSpecification": {}
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.archive"
+          ],
+          "UTTypeIdentifier": "com.apple.DocumentCamera.scan-archive",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": [
+              "appledocumentscanarchive"
+            ]
+          }
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.paper.doc"
+          ],
+          "UTTypeDescription": "PDF Document",
+          "UTTypeIdentifier": "com.apple.paper.doc.pdf"
+        },
+        {
+          "UTTypeConformsTo": [
+            "com.apple.paper.doc"
+          ],
+          "UTTypeDescription": "Scanned Document",
+          "UTTypeIdentifier": "com.apple.paper.doc.scan"
+        }
+      ],
+      "UTImportedTypeDeclarations": [
+        {
+          "UTTypeConformsTo": [
+            "com.apple.package",
+            "public.composite-content"
+          ],
+          "UTTypeDescription": "Stickies Export",
+          "UTTypeIdentifier": "com.apple.stickies.appexport",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": [
+              "stickiesappexport"
+            ]
+          }
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.composite-content"
+          ],
+          "UTTypeDescription": "Apple Paper Document",
+          "UTTypeIdentifier": "com.apple.paper"
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.composite-content"
+          ],
+          "UTTypeDescription": "Apple Paper Document",
+          "UTTypeIdentifier": "com.apple.paper.doc"
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.xml"
+          ],
+          "UTTypeDescription": "Evernote Archive",
+          "UTTypeIdentifier": "com.evernote.enex",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": [
+              "enex"
+            ]
+          }
+        },
+        {
+          "UTTypeConformsTo": [
+            "public.plain-text"
+          ],
+          "UTTypeDescription": "Markdown text file",
+          "UTTypeIdentifier": "net.daringfireball.markdown",
+          "UTTypeTagSpecification": {
+            "public.filename-extension": [
+              "md",
+              "markdown"
+            ],
+            "public.mime-type": [
+              "text/markdown"
+            ]
+          }
+        }
+      ]
+    },
+    "executable_sha256": "d95c11101f67217d37df1fa084791493b5470ddc437872c503d88ecff8cb7637"
+  },
+  "bundle_paths": [
+    "Contents/Info.plist",
+    "Contents/PkgInfo",
+    "Contents/version.plist",
+    "Contents/_CodeSignature/CodeResources",
+    "Contents/MacOS/Notes",
+    "Contents/Resources/ICMImageGalleryWindowController.loctable",
+    "Contents/Resources/ICMNoteGridTagsWithDateHeaderView.loctable",
+    "Contents/Resources/LearnMoreSmartFoldersWindow.loctable",
+    "Contents/Resources/ICMNoteListHeaderCellView.loctable",
+    "Contents/Resources/ICMInvitationViewController.loctable",
+    "Contents/Resources/SmartFolderDateFilterView.loctable",
+    "Contents/Resources/ICMNoteGridSectionHeaderView.loctable",
+    "Contents/Resources/ICMSearchFieldFloatingViewController.loctable",
+    "Contents/Resources/ICMAttachmentBrowserController.loctable",
+    "Contents/Resources/ICMNoteListCellWithImageAndParticipantsInfoView.loctable",
+    "Contents/Resources/ICMAttachmentRenameWindowController.loctable",
+    "Contents/Resources/ICMStartupViewController.loctable",
+    "Contents/Resources/Settings.loctable",
+    "Contents/Resources/LearnMoreSmartFoldersFilterItem.loctable",
+    "Contents/Resources/MainMenu.loctable",
+    "Contents/Resources/ICMPrintPanelAccessoryController.loctable",
+    "Contents/Resources/ICMInternalSettingsViewController.nib",
+    "Contents/Resources/ICAutoCompleteSuggestionsViewController.loctable",
+    "Contents/Resources/ICMSearchFieldFloatingTableCellView.loctable",
+    "Contents/Resources/ICObjectSelection.loctable",
+    "Contents/Resources/ICMTextStyleTouchBarBIUButton.loctable",
+    "Contents/Resources/ICMAllowNotificationsWindowController.loctable",
+    "Contents/Resources/ICMImportNotesErrorLogViewController.loctable",
+    "Contents/Resources/ICMMainWindowViewModeTouchBar.loctable",
+    "Contents/Resources/Notes.sdef",
+    "Contents/Resources/ICMSingleNoteWindowController.loctable",
+    "Contents/Resources/ICMNoteGridTrashFolderHeaderView.loctable",
+    "Contents/Resources/ICMNoteListRecentlyDeletedHeaderCellView.loctable",
+    "Contents/Resources/ICMAllowNotificationsHeaderView.loctable",
+    "Contents/Resources/ICMImportNotesAccessoryView.loctable",
+    "Contents/Resources/ICMStartupDeviceListViewController.loctable",
+    "Contents/Resources/LearnMoreTagsWindow.loctable",
+    "Contents/Resources/ICMNoteListCustomSortHeaderCellView.loctable",
+    "Contents/Resources/ICMStartupWhatsNewViewController.loctable",
+    "Contents/Resources/ICMNoteListCellView.loctable",
+    "Contents/Resources/ICMNoteListPinnedNotesHeaderCellView.loctable",
+    "Contents/Resources/SmartFolderInclusionFilterView.loctable",
+    "Contents/Resources/ICMImageGalleryFilterItem.loctable",
+    "Contents/Resources/PadView.loctable",
+    "Contents/Resources/AppIcon.icns",
+    "Contents/Resources/ICMHashtagDebugViewController.nib",
+    "Contents/Resources/SmartFolderFoldersFilterView.loctable",
+    "Contents/Resources/ICMNoteListCellWithParticipantsInfoView.loctable",
+    "Contents/Resources/ICMNoteListCellWithFolderView.loctable",
+    "Contents/Resources/ICMNoteListController.loctable",
+    "Contents/Resources/ICMRandomNoteWindowController.nib",
+    "Contents/Resources/Localizable.loctable",
+    "Contents/Resources/SmartFolderParticipantsFilterView.loctable",
+    "Contents/Resources/Assets.car",
+    "Contents/Resources/ICMAttachmentBrowserCommonController.loctable",
+    "Contents/Resources/FolderComposerViewController.loctable",
+    "Contents/Resources/ICMGalleryAttachmentCollectionView.loctable",
+    "Contents/Resources/ICMAccountHeaderTableCellView.loctable",
+    "Contents/Resources/ICMSearchFieldFloatingHeaderCellView.loctable",
+    "Contents/Resources/TagCollectionViewItem.loctable",
+    "Contents/Resources/ICMInlinePopupButton.loctable",
+    "Contents/Resources/ICMImageGalleryCollectionViewItem.loctable",
+    "Contents/Resources/ICMFolderListController.loctable",
+    "Contents/Resources/PadContainerView.loctable",
+    "Contents/Resources/SmartFolderAttachmentsFilterView.loctable",
+    "Contents/Resources/ICMAttachmentContentInspector.nib",
+    "Contents/Resources/ICMTK2NoteEditorController.loctable",
+    "Contents/Resources/ICMNoteEditorDateView.loctable",
+    "Contents/Resources/ICMDebugStatusWindowController.loctable",
+    "Contents/Resources/ICMNoteListCellWithImageAndFolderView.loctable",
+    "Contents/Resources/ICMNoteListCellWithParticipantsInfoAndFolderView.loctable",
+    "Contents/Resources/ICMNoteGridController.loctable",
+    "Contents/Resources/ICArchiveNotesPreviewViewController.loctable",
+    "Contents/Resources/ICMNoteListCellWithImageView.loctable",
+    "Contents/Resources/TagSelectionDetailHeaderCellView.loctable",
+    "Contents/Resources/SingleNoteWindow.loctable",
+    "Contents/Resources/ICMNoteListCellWithImageAndParticipantsInfoAndFolderView.loctable",
+    "Contents/Resources/ICMMainWindowController.loctable",
+    "Contents/Resources/InfoPlist.loctable",
+    "Contents/Resources/SmartFolderFilterRow.loctable",
+    "Contents/Resources/SmartFolderChecklistsFilterView.loctable",
+    "Contents/Resources/ICAutoCompleteSuggestionsTableCellView.loctable",
+    "Contents/Resources/SmartFolderTagFilterView.loctable",
+    "Contents/Resources/ICMFolderListFolderTableCellView.loctable",
+    "Contents/Resources/ICMTextStylesTouchBar.loctable",
+    "Contents/Resources/ICMTextStylesNamedStyleCollectionViewItem.loctable",
+    "Contents/Resources/ICMSearchFieldSuggestionTableCellHeaderView.loctable",
+    "Contents/Resources/PrintAccessory.loctable",
+    "Contents/Resources/ICMSearchFieldSuggestionTableCellView.loctable",
+    "Contents/Resources/Notes.loctable",
+    "Contents/Resources/de.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/he.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/en_AU.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/ar.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/el.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/ja.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/en.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/uk.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/es_419.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/zh_CN.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/es.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/sl.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/pt_BR.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/da.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/Metadata.appintents/version.json",
+    "Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "Contents/Resources/it.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/sk.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/pt_PT.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/ms.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/sv.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/cs.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/ko.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/Base.lproj/ICMGalleryAttachmentCollectionViewItem.nib",
+    "Contents/Resources/Base.lproj/ICAutoCompleteSuggestionsTableCellView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellWithParticipantsInfoView.nib",
+    "Contents/Resources/Base.lproj/TagContainerTableCellView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellWithImageView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellWithFolderView.nib",
+    "Contents/Resources/Base.lproj/ICMFolderListFolderTableCellView.nib",
+    "Contents/Resources/Base.lproj/FolderComposerViewController.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellWithImageAndParticipantsInfoView.nib",
+    "Contents/Resources/Base.lproj/SmartFolderTagFilterView.nib",
+    "Contents/Resources/Base.lproj/ICMFolderListController.nib",
+    "Contents/Resources/Base.lproj/LearnMoreSmartFoldersWindow.nib",
+    "Contents/Resources/Base.lproj/ICMPasswordEntryViewController.nib",
+    "Contents/Resources/Base.lproj/ICMTextStylesBIUSCollectionViewItem.nib",
+    "Contents/Resources/Base.lproj/ICMNoteGridController.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListPinnedNotesHeaderCellView.nib",
+    "Contents/Resources/Base.lproj/PadView.nib",
+    "Contents/Resources/Base.lproj/ICMImageGalleryCollectionViewItem.nib",
+    "Contents/Resources/Base.lproj/ICMStartupContainerViewController.nib",
+    "Contents/Resources/Base.lproj/SmartFolderParticipantsFilterView.nib",
+    "Contents/Resources/Base.lproj/ICMNotePreviewController.nib",
+    "Contents/Resources/Base.lproj/ICMAttachmentRenameWindowController.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellWithParticipantsInfoAndFolderView.nib",
+    "Contents/Resources/Base.lproj/ICMTK2NoteEditorController.nib",
+    "Contents/Resources/Base.lproj/ICMImageGalleryWindowController.nib",
+    "Contents/Resources/Base.lproj/ICMPadContainerViewController.nib",
+    "Contents/Resources/Base.lproj/ICMStartupViewController.nib",
+    "Contents/Resources/Base.lproj/SingleNoteWindow.nib",
+    "Contents/Resources/Base.lproj/ICMSearchFieldFloatingViewController.nib",
+    "Contents/Resources/Base.lproj/SmartFolderAttachmentsFilterView.nib",
+    "Contents/Resources/Base.lproj/PadContainerView.nib",
+    "Contents/Resources/Base.lproj/ICMTextStyleTouchBarBIUButton.nib",
+    "Contents/Resources/Base.lproj/ICMStartupDeviceListViewController.nib",
+    "Contents/Resources/Base.lproj/SmartFolderInclusionFilterView.nib",
+    "Contents/Resources/Base.lproj/ICMTextStylesNamedStyleCollectionViewItem.nib",
+    "Contents/Resources/Base.lproj/ICMNoteEditorDateView.nib",
+    "Contents/Resources/Base.lproj/Notes.intentdefinition",
+    "Contents/Resources/Base.lproj/ICMNoteListRecentlyDeletedHeaderCellView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellView.nib",
+    "Contents/Resources/Base.lproj/ICMImageGalleryQuadEditorController.nib",
+    "Contents/Resources/Base.lproj/ICMAllowNotificationsHeaderView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListController.nib",
+    "Contents/Resources/Base.lproj/ICMMainWindowViewModeTouchBar.nib",
+    "Contents/Resources/Base.lproj/ICMSearchFieldFloatingHeaderCellView.nib",
+    "Contents/Resources/Base.lproj/ICMAttachmentBrowserCommonController.nib",
+    "Contents/Resources/Base.lproj/ICMStartupWhatsNewViewController.nib",
+    "Contents/Resources/Base.lproj/MainMenu.nib",
+    "Contents/Resources/Base.lproj/SmartFolderChecklistsFilterView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellWithImageAndFolderView.nib",
+    "Contents/Resources/Base.lproj/ICMPrintPanelAccessoryController.nib",
+    "Contents/Resources/Base.lproj/ICMInvitationViewController.nib",
+    "Contents/Resources/Base.lproj/ICAutoCompleteSuggestionsViewController.nib",
+    "Contents/Resources/Base.lproj/ICMNoteEditorCompatibilityBannerView.nib",
+    "Contents/Resources/Base.lproj/ICMInlinePopupButton.nib",
+    "Contents/Resources/Base.lproj/SmartFolderFoldersFilterView.nib",
+    "Contents/Resources/Base.lproj/SmartFolderDateFilterView.nib",
+    "Contents/Resources/Base.lproj/ICMAllowNotificationsWindowController.nib",
+    "Contents/Resources/Base.lproj/LearnMoreSmartFoldersFilterItem.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellAttachmentView.nib",
+    "Contents/Resources/Base.lproj/ICMAttachmentBrowserController.nib",
+    "Contents/Resources/Base.lproj/ICMMainWindowController.nib",
+    "Contents/Resources/Base.lproj/ICMNoteGridTrashFolderHeaderView.nib",
+    "Contents/Resources/Base.lproj/ICMGalleryAttachmentCollectionView.nib",
+    "Contents/Resources/Base.lproj/ICMSearchFieldFloatingTableCellView.nib",
+    "Contents/Resources/Base.lproj/ICMTextStylesTouchBar.nib",
+    "Contents/Resources/Base.lproj/TagSelectionDetailHeaderCellView.nib",
+    "Contents/Resources/Base.lproj/ICMSearchFieldSuggestionTableCellHeaderView.nib",
+    "Contents/Resources/Base.lproj/ICMSingleNoteWindowController.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListHeaderCellView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCustomSortHeaderCellView.nib",
+    "Contents/Resources/Base.lproj/LearnMoreTagsWindow.nib",
+    "Contents/Resources/Base.lproj/ICMSearchFieldSuggestionTableCellView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListUnpinnedNotesHeaderCellView.nib",
+    "Contents/Resources/Base.lproj/TagCollectionViewItem.nib",
+    "Contents/Resources/Base.lproj/ICMNoteListCellWithImageAndParticipantsInfoAndFolderView.nib",
+    "Contents/Resources/Base.lproj/ICMImportNotesAccessoryView.nib",
+    "Contents/Resources/Base.lproj/ICArchiveNotesPreviewViewController.nib",
+    "Contents/Resources/Base.lproj/ICMNoteGridSectionHeaderView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteGridTagsWithDateHeaderView.nib",
+    "Contents/Resources/Base.lproj/ICMImageGalleryFilterItem.nib",
+    "Contents/Resources/Base.lproj/ICMImageGalleryFilterViewController.nib",
+    "Contents/Resources/Base.lproj/ICMAccountHeaderTableCellView.nib",
+    "Contents/Resources/Base.lproj/ICMNoteGridAttachmentCell.nib",
+    "Contents/Resources/Base.lproj/SmartFolderFilterRow.nib",
+    "Contents/Resources/Base.lproj/ICMImportNotesErrorLogViewController.nib",
+    "Contents/Resources/no.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/hu.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/zh_HK.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/tr.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/pl.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/zh_TW.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/es_US.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/en_GB.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/vi.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/ru.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/fr_CA.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/fr.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/fi.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/id.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/nl.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/th.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/ro.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/hr.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/hi.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/ca.lproj/WelcomeScreenDisclaimer.rtf",
+    "Contents/Resources/Base.lproj/ICObjectSelection.storyboardc/NSViewController-tH1-PV-hNO.nib",
+    "Contents/Resources/Base.lproj/ICObjectSelection.storyboardc/tH1-PV-hNO-view-Tt6-2N-srC.nib",
+    "Contents/Resources/Base.lproj/ICObjectSelection.storyboardc/Info.plist",
+    "Contents/Resources/Base.lproj/Settings.storyboardc/NSWindowController-4Ei-PA-Ywd.nib",
+    "Contents/Resources/Base.lproj/Settings.storyboardc/1BC-Lb-rnx-view-Kqi-fP-fPr.nib",
+    "Contents/Resources/Base.lproj/Settings.storyboardc/SettingsGeneral.nib",
+    "Contents/Resources/Base.lproj/Settings.storyboardc/Info.plist",
+    "Contents/Resources/Base.lproj/ICMDebugStatusWindowController.storyboardc/NSWindowController-CNR-4S-gpW.nib",
+    "Contents/Resources/Base.lproj/ICMDebugStatusWindowController.storyboardc/Info.plist",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/Info.plist",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/version.plist",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/_CodeSignature/CodeResources",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/MacOS/com.apple.Notes.IntentsExtension",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/Resources/Assets.car",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/Resources/InfoPlist.loctable",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/Resources/Notes.loctable",
+    "Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/Resources/Base.lproj/Notes.intentdefinition",
+    "Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/Info.plist",
+    "Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/version.plist",
+    "Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/_CodeSignature/CodeResources",
+    "Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.Notes.SpotlightIndexExtension",
+    "Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/Resources/InfoPlist.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Info.plist",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/version.plist",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/_CodeSignature/CodeResources",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/MacOS/com.apple.Notes.SharingExtension",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/ICMSearchFieldFloatingViewController.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/ICSEMacSearchHeaderCellView.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/ICMSearchFieldFloatingTableCellView.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/ICSEMacNoteTitleView.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Localizable.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Assets.car",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/ICMSearchFieldFloatingHeaderCellView.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/InfoPlist.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/ICSEMacViewController.loctable",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Base.lproj/ICSEMacSearchHeaderCellView.nib",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Base.lproj/ICMSearchFieldFloatingViewController.nib",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Base.lproj/ICMSearchFieldFloatingHeaderCellView.nib",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Base.lproj/ICSEMacNoteTitleView.nib",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Base.lproj/ICMSearchFieldFloatingTableCellView.nib",
+    "Contents/PlugIns/com.apple.Notes.SharingExtension.appex/Contents/Resources/Base.lproj/ICSEMacViewController.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Info.plist",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/version.plist",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/_CodeSignature/CodeResources",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/MacOS/com.apple.Notes.QuickLookExtension",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/PadView.loctable",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Localizable.loctable",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Assets.car",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/ICMGalleryAttachmentCollectionView.loctable",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/ICMNoteEditorDateView.loctable",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/ICArchiveNotesPreviewViewController.loctable",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/InfoPlist.loctable",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/ICMGalleryAttachmentCollectionViewItem.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/MacNotePreviewController.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/PadView.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/ICMNoteQuickLookViewController.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/ICMNotePreviewController.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/ICMNoteEditorDateView.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/ICMNoteEditorCompatibilityBannerView.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/ICMGalleryAttachmentCollectionView.nib",
+    "Contents/PlugIns/com.apple.Notes.QuickLookExtension.appex/Contents/Resources/Base.lproj/ICArchiveNotesPreviewViewController.nib",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Info.plist",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/version.plist",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/_CodeSignature/CodeResources",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/MacOS/com.apple.Notes.WidgetExtension",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Resources/Localizable.loctable",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Resources/Assets.car",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Resources/InfoPlist.loctable",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Resources/Notes.loctable",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Resources/Metadata.appintents/version.json",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/Resources/Base.lproj/Notes.intentdefinition"
+  ],
+  "tools": {
+    "rea": "/opt/homebrew/bin/rea",
+    "ghidra": null,
+    "analyzeHeadless": null,
+    "otool": "/usr/bin/otool",
+    "codesign": "/usr/bin/codesign",
+    "osascript": "/usr/bin/osascript"
+  },
+  "rea_package_version": "6.7.0"
+}

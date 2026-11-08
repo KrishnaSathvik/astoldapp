@@ -235,6 +235,14 @@ final class Project {
 Schema versions: `NoteSchemaV1` → `NoteSchemaV2` via lightweight migration (`Models/NoteSchema.swift`).
 Deleting a project **retains** its notes as standalone (`projectID = nil`); it must never silently delete note bodies.
 
+Folder mutations use an isolated organizational-write context. Only a successful save publishes
+new membership/name/deletion state to live models; unrelated pending title/body changes are neither
+flushed nor rolled back. `FolderMutations` retains failed intent in memory and offers the existing
+error-only Retry. Navigation and move-sheet dismissal happen only after acknowledgement. Retry
+resolves current identities and cancels intent superseded by newer placement/name changes or
+deletion. Folder removal keeps active editor ownership and note words intact. This is not a new
+restart-recovery store. See [Batch 3 verification](research/as-told-final-audit/BATCH_3.md).
+
 ### Rules
 
 - `title` normalized: whitespace-only becomes nil.
@@ -430,6 +438,12 @@ Editor state has a save coordinator.
 - cancel previous pending debounce
 - flush on navigation
 - flush on scene inactive/background
+
+A flush compares current title/body against `EditorSaveSession`'s last acknowledged value copy.
+An unchanged read or an edit undone to that baseline does not write or advance `updatedAt`.
+New drafts, pending native edits committed into the body, and previously failed writes still need
+persistence; equality with the mutable `Note` alone never proves a successful save. Canonicalization
+runs only when content needs saving, so merely reading an existing note does not rewrite its markers.
 
 Pseudo-flow:
 

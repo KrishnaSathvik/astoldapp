@@ -12,6 +12,7 @@ struct EditorView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(SyncController.self) private var sync: SyncController?
+    @Environment(EditorSaveRegistry.self) private var editorSaves: EditorSaveRegistry?
     @Environment(\.dismiss) private var dismiss
     @Environment(ThemeStore.self) private var themeStore
     /// The app's *effective* rendered scheme, already accounting for `AppRootView`'s
@@ -28,6 +29,8 @@ struct EditorView: View {
     /// reader lands. Nil falls back to deleting here and leaving.
     var onDeleteNote: ((Note) -> Void)? = nil
     @State private var model: EditorModel?
+    @State private var fallbackDeletion = NoteDeletion()
+    @State private var hasSaveLease = false
     @State private var voice: VoiceCaptureModel?
     @State private var bodySelection = NSRange(location: 0, length: 0)
     @State private var bodyFocused = false
@@ -126,10 +129,14 @@ struct EditorView: View {
     }
 
     private func deleteConflictCopy() {
+        if let model {
+            commitPendingBodyEdits(model)
+            guard model.flush().succeeded else { return }
+        }
         if let onDeleteNote {
             onDeleteNote(note)
         } else {
-            try? SwiftDataNoteStore(context: context).delete(note)
+            guard fallbackDeletion.delete(note, in: context) else { return }
         }
         close()
     }
@@ -158,16 +165,58 @@ struct EditorView: View {
                 editor(model)
             }
         }
+        .safeAreaInset(edge: .top) {
+            if fallbackDeletion.hasFailure {
+                SaveFailureBanner(message: fallbackDeletion.failureMessage) {
+                    fallbackDeletion.retry(in: context)
+                    if !fallbackDeletion.hasFailure { close() }
+                }
+            }
+            if let model, model.hasSaveFailure {
+                SaveFailureBanner {
+                    commitPendingBodyEdits(model)
+                    model.flush()
+                }
+            }
+        }
+        .libraryPage()
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .onAppear {
             // Sync waits on this note while it is open, so nothing lands under the person typing.
             sync?.hold(noteID: note.id)
+            if !hasSaveLease, let editorSaves {
+                let session = editorSaves.acquire(note, context: context, existing: model?.saveSession)
+                if model?.saveSession !== session {
+                    model = EditorModel(note: note, context: context, session: session)
+                }
+                hasSaveLease = true
+                if note.isEmptyDraft { bodyFocused = true }
+            }
             if model == nil {
                 model = EditorModel(note: note, context: context)
                 // A note created by the compose button is still an empty draft here — that, and only
                 // that, means "the user came to write", so only that opens the keyboard.
                 if note.isEmptyDraft { bodyFocused = true }
+            }
+            if let model {
+                editorSaves?.registerTranscriptInsertion(for: note.id) { text, offset in
+                    commitPendingBodyEdits(model)
+                    let cursor: Int
+                    if let nativeCursor = bodyActions.insertTranscript(text, atUTF16: offset) {
+                        cursor = nativeCursor
+                        commitPendingBodyEdits(model)
+                        model.flush()
+                    } else {
+                        cursor = model.insertVoiceTranscript(text, atUTF16: offset)
+                    }
+                    bodySelection = NSRange(location: cursor, length: 0)
+                    return model.saveSession.hasUnsavedChanges ? .failed : .saved
+                }
+                editorSaves?.registerFlush(for: note.id) {
+                    commitPendingBodyEdits(model)
+                    return model.flush()
+                }
             }
             #if DEBUG
             if DebugLaunch.caretAtEnd {
@@ -202,6 +251,7 @@ struct EditorView: View {
             #endif
         }
         .onDisappear {
+            let noteID = note.id
             // Back is not a cancel — for a half-typed table cell exactly as much as for a running
             // recording (RULES.md §4). The open cell is folded back into `body` *before* `finish()`
             // flushes, because `finish()` writes whatever `body` holds and would otherwise persist a
@@ -215,7 +265,12 @@ struct EditorView: View {
             voice = nil
             model?.finish()
             // After the final save, so a change that waited is merged against what was written.
-            sync?.release(noteID: note.id)
+            if hasSaveLease, let editorSaves {
+                editorSaves.release(noteID) { sync?.release(noteID: noteID) }
+                hasSaveLease = false
+            } else if model?.hasUnsavedChanges != true {
+                sync?.release(noteID: noteID)
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             // Same order as leaving: commit the open cell, then flush. A note written while the app is
@@ -377,6 +432,7 @@ struct EditorView: View {
     }
 
     private func startVoice(_ model: EditorModel) {
+        commitPendingBodyEdits(model)
         // Where the transcript will land is decided *now*, before recording, and the recording owns
         // that anchor (docs/04-voice-transcription.md §8):
         //  - caret in the body  → insert at the caret
@@ -398,6 +454,11 @@ struct EditorView: View {
         // Captured now: the tip teaches a round trip that actually happened, so the offline fake must
         // not trigger it (`WritingEducation.voiceTranscriptionSucceeded`).
         let sendsOffDevice = service.sendsAudioOffDevice
+        let delivery = TranscriptDelivery()
+        let saves = editorSaves ?? EditorSaveRegistry()
+        let destination = note
+        let folder = note.projectID
+        let offset = capturedInsertOffset
         let capture = VoiceCaptureModel(
             recorder: recorder,
             service: service,
@@ -405,8 +466,8 @@ struct EditorView: View {
             // before it is retried, that its transcript will arrive as a new note.
             origin: .note
         ) { text in
-            let cursor = model.insertVoiceTranscript(text, atUTF16: capturedInsertOffset)
-            bodySelection = NSRange(location: cursor, length: 0)
+            delivery.deliver(text, to: destination, atUTF16: offset, projectID: folder,
+                             context: context, saves: saves)
             // Only ever called on success, so a failed, cancelled, or consent-declined capture
             // cannot reach this — which is exactly the sequencing the tip requires.
             education.voiceTranscriptionSucceeded(sentOffDevice: sendsOffDevice)

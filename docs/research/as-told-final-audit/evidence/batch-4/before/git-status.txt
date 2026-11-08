@@ -1,0 +1,109 @@
+ M App/AppRootView.swift
+ M App/DebugSupport.swift
+ M App/YourlyApp.swift
+ M Core/DesignSystem/DSInteraction.swift
+ M Core/DesignSystem/ProfileAvatar.swift
+ M Core/Editor/RichPasteMarkdown.swift
+ M Core/Persistence/NoteDeletion.swift
+ M Core/Persistence/ProjectStore.swift
+ M Core/Persistence/SwiftDataNoteStore.swift
+ M Core/Sync/ICloudSyncSettings.swift
+ M Core/Sync/SyncController.swift
+ M Core/Sync/SyncCoordinator.swift
+ M Core/Sync/SyncMetadataStore.swift
+ M Features/AppLock/AppLockModel.swift
+ M Features/AppLock/Authenticator.swift
+ M Features/AppLock/LockView.swift
+ M Features/Calendar/CalendarPage.swift
+ M Features/Calendar/MonthGrid.swift
+ M Features/Editor/BodyTextView.swift
+ M Features/Editor/EditorModel.swift
+ M Features/Editor/EditorOrigin.swift
+ M Features/Editor/EditorView.swift
+ M Features/Home/HomeView.swift
+D  Features/Library/LibraryBottomBar.swift
+ M Features/Library/LibraryNotesList.swift
+ M Features/Library/MoveToProjectSheet.swift
+ M Features/Profile/AboutView.swift
+ M Features/Profile/PrivacyView.swift
+ M Features/Profile/ProfileView.swift
+ M Features/Profile/ThemeView.swift
+ M Features/Search/SearchResultsView.swift
+ M Features/Voice/QuickVoiceCaptureView.swift
+ M Features/Voice/RecordingPanel.swift
+ M Features/Voice/RecoveredRecordingView.swift
+ M Features/Voice/VoiceCaptureModel.swift
+ M Mac/AsToldMacApp.swift
+ M Mac/Info.plist
+ M Mac/MacBodyTextView.swift
+ M Mac/MacDebugSeed.swift
+ M Mac/MacNoteEditorView.swift
+ M Mac/MacQuickVoice.swift
+ M Mac/MacRootView.swift
+ M Mac/MacSidebarView.swift
+ M Mac/MacVoiceDelivery.swift
+ M Mac/MacVoicePanel.swift
+ M Mac/MacWorkspaceView.swift
+ M Mac/MacWritingToolbar.swift
+ M README.md
+ M RULES.md
+ M Resources/Assets.xcassets/Canvas.colorset/Contents.json
+ M Resources/Assets.xcassets/GroupedCanvas.colorset/Contents.json
+ M Resources/Assets.xcassets/IconCalendar.colorset/Contents.json
+ M Resources/Assets.xcassets/IconCompose.colorset/Contents.json
+ M Resources/Assets.xcassets/IconProfile.colorset/Contents.json
+ M Resources/Assets.xcassets/IconVoice.colorset/Contents.json
+ M Resources/Assets.xcassets/Sidebar.colorset/Contents.json
+ M Resources/Assets.xcassets/TextPrimary.colorset/Contents.json
+ M Tests/AsToldMacTests/MacDesignStateTests.swift
+ M Tests/AsToldMacTests/MacNotePersistenceTests.swift
+ M Tests/AsToldMacTests/MacVoiceTests.swift
+ M Tests/AsToldMacUITests/MacNewNoteControlUITests.swift
+ M Tests/YourlyTests/AppLockStateTests.swift
+ M Tests/YourlyTests/EditorModelTests.swift
+ M Tests/YourlyTests/EditorOriginTests.swift
+ M Tests/YourlyTests/NoteStoreDeleteTests.swift
+ M Tests/YourlyTests/RichPasteImportTests.swift
+ M Tests/YourlyTests/ShareLatestEditTests.swift
+ M Tests/YourlyTests/StructuredEditorUndoTests.swift
+ M Tests/YourlyTests/SyncTwoDeviceTests.swift
+ M Tests/YourlyTests/TableCellInteractionTests.swift
+ M Tests/YourlyTests/VoiceAnnouncementTests.swift
+ M Tests/YourlyTests/VoiceCaptureModelTests.swift
+ M Tests/YourlyUITests/NavigationHandoffUITests.swift
+ M Tests/YourlyUITests/NavigationUITests.swift
+ M Tests/YourlyUITests/TablePresentationUITests.swift
+ M Tests/YourlyUITests/VoiceRetryUITests.swift
+ M docs/01-product-requirements.md
+ M docs/02-features.md
+ M docs/03-design-system.md
+ M docs/05-architecture.md
+ M docs/09-v2-roadmap.md
+ M docs/10-voice-v2.md
+ M docs/11-unified-mac-ios.md
+ M docs/m5-icloud-checklist.md
+ M docs/m5.0-icloud-sync-design.md
+ M project.yml
+?? AGENTS.md
+?? Core/DesignSystem/NewFolderSheet.swift
+?? Core/DesignSystem/SaveFailureBanner.swift
+?? Core/DesignSystem/SettingsSection.swift
+?? Core/Persistence/DeletionRetention.swift
+?? Core/Persistence/EditorSaveSession.swift
+?? Core/Persistence/RecentlyDeletedNotes.swift
+?? Core/Voice/TranscriptDelivery.swift
+?? Features/AppLock/AppPasscodeStore.swift
+?? Features/Library/FolderNotesPage.swift
+?? Features/Voice/VoiceCapsule.swift
+?? Mac/MacEditorClaims.swift
+?? Mac/MacFolderView.swift
+?? Mac/MacLibraryComponents.swift
+?? Mac/MacNavigation.swift
+?? Mac/MacNoteShare.swift
+?? Mac/MacSettingsView.swift
+?? Mac/MacTheme.swift
+?? Tests/AsToldMacTests/MacNavigationTests.swift
+?? apple-notes-research/
+?? docs/Apple_Notes_Research_Dossier_2026-10-24.zip
+?? docs/Apple_Notes_Research_Dossier_2026-10-24.zip.sha256
+?? docs/research/

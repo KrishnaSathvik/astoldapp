@@ -172,6 +172,29 @@ struct TableCellEditingFlowTests {
         #expect(harness.source == source, "a cell edit did not undo in one step")
     }
 
+    @Test(arguments: [UITextSmartDashesType.default, .yes, .no])
+    func aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes: UITextSmartDashesType) {
+        let harness = StructuredEditorUndoTests.Harness(source, caret: 0)
+        #expect(harness.source == source, "initial source")
+        harness.textView.smartDashesType = smartDashes
+        harness.coordinator.restyle(harness.textView)
+        guard let card = harness.textView.subviews.compactMap({ $0 as? TableCardView }).first else {
+            Issue.record("no card"); return
+        }
+        #expect(harness.source == source, "after restyle")
+        card.beginEditing(.init(row: 1, column: 0))
+        #expect(harness.source == source, "after entering cell")
+        card.setCellTextForTesting("Homer")
+        card.endEditing()
+        let edited = source.replacingOccurrences(of: "Anchorage", with: "Homer")
+        #expect(harness.source == edited)
+        harness.textView.becomeFirstResponder()
+        harness.undo()
+        #expect(harness.source == source)
+        harness.redo()
+        #expect(harness.source == edited)
+    }
+
     @Test func theProseAroundTheTableIsNeverTouched() {
         let (co, tv, _) = editor()
         co.restyle(tv)

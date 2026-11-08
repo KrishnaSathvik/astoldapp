@@ -61,7 +61,8 @@ enum SyncRecordKind: String, Sendable {
 /// it never syncs, and resetting it can never touch a note.
 @MainActor
 final class SyncMetadataStore {
-    let context: ModelContext
+    var beforeSave: () throws -> Void = {}
+    private(set) var context: ModelContext
 
     init(inMemory: Bool = false, url: URL? = nil) throws {
         let schema = Schema([SyncRecordState.self, SyncEngineSnapshot.self])
@@ -74,6 +75,22 @@ final class SyncMetadataStore {
         }
         let container = try ModelContainer(for: schema, configurations: config)
         context = ModelContext(container)
+        context.autosaveEnabled = false
+    }
+
+    private init(container: ModelContainer, beforeSave: @escaping () throws -> Void) {
+        context = ModelContext(container)
+        context.autosaveEnabled = false
+        self.beforeSave = beforeSave
+    }
+
+    /// Stage acknowledgement separately: readers only see the last durable metadata.
+    func transaction() -> SyncMetadataStore {
+        SyncMetadataStore(container: context.container, beforeSave: { [unowned self] in try self.beforeSave() })
+    }
+
+    func refreshAfterTransaction() {
+        context = ModelContext(context.container)
         context.autosaveEnabled = false
     }
 
@@ -117,12 +134,22 @@ final class SyncMetadataStore {
     /// Forgets every base, tombstone and the engine state: used only when the library is rebound to a
     /// different iCloud account with the owner's explicit consent. Notes are not in this store.
     func resetAll() throws {
-        try context.delete(model: SyncRecordState.self)
-        try context.delete(model: SyncEngineSnapshot.self)
-        try save()
+        let staged = transaction()
+        try staged.removeAllRecords()
+        for engine in try staged.context.fetch(FetchDescriptor<SyncEngineSnapshot>()) {
+            staged.context.delete(engine)
+        }
+        try staged.save()
+        refreshAfterTransaction()
+    }
+
+    /// ModelContext's bulk delete writes immediately; delete tracked rows so the save boundary
+    /// (and its failure) still decides when metadata disappears.
+    func removeAllRecords() throws {
+        for row in try allRows() { context.delete(row) }
     }
 
     func save() throws {
-        if context.hasChanges { try context.save() }
+        if context.hasChanges { try beforeSave(); try context.save() }
     }
 }

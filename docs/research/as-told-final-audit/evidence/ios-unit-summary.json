@@ -1,0 +1,83 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "modelName" : "iPhone SE (3rd generation)",
+        "osBuildNumber" : "23D8133",
+        "osVersion" : "26.3.1",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 4,
+      "passedTests" : 1519,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "Yourly · Built with macOS 26.6.2",
+  "expectedFailures" : 0,
+  "failedTests" : 4,
+  "finishTime" : 1793814665.193,
+  "passedTests" : 1435,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1793814422.12,
+  "statistics" : [
+    {
+      "subtitle" : "123 test runs",
+      "title" : "39 tests ran with dynamic parameters"
+    }
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Expectation failed: harness.source == source\nharness.source → \"Notes\n| Base | Nights |\n| — | — |\n| Fa| Anchorage | 3 |eward | 2 |\nAfter\"\nsource → \"Notes\n| Base | Nights |\n| --- | --- |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter\": five keystrokes in one cell were more than one undo step",
+      "targetName" : "YourlyTests",
+      "testIdentifier" : 1119,
+      "testIdentifierString" : "TableCellCommitLifecycleTests/aCellEditEndedByFocusLossIsStillOneUndoStep()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyTests/TableCellCommitLifecycleTests/aCellEditEndedByFocusLossIsStillOneUndoStep()",
+      "testName" : "aCellEditEndedByFocusLossIsStillOneUndoStep()"
+    },
+    {
+      "failureText" : "Expectation failed: harness.source == source\nharness.source → \"Notes\n| Base | Nights |\n| — | — |\n| Ho| Anchorage | 3 |eward | 2 |\nAfter\"\nsource → \"Notes\n| Base | Nights |\n| --- | --- |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter\": a cell edit did not undo in one step",
+      "targetName" : "YourlyTests",
+      "testIdentifier" : 1113,
+      "testIdentifierString" : "TableCellEditingFlowTests/aCellEditIsOneUndoStep()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyTests/TableCellEditingFlowTests/aCellEditIsOneUndoStep()",
+      "testName" : "aCellEditIsOneUndoStep()"
+    },
+    {
+      "failureText" : "Expectation failed: try a.fetch(id) == nil",
+      "targetName" : "YourlyTests",
+      "testIdentifier" : 1039,
+      "testIdentifierString" : "SyncTwoDeviceTests/aDeletionReachesTheOtherDeviceAndSurvivesThePurge()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyTests/SyncTwoDeviceTests/aDeletionReachesTheOtherDeviceAndSurvivesThePurge()",
+      "testName" : "aDeletionReachesTheOtherDeviceAndSurvivesThePurge()"
+    },
+    {
+      "failureText" : "Expectation failed: harness.source == source\nharness.source → \"Notes\n| Base | Nights |\n| — | — |\n| Ho| Anchorage | 3 |eward | 2 |\nAfter\"\nsource → \"Notes\n| Base | Nights |\n| --- | --- |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter\": one cell edit did not undo in one step",
+      "targetName" : "YourlyTests",
+      "testIdentifier" : 1118,
+      "testIdentifierString" : "TableCellCommitLifecycleTests/returnFollowedByResignationCommitsOnce()",
+      "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyTests/TableCellCommitLifecycleTests/returnFollowedByResignationCommitsOnce()",
+      "testName" : "returnFollowedByResignationCommitsOnce()"
+    }
+  ],
+  "title" : "Test - Yourly",
+  "topInsights" : [
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "52% of duration",
+      "text" : "4 longest test runs with outlier durations exceeding 1.50s (three standard deviations)"
+    }
+  ],
+  "totalTestCount" : 1439
+}

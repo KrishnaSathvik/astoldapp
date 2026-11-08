@@ -14,15 +14,15 @@ struct ProfileAvatar: View {
 
     var body: some View {
         ZStack {
-            Circle().fill(Color.ds.accent.opacity(0.14))
+            Circle().fill(Color.ds.iconProfile.opacity(0.16))
             if initial.isEmpty {
                 Image(systemName: "person.fill")
                     .font(.system(size: size * 0.4))
-                    .foregroundStyle(Color.ds.accent)
+                    .foregroundStyle(Color.ds.iconProfile)
             } else {
                 Text(initial)
                     .font(.system(size: size * 0.4, weight: .semibold))
-                    .foregroundStyle(Color.ds.accent)
+                    .foregroundStyle(Color.ds.iconProfile)
             }
         }
         .frame(width: size, height: size)

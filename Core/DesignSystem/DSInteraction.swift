@@ -20,33 +20,42 @@ enum DSInteraction {
     }
 }
 
-/// Shared empty-state copy and layout for Projects (persistence arrives in M3).
-///
-/// Compact by default on both platforms — a one-line cue, not a large placeholder card.
+/// Shared empty-state copy for folders. The stored model is still a project.
 struct ProjectsEmptyState: View {
-    var compact: Bool = true
-
     var body: some View {
-        Text(compact
-             ? "No projects yet"
-             : "No projects yet. They arrive in a later update.")
-            .font(.ds.caption)
-            .foregroundStyle(Color.ds.textTertiary)
+        Text("No folders yet")
+            .font(.ds.noteBody)
+            .foregroundStyle(Color.ds.textPrimary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityLabel("No projects yet")
-            .accessibilityHint("Projects arrive in a later update.")
+            .accessibilityLabel("No folders yet")
     }
 }
 
 /// Section label used by both Mac sidebar and iPhone library.
 struct LibrarySectionHeader: View {
     let title: String
+    var tint: Color = Color.ds.textPrimary
 
     var body: some View {
         Text(title)
-            .font(.ds.caption.weight(.semibold))
-            .foregroundStyle(Color.ds.textTertiary)
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(tint)
             .textCase(.uppercase)
-            .tracking(0.6)
+            .tracking(1.2)
+            .padding(.top, DSSpacing.s4)
+            .padding(.bottom, DSSpacing.s2)
+    }
+}
+
+extension View {
+    /// The library ground: white in light, black in dark, with a solid bar in that same color.
+    func libraryPage() -> some View {
+        #if os(iOS)
+        background(Color.ds.groupedCanvas.ignoresSafeArea())
+            .toolbarBackground(Color.ds.groupedCanvas, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+        #else
+        background(Color.ds.groupedCanvas.ignoresSafeArea())
+        #endif
     }
 }

@@ -1,0 +1,114 @@
+{
+  "schema": [
+    "id",
+    "experiment",
+    "session",
+    "status",
+    "evidence_ids",
+    "finding_ids",
+    "limitations"
+  ],
+  "records": [
+    {
+      "id": "R-001",
+      "experiment": "P0 environment and bounded static survey",
+      "session": "session-001",
+      "status": "BLOCKED",
+      "evidence_ids": [
+        "E-001",
+        "E-002",
+        "E-003"
+      ],
+      "finding_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005"
+      ],
+      "limitations": "Static environment portion completed; isolated account/UI/provider prerequisites not verified. No functional experiment executed."
+    },
+    {
+      "id": "R-002",
+      "experiment": "Read-only bundle resource and documentation continuation",
+      "session": "session-002",
+      "status": "COMPLETE",
+      "evidence_ids": [
+        "E-004",
+        "E-005",
+        "E-006",
+        "E-007"
+      ],
+      "finding_ids": [
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-D2-01",
+        "F-D2-02",
+        "F-D2-03",
+        "F-D2-04",
+        "F-D2-05",
+        "F-D2-06"
+      ],
+      "limitations": "Complete only for bounded static/documentation batch; no functional experiments executed."
+    },
+    {
+      "id": "R-003",
+      "experiment": "Static type mapping, prerequisites and source/provenance review",
+      "session": "session-003",
+      "status": "COMPLETE",
+      "evidence_ids": [
+        "E-008",
+        "E-009"
+      ],
+      "finding_ids": [
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-D3-01",
+        "F-D3-02",
+        "F-D3-03",
+        "F-D3-04"
+      ],
+      "limitations": "Bounded research batch only; no Notes functional experiment performed."
+    },
+    {
+      "id": "R-004",
+      "experiment": "Keyboard/transfer documentation, evidence synthesis and bounded REA discovery",
+      "session": "session-004",
+      "status": "COMPLETE",
+      "evidence_ids": [
+        "E-010",
+        "E-011",
+        "E-012"
+      ],
+      "finding_ids": [
+        "F-017",
+        "F-018",
+        "F-D4-01",
+        "F-D4-02",
+        "F-D4-03"
+      ],
+      "limitations": "Complete bounded batch, with signature probe timeout. No functional Notes experiments executed."
+    },
+    {
+      "id": "R-005",
+      "experiment": "Final source verification, signature-path closure and dossier audit",
+      "session": "session-005",
+      "status": "COMPLETE",
+      "evidence_ids": [
+        "E-013"
+      ],
+      "finding_ids": [
+        "F-019",
+        "F-D5-01"
+      ],
+      "limitations": "Source/static audit completed with declared gaps. No functional Notes experiments, provider execution or signature-result verification."
+    }
+  ]
+}

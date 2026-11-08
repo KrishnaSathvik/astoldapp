@@ -1,0 +1,43 @@
+{
+  "store": "isolated audit simulator / Library/Application Support/default.store",
+  "rows": [
+    {
+      "title": "SwiftData migration notes",
+      "createdAt": 815500800,
+      "updatedAt": 815500800,
+      "unchanged": true
+    },
+    {
+      "title": "Alaska trip idea",
+      "createdAt": 815497920,
+      "updatedAt": 815497920,
+      "unchanged": true
+    },
+    {
+      "title": "Something I remembered",
+      "createdAt": 815496000,
+      "updatedAt": 815496000,
+      "unchanged": true
+    },
+    {
+      "title": null,
+      "createdAt": 815490300,
+      "updatedAt": 815490300,
+      "unchanged": true
+    },
+    {
+      "title": "Random thoughts at night",
+      "createdAt": 815459400,
+      "updatedAt": 815459400,
+      "unchanged": true
+    },
+    {
+      "title": "Work ideas",
+      "createdAt": 815343300,
+      "updatedAt": 815343300,
+      "unchanged": true
+    }
+  ],
+  "expected_synthetic_fixture": true,
+  "all_timestamps_unchanged": true
+}

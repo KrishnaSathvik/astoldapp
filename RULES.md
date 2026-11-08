@@ -27,15 +27,32 @@ and the data-integrity parts of §5 are **not** relaxed by this change.
 - MUST ship as one product on **native iOS and native macOS** (separate Mac target; MUST NOT be
   Mac Catalyst or a web/Electron shell).
 - MUST offer the same core capabilities on both platforms without an As Told account.
-- MUST organize the library as **Projects** (flat, expandable) + standalone **Notes** — a note MUST
-  NOT appear twice as the same navigational item. The older Home / All Notes dual-browser model is
-  retired for the unified product.
+- MUST organize the library as flat **Folders** + standalone **Notes** — a note MUST
+  NOT appear twice as the same navigational item. The stored model remains `Project`. Folders are
+  not nested, and they are not tags or favorites. The older Home / All Notes dual-browser model is
+  retired for the unified product. The library calls them Folders (owner, 2026-10-16).
+  On Mac, a folder is a **destination**: selecting it opens its notes in the workspace, and its
+  notes are never nested under it in the sidebar; a note opens in that same workspace with a way
+  back. Open in New Window is an explicit choice, never what a click does (owner, 2026-10-17 —
+  replaces the expanded-folder sidebar). Two panels only; no third notes column. The Mac sidebar
+  is hidden for an empty library, revealing automatically when a note is started or a folder
+  is created. Once present it has a fixed width and no hide/show control; its background matches
+  the workspace (owner direction, 2026-11-04).
 - MUST keep Local Mode as the default; iCloud sync MUST be optional and user-enabled.
 - MUST keep voice as a primary feature on both platforms. Mac MUST NOT rely on App Attest (unsupported);
   any alternate relay protection MUST NOT embed a shared secret in the client binary, and MUST NOT
   remove iPhone App Attest.
-- MUST include local library export/restore on both platforms. MUST NOT introduce a Pro subscription
-  or paywall without a separate explicit product decision.
+- MUST NOT ship, in the first Mac + iPhone release, a full-library export, a full-library import, a
+  custom backup file, or a manual library-restore screen (decided 2026-10-16). Optional private iCloud
+  is how notes follow a person to another device. It is not a historical backup: a deletion can sync.
+  A deleted note MUST stay recoverable — Undo immediately, and Recently Deleted for 30 days after
+  that, on the device and as an iCloud tombstone. Then the local row and the CloudKit record are
+  removed. There is no schema change: `deletedAt` already marks the note. People who leave sync off MUST be told that their notes stay on
+  that device and can be lost if they delete the app or lose the device. Sharing one note stays.
+  Exporting one note as Markdown or plain text MAY be added only if it reuses `StructuredTextExport`
+  and adds no backup format. Engineering migration and diagnostic copies are not this feature and
+  MUST stay. Full-library portability MAY return in a later release if people need it. MUST NOT
+  introduce a Pro subscription or paywall without a separate explicit product decision.
 - MUST NOT change the production iOS bundle id (`com.astold.app`) or rename the `Yourly` target
   without documented necessity and owner approval. Mac bundle id changes that affect App Store
   Connect likewise require approval.
@@ -223,7 +240,7 @@ These are treated as fixed product constraints unless intentionally changed.
 - Only a **successful transcript** consumes allowance. Cancelled, rejected, failed, and `no_speech`
   requests MUST NOT. See `docs/04-voice-transcription.md` §14.
 - V1 voice target languages: English, Telugu, Hindi, Telugu+English, Hindi+English.
-- Face ID / device authentication lock is **optional** and opt-in.
+- Face ID / device authentication lock is **optional** and opt-in. On a device with Face ID or Touch ID, the lock uses Apple's authentication, and Cancel leaves the notes covered. On a device with neither, As Told asks for a six-digit code chosen in the app, on the app's own lock screen — not the system passcode page. That code is stored only as a salted hash in the Keychain on that device. As Told never sees biometric data. (Amended 2026-10-17.)
 - App content MUST be obscured in the app switcher when privacy lock is enabled.
 - Appearance is user-selectable in Profile → Settings → **Theme**: Light / Dark / Use device settings
   (default = system). Persisted across launches; applied via `preferredColorScheme` at the app root.
@@ -363,7 +380,7 @@ contracts apply. They are roadmap: MUST NOT be marketed until shipped (see §7).
 
 ### Voice V2 (direction locked 2026-08-27 — partly built)
 
-Full direction: `docs/10-voice-v2.md`. The scope is settled. **Built so far:** Home Quick Voice
+Full direction: `docs/10-voice-v2.md`. The scope is settled. **Presentation (2026-10-17):** recording is a compact floating capsule on iPhone and Mac, over the library or the note, never a full-screen recorder. The saved words are still the final transcript; partial recognition is not written into a note. **Built so far:** Home Quick Voice
 (Phase 1); the shared recording state machine, pause/resume, recorded-duration accounting, and the
 five-minute cap summed across pauses (Phase 2A, 2026-08-28); and retained recordings with their
 24-hour expiry, Retry / Delete Recording, audio-route and Bluetooth handling, and background and
@@ -785,6 +802,13 @@ Source: `docs/03-design-system.md` (whole file, incl. §0 Visual reference),
       into a code card is the note being rewritten. When in doubt, do nothing.
     See `Core/Editor/CodeDetection.swift` and `Tests/YourlyTests/CodeDetectionTests.swift`, whose
     negative corpus is deliberately larger than its positive one.
+  - **Amendment — a Markdown note pasted as plain text (2026-10-16).** After declared flavors, code
+    detection, and diagram detection have all declined, plain text that holds a paired `**word**` or
+    backtick span may be read by `RichPasteMarkdown`. The same pass also runs when the insertion
+    arrives through the text view rather than `paste(_:)`. The importer drops `**`, `*`, and backticks
+    and keeps every word; a leftover `**` or backtick that did not wrap a word is removed too. It does
+    not invent bold or italic. A sentence that only contains an asterisk (`2 * 3`) stays
+    character-for-character. Marks inside a fence stay literal.
   - **Accepted limitation (V1).** Because the canonical source syntax recognizes line-leading markers
     (`# `, `- `, `1. `, `- [ ] `), a pasted line that begins with one renders as that structure. The
     characters are unchanged and nothing else is inferred — the note reads as it was pasted, in the one
@@ -969,9 +993,10 @@ Source: `docs/05-architecture.md` (whole file), `docs/06-tech-stack.md`.
 
 ### Delete / undo
 
-- Short-lived soft delete (`deletedAt = now`); normal fetches filter `deletedAt == nil`; undo sets it
-  back to nil; cleanup after the undo window and/or on next launch for expired records. Do not rely
-  solely on a transient UI `UndoManager` for persistence safety.
+- Short-lived Undo banner, then Recently Deleted for 30 days (`DeletionRetention`). Normal fetches
+  filter `deletedAt == nil`. Undo, and Restore in Settings, set it back to nil. The launch purge and
+  the CloudKit hard delete both wait out those 30 days. Do not rely solely on a transient UI
+  `UndoManager` for persistence safety.
 
 ### Search
 
@@ -1057,11 +1082,15 @@ storage · iCloud sync · export · audio archive.
 **Unified-product amendments (2026-10-08 — see §0a).** The following V1 exclusions are **narrowly
 lifted** for the Mac+iOS product; everything else in the list above still holds:
 
-- **`folders`** → replaced by lightweight flat **Projects** (not nested workspaces, not tags/favorites).
+- **`folders`** → lightweight flat folders (stored as `Project`; not nested workspaces, not tags/favorites).
+  The library says Folder.
 - **`iCloud sync` / `cloud note storage`** → optional, user-enabled private iCloud only (no custom
   account). Default remains local-only; silent upload is forbidden.
-- **`export`** → full local library export/restore is in scope for both platforms (still distinct from
-  one-note Share). Not Pro-gated unless a later pricing decision says otherwise.
+- **`export`** → the 2026-10-08 lift is **withdrawn for the first Mac + iPhone release** (2026-10-16).
+  Full-library export, full-library import, a custom backup file, and a manual restore UI are out of
+  that release. One-note Share stays. One-note Markdown or plain text MAY be added only by reusing
+  `StructuredTextExport`. Internal migration and diagnostic copies stay. A later release may add
+  library portability if people need it. Not a Pro feature unless a later pricing decision says so.
 - **Mac platform** → native macOS is in scope; Mac Catalyst remains excluded.
 
 **Sharing one note — a narrow exception (added 2026-08-26).** `export` above still reads exactly as it
@@ -1070,13 +1099,15 @@ did, and `share extension` still means what it says. What is admitted is neither
 - **`share extension` is the other direction.** It means As Told appearing inside *other* apps' share
   sheets, receiving content from them. That stays excluded. This is As Told handing **one note the
   person is looking at** to the system sheet.
-- **`export` means the library.** Selected notes, a versioned backup file, a restore path — the Pro
-  feature in `docs/09-v2-roadmap.md` §2.2, and still unbuilt and still Pro. Sharing the open note is
+- **`export` means the library.** Selected notes, a versioned backup file, a restore path — described
+  in `docs/09-v2-roadmap.md` §2.2, and not part of the first Mac + iPhone release (2026-10-16). Sharing
+  the open note is
   **Copy with a destination attached**, and Copy has always been free (§3: a user who cannot get their
   own words out does not own them). `native Share Sheet` was already a §7 **P1 candidate**; this is
   that candidate shipping, not a new direction.
-- **The system sheet, and nothing of our own around it.** No destination picker, no "Export as
-  Markdown", no social buttons, no As Told share menu. iOS decides what appears, and it decides using
+- **The system sheet, and nothing of our own around it.** No destination picker, no social buttons,
+  no As Told share menu. A one-note Markdown or text file, if added later, is a separate small action
+  and still not a menu of destinations. iOS decides what appears in the sheet, and it decides using
   what it already knows about that phone — which is the only version of that feature this app can have
   without learning any of it itself (§3).
 - **Two representations of one item, never two attachments.** HTML for destinations that negotiate for
@@ -1523,7 +1554,7 @@ auth platform · realtime collaboration stack · a sync engine before sync is a 
 
 Optional iCloud sync (no custom account) · keep original audio (off by default) · ~~native Share
 Sheet~~ (**shipped 2026-08-26** — per-note Share; see the share exception above) ·
-export all (text/Markdown) · Lock Screen / Control Center quick capture · Apple Watch capture · manual
+export all (text/Markdown) — **not the first Mac + iPhone release** (2026-10-16; `RULES.md` §0a) · Lock Screen / Control Center quick capture · Apple Watch capture · manual
 appearance override (only if users ask) · pin note (evaluate against chronological philosophy first).
 
 ---

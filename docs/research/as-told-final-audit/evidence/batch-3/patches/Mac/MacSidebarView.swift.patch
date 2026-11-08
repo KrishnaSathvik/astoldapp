@@ -1,0 +1,51 @@
+--- before/Mac/MacSidebarView.swift
++++ after/Mac/MacSidebarView.swift
+@@ -8,6 +8,7 @@
+ /// New Note and New Voice Note live on the Notes header. Search sits at the foot, above Calendar.
+ struct MacSidebarView: View {
+     @Environment(\.modelContext) private var context
++    @Environment(FolderMutations.self) private var folderMutations
+     @Environment(\.openWindow) private var openWindow
+ 
+     @Query(filter: #Predicate<Note> { $0.deletedAt == nil },
+@@ -307,18 +308,20 @@
+         let ids = Set(items.map(\.id))
+         let moving = visibleNotes.filter { ids.contains($0.id) && $0.projectID != project?.id }
+         guard !moving.isEmpty else { return false }
+-        for note in moving { move(note, to: project) }
+-        return true
+-    }
+-
+-    private func move(_ note: Note, to project: Project?) {
+-        try? SwiftDataProjectStore(context: context).move(note, to: project)
+-        navigation.noteMoved(note.id, to: project?.id)
++        let results = moving.map { move($0, to: project) }
++        return results.allSatisfy { $0 }
++    }
++
++    @discardableResult
++    private func move(_ note: Note, to project: Project?) -> Bool {
++        folderMutations.move(note, to: project, in: context) {
++            navigation.noteMoved(note.id, to: project?.id)
++        }
+     }
+ 
+     private func commitRename() {
+         guard let project = renameTarget else { return }
+-        try? SwiftDataProjectStore(context: context).rename(project, to: renameText)
++        folderMutations.rename(project, to: renameText, in: context)
+         renameTarget = nil
+     }
+ 
+@@ -331,10 +334,8 @@
+ 
+     /// Folder rows go; their notes stay, as standalone notes (`RULES.md` §0a).
+     private func commitDelete() {
+-        let store = SwiftDataProjectStore(context: context)
+         for project in deleteTargets {
+-            try? store.deleteProjectRetainingNotes(project)
+-            navigation.folderDeleted(project.id)
++            folderMutations.delete(project, in: context) { navigation.folderDeleted(project.id) }
+         }
+         deleteTargets = []
+     }

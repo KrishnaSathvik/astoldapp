@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// iPhone sheet for assigning a note to a project or returning it to standalone Notes.
+/// Full-screen destination picker. Same white (or black) ground as the library, with the sage
+/// folder mark used on the library's Folders label.
 struct MoveToProjectSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -10,48 +11,99 @@ struct MoveToProjectSheet: View {
            sort: \Project.name, order: .forward)
     private var projects: [Project]
 
+    @State private var folderMutations = FolderMutations()
+
     let note: Note
 
-    var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    Button {
-                        try? SwiftDataProjectStore(context: context).move(note, to: nil)
-                        dismiss()
-                    } label: {
-                        Label("Standalone Notes", systemImage: note.projectID == nil ? "checkmark" : "tray")
-                    }
-                }
+    private var folders: [Project] { projects.filter(\.isUserVisible) }
 
-                Section("Projects") {
-                    if projects.filter(\.isUserVisible).isEmpty {
-                        Text("No projects yet")
-                            .font(.ds.caption)
-                            .foregroundStyle(Color.ds.textTertiary)
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack {
+                Text("Move to Folder")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color.ds.textPrimary)
+                HStack {
+                    Button("Cancel") { dismiss() }
+                        .font(.body)
+                        .foregroundStyle(Color.ds.textPrimary)
+                    Spacer()
+                }
+            }
+            .padding(.horizontal, DSSpacing.s6)
+            .padding(.top, DSSpacing.s3)
+            .padding(.bottom, DSSpacing.s5)
+
+            if folderMutations.hasFailure {
+                SaveFailureBanner(message: folderMutations.failureMessage) { folderMutations.retry() }
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    Button {
+                        folderMutations.move(note, to: nil, in: context) { dismiss() }
+                    } label: {
+                        destinationRow(
+                            title: "Standalone Notes",
+                            symbol: "tray",
+                            tint: Color.ds.iconCompose,
+                            selected: note.projectID == nil
+                        )
+                    }
+                    .buttonStyle(.plain)
+
+                    LibrarySectionHeader(title: "Folders", tint: Color.ds.iconCalendar)
+                        .padding(.horizontal, DSSpacing.s6)
+
+                    if folders.isEmpty {
+                        Text("No folders yet")
+                            .font(.ds.noteBody)
+                            .foregroundStyle(Color.ds.textPrimary)
+                            .padding(.horizontal, DSSpacing.s6)
+                            .padding(.vertical, DSSpacing.s3)
                     } else {
-                        ForEach(projects.filter(\.isUserVisible), id: \.id) { project in
+                        ForEach(folders, id: \.id) { project in
                             Button {
-                                try? SwiftDataProjectStore(context: context).move(note, to: project)
-                                dismiss()
+                                folderMutations.move(note, to: project, in: context) { dismiss() }
                             } label: {
-                                Label(
-                                    project.displayName,
-                                    systemImage: note.projectID == project.id ? "checkmark" : "folder"
+                                destinationRow(
+                                    title: project.displayName,
+                                    symbol: "folder.fill",
+                                    tint: Color.ds.iconCalendar,
+                                    selected: note.projectID == project.id
                                 )
                             }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
-            }
-            .navigationTitle("Move to Project")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .presentationDetents([.medium, .large])
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Color.ds.groupedCanvas.ignoresSafeArea())
+    }
+
+    private func destinationRow(title: String, symbol: String, tint: Color, selected: Bool) -> some View {
+        HStack(spacing: DSSpacing.s3) {
+            Image(systemName: symbol)
+                .font(.title3)
+                .foregroundStyle(tint)
+                .frame(width: 28)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.ds.noteTitle)
+                .foregroundStyle(Color.ds.textPrimary)
+                .lineLimit(1)
+            Spacer(minLength: DSSpacing.s3)
+            if selected {
+                Image(systemName: "checkmark")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.ds.iconCompose)
+                    .accessibilityLabel("Current folder")
+            }
+        }
+        .padding(.horizontal, DSSpacing.s6)
+        .padding(.vertical, DSSpacing.s3)
+        .contentShape(Rectangle())
     }
 }

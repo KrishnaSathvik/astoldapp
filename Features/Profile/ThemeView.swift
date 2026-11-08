@@ -24,7 +24,7 @@ struct ThemeView: View {
             .padding(.top, DSSpacing.s6)
         }
         .scrollIndicators(.hidden)
-        .background(Color.ds.canvas.ignoresSafeArea())
+        .libraryPage()
         .navigationTitle("Theme")
         .navigationBarTitleDisplayMode(.inline)
     }

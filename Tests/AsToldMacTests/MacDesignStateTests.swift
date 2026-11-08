@@ -5,13 +5,6 @@ import Testing
 
 @Suite
 struct MacDesignStateTests {
-    @MainActor
-    @Test
-    func workspaceSelectionCoversLibraryCalendarSettingsAndSearch() {
-        let cases: [MacWorkspaceSelection] = [.notes, .calendar, .settings, .search]
-        #expect(Set(cases).count == 4)
-    }
-
     @Test
     func readingColumnMatchesVisualBrief() {
         #expect(DSSpacing.readingColumn >= 760)

@@ -23,9 +23,15 @@ struct StructuredEditorUndoTests {
         let box = Box()
         let textView: StructuredTextView
         let coordinator: BodyTextView.Coordinator
-        private let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        private let window: UIWindow
+        private weak var previousKeyWindow: UIWindow?
 
         init(_ initial: String, caret: Int? = nil) {
+            let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first!
+            previousKeyWindow = scene.windows.first(where: \.isKeyWindow)
+            window = UIWindow(windowScene: scene)
+            window.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+            window.rootViewController = UIViewController()
             let box = box
             let target = NSRange(location: caret ?? (initial as NSString).length, length: 0)
             box.text = initial
@@ -43,7 +49,7 @@ struct StructuredEditorUndoTests {
             textView.delegate = coordinator
             textView.isEditable = true
             textView.frame = window.bounds
-            window.addSubview(textView)
+            window.rootViewController!.view.addSubview(textView)
             window.makeKeyAndVisible()
             window.layoutIfNeeded()
             textView.text = initial
@@ -54,6 +60,16 @@ struct StructuredEditorUndoTests {
             box.selection = target
             // Only edits made *after* setup are the user's; the initial content is the starting point.
             textView.undoManager?.removeAllActions()
+        }
+
+        isolated deinit {
+            window.endEditing(true)
+            textView.delegate = nil
+            textView.undoManager?.removeAllActions()
+            textView.removeFromSuperview()
+            window.isHidden = true
+            window.rootViewController = nil
+            previousKeyWindow?.makeKey()
         }
 
         /// Types as the keyboard does: ask the delegate first, and fall back to the view's own insertion

@@ -1,0 +1,51 @@
+--- docs/research/as-told-final-audit/evidence/batch-4/before/MacLibraryComponents.swift	2026-11-04 18:15:51
++++ Mac/MacLibraryComponents.swift	2026-11-04 18:16:56
+@@ -229,23 +229,34 @@
+     @ViewBuilder var trailing: () -> Trailing
+ 
+     var body: some View {
+-        HStack(alignment: .center, spacing: DSSpacing.s4) {
+-            MacIconTile(symbol: symbol, tint: tint, size: 44)
+-            VStack(alignment: .leading, spacing: 2) {
+-                Text(title)
+-                    .font(.system(size: 26, weight: .bold))
+-                    .foregroundStyle(Color.ds.textPrimary)
+-                    .lineLimit(2)
+-                    .accessibilityAddTraits(.isHeader)
+-                Text(subtitle)
+-                    .font(.system(size: 13))
+-                    .foregroundStyle(Color.ds.textSecondary)
+-                    .accessibilityIdentifier(subtitleIdentifier ?? "")
++        ViewThatFits(in: .horizontal) {
++            HStack(alignment: .center, spacing: DSSpacing.s4) {
++                MacIconTile(symbol: symbol, tint: tint, size: 44)
++                heading.fixedSize(horizontal: true, vertical: false)
++                Spacer(minLength: DSSpacing.s3)
++                trailing().fixedSize()
+             }
+-            Spacer(minLength: DSSpacing.s3)
+-            trailing()
++            // Actions get their own row before either the title or a button is compressed.
++            // The fallback wraps long names at the normal font size and grows with the text.
++            VStack(alignment: .leading, spacing: DSSpacing.s3) {
++                heading.fixedSize(horizontal: false, vertical: true)
++                trailing().fixedSize()
++            }
+         }
+     }
++
++    private var heading: some View {
++        VStack(alignment: .leading, spacing: 2) {
++            Text(title)
++                .font(.system(size: 26, weight: .bold))
++                .foregroundStyle(Color.ds.textPrimary)
++                .accessibilityAddTraits(.isHeader)
++            Text(subtitle)
++                .font(.system(size: 13))
++                .foregroundStyle(Color.ds.textSecondary)
++                .accessibilityIdentifier(subtitleIdentifier ?? "")
++        }
++    }
+ }
+ 
+ extension MacPageHeader where Trailing == EmptyView {

@@ -7,10 +7,9 @@ import Foundation
 // file: `# Overview` is a heading here for exactly the reason `<h1>Overview</h1>` is one in HTML, which
 // is that the source said so in a format it named.
 //
-// This is never run over `public.plain-text` (RULES.md §4). Text that merely looks like Markdown is
-// text: a line beginning with a dash is a line beginning with a dash, and As Told does not get to
-// decide otherwise on a clipboard that never claimed a format. `RichPasteImport` reaches this reader
-// only through a declared Markdown flavor.
+// `RichPasteImport` reaches this reader through a declared Markdown flavor. Plain text reaches
+// `noteIfPlainText` when it holds a paired `**` or backtick span. A sentence whose only mark is an
+// asterisk does not (RULES.md §4, amended 2026-10-16).
 //
 // Markup As Told has no structure for loses the markup and keeps every word: `**bold**` becomes bold's
 // text, `[Major Marine](https://…)` becomes `Major Marine`. The URL goes with the styling — putting it
@@ -20,6 +19,27 @@ enum RichPasteMarkdown {
 
     static func source(from markdown: String) -> String? {
         RichPasteDocument.canonicalSource(document(from: markdown))
+    }
+
+    /// A plain-text paste that is a Markdown note, translated the same way a declared Markdown paste is.
+    /// Returns nil for prose, including a sentence whose only mark is an unpaired asterisk.
+    static func noteIfPlainText(_ text: String) -> String? {
+        let normalized = text.replacingOccurrences(of: "\r\n", with: "\n")
+        guard qualifiesAsNote(normalized) else { return nil }
+        let original = normalized.trimmingCharacters(in: .whitespacesAndNewlines)
+        let rendered: String
+        if let structured = source(from: normalized) {
+            rendered = withoutLooseDelimiters(structured)
+        } else {
+            // No heading, list, or fence — only inline marks. Keep the line breaks the paste arrived with.
+            let stripped = normalized.split(separator: "\n", omittingEmptySubsequences: false)
+                .map { inlineText(String($0)) }
+                .joined(separator: "\n")
+            rendered = withoutLooseDelimiters(stripped)
+        }
+        let trimmed = rendered.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed != original else { return nil }
+        return trimmed
     }
 
     static func document(from markdown: String) -> [ImportedBlock] {
@@ -130,6 +150,82 @@ enum RichPasteMarkdown {
                                              startsElement: true)))
         }
         return blocks
+    }
+
+    /// One paired `**word**` or `` `word` `` span is a Markdown note. A bare asterisk is not.
+    private static func qualifiesAsNote(_ text: String) -> Bool {
+        var spans = 0
+        var inFence = false
+        var fence = ""
+        for raw in text.components(separatedBy: "\n") {
+            if let marker = fenceMarker(raw) {
+                if inFence, marker == fence {
+                    inFence = false
+                } else if !inFence {
+                    inFence = true
+                    fence = marker
+                }
+                continue
+            }
+            if inFence { continue }
+            let trimmed = Substring(raw).drop(while: { $0 == " " || $0 == "\t" })
+            spans += pairedSpans(in: trimmed)
+        }
+        return spans >= 1
+    }
+
+    private static func pairedSpans(in line: Substring) -> Int {
+        var count = 0
+        var index = line.startIndex
+        while index < line.endIndex {
+            if line[index...].hasPrefix("**") {
+                let start = line.index(index, offsetBy: 2)
+                if start < line.endIndex, let close = range(of: "**", from: start, in: line), close > start {
+                    count += 1
+                    index = line.index(close, offsetBy: 2)
+                    continue
+                }
+            }
+            if line[index] == "`" {
+                let start = line.index(after: index)
+                if start < line.endIndex, let close = range(of: "`", from: start, in: line), close > start {
+                    count += 1
+                    index = line.index(after: close)
+                    continue
+                }
+            }
+            index = line.index(after: index)
+        }
+        return count
+    }
+
+    /// Drops `**` and backticks that did not wrap a word. Fence lines stay literal. A single `*` stays.
+    private static func withoutLooseDelimiters(_ text: String) -> String {
+        var out: [String] = []
+        var inFence = false
+        var fence = ""
+        for raw in text.components(separatedBy: "\n") {
+            if let marker = fenceMarker(raw) {
+                if inFence, marker == fence {
+                    inFence = false
+                } else if !inFence {
+                    inFence = true
+                    fence = marker
+                }
+                out.append(raw)
+                continue
+            }
+            if inFence {
+                out.append(raw)
+                continue
+            }
+            var line = raw.replacingOccurrences(of: " ** ", with: " ")
+            line = line.replacingOccurrences(of: "**", with: "")
+            line = line.replacingOccurrences(of: "`", with: "")
+            line = line.replacingOccurrences(of: "  ", with: " ")
+            out.append(line)
+        }
+        return out.joined(separator: "\n")
     }
 
     // MARK: Lines

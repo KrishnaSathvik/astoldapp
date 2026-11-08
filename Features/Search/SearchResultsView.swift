@@ -18,8 +18,8 @@ struct SearchResultsView: View {
                 VStack {
                     Spacer()
                     Text("No notes found.")
-                        .font(.ds.preview)
-                        .foregroundStyle(Color.ds.textSecondary)
+                        .font(.ds.noteBody)
+                        .foregroundStyle(Color.ds.textPrimary)
                     Spacer()
                 }
                 .frame(maxWidth: .infinity)
@@ -29,7 +29,7 @@ struct SearchResultsView: View {
                         Button { onSelect(note) } label: { SearchResultRow(note: note) }
                             .buttonStyle(.plain)
                             .listRowSeparator(.hidden)
-                            .listRowBackground(Color.ds.surface)
+                            .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(
                                 top: DSSpacing.s3,
                                 leading: DSSpacing.s4,
@@ -38,12 +38,12 @@ struct SearchResultsView: View {
                             ))
                     }
                 }
-                .listStyle(.insetGrouped)
+                .listStyle(.plain)
                 .scrollContentBackground(.hidden)
                 .scrollIndicators(.hidden)
-                .background(Color.ds.groupedCanvas)
+                .libraryPage()
             }
         }
-        .background(Color.ds.groupedCanvas)
+        .libraryPage()
     }
 }

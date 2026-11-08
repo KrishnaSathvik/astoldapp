@@ -1,0 +1,86 @@
+--- before/Mac/MacVoiceDelivery.swift
++++ after/Mac/MacVoiceDelivery.swift
+@@ -51,61 +51,37 @@
+     }
+ }
+ 
+-/// Puts a transcript into its note. The one place an in-note capture's words become note text.
++/// Compatibility entry points for Mac callers. A returned Note means inserted, not persisted;
++/// callers that need acknowledgement inspect their delivery/session. Production editors route
++/// through the app-owned save registry, whose insertion callback belongs to the current owner.
+ @MainActor
+ enum MacVoiceDelivery {
+-
+-    /// Insert `transcript` at `anchor`, preserving the words verbatim and applying only the shipped,
+-    /// conservative structure commands (`VoiceStructureParser`, `RULES.md` §2).
+-    ///
+-    /// - When an editor is showing the note, the insertion goes through **its** text view as one
+-    ///   ordinary undoable edit (`docs/10-voice-v2.md` §15), and the editor's own autosave persists it.
+-    /// - When none is — the user switched notes while it was transcribing — it is applied to the stored
+-    ///   note directly and saved at once.
+-    ///
+-    /// Either way nothing outside the inserted text changes, and the result is saved.
+     @discardableResult
+-    static func deliver(_ transcript: String,
+-                        at anchor: MacVoiceAnchor,
+-                        note: Note,
+-                        context: ModelContext,
+-                        registry: MacEditorRegistry = .shared) -> Bool {
++    static func deliver(_ transcript: String, at anchor: MacVoiceAnchor, note: Note,
++                        context: ModelContext, registry: MacEditorRegistry = .shared,
++                        saves: EditorSaveRegistry,
++                        delivery: TranscriptDelivery) -> Bool {
+         guard note.id == anchor.noteID, note.deletedAt == nil else { return false }
+-        if let editor = registry.editor(for: anchor.noteID),
+-           editor.insertTranscript(transcript, atUTF16: anchor.offset) {
+-            return true
+-        }
+-        let (body, _) = VoiceStructureParser.apply(transcript, into: note.body, atUTF16: anchor.offset)
+-        guard body != note.body else { return false }
+-        note.body = body
+-        try? SwiftDataNoteStore(context: context).save(note)
+-        return true
++        return delivery.deliver(transcript, to: note, atUTF16: anchor.offset,
++                                projectID: note.projectID, context: context, saves: saves).succeeded
+     }
+ 
+-    /// ``deliver(_:at:note:context:registry:)``, except the words are never lost: if the note was deleted
+-    /// while this was transcribing, the transcript becomes a note of its own, where the deleted one was
+-    /// filed (`RULES.md` §2 — spoken words are not discarded).
+     @discardableResult
+-    static func deliverKeepingWords(_ transcript: String,
+-                                    at anchor: MacVoiceAnchor,
+-                                    note: Note,
+-                                    context: ModelContext,
+-                                    registry: MacEditorRegistry = .shared) -> Note? {
+-        if deliver(transcript, at: anchor, note: note, context: context, registry: registry) { return note }
+-        guard note.deletedAt != nil else { return nil }
+-        return createQuickVoiceNote(from: transcript, projectID: note.projectID, context: context)
++    static func deliverKeepingWords(_ transcript: String, at anchor: MacVoiceAnchor, note: Note,
++                                    context: ModelContext, registry: MacEditorRegistry = .shared,
++                                    saves: EditorSaveRegistry,
++                                    delivery: TranscriptDelivery) -> Note? {
++        guard note.id == anchor.noteID else { return nil }
++        delivery.deliver(transcript, to: note, atUTF16: anchor.offset,
++                         projectID: note.projectID, context: context, saves: saves)
++        return delivery.note
+     }
+ 
+-    /// The note a Quick Voice capture earned, filed where the user was when they clicked the
+-    /// microphone — or nothing at all when the transcript has no visible text (`QuickVoiceNote`).
+     @discardableResult
+-    static func createQuickVoiceNote(from transcript: String,
+-                                     projectID: UUID?,
+-                                     context: ModelContext) -> Note? {
+-        guard let note = QuickVoiceNote.make(from: transcript) else { return nil }
+-        note.projectID = projectID
+-        context.insert(note)
+-        try? SwiftDataNoteStore(context: context).save(note)
+-        return note
++    static func createQuickVoiceNote(from transcript: String, projectID: UUID?, context: ModelContext,
++                                    saves: EditorSaveRegistry,
++                                    delivery: TranscriptDelivery) -> Note? {
++        delivery.deliver(transcript, projectID: projectID, context: context, saves: saves)
++        return delivery.note
+     }
+ }

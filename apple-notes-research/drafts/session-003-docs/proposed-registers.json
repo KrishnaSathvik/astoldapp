@@ -1,0 +1,92 @@
+{
+  "sources": [
+    {
+      "id": "S-D3-01",
+      "title": "Lock your notes on Mac",
+      "url": "https://support.apple.com/en-gb/guide/notes/not28c5f5468/4.13/mac/26",
+      "accessed": "2026-10-23",
+      "version_scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "section": "Introduction; Set a password to lock notes; If you cannot lock a note",
+      "limitations": "Version-specific public documentation only. No personal Notes UI, account settings, store or content accessed. No runtime or cryptographic implementation proof."
+    },
+    {
+      "id": "S-D3-02",
+      "title": "Use tags in Notes on Mac",
+      "url": "https://support.apple.com/en-gb/guide/notes/apdc88ed7f1d/4.13/mac/26",
+      "accessed": "2026-10-23",
+      "version_scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "section": "Add tags to notes; Search by tags; Rename a tag; Remove a tag",
+      "limitations": "Version-specific public documentation only. No personal Notes UI, account settings, store or content accessed. No runtime or cryptographic implementation proof."
+    },
+    {
+      "id": "S-D3-03",
+      "title": "Add photos, PDFs and more in Notes on Mac",
+      "url": "https://support.apple.com/en-gb/guide/notes/not95edd2813/4.13/mac/26",
+      "accessed": "2026-10-23",
+      "version_scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "section": "Introduction; Add photos and files from your iPhone or iPad",
+      "limitations": "Version-specific public documentation only. No personal Notes UI, account settings, store or content accessed. No runtime or cryptographic implementation proof."
+    },
+    {
+      "id": "S-D3-04",
+      "title": "Solve maths in Notes on Mac",
+      "url": "https://support.apple.com/en-gb/guide/notes/apda85974595/4.13/mac/26",
+      "accessed": "2026-10-23",
+      "version_scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "section": "Introduction; Define a variable; Choose how Maths Results appear",
+      "limitations": "Version-specific public documentation only. No personal Notes UI, account settings, store or content accessed. No runtime or cryptographic implementation proof."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-D3-01",
+      "classification": "documented",
+      "claim": "Apple documents locking for iCloud and On My Mac notes. Using the Mac login password for iCloud notes requires two-factor authentication and iCloud Keychain; other devices need iOS 16 or macOS 13 or later. Quick Notes, shared or tagged notes, and notes with audio, video, PDF or document attachments cannot be locked.",
+      "scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D3-01"
+      ],
+      "alternatives": [],
+      "next_probe": "Verify restrictions with synthetic eligible/ineligible notes in an isolated test user; no personal lock changes."
+    },
+    {
+      "id": "F-D3-02",
+      "classification": "documented",
+      "claim": "Apple documents single-word tags allowing hyphens and underscores, all/any selected-tag filtering, and tag renaming across notes and Smart Folders. Participants may need to add a shared-note tag to their own tags; converting it to plain text affects all participants.",
+      "scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D3-02"
+      ],
+      "alternatives": [],
+      "next_probe": "Test token boundaries and rename effects in an isolated corpus; collaborator behavior requires a designated test account."
+    },
+    {
+      "id": "F-D3-03",
+      "classification": "documented",
+      "claim": "Apple documents map and webpage previews for upgraded iCloud or On My Mac notes. Exchange notes cannot attach files, map locations or webpage previews. Inserting photos/scans from iPhone or iPad requires macOS 10.14 or later with iOS 12 or later or iPadOS 13 or later.",
+      "scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D3-03"
+      ],
+      "alternatives": [],
+      "next_probe": "Verify account-specific attachment and preview behavior only with designated synthetic accounts and devices."
+    },
+    {
+      "id": "F-D3-04",
+      "classification": "documented",
+      "claim": "Apple documents Math Results for upgraded iCloud or On My Mac notes. Variables use Latin-alphabet names and must precede their use. Results can be suggested, inserted automatically or disabled; specified numeral systems and mathematical symbols determine input support.",
+      "scope": "Apple Notes User Guide 4.13 / macOS Tahoe 26; accessed 2026-10-23; installed build behavior unverified",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D3-04"
+      ],
+      "alternatives": [],
+      "next_probe": "Test simple expressions and variable-order changes in an isolated corpus with locale recorded."
+    }
+  ],
+  "evidence": [],
+  "completed_experiments": []
+}

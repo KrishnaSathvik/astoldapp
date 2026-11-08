@@ -1,0 +1,10 @@
+--- before/Mac/MacNoteEditorView.swift
++++ after/Mac/MacNoteEditorView.swift
+@@ -258,6 +258,7 @@
+             MacTableReaderView(table: item.table) { readingTable = nil }
+         }
+         .focusedSceneValue(\.macEditorActions, editorActions)
++        .accessibilityElement(children: .contain)
+         .accessibilityIdentifier("mac-note-editor")
+     }
+ 

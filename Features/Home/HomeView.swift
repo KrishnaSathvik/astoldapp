@@ -6,12 +6,28 @@ import SwiftData
 /// Replaces the Home / Recent / All Notes dual-browser (`RULES.md` §0a). Voice, search, calendar,
 /// settings, and the existing editor are preserved.
 struct HomeView: View {
+    @Environment(EditorSaveRegistry.self) private var editorSaves: EditorSaveRegistry?
     @Environment(\.modelContext) private var context
 
-    @State private var editingRoute: EditorRoute?
+    private enum Route: Hashable {
+        case folder(UUID)
+        case editor(EditorRoute)
+    }
+    @State private var path: [Route] = []
+    private var editingRoute: EditorRoute? {
+        get {
+            guard case let .editor(route) = path.last else { return nil }
+            return route
+        }
+        nonmutating set {
+            if let newValue { path.append(.editor(newValue)) }
+            else if case .editor = path.last { path.removeLast() }
+        }
+    }
     @State private var deletion = NoteDeletion()
+    @State private var folderMutations = FolderMutations()
     @State private var searchQuery = ""
-    @State private var isSearchPresented = false
+    @State private var showNewFolder = false
     @State private var showingCalendar = false
     @State private var showingProfile = false
     @State private var showingQuickVoice = false
@@ -20,20 +36,31 @@ struct HomeView: View {
     /// Captured when Quick Voice starts so async transcription still lands in the right project.
     @State private var quickVoiceProjectID: UUID?
     @State private var activeProjectID: UUID?
-    @FocusState private var searchFocused: Bool
+    private var openedFolderID: UUID? {
+        path.compactMap { if case let .folder(id) = $0 { return id }; return nil }.first
+    }
+    @State private var openedFolderName = ""
+    @State private var startNoteInFolder = false
     @Environment(AppLockModel.self) private var lock
 
     private var isSearching: Bool {
-        isSearchPresented || !searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             libraryScreen
-                .navigationDestination(item: $editingRoute) { route in
-                    EditorView(note: route.note, onClose: { editingRoute = nil },
-                               origin: route.origin,
-                               onDeleteNote: { deletion.delete($0, in: context) })
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case let .editor(editor):
+                        EditorView(note: editor.note, onClose: { editingRoute = nil },
+                                   origin: editor.origin, onDeleteNote: { delete($0) })
+                    case let .folder(id):
+                        FolderNotesPage(folderID: id, startWithNote: $startNoteInFolder,
+                                        onSelect: { open($0, from: .folder(openedFolderName)) },
+                                        onDelete: { delete($0) },
+                                        onNewNote: { newNote(from: .folder(openedFolderName)) })
+                    }
                 }
                 .navigationDestination(isPresented: $showingCalendar) {
                     CalendarPage()
@@ -42,44 +69,95 @@ struct HomeView: View {
                     ProfileView(lock: lock)
                 }
         }
+        .onChange(of: openedFolderID) { _, id in
+            if id == nil {
+                openedFolderName = ""
+                if editingRoute == nil { activeProjectID = nil }
+            }
+        }
+        .environment(folderMutations)
+        .safeAreaInset(edge: .top) {
+            if folderMutations.hasFailure {
+                SaveFailureBanner(message: folderMutations.failureMessage) { folderMutations.retry() }
+            }
+            if deletion.hasFailure {
+                SaveFailureBanner(message: deletion.failureMessage) { deletion.retry(in: context) }
+            }
+        }
+    }
+
+    private func delete(_ note: Note) { delete([note]) }
+
+    private func delete(_ notes: [Note]) {
+        deletion.delete(notes, in: context) { [editorSaves] requested in
+            requested.allSatisfy { editorSaves?.flushBeforeMutation($0.id).succeeded != false }
+                ? requested : nil
+        }
     }
 
     private var libraryScreen: some View {
-        ZStack(alignment: .bottom) {
-            Color.ds.groupedCanvas.ignoresSafeArea()
-            if isSearching {
-                searchScreen
-            } else {
-                LibraryNotesList(
-                    onSelect: { open($0, from: .notes) },
-                    onDelete: { deletion.delete($0, in: context) },
-                    onNewNoteInProject: { project in
-                        activeProjectID = project.id
-                        newNote()
-                    },
-                    activeProjectID: $activeProjectID
-                )
-                if deletion.pending != nil {
-                    UndoBanner { deletion.undo(in: context) }
-                        .padding(.bottom, 56)
+        VStack(spacing: 0) {
+            // The icon row is outside the list. A list inside a top safe-area inset scrolls
+            // its rows over that row, so Folders and the notes were drawing through the icons.
+            libraryHeader
+                .padding(.horizontal, DSSpacing.s6)
+                .padding(.top, DSSpacing.s2)
+                .padding(.bottom, DSSpacing.s1)
+                .frame(maxWidth: .infinity)
+                .background(Color.ds.groupedCanvas)
+            ZStack(alignment: .bottom) {
+                if isSearching {
+                    SearchResultsView(query: searchQuery) { open($0, from: .notes) }
+                } else {
+                    LibraryNotesList(
+                        onSelect: { open($0, from: .notes) },
+                        onDelete: { delete($0) },
+                        onDeleteNotes: { delete($0) },
+                        onOpenFolder: { project, startNote in
+                            openFolder(project, startNote: startNote)
+                        },
+                        activeProjectID: $activeProjectID
+                    )
+                    if deletion.pending != nil {
+                        UndoBanner { deletion.undo(in: context) }
+                            .padding(.bottom, DSSpacing.s4)
+                    }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
         }
+        .background(Color.ds.groupedCanvas.ignoresSafeArea())
+        // Match the editor: reserve room below the library instead of covering its header.
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if !isSearching {
-                LibraryBottomBar(
-                    onCalendar: { showingCalendar = true },
-                    onSettings: { showingProfile = true }
+            if showingQuickVoice {
+                QuickVoiceCaptureView(
+                    onCaptured: { [projectID = quickVoiceProjectID] text, delivery in
+                        captureQuickVoiceNote(text, delivery: delivery, projectID: projectID)
+                    },
+                    onClose: { showingQuickVoice = false }
                 )
+                .fixedSize()
+                .padding(.vertical, DSSpacing.s4)
+                .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }
-        .navigationTitle("As Told")
-        .navigationBarTitleDisplayMode(.large)
+        .onChange(of: showingQuickVoice) { _, showing in
+            if !showing { openCapturedNote() }
+        }
+        // The system search field, as shipped in 1.2.0 — iOS places it at the bottom in Liquid Glass.
+        .searchable(text: $searchQuery, prompt: "Search notes")
+        // Home already owns its action row; an empty navigation bar adds a blank band above it.
+        .toolbar(.hidden, for: .navigationBar)
         #if DEBUG
         .task {
             if let q = DebugLaunch.presetSearch {
                 searchQuery = q
-                isSearchPresented = true
+            }
+            if DebugLaunch.openSeededFolder, openedFolderID == nil,
+               let folder = try? context.fetch(FetchDescriptor<Project>()).first {
+                // Exercise the same route without an XCTest runner or accessibility tap.
+                openFolder(folder, startNote: false)
             }
             if DebugLaunch.openCalendar { showingCalendar = true }
             if DebugLaunch.openSettings { showingProfile = true }
@@ -87,53 +165,15 @@ struct HomeView: View {
         }
         #endif
         .animation(DSMotion.standard, value: deletion.pending != nil)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if isSearching {
-                    Button("Cancel") {
-                        searchQuery = ""
-                        isSearchPresented = false
-                        searchFocused = false
-                    }
-                    .accessibilityLabel("Cancel search")
-                } else {
-                    Button {
-                        isSearchPresented = true
-                        searchFocused = true
-                    } label: {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundStyle(Color.ds.textPrimary)
-                    }
-                    .accessibilityLabel("Search notes")
-
-                    Button(action: newNote) {
-                        Image(systemName: "square.and.pencil")
-                            .foregroundStyle(Color.ds.iconCompose)
-                    }
-                    .accessibilityLabel("New note")
-
-                    Button {
-                        quickVoiceProjectID = activeProjectID
-                        showingQuickVoice = true
-                    } label: {
-                        Image(systemName: "mic")
-                            .foregroundStyle(Color.ds.iconVoice)
-                    }
-                    .accessibilityLabel("New voice note")
-                    .accessibilityHint("Starts recording straight away")
-                }
-            }
-        }
-        .fullScreenCover(isPresented: $showingQuickVoice, onDismiss: openCapturedNote) {
-            QuickVoiceCaptureView(
-                onCaptured: captureQuickVoiceNote,
-                onClose: { showingQuickVoice = false }
-            )
+        .fullScreenCover(isPresented: $showNewFolder) {
+            NewFolderSheet { name in createFolder(named: name) }
         }
         .sheet(item: $recoveredRecording, onDismiss: openCapturedNote) { recording in
             RecoveredRecordingView(
                 recording: recording,
-                onTranscribed: captureQuickVoiceNote,
+                onTranscribed: { text, delivery in
+                    captureQuickVoiceNote(text, delivery: delivery, projectID: nil)
+                },
                 onClose: { recoveredRecording = nil }
             )
             .presentationDetents([.height(260), .large])
@@ -144,37 +184,62 @@ struct HomeView: View {
         }
     }
 
-    private var searchScreen: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: DSSpacing.s3) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(Color.ds.textTertiary)
-                TextField("Search notes", text: $searchQuery)
-                    .font(.ds.editorBody)
-                    .foregroundStyle(Color.ds.textPrimary)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($searchFocused)
-                    .submitLabel(.search)
+    /// Drawn in the safe area, not the navigation bar. The bar flattens these glyphs to gray.
+    private var libraryHeader: some View {
+        HStack(spacing: DSSpacing.s6) {
+            Button { showingProfile = true } label: {
+                Image(systemName: "person.fill")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Color.ds.iconProfile)
+                    .frame(width: 40, height: 40)
+                    .background(Color.ds.iconProfile.opacity(0.14), in: Circle())
             }
-            .padding(.horizontal, DSSpacing.s4)
-            .padding(.vertical, DSSpacing.s3)
-            .background(Color.ds.surface, in: RoundedRectangle(cornerRadius: DSRadius.medium, style: .continuous))
-            .padding(.horizontal, DSSpacing.s4)
-            .padding(.top, DSSpacing.s2)
-            .padding(.bottom, DSSpacing.s3)
-
-            if searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Text("Type to search titles and note content.")
-                    .font(.ds.preview)
-                    .foregroundStyle(Color.ds.textSecondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                    .padding(.top, DSSpacing.s6)
-            } else {
-                SearchResultsView(query: searchQuery) { open($0, from: .notes) }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Profile")
+            .accessibilityIdentifier("library-profile")
+            Spacer(minLength: DSSpacing.s4)
+            libraryHeaderButton("calendar", tint: Color.ds.iconCalendar, label: "Calendar") {
+                showingCalendar = true
+            }
+            libraryHeaderButton("folder.badge.plus", tint: Color.ds.iconCompose, label: "New Folder",
+                                 identifier: "library-new-project") {
+                showNewFolder = true
+            }
+            libraryHeaderButton("square.and.pencil", tint: Color.ds.iconCompose, label: "New note") {
+                newNote()
+            }
+            libraryHeaderButton("mic", tint: Color.ds.iconVoice, label: "New voice note",
+                                 hint: "Starts recording straight away") {
+                quickVoiceProjectID = activeProjectID
+                showingQuickVoice = true
             }
         }
-        .onAppear { searchFocused = true }
+    }
+
+    private func libraryHeaderButton(
+        _ systemImage: String,
+        tint: Color,
+        label: String,
+        identifier: String? = nil,
+        hint: String = "",
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.title3.weight(.medium))
+                .foregroundStyle(tint)
+                .frame(width: 36, height: 36)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityHint(hint)
+        .accessibilityIdentifier(identifier ?? label)
+    }
+
+    private func createFolder(named name: String) {
+        folderMutations.create(name: name, in: context) { project in
+            openFolder(project, startNote: true)
+        }
     }
 
     private func findRecoveredRecording() {
@@ -186,20 +251,27 @@ struct HomeView: View {
         editingRoute = EditorRoute(note, from: origin)
     }
 
-    private func newNote() {
+    private func openFolder(_ project: Project, startNote: Bool) {
+        EditorTrace.open("folder route requested")
+        activeProjectID = project.id
+        openedFolderName = project.displayName
+        startNoteInFolder = startNote
+        path.append(.folder(project.id))
+    }
+
+    private func newNote(from origin: EditorOrigin = .notes) {
         EditorTrace.open("new note")
         let note = Note(projectID: activeProjectID)
         context.insert(note)
         EditorTrace.mark("draft created")
-        open(note, from: .notes)
+        open(note, from: origin)
         EditorTrace.mark("navigation requested")
     }
 
-    private func captureQuickVoiceNote(_ transcript: String) {
-        guard let note = QuickVoiceNote.make(from: transcript) else { return }
-        // Destination captured at record start — survives navigation during transcription.
-        note.projectID = quickVoiceProjectID
-        context.insert(note)
+    private func captureQuickVoiceNote(_ transcript: String, delivery: TranscriptDelivery, projectID: UUID?) {
+        guard let editorSaves else { return }
+        delivery.deliver(transcript, projectID: projectID, context: context, saves: editorSaves)
+        guard let note = delivery.note else { return }
         capturedNote = note
         quickVoiceProjectID = nil
     }

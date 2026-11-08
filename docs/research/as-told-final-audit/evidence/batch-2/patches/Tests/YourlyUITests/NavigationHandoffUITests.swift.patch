@@ -1,0 +1,60 @@
+--- before/Tests/YourlyUITests/NavigationHandoffUITests.swift
++++ after/Tests/YourlyUITests/NavigationHandoffUITests.swift
+@@ -30,7 +30,8 @@
+ 
+     private func launched(_ extra: [String] = []) -> XCUIApplication {
+         let app = XCUIApplication()
+-        app.launchArguments = ["-resetStore", "-hasCompletedWelcome", "YES"] + extra
++        app.launchArguments = ["-resetStore", "-hasCompletedWelcome", "YES",
++                               "-iCloudSyncEnabled", "NO", "-appLockEnabled", "NO"] + extra
+         app.launch()
+         return app
+     }
+@@ -54,7 +55,7 @@
+     func testOpeningAnExistingNoteHandsOverCleanly() {
+         let app = launched(["-seedSampleNotes"])
+         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
+-        let row = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Alaska")).firstMatch
++        let row = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Random thoughts at night")).firstMatch
+         XCTAssertTrue(row.waitForExistence(timeout: 10), "seeded note row missing")
+         row.tap()
+         assertHomeChromeIsGone(app, "existing note")
+@@ -177,3 +178,38 @@
+         app.terminate()
+     }
+ }
++
++final class FolderNavigationUITests: XCTestCase {
++    override func setUp() { continueAfterFailure = false }
++
++    func testMinimalFolderCanBeEnteredRepeatedlyAndANewFolderStartsANote() {
++        let app = XCUIApplication()
++        app.launchArguments = ["-resetStore", "-seedMinimalFolder", "-hasCompletedWelcome", "YES",
++                               "-iCloudSyncEnabled", "NO", "-appLockEnabled", "NO"]
++        app.launch()
++        for _ in 0..<3 {
++            let folder = app.staticTexts["Learning"]
++            XCTAssertTrue(folder.waitForExistence(timeout: 10))
++            folder.tap()
++            let note = app.staticTexts["Minimal folder note"]
++            XCTAssertTrue(note.waitForExistence(timeout: 10))
++            note.tap()
++            XCTAssertTrue(app.buttons["Back to Learning"].waitForExistence(timeout: 10))
++            XCTAssertTrue(app.textViews.firstMatch.exists)
++            app.buttons["Back to Learning"].tap()
++            XCTAssertTrue(note.waitForExistence(timeout: 10))
++            app.navigationBars.buttons.firstMatch.tap()
++            XCTAssertTrue(app.buttons["New Folder"].waitForExistence(timeout: 10))
++        }
++        app.buttons["New Folder"].tap()
++        let name = app.textFields["new-folder-name"]
++        XCTAssertTrue(name.waitForExistence(timeout: 10))
++        name.typeText("Trips")
++        app.buttons["Create folder"].tap()
++        XCTAssertTrue(app.buttons["Back to Trips"].waitForExistence(timeout: 10))
++        XCTAssertTrue(app.textViews.firstMatch.exists)
++        app.textViews.firstMatch.typeText("Synthetic trip note")
++        app.buttons["Back to Trips"].tap()
++        XCTAssertTrue(app.staticTexts["Synthetic trip note"].waitForExistence(timeout: 10))
++    }
++}

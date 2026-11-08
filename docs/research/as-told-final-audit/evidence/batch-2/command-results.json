@@ -1,0 +1,134 @@
+[
+  {
+    "log": "folder-baseline.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch1-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyUITests/UnchangedNoteNavigationUITests/testReadingKeepsTimestampAndFolderOrderAcrossBackBackgroundAndRelaunch\" -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 90 -resultBundlePath /private/tmp/as-told-batch2-folder-baseline.xcresult"
+  },
+  {
+    "log": "unit-diagnostic.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests\" -resultBundlePath /private/tmp/as-told-batch2-unit-diagnostic.xcresult"
+  },
+  {
+    "log": "focused1.log",
+    "exitCode": 143,
+    "normallyCompleted": false,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/TableCellEditingFlowTests\" \"-only-testing:YourlyTests/TableCellCommitLifecycleTests\" \"-only-testing:YourlyTests/StructuredEditorUndoTests\" \"-only-testing:YourlyTests/SyncTwoDeviceTests\" \"-only-testing:YourlyUITests/UnchangedNoteNavigationUITests\" \"-only-testing:YourlyUITests/FolderNavigationUITests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 90 -resultBundlePath /private/tmp/as-told-batch2-focused1.xcresult"
+  },
+  {
+    "log": "route-ui.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyUITests/UnchangedNoteNavigationUITests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 90 -resultBundlePath /private/tmp/as-told-batch2-route-ui.xcresult"
+  },
+  {
+    "log": "path-ui.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyUITests/FolderNavigationUITests\" \"-only-testing:YourlyUITests/UnchangedNoteNavigationUITests\" -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 90 -resultBundlePath /private/tmp/as-told-batch2-path-ui.xcresult"
+  },
+  {
+    "log": "isolation-full.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-isolation-full.xcresult"
+  },
+  {
+    "log": "native-undo-focus.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-native-undo-focus.xcresult"
+  },
+  {
+    "log": "undo-fix.log",
+    "exitCode": 143,
+    "normallyCompleted": false,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/TableCellEditingFlowTests\" \"-only-testing:YourlyTests/TableCellCommitLifecycleTests\" \"-only-testing:YourlyTests/StructuredEditorUndoTests\" \"-only-testing:YourlyTests/SyncTwoDeviceTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-undo-fix.xcresult"
+  },
+  {
+    "log": "undo-substitutions.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/TableCellEditingFlowTests\" \"-only-testing:YourlyTests/TableCellCommitLifecycleTests\" \"-only-testing:YourlyTests/StructuredEditorUndoTests\" \"-only-testing:YourlyTests/SyncTwoDeviceTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-undo-substitutions.xcresult"
+  },
+  {
+    "log": "document-undo.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/TableCellEditingFlowTests\" \"-only-testing:YourlyTests/TableCellCommitLifecycleTests\" \"-only-testing:YourlyTests/StructuredEditorUndoTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-document-undo.xcresult"
+  },
+  {
+    "log": "attributed-undo.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/TableCellEditingFlowTests\" \"-only-testing:YourlyTests/TableCellCommitLifecycleTests\" \"-only-testing:YourlyTests/StructuredEditorUndoTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-attributed-undo.xcresult"
+  },
+  {
+    "log": "minimal-cell.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/TableCellEditingFlowTests\" \"-only-testing:YourlyTests/TableCellCommitLifecycleTests\" \"-only-testing:YourlyTests/StructuredEditorUndoTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-minimal-cell.xcresult"
+  },
+  {
+    "log": "refresh-traits.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/TableCellEditingFlowTests\" \"-only-testing:YourlyTests/TableCellCommitLifecycleTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" -resultBundlePath /private/tmp/as-told-batch2-refresh-traits.xcresult"
+  },
+  {
+    "log": "ios-unit-final.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests\" -resultBundlePath /private/tmp/as-told-batch2-ios-unit-final.xcresult"
+  },
+  {
+    "log": "active-input-unit.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=227FA254-9C4A-4F1E-A997-1FB44C3F40CC\" -derivedDataPath /private/tmp/as-told-batch2-ios-max -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests\" -resultBundlePath /private/tmp/as-told-batch2-active-input-unit.xcresult"
+  },
+  {
+    "log": "scene-traits-unit.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=227FA254-9C4A-4F1E-A997-1FB44C3F40CC\" -derivedDataPath /private/tmp/as-told-batch2-ios-max -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests\" -resultBundlePath /private/tmp/as-told-batch2-scene-traits-unit.xcresult"
+  },
+  {
+    "log": "responder-unit.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=227FA254-9C4A-4F1E-A997-1FB44C3F40CC\" -derivedDataPath /private/tmp/as-told-batch2-ios-max -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests\" -resultBundlePath /private/tmp/as-told-batch2-responder-unit.xcresult"
+  },
+  {
+    "log": "native-final.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditedWhileReadingUndoesAndRedoesThroughNativeControls\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditSurvivesLeavingTheNote\" \"-only-testing:YourlyUITests/StructuredEditorUITests/testUndoingAMultiLineConversionTakesOneStep\" -resultBundlePath /private/tmp/as-told-batch2-native-final.xcresult"
+  },
+  {
+    "log": "ios-ui-journeys.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyUITests/NavigationUITests\" \"-only-testing:YourlyUITests/NavigationHandoffUITests\" \"-only-testing:YourlyUITests/CalendarDayNotesUITests\" -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 90 -resultBundlePath /private/tmp/as-told-batch2-ios-ui-journeys.xcresult"
+  },
+  {
+    "log": "mac-unit.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMac -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacTests\" \"-skip-testing:AsToldMacTests/CloudKitIntegrationTests\" \"-skip-testing:AsToldMacTests/MacRelayEndToEndTests\" -resultBundlePath /private/tmp/as-told-batch2-mac-unit.xcresult"
+  },
+  {
+    "log": "mac-ui-final.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacUITests/MacNewNoteControlUITests\" -resultBundlePath /private/tmp/as-told-batch2-mac-ui-final.xcresult"
+  },
+  {
+    "log": "final-ios.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditedWhileReadingUndoesAndRedoesThroughNativeControls\" \"-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditSurvivesLeavingTheNote\" \"-only-testing:YourlyUITests/StructuredEditorUITests/testUndoingAMultiLineConversionTakesOneStep\" \"-only-testing:YourlyUITests/FolderNavigationUITests\" \"-only-testing:YourlyUITests/UnchangedNoteNavigationUITests\" -resultBundlePath /private/tmp/as-told-batch2-final-ios.xcresult"
+  }
+]

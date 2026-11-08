@@ -11,6 +11,14 @@ struct AsToldMacApp: App {
     private let container: ModelContainer
     /// Optional iCloud sync. Off until the person turns it on (`docs/m5.0-icloud-sync-design.md`).
     @State private var sync: SyncController
+    @State private var editorSaves = EditorSaveRegistry()
+    /// One theme and one lock for every window: unlocking one window unlocks the app.
+    @State private var themeStore = ThemeStore()
+    @State private var lock = AppLockModel(
+        enabled: AsToldMacApp.initialLockEnabled,
+        authenticator: DeviceAuthenticator()
+    )
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         var ephemeral = false
@@ -32,10 +40,18 @@ struct AsToldMacApp: App {
         _sync = State(initialValue: SyncController(library: container, isEphemeral: ephemeral))
     }
 
+    /// UI tests and screenshot runs must not stop on the owner's lock. They also must not write
+    /// that choice back over it.
+    private static var initialLockEnabled: Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-inMemoryStore") { return false }
+        #endif
+        return UserDefaults.standard.bool(forKey: "appLockEnabled")
+    }
+
     var body: some Scene {
-        WindowGroup {
-            MacRootView()
-                .environment(sync)
+        WindowGroup("As Told", id: MacScene.main) {
+            window(target: nil)
                 .task {
                     sync.observeAccountChanges()
                     await sync.startIfEnabled()
@@ -50,47 +66,43 @@ struct AsToldMacApp: App {
                 }
         }
         .modelContainer(container)
-        .defaultSize(width: 1100, height: 720)
+        .defaultSize(width: 1180, height: 760)
         .commands {
-            CommandGroup(replacing: .newItem) {
-                Button("New Note") {
-                    NotificationCenter.default.post(name: .asToldNewNote, object: nil)
-                }
-                .keyboardShortcut("n", modifiers: .command)
-                // No key equivalent: ⌘⌫ is "delete to start of line" in the editor, and a menu shortcut
-                // would take it from someone mid-sentence. Delete in the focused sidebar list instead.
-                Button("Delete Note") {
-                    NotificationCenter.default.post(name: .asToldDeleteNote, object: nil)
-                }
-                Button("New Voice Note") {
-                    NotificationCenter.default.post(name: .asToldQuickVoice, object: nil)
-                }
-                .keyboardShortcut("r", modifiers: [.command, .shift])
-                .disabled(!MacTranscriptionConfig.isVoiceAvailable)
-                Button("Search…") {
-                    NotificationCenter.default.post(name: .asToldFocusSearch, object: nil)
-                }
-                .keyboardShortcut("f", modifiers: [.command, .shift])
-                Button("Calendar") {
-                    NotificationCenter.default.post(name: .asToldOpenCalendar, object: nil)
-                }
-                .keyboardShortcut("l", modifiers: [.command, .shift])
-                Button("Settings…") {
-                    NotificationCenter.default.post(name: .asToldOpenSettings, object: nil)
-                }
-                .keyboardShortcut(",", modifiers: .command)
-            }
+            MacLibraryCommands()
             MacFormatCommands()
             MacVoiceCommands()
         }
-    }
-}
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .active:
+                Task { await lock.didBecomeActive() }
+                Task { await sync.resume() }
+            case .inactive, .background:
+                lock.willResignActive()
+            @unknown default:
+                break
+            }
+        }
+        .onChange(of: lock.enabled) { _, isOn in
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-inMemoryStore") { return }
+            #endif
+            UserDefaults.standard.set(isOn, forKey: "appLockEnabled")
+        }
 
-extension Notification.Name {
-    static let asToldNewNote = Notification.Name("asToldNewNote")
-    static let asToldDeleteNote = Notification.Name("asToldDeleteNote")
-    static let asToldQuickVoice = Notification.Name("asToldQuickVoice")
-    static let asToldFocusSearch = Notification.Name("asToldFocusSearch")
-    static let asToldOpenCalendar = Notification.Name("asToldOpenCalendar")
-    static let asToldOpenSettings = Notification.Name("asToldOpenSettings")
+        // Open in New Window: a folder or a note in its own window, with its own navigation.
+        WindowGroup("As Told", for: MacWindowTarget.self) { $target in
+            window(target: target)
+        }
+        .modelContainer(container)
+        .defaultSize(width: 980, height: 700)
+    }
+
+    private func window(target: MacWindowTarget?) -> some View {
+        MacRootView(target: target)
+            .environment(editorSaves)
+            .environment(sync)
+            .environment(themeStore)
+            .environment(lock)
+    }
 }

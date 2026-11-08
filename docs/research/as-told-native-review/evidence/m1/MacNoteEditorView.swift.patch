@@ -1,0 +1,41 @@
+--- Mac/MacNoteEditorView.swift (before M1)
++++ Mac/MacNoteEditorView.swift (verified M1)
+@@ -292,17 +292,29 @@
+     /// Saves only a real change. Opening a note — or leaving it untouched — must not stamp it as
+     /// edited, reorder it in every list, or send it to sync.
+     private func persist(force: Bool = false) {
+-        let trimmedTitle = titleText.trimmingCharacters(in: .whitespacesAndNewlines)
+-        let newTitle: String? = trimmedTitle.isEmpty ? nil : trimmedTitle
++        try? MacNoteEditorPersistence.persist(note, titleText: titleText, bodyText: bodyText,
++                                              context: context, force: force)
++    }
++
++    private func discardIfEmpty() {
++        let store = SwiftDataNoteStore(context: context)
++        try? store.discardIfEmpty(note)
++    }
++}
++
++/// The editor's save path, shared by its debounce and final flush. Kept outside the view so tests
++/// can exercise the actual write against an isolated disk store, without a second implementation.
++@MainActor
++enum MacNoteEditorPersistence {
++    static func persist(_ note: Note, titleText: String, bodyText: String,
++                        context: ModelContext, force: Bool = false) throws {
++        // Reading or editing only the body must not normalize an existing title (including an old
++        // empty/whitespace-only value). Only changed title text uses the shared storage contract.
++        let titleChanged = titleText != (note.title ?? "")
++        let newTitle = titleChanged ? storedTitle(titleText) : note.title
+         guard force || note.title != newTitle || note.body != bodyText else { return }
+         note.title = newTitle
+         note.body = bodyText
+-        let store = SwiftDataNoteStore(context: context)
+-        try? store.save(note)
+-    }
+-
+-    private func discardIfEmpty() {
+-        let store = SwiftDataNoteStore(context: context)
+-        try? store.discardIfEmpty(note)
++        try SwiftDataNoteStore(context: context).save(note)
+     }
+ }

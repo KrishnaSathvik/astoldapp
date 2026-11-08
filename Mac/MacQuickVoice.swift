@@ -9,7 +9,7 @@ import SwiftUI
 struct MacQuickVoiceSheet: View {
     /// Captured at the click. Carried on the request so nothing read later can change it.
     let projectID: UUID?
-    var onCaptured: (String, UUID?) -> Void
+    var onCaptured: (String, UUID?, TranscriptDelivery) -> Void
     var onClose: () -> Void
 
     @State private var model: VoiceCaptureModel?
@@ -23,9 +23,11 @@ struct MacQuickVoiceSheet: View {
                 Color.ds.surface.frame(height: 180)
             }
         }
-        .frame(width: 400)
+        .fixedSize()
         .accessibilityIdentifier("mac-quick-voice")
         .focusable()
+        // Keep keyboard focus for voice shortcuts without outlining the whole capsule.
+        .focusEffectDisabled()
         .focused($isFocused)
         .onAppear { isFocused = true }
         // Escape is Cancel even when a note's text view had focus a moment ago. Leaving the sheet
@@ -42,13 +44,14 @@ struct MacQuickVoiceSheet: View {
     private func start() async {
         guard model == nil else { return }
         let projectID = projectID
+        let delivery = TranscriptDelivery()
         let capture = VoiceCaptureModel(
             recorder: MacVoiceFactory.recorder(),
             service: MacTranscriptionConfig.makeService(),
             retention: MacVoiceFactory.retention(),
             origin: .quickVoice
         ) { text in
-            onCaptured(text, projectID)
+            onCaptured(text, projectID, delivery)
         }
         model = capture
         await capture.begin()
@@ -64,7 +67,7 @@ struct MacQuickVoiceSheet: View {
 /// an anchor nobody chose.
 struct MacRecoveredRecordingSheet: View {
     let recording: RetainedVoiceRecording
-    var onTranscribed: (String) -> Void
+    var onTranscribed: (String, TranscriptDelivery) -> Void
     var onClose: () -> Void
 
     @State private var model: VoiceCaptureModel?
@@ -80,14 +83,15 @@ struct MacRecoveredRecordingSheet: View {
                 }
             }
         }
-        .frame(width: 400)
+        .frame(width: 320)
         .background(Color.ds.surface)
         .task {
             guard model == nil else { return }
+            let delivery = TranscriptDelivery()
             model = VoiceCaptureModel(recovering: recording,
                                       service: MacTranscriptionConfig.makeService(),
                                       retention: MacVoiceFactory.retention()) { text in
-                onTranscribed(text)
+                onTranscribed(text, delivery)
             }
         }
     }

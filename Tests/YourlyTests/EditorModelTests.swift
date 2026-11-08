@@ -1,6 +1,8 @@
 import Testing
 import Foundation
 import SwiftData
+import SwiftUI
+import UIKit
 @testable import Yourly
 
 @MainActor
@@ -292,5 +294,336 @@ struct EmptyDraftDurabilityTests {
         try store.purgeEmptyDrafts()
 
         #expect(try context.fetch(FetchDescriptor<Note>()).count == 1)
+    }
+}
+
+@MainActor
+struct EditorSaveFailureTests {
+    private enum Injected: Error { case write }
+
+    @Test
+    func failureRetryAndFreshDiskReopen() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AsTold-M2-iOS-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("library.store")
+        try autoreleasepool {
+            let container = try NoteStoreContainer.make(inMemory: false, url: url)
+            let context = ModelContext(container)
+            context.autosaveEnabled = false
+            let note = Note(title: "Original", body: "Original body")
+            context.insert(note)
+            try context.save()
+            var fails = true
+            let store = SwiftDataNoteStore(context: context)
+            let session = EditorSaveSession(note: note, write: {
+                if fails { throw Injected.write }
+                try store.save($0)
+            }, removeEmpty: store.discardIfEmpty)
+            let model = EditorModel(note: note, context: context, session: session)
+            let baseline = session.baseline
+            model.title = "  మాట / शब्द 👩🏽‍💻  "
+            model.body = "Pending\n\n  body"
+            #expect(model.flush() == .failed)
+            #expect(model.hasSaveFailure)
+            #expect(model.hasUnsavedChanges)
+            #expect(session.baseline == baseline)
+            #expect(note.body == model.body)
+            fails = false
+            #expect(model.flush() == .saved)
+            #expect(!model.hasSaveFailure)
+            #expect(!model.hasUnsavedChanges)
+        }
+        try autoreleasepool {
+            let container = try NoteStoreContainer.make(inMemory: false, url: url)
+            let context = ModelContext(container)
+            let note = try #require(context.fetch(FetchDescriptor<Note>()).first)
+            #expect(note.title == "  మాట / शब्द 👩🏽‍💻  ")
+            #expect(note.body == "Pending\n\n  body")
+        }
+    }
+
+    @Test
+    func acknowledgedOlderContentDoesNotClearNewTyping() throws {
+        let container = try NoteStoreContainer.make(inMemory: true)
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        let note = Note(title: "Title", body: "Original")
+        context.insert(note)
+        try context.save()
+        weak var editingModel: EditorModel?
+        var calls = 0
+        let session = EditorSaveSession(note: note, write: { _ in
+            calls += 1
+            try context.save()
+            if calls == 1 { editingModel?.body = "Newer edits" }
+        }, removeEmpty: { _ in })
+        let model = EditorModel(note: note, context: context, session: session)
+        editingModel = model
+        model.body = "First edits"
+        #expect(model.flush() == .saved)
+        #expect(session.baseline?.body == "First edits")
+        #expect(model.body == "Newer edits")
+        #expect(model.hasUnsavedChanges)
+        #expect(model.flush() == .saved)
+        #expect(session.baseline?.body == "Newer edits")
+        #expect(!model.hasUnsavedChanges)
+    }
+
+    @Test
+    func failedFinishDoesNotDiscardEmptyLookingPendingEdits() throws {
+        let container = try NoteStoreContainer.make(inMemory: true)
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        let note = Note(title: "Title", body: "Original")
+        context.insert(note)
+        try context.save()
+        let store = SwiftDataNoteStore(context: context)
+        var fails = true
+        var discards = 0
+        let session = EditorSaveSession(note: note, write: {
+            if fails { throw Injected.write }
+            try store.save($0)
+        }, removeEmpty: {
+            discards += 1
+            try store.discardIfEmpty($0)
+        })
+        let model = EditorModel(note: note, context: context, session: session)
+        model.title = ""
+        model.body = "- "
+        #expect(model.finish() == .failed)
+        #expect(discards == 0)
+        #expect(!session.isDiscarded)
+        #expect(model.hasUnsavedChanges)
+        #expect(model.body == "- ")
+        fails = false
+        #expect(model.finish() == .discarded)
+        #expect(discards == 1)
+        #expect(try context.fetchCount(FetchDescriptor<Note>()) == 0)
+    }
+}
+
+@MainActor
+@Suite(.serialized)
+struct EditorSaveLifecycleTests {
+    private enum Injected: Error { case write }
+
+    @Test(arguments: ["typed", "active", "closed", "reopened", "reading"])
+    func failedNavigationRetainsEditsForRetryAndDiskReopen(route: String) async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("AsTold-M2-iOS-Lifecycle-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        // SwiftUI can retain the old hosting graph; clean up only after the test host exits.
+        let url = directory.appendingPathComponent("library.store")
+        try await exerciseEditor(url: url, route: route)
+        let container = try NoteStoreContainer.make(inMemory: false, url: url)
+        let context = ModelContext(container)
+        let note = try #require(context.fetch(FetchDescriptor<Note>()).first)
+        #expect(note.title == "  Original  ")
+        #expect(note.body == (route == "typed" ? "Pending body" : "Pending body తెలుగు"))
+    }
+
+    private func exerciseEditor(url: URL, route: String) async throws {
+        let container = try NoteStoreContainer.make(inMemory: false, url: url)
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        let note = Note(title: "  Original  ", body: "Original body")
+        context.insert(note)
+        try context.save()
+        var fails = true
+        let registry = EditorSaveRegistry { note, context in
+            let store = SwiftDataNoteStore(context: context)
+            return EditorSaveSession(note: note, write: {
+                if fails { throw Injected.write }
+                try store.save($0)
+            }, removeEmpty: store.discardIfEmpty)
+        }
+        let theme = ThemeStore()
+        let controller = UIHostingController(rootView: AnyView(Text("Library")))
+        let window: UIWindow
+        if let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first {
+            window = UIWindow(windowScene: scene)
+        } else {
+            window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        }
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil }
+        func open() async throws {
+            controller.rootView = AnyView(NavigationStack { EditorView(note: note) }
+                .environment(\.modelContext, context).environment(theme).environment(registry))
+            try await settle(controller.view)
+        }
+        func leave() async throws {
+            controller.rootView = AnyView(Text("Library"))
+            try await settle(controller.view)
+        }
+        try await open()
+        let body = try #require(findBody(controller.view))
+        body.isEditable = true
+        body.becomeFirstResponder()
+        body.selectedRange = NSRange(location: 0, length: body.text.utf16.count)
+        body.insertText("Pending body")
+        let delivery = TranscriptDelivery()
+        func deliver() {
+            #expect(delivery.deliver("తెలుగు", to: note, atUTF16: Int.max,
+                                     context: context, saves: registry) == .failed)
+        }
+        if route == "active" { deliver() }
+        if route == "reading" {
+            body.resignFirstResponder()
+            body.isEditable = false
+            deliver()
+            #expect(!body.isFirstResponder)
+        }
+        try await leave()
+        if route == "closed" { deliver() }
+        #expect(note.body == (["active", "closed", "reading"].contains(route) ? "Pending body తెలుగు" : "Pending body"))
+        try #require(registry.hasDetachedFailures)
+        try await open()
+        if route == "reopened" { deliver(); try await settle(controller.view) }
+        #expect(findBody(controller.view)?.text == (route == "typed" ? "Pending body" : "Pending body తెలుగు"))
+        #expect(!registry.hasDetachedFailures)
+        try await leave()
+        #expect(registry.hasDetachedFailures)
+        fails = false
+        registry.retryDetached()
+        #expect(!registry.hasSessions)
+        #expect(!context.hasChanges)
+    }
+
+    private func settle(_ view: UIView) async throws {
+        for _ in 0..<6 {
+            view.layoutIfNeeded()
+            try await Task.sleep(for: .milliseconds(30))
+        }
+    }
+
+    private func findBody(_ view: UIView) -> StructuredTextView? {
+        if let body = view as? StructuredTextView { return body }
+        return view.subviews.lazy.compactMap { findBody($0) }.first
+    }
+}
+
+/// AT-001: an acknowledged value, not a matching mutable Note, makes a write unnecessary.
+@MainActor
+struct EditorNoOpSaveTests {
+    private let original = Date(timeIntervalSince1970: 1_000)
+
+    private func persisted(_ body: String = "Unchanged synthetic text",
+                           title: String? = "  Audit title  ") throws -> (ModelContext, Note) {
+        let context = ModelContext(try NoteStoreContainer.make(inMemory: true))
+        context.autosaveEnabled = false
+        let note = Note(title: title, body: body, createdAt: original, updatedAt: original)
+        context.insert(note)
+        try context.save()
+        return (context, note)
+    }
+
+    // Converted from the original anomaly probe; its original source/log remain in audit evidence.
+    @Test(arguments: [nil, "  Audit title  ", "   "] as [String?])
+    func readingBackgroundingAndFinishingLeaveTimestampUnchanged(_ title: String?) throws {
+        let (context, note) = try persisted(title: title)
+        let model = EditorModel(note: note, context: context)
+        #expect(!model.hasUnsavedChanges)
+        #expect(model.flush() == .unchanged) // inactive/background
+        #expect(model.finish() == .unchanged) // Back
+        #expect(note.updatedAt == original)
+        #expect(note.createdAt == original)
+        #expect(note.title == title)
+        #expect(note.body == "Unchanged synthetic text")
+        #expect(!note.hasChanges)
+    }
+
+    @Test func readingDoesNotCanonicalizePreviouslyStoredMarkers() throws {
+        let (context, note) = try persisted("- [X] Existing marker")
+        let model = EditorModel(note: note, context: context)
+        #expect(model.finish() == .unchanged)
+        #expect(note.body == "- [X] Existing marker")
+        #expect(note.updatedAt == original)
+    }
+
+    @Test func undoToAcknowledgedContentSkipsTheWriteDespiteAnUnrelatedDraft() throws {
+        let (context, note) = try persisted()
+        let model = EditorModel(note: note, context: context)
+        context.insert(Note(body: "Another editor's pending draft"))
+        model.title = "Changed"
+        model.body = "Changed body"
+        model.title = "  Audit title  "
+        model.body = "Unchanged synthetic text"
+        #expect(model.flush() == .unchanged)
+        #expect(model.finish() == .unchanged)
+        #expect(note.updatedAt == original)
+    }
+
+    @Test(arguments: ["title", "body", "checklist", "table", "voice"])
+    func actualChangesStillSaveAndThenBecomeClean(_ change: String) throws {
+        let (context, note) = try persisted()
+        let model = EditorModel(note: note, context: context)
+        switch change {
+        case "title": model.title = "  మాట / शब्द 👩🏽‍💻  "
+        case "checklist": model.body = "- [X] Pack"
+        case "table": model.body = "| City |\n| --- |\n| Fairbanks |"
+        case "voice": model.insertVoiceTranscript("తెలుగు words", atUTF16: 0)
+        default: model.body = "Actual\n\n  body change"
+        }
+        if change != "voice" { #expect(model.flush() == .saved) }
+        #expect(note.updatedAt > original)
+        #expect(note.createdAt == original)
+        if change == "checklist" { #expect(note.body == "- [x] Pack") }
+        if change == "voice" { #expect(note.body.contains("తెలుగు words")) }
+        let acknowledgedAt = note.updatedAt
+        #expect(model.finish() == .unchanged)
+        #expect(note.updatedAt == acknowledgedAt)
+        #expect(!model.hasUnsavedChanges)
+    }
+
+    @Test func alreadyMutatedNoteIsNotAnAcknowledgedBaseline() throws {
+        let (context, note) = try persisted()
+        note.body = "Native edits committed before session creation"
+        let model = EditorModel(note: note, context: context)
+        #expect(model.saveSession.baseline == nil)
+        #expect(model.flush() == .saved)
+        #expect(note.updatedAt > original)
+    }
+
+    @Test func failedWriteMustRetryEvenAfterUndoBackToTheOldBaseline() throws {
+        let (context, note) = try persisted()
+        let store = SwiftDataNoteStore(context: context)
+        var attempts = 0
+        let session = EditorSaveSession(note: note, write: {
+            attempts += 1
+            if attempts == 1 { throw CocoaError(.fileWriteUnknown) }
+            try store.save($0)
+        }, removeEmpty: store.discardIfEmpty)
+        let model = EditorModel(note: note, context: context, session: session)
+        model.body = "Pending"
+        #expect(model.flush() == .failed)
+        model.body = "Unchanged synthetic text"
+        #expect(model.hasUnsavedChanges)
+        #expect(model.flush() == .saved)
+        #expect(attempts == 2)
+        #expect(model.finish() == .unchanged)
+        #expect(attempts == 2)
+    }
+
+    @Test func untouchedReadSurvivesIndependentDiskReopenWithoutCreatingSyncWork() throws {
+        let device = try FakeDevice(1, cloud: FakeCloud())
+        let id = try device.write("Durable original", title: "Read only")
+        try device.sync()
+        let context = device.context
+        context.autosaveEnabled = false
+        let note = try #require(context.fetch(FetchDescriptor<Note>()).first { $0.id == id })
+        let before = note.updatedAt
+        let model = EditorModel(note: note, context: context)
+        #expect(model.flush() == .unchanged)
+        #expect(model.finish() == .unchanged)
+        #expect(try device.coordinator.pendingChanges().isEmpty)
+        let url = try #require(device.container.configurations.first?.url)
+        let reopened = try NoteStoreContainer.make(inMemory: false, url: url)
+        let fresh = ModelContext(reopened)
+        let stored = try #require(fresh.fetch(FetchDescriptor<Note>()).first { $0.id == id })
+        #expect(stored.updatedAt == before)
+        #expect(stored.body == "Durable original")
+        #expect(stored.title == "Read only")
     }
 }

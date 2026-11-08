@@ -1,0 +1,17 @@
+{
+  "Features/Editor/EditorModel.swift": "da28cfd2b47666d5c5fdd132bba916cd818e3e2bbdc50f0e33aa042d78e8eda6",
+  "Features/Editor/EditorView.swift": "410161f5a3be9a792b39da112ebcffb8fe17d671732256c3f93487b645d11365",
+  "Mac/AsToldMacApp.swift": "e57a9e0b70f59de4c982dfab10636a901823b2d4c630b8d49ebf2f5345d5fb12",
+  "Mac/MacNoteEditorView.swift": "960d73ac798d74eb3ec1358569129c3bbef2adfab7badea7122fef64540f385e",
+  "Tests/AsToldMacTests/MacNotePersistenceTests.swift": "7119bd6549df4514b2c7bca27ce5844b7bb0374cd96a857f3cc59ddf0d98edd4",
+  "Tests/YourlyTests/EditorModelTests.swift": "e878719805e5be6a6d0dcf323696b1774a10fbf73e8ff7f45293f2747a8bd406",
+  "App/AppRootView.swift": "7a5079fb37e8a6ed6c80d1c826e6899cff94feeb797e38e3f790763982bf02f2",
+  "Mac/MacRootView.swift": "1ae5be811e2fe96e823e6beb85cba5f8d605e4e8a2c05f66cc9ba321821a560e",
+  "Core/Persistence/NoteDeletion.swift": "fd8aa9ca09fea2eec39d65bd3a4732dcf9b69f39d35bb35045b247be159702ec",
+  "Core/Persistence/RecentlyDeletedNotes.swift": "ac791eb1b3cab03afcbe80561dd2c0ce14b3a3b9d8d719d69cc71389236ef12e",
+  "Features/Home/HomeView.swift": "c7634be512a5c12a73902c5f61357b7b0afe13df83c41205f80cd807666eb01b",
+  "Features/Calendar/CalendarPage.swift": "668c9377aefae6fa3c175103c9ad55eabb088b23a63d9778c799ea4f038ff117",
+  "Tests/YourlyTests/NoteStoreDeleteTests.swift": "d9db01b0ec69256d0559ab2d697e4ce558260d0e5f7cdac5e04e24e65f3562c9",
+  "Core/Persistence/EditorSaveSession.swift": "12a855d989a744d8fa2dfbf71a668a0e69bbe4867794b5f15413fa0d65d2df17",
+  "Core/DesignSystem/SaveFailureBanner.swift": "cef41b2e93730454276da233f7c7eafc7ffdb8ff787a13ed3bda1e327a1db107"
+}

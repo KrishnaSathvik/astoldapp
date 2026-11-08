@@ -1,0 +1,364 @@
+{
+  "timestamp": "2026-10-24T01:10:24.648861+00:00",
+  "operation": "python3 scripts/capture_type_metadata.py",
+  "python_version": "3.14.3",
+  "script_sha256": "1766e5a129e88fdba5dab3963de9f76318a42ffa66db97ad6ebb7217f9050b6b",
+  "target": "/System/Applications/Notes.app",
+  "executable_sha256": "d95c11101f67217d37df1fa084791493b5470ddc437872c503d88ecff8cb7637",
+  "plist_path": "/System/Applications/Notes.app/Contents/Info.plist",
+  "plist_sha256": "e0cad1aa31b144bcefbf4965150211dc519fd469278d47b695013e02643834d2",
+  "metadata": {
+    "CFBundleIdentifier": "com.apple.Notes",
+    "CFBundleShortVersionString": "4.13",
+    "CFBundleVersion": "3146.141.6",
+    "LSMinimumSystemVersion": "26.6",
+    "CFBundleDocumentTypes": [
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Notes Archive",
+        "CFBundleTypeRole": "Editor",
+        "LSHandlerRank": "Owner",
+        "LSItemContentTypes": [
+          "com.apple.notes.archive"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Notes AirDrop Document",
+        "CFBundleTypeRole": "Viewer",
+        "LSHandlerRank": "Owner",
+        "LSItemContentTypes": [
+          "com.apple.notes.airdrop.document"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Evernote Archive",
+        "CFBundleTypeRole": "Viewer",
+        "LSHandlerRank": "Alternate",
+        "LSItemContentTypes": [
+          "com.evernote.enex"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Plain text",
+        "CFBundleTypeRole": "Viewer",
+        "LSHandlerRank": "Alternate",
+        "LSItemContentTypes": [
+          "public.text"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "HTML",
+        "CFBundleTypeRole": "Viewer",
+        "LSHandlerRank": "Alternate",
+        "LSItemContentTypes": [
+          "public.html"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Rich text file",
+        "CFBundleTypeRole": "Viewer",
+        "LSHandlerRank": "Alternate",
+        "LSItemContentTypes": [
+          "public.rtf"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Rich text format directory",
+        "CFBundleTypeRole": "Viewer",
+        "LSHandlerRank": "Alternate",
+        "LSItemContentTypes": [
+          "com.apple.rtfd"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Stickies Export",
+        "CFBundleTypeRole": "Viewer",
+        "LSHandlerRank": "Default",
+        "LSItemContentTypes": [
+          "com.apple.stickies.appexport"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Note",
+        "CFBundleTypeRole": "Editor",
+        "LSHandlerRank": "Owner",
+        "LSItemContentTypes": [
+          "com.apple.notes.note"
+        ]
+      },
+      {
+        "CFBundleTypeIconSystemGenerated": 1,
+        "CFBundleTypeName": "Generic",
+        "CFBundleTypeRole": "Editor",
+        "LSHandlerRank": "Default",
+        "LSItemContentTypes": [
+          "public.data",
+          "public.directory"
+        ],
+        "role": "None"
+      }
+    ],
+    "CFBundleURLTypes": [
+      {
+        "CFBundleTypeRole": "Editor",
+        "CFBundleURLName": "com.apple.Notes",
+        "CFBundleURLSchemes": [
+          "notes",
+          "applenotes"
+        ]
+      }
+    ],
+    "UTExportedTypeDeclarations": [
+      {
+        "UTTypeConformsTo": [
+          "public.content"
+        ],
+        "UTTypeDescription": "Notes Text Attachment",
+        "UTTypeIdentifier": "com.apple.notes.textattachment",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.notes.inlinetextattachment"
+        ],
+        "UTTypeDescription": "Mentions inline attachments of Notes",
+        "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.mention",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.notes.inlinetextattachment"
+        ],
+        "UTTypeDescription": "Tag inline attachments of Notes",
+        "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.hashtag",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.notes.inlinetextattachment"
+        ],
+        "UTTypeDescription": "Link inline attachments of Notes",
+        "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.link",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.notes.inlinetextattachment"
+        ],
+        "UTTypeDescription": "Calculate result inline attachments of Notes",
+        "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.calculateresult",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.notes.inlinetextattachment"
+        ],
+        "UTTypeDescription": "Calculate graph expression inline attachments of Notes",
+        "UTTypeIdentifier": "com.apple.notes.inlinetextattachment.calculategraphexpression",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.content"
+        ],
+        "UTTypeDescription": "Base type of inline attachments of Notes",
+        "UTTypeIdentifier": "com.apple.notes.inlinetextattachment",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.package",
+          "public.composite-content"
+        ],
+        "UTTypeDescription": "Notes Archive",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "com.apple.notes.archive",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "notesarchive"
+          ]
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.content",
+          "public.data"
+        ],
+        "UTTypeDescription": "Notes AirDrop Document",
+        "UTTypeIdentifier": "com.apple.notes.airdrop.document",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "notesairdropdocument"
+          ]
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.composite-content"
+        ],
+        "UTTypeDescription": "Note",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "com.apple.notes.note",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": []
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.content",
+          "public.data"
+        ],
+        "UTTypeDescription": "Note",
+        "UTTypeIdentifier": "com.apple.notes.spotlightrecord",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "notesspotlightrecord"
+          ]
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.content"
+        ],
+        "UTTypeDescription": "Notes table attachment",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "com.apple.notes.table",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.content"
+        ],
+        "UTTypeDescription": "Notes todo attachment",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "com.apple.notes.todo",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.content"
+        ],
+        "UTTypeDescription": "Notes gallery attachment",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "com.apple.notes.gallery",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.composite-content"
+        ],
+        "UTTypeDescription": "Notes rich text pasteboard data",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "com.apple.notes.richtext",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.content"
+        ],
+        "UTTypeDescription": "Notes fullscreen drawing attachment",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "com.apple.notes.sketch",
+        "UTTypeTagSpecification": {}
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.archive"
+        ],
+        "UTTypeIdentifier": "com.apple.DocumentCamera.scan-archive",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "appledocumentscanarchive"
+          ]
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.paper.doc"
+        ],
+        "UTTypeDescription": "PDF Document",
+        "UTTypeIdentifier": "com.apple.paper.doc.pdf"
+      },
+      {
+        "UTTypeConformsTo": [
+          "com.apple.paper.doc"
+        ],
+        "UTTypeDescription": "Scanned Document",
+        "UTTypeIdentifier": "com.apple.paper.doc.scan"
+      }
+    ],
+    "UTImportedTypeDeclarations": [
+      {
+        "UTTypeConformsTo": [
+          "com.apple.package",
+          "public.composite-content"
+        ],
+        "UTTypeDescription": "Stickies Export",
+        "UTTypeIdentifier": "com.apple.stickies.appexport",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "stickiesappexport"
+          ]
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.composite-content"
+        ],
+        "UTTypeDescription": "Apple Paper Document",
+        "UTTypeIdentifier": "com.apple.paper"
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.composite-content"
+        ],
+        "UTTypeDescription": "Apple Paper Document",
+        "UTTypeIdentifier": "com.apple.paper.doc"
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.xml"
+        ],
+        "UTTypeDescription": "Evernote Archive",
+        "UTTypeIdentifier": "com.evernote.enex",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "enex"
+          ]
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.plain-text"
+        ],
+        "UTTypeDescription": "Markdown text file",
+        "UTTypeIdentifier": "net.daringfireball.markdown",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "md",
+            "markdown"
+          ],
+          "public.mime-type": [
+            "text/markdown"
+          ]
+        }
+      }
+    ],
+    "NSUserActivityTypes": [
+      "ICNoteIntent",
+      "ICNotesFolderIntent",
+      "com.apple.Notes",
+      "com.apple.notes.activity.edit-note"
+    ],
+    "CKSharingSupported": true
+  },
+  "limitations": "Declarations only. No Launch Services registration query, URL open, document import/export, UI, store, account or permission inspection. Type declarations do not establish storage layout or round-trip fidelity."
+}

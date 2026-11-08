@@ -1,0 +1,80 @@
+[
+  {
+    "log": "reproduction.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMac -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacTests/SyncPersistenceFailureTests\" \"-only-testing:AsToldMacTests/FolderPersistenceFailureTests\" -resultBundlePath /private/tmp/as-told-batch3-reproduction.xcresult"
+  },
+  {
+    "log": "boundaries.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMac -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacTests/SyncPersistenceFailureTests\" \"-only-testing:AsToldMacTests/FolderPersistenceFailureTests\" \"-only-testing:AsToldMacTests/SyncTwoDeviceTests\" -resultBundlePath /private/tmp/as-told-batch3-boundaries.xcresult"
+  },
+  {
+    "log": "focused-mac.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMac -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacTests/SyncPersistenceFailureTests\" \"-only-testing:AsToldMacTests/SyncPersistenceRetryTests\" \"-only-testing:AsToldMacTests/FolderPersistenceFailureTests\" \"-only-testing:AsToldMacTests/FolderPersistenceRetryTests\" \"-only-testing:AsToldMacTests/SyncTwoDeviceTests\" -resultBundlePath /private/tmp/as-told-batch3-focused-mac.xcresult"
+  },
+  {
+    "log": "focused-ios.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/SyncPersistenceFailureTests\" \"-only-testing:YourlyTests/SyncPersistenceRetryTests\" \"-only-testing:YourlyTests/FolderPersistenceFailureTests\" \"-only-testing:YourlyTests/FolderPersistenceRetryTests\" \"-only-testing:YourlyTests/SyncTwoDeviceTests\" \"-only-testing:YourlyTests/ProjectStoreTests\" \"-only-testing:YourlyUITests/FolderPersistenceUITests\" -resultBundlePath /private/tmp/as-told-batch3-focused-ios.xcresult"
+  },
+  {
+    "log": "mac-ui.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests\" -resultBundlePath /private/tmp/as-told-batch3-mac-ui.xcresult"
+  },
+  {
+    "log": "ios-final.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/SyncPersistenceFailureTests\" \"-only-testing:YourlyTests/SyncPersistenceRetryTests\" \"-only-testing:YourlyTests/SyncCursorPersistenceTests\" \"-only-testing:YourlyTests/FolderPersistenceFailureTests\" \"-only-testing:YourlyTests/FolderPersistenceRetryTests\" \"-only-testing:YourlyTests/SyncTwoDeviceTests\" \"-only-testing:YourlyTests/ProjectStoreTests\" \"-only-testing:YourlyUITests/FolderPersistenceUITests/testMoveSheetStaysOpenOnFailureAndDismissesOnlyAfterRetry\" -resultBundlePath /private/tmp/as-told-batch3-ios-final.xcresult"
+  },
+  {
+    "log": "mac-ui-corrected.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testDeleteFailureRetainsFolderAndRetryPreservesNotes\" \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testMoveFailureKeepsMembershipUntilRetry\" -resultBundlePath /private/tmp/as-told-batch3-mac-ui-corrected.xcresult"
+  },
+  {
+    "log": "mac-ui-final.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testDeleteFailureRetainsFolderAndRetryPreservesNotes\" \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testMoveFailureKeepsMembershipUntilRetry\" -resultBundlePath /private/tmp/as-told-batch3-mac-ui-final.xcresult"
+  },
+  {
+    "log": "mac-ui-verified.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testDeleteFailureRetainsFolderAndRetryPreservesNotes\" \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testMoveFailureKeepsMembershipUntilRetry\" -resultBundlePath /private/tmp/as-told-batch3-mac-ui-verified.xcresult"
+  },
+  {
+    "log": "ios-edges.log",
+    "exitCode": 65,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/SyncPersistenceEdgeTests\" -resultBundlePath /private/tmp/as-told-batch3-ios-edges.xcresult"
+  },
+  {
+    "log": "mac-ui-pass.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testDeleteFailureRetainsFolderAndRetryPreservesNotes\" \"-only-testing:AsToldMacUITests/MacFolderPersistenceUITests/testMoveFailureKeepsMembershipUntilRetry\" -resultBundlePath /private/tmp/as-told-batch3-mac-ui-pass.xcresult"
+  },
+  {
+    "log": "ios-unit-final.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination \"platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580\" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:YourlyTests/SyncPersistenceFailureTests\" \"-only-testing:YourlyTests/SyncPersistenceRetryTests\" \"-only-testing:YourlyTests/SyncCursorPersistenceTests\" \"-only-testing:YourlyTests/SyncPersistenceEdgeTests\" \"-only-testing:YourlyTests/FolderPersistenceFailureTests\" \"-only-testing:YourlyTests/FolderPersistenceRetryTests\" \"-only-testing:YourlyTests/SyncTwoDeviceTests\" \"-only-testing:YourlyTests/ProjectStoreTests\" -resultBundlePath /private/tmp/as-told-batch3-ios-unit-final.xcresult"
+  },
+  {
+    "log": "mac-unit-final.log",
+    "exitCode": 0,
+    "normallyCompleted": true,
+    "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme AsToldMac -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never \"-only-testing:AsToldMacTests/SyncPersistenceFailureTests\" \"-only-testing:AsToldMacTests/SyncPersistenceRetryTests\" \"-only-testing:AsToldMacTests/SyncCursorPersistenceTests\" \"-only-testing:AsToldMacTests/SyncPersistenceEdgeTests\" \"-only-testing:AsToldMacTests/FolderPersistenceFailureTests\" \"-only-testing:AsToldMacTests/FolderPersistenceRetryTests\" \"-only-testing:AsToldMacTests/SyncTwoDeviceTests\" -resultBundlePath /private/tmp/as-told-batch3-mac-unit-final.xcresult"
+  }
+]

@@ -18,7 +18,7 @@ struct RecoveredRecordingView: View {
     let recording: RetainedVoiceRecording
     /// Called with the transcript a successful retry produced. The caller owns note creation — the
     /// same rule Quick Voice follows, for the same reason (`QuickVoiceNote`).
-    var onTranscribed: (String) -> Void
+    var onTranscribed: (String, TranscriptDelivery) -> Void
     var onClose: () -> Void
 
     /// Injectable so tests and previews can drive it without a network.
@@ -48,8 +48,9 @@ struct RecoveredRecordingView: View {
         .background(Color.ds.canvas)
         .task {
             guard model == nil else { return }
+            let delivery = TranscriptDelivery()
             model = makeModel(recording) { text in
-                onTranscribed(text)
+                onTranscribed(text, delivery)
                 onClose()
             }
         }

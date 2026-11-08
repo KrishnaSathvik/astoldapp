@@ -136,3 +136,91 @@ struct AppLockColdLaunchTests {
         #expect(model.phase == .unlocked)
     }
 }
+
+private final class MemoryPasscodeStore: PasscodeStoring, @unchecked Sendable {
+    private let mutex = NSLock()
+    private var record: Data?
+
+    func hasPasscode() -> Bool { mutex.withLock { record != nil } }
+
+    func set(_ code: String) -> Bool {
+        guard let made = AppPasscode.makeRecord(code) else { return false }
+        mutex.withLock { record = made }
+        return true
+    }
+
+    func matches(_ code: String) -> Bool {
+        mutex.withLock { record.map { AppPasscode.matches(code, record: $0) } ?? false }
+    }
+
+    func clear() { mutex.withLock { record = nil } }
+}
+
+private final class CountingAuthenticator: Authenticating, @unchecked Sendable {
+    private let mutex = NSLock()
+    private var _calls = 0
+    var calls: Int { mutex.withLock { _calls } }
+    func authenticate(reason: String) async -> Bool {
+        mutex.withLock { _calls += 1 }
+        return true
+    }
+}
+
+@MainActor
+struct AppPasscodeLockTests {
+    @Test func aSaltedRecordMatchesOnlyThatCode() throws {
+        let record = try #require(AppPasscode.makeRecord("123456"))
+        #expect(AppPasscode.matches("123456", record: record))
+        #expect(!AppPasscode.matches("654321", record: record))
+        #expect(!AppPasscode.isWellFormed("12345"))
+        #expect(!AppPasscode.isWellFormed("12345a"))
+    }
+
+    @Test func chosenCodeUnlocksAndAWrongCodeStaysLocked() {
+        let store = MemoryPasscodeStore()
+        let model = AppLockModel(
+            enabled: false,
+            authenticator: CountingAuthenticator(),
+            usesDeviceAuthentication: false,
+            passcodes: store
+        )
+        #expect(model.enable(withPasscode: "123456"))
+        #expect(model.enabled)
+        #expect(model.phase == .unlocked)
+        model.willResignActive()
+        #expect(model.phase == .covered)
+        #expect(!model.unlock(withPasscode: "000000"))
+        #expect(model.phase == .covered)
+        #expect(model.unlock(withPasscode: "123456"))
+        #expect(model.phase == .unlocked)
+    }
+
+    @Test func becomingActiveWithoutBiometryDoesNotPresentSystemAuthentication() async {
+        let authenticator = CountingAuthenticator()
+        let model = AppLockModel(
+            enabled: true,
+            authenticator: authenticator,
+            usesDeviceAuthentication: false,
+            passcodes: MemoryPasscodeStore()
+        )
+        await model.didBecomeActive()
+        #expect(authenticator.calls == 0)
+        #expect(model.phase == .locked)
+        #expect(!model.hasChosenCode)
+    }
+
+    @Test func disablingClearsTheChosenCode() {
+        let store = MemoryPasscodeStore()
+        let model = AppLockModel(
+            enabled: false,
+            authenticator: MockAuthenticator(result: true),
+            usesDeviceAuthentication: false,
+            passcodes: store
+        )
+        #expect(model.enable(withPasscode: "123456"))
+        model.disable()
+        #expect(!model.enabled)
+        #expect(!model.unlock(withPasscode: "123456"))
+        #expect(!store.hasPasscode())
+    }
+}

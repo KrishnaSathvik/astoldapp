@@ -11,13 +11,21 @@ struct AppRootView: View {
 
     @State private var lock = AppLockModel(
         enabled: UserDefaults.standard.bool(forKey: "appLockEnabled"),
-        authenticator: DeviceAuthenticator()
+        authenticator: DeviceAuthenticator(),
+        usesDeviceAuthentication: AppLockCopy.hasBiometry
     )
     @State private var themeStore = ThemeStore()
+    @State private var editorSaves = EditorSaveRegistry()
 
     var body: some View {
         ZStack {
             main
+                .safeAreaInset(edge: .top) {
+                    if editorSaves.hasDetachedFailures {
+                        SaveFailureBanner { editorSaves.retryDetached() }
+                    }
+                }
+                .environment(editorSaves)
                 .environment(lock)
                 .environment(themeStore)
 
@@ -25,10 +33,10 @@ struct AppRootView: View {
             case .covered:
                 PrivacyCover().transition(.opacity)
             case .locked:
-                LockView { Task { await lock.attemptUnlock() } }.transition(.opacity)
+                LockView(lock: lock) { Task { await lock.attemptUnlock() } }.transition(.opacity)
             case .unlocked:
                 #if DEBUG
-                if DebugLaunch.forceLocked { LockView(onUnlock: {}) }
+                if DebugLaunch.forceLocked { LockView(lock: lock, onUnlock: {}) }
                 #endif
             }
         }
@@ -89,7 +97,7 @@ struct AppRootView: View {
                     let store = SwiftDataNoteStore(context: context)
                     try? store.purgeDeleted()
                     // Drafts stranded by a termination while an editor was open (RULES.md §4).
-                    try? store.purgeEmptyDrafts()
+                    if !editorSaves.hasSessions { try? store.purgeEmptyDrafts() }
                 }
         } else {
             WelcomeView(onContinue: { hasCompletedWelcome = true })

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "before",
+    "result_bundle": "/private/tmp/as-told-batch4-before.xcresult",
+    "exit_code": 65,
+    "outcome": "Harness compile failure; zero tests executed"
+  },
+  {
+    "name": "before2",
+    "result_bundle": "/private/tmp/as-told-batch4-before2.xcresult",
+    "exit_code": 65,
+    "outcome": "UI runner initialization failed: authentication timeout; zero test methods executed"
+  },
+  {
+    "name": "before-auth",
+    "result_bundle": "/private/tmp/as-told-batch4-before-auth.xcresult",
+    "exit_code": 65,
+    "outcome": "Explicit authentication attempt also timed out; zero test methods executed"
+  },
+  {
+    "name": "build",
+    "result_bundle": "/private/tmp/as-told-batch4-build.xcresult",
+    "exit_code": 65,
+    "outcome": "Harness query compile failure; zero tests executed"
+  },
+  {
+    "name": "build2",
+    "result_bundle": "/private/tmp/as-told-batch4-build2.xcresult",
+    "exit_code": 0,
+    "outcome": "Build for testing succeeded; no tests executed"
+  },
+  {
+    "name": "resume",
+    "result_bundle": "/private/tmp/as-told-batch4-resume.xcresult",
+    "exit_code": 65,
+    "selected": 6,
+    "passed": 1,
+    "failed": 5
+  },
+  {
+    "name": "native2",
+    "result_bundle": "/private/tmp/as-told-batch4-native2.xcresult",
+    "exit_code": 65,
+    "selected": 2,
+    "passed": 0,
+    "failed": 2
+  },
+  {
+    "name": "final",
+    "result_bundle": "/private/tmp/as-told-batch4-final.xcresult",
+    "exit_code": 0,
+    "selected": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  {
+    "name": "native3",
+    "result_bundle": "/private/tmp/as-told-batch4-native3.xcresult",
+    "exit_code": null,
+    "outcome": "Interrupted by conversation turn before normal completion; incomplete result bundle. Five-week method reported a test geometry failure; sidebar method had not completed. Not a pass."
+  },
+  {
+    "name": "empty-visible",
+    "result_bundle": "/private/tmp/as-told-batch4-empty-visible.xcresult",
+    "exit_code": 0,
+    "selected": 4,
+    "passed": 4,
+    "failed": 0
+  }
+]

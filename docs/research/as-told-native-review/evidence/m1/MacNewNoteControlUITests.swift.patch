@@ -1,0 +1,64 @@
+--- Tests/AsToldMacUITests/MacNewNoteControlUITests.swift (before M1)
++++ Tests/AsToldMacUITests/MacNewNoteControlUITests.swift (verified M1)
+@@ -152,6 +152,61 @@
+ 
+     // MARK: - Editor
+ 
++    /// Real folder navigation complements the hosted editor's exact timestamp/disk assertions.
++    /// This launch is explicitly in memory and contains only the existing synthetic seed library.
++    @MainActor
++    func testM1TitleSurvivesBodyEditAndFolderNavigation() {
++        app.launchArguments += ["-seedLibrary"]
++        app.launch()
++        app.activate()
++        if !app.windows.firstMatch.waitForExistence(timeout: 8) {
++            // The production New Note command opens the main window when none is focused.
++            app.typeKey("n", modifierFlags: .command)
++        }
++        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 10))
++        let learning = app.outlines.staticTexts["Learning"].firstMatch
++        XCTAssertTrue(learning.waitForExistence(timeout: 5))
++        learning.click()
++        let initialRow = app.buttons.matching(
++            NSPredicate(format: "label BEGINSWITH 'Yellowstone notes'")).firstMatch
++        XCTAssertTrue(initialRow.waitForExistence(timeout: 5))
++        initialRow.click()
++        let savedRow = app.buttons.matching(
++            NSPredicate(format: "label BEGINSWITH 'M1 Synthetic'")).firstMatch
++        // The workspace's outer identifier replaces child identifiers in the current AX tree.
++        let title = app.textFields.matching(NSPredicate(format: "placeholderValue == 'Title'")).firstMatch
++        let back = app.buttons["Back to Learning"]
++        XCTAssertTrue(title.waitForExistence(timeout: 10))
++        title.click()
++        app.typeKey("a", modifierFlags: .command)
++        // Double spaces are covered by native insertion tests; keyboard double-space can
++        // intentionally trigger the system's period substitution before persistence sees it.
++        title.typeText(" M1 Synthetic ")
++        back.click()
++        XCTAssertTrue(savedRow.waitForExistence(timeout: 5))
++        func reopen() {
++            let row = app.buttons.matching(
++                NSPredicate(format: "label BEGINSWITH 'M1 Synthetic'")).firstMatch
++            XCTAssertTrue(row.waitForExistence(timeout: 5))
++            row.click()
++            XCTAssertTrue(title.waitForExistence(timeout: 5))
++            XCTAssertEqual(title.value as? String, " M1 Synthetic ")
++        }
++        reopen()
++        editor.click()
++        app.typeKey("a", modifierFlags: .command)
++        editor.typeText("M1 synthetic body edit")
++        back.click()
++        XCTAssertTrue(savedRow.waitForExistence(timeout: 5))
++        reopen()
++        XCTAssertEqual(editor.value as? String, "M1 synthetic body edit")
++        // Leave an untouched reopened editor through the production Back action as well.
++        back.click()
++        XCTAssertTrue(savedRow.waitForExistence(timeout: 5))
++        reopen()
++        XCTAssertEqual(editor.value as? String, "M1 synthetic body edit")
++    }
++
+     func testTheStyleChooserShowsAllThreeTextStyles() {
+         launch(["-seedLibrary", "-openNote", "Yellowstone notes"])
+         XCTAssertTrue(editor.waitForExistence(timeout: 10))

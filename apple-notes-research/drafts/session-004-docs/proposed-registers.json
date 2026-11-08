@@ -1,0 +1,71 @@
+{
+  "sources": [
+    {
+      "id": "S-D4-01",
+      "title": "Keyboard shortcuts and gestures in Notes on Mac",
+      "url": "https://support.apple.com/en-gb/guide/notes/apd46c25187e/4.13/mac/26",
+      "accessed": "2026-10-24",
+      "version_scope": "Notes guide 4.13 / macOS26",
+      "section": "General; Edit notes; Navigate in tables",
+      "limitations": "Public documentation only; no Notes UI/store access or installed behavior verification."
+    },
+    {
+      "id": "S-D4-02",
+      "title": "Send a note using other apps on Mac",
+      "url": "https://support.apple.com/en-gb/guide/notes/apd87126fb6a/4.13/mac/26",
+      "accessed": "2026-10-24",
+      "version_scope": "Notes guide 4.13 / macOS26",
+      "section": "Introduction; sharing options; locked-note note",
+      "limitations": "Public documentation only; no Notes UI/store access or installed behavior verification."
+    },
+    {
+      "id": "S-D4-03",
+      "title": "Import or share notes and files to the Notes app",
+      "url": "https://support.apple.com/en-us/102223",
+      "accessed": "2026-10-24",
+      "version_scope": "Unversioned support article, published 2026-04-02; Markdown section explicitly specifies OS26 or later",
+      "section": "Import text files to Notes; Import Markdown files (.md) to Notes",
+      "limitations": "Public documentation only; no Notes UI/store access or installed behavior verification."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-D4-01",
+      "classification": "documented",
+      "claim": "Apple documents Command-N for a note, Option-Command-F for global search, Return to edit the selected note at its end, and Command-Return back to the list. Tab cycles sidebar/list/search only outside editing. Option-Return inserts a cell paragraph; shortcuts can vary with keyboard language/layout.",
+      "scope": "Notes guide 4.13 / macOS26",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D4-01"
+      ],
+      "alternatives": [],
+      "next_probe": "Verify focus transitions and table editing with synthetic notes and recorded keyboard layout."
+    },
+    {
+      "id": "F-D4-02",
+      "classification": "documented",
+      "claim": "Apple documents sending copies through other apps rather than live updates. AirDrop sends formatted content into recipient Notes; Mail/Messages insert formatted content into messages. Sending a viewed locked note produces content viewable without its password.",
+      "scope": "Notes guide 4.13 / macOS26",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D4-02"
+      ],
+      "alternatives": [],
+      "next_probe": "Inspect synthetic outgoing previews only; sending requires explicit authorization and a designated recipient."
+    },
+    {
+      "id": "F-D4-03",
+      "classification": "documented",
+      "claim": "Apple states unsupported ENEX attachments or features are omitted during import. Markdown-to-rich-text import is documented for macOS26/iOS26/iPadOS26 and later.",
+      "scope": "Unversioned support article, published 2026-04-02; Markdown section explicitly specifies OS26 or later",
+      "evidence_ids": [],
+      "source_ids": [
+        "S-D4-03"
+      ],
+      "alternatives": [],
+      "next_probe": "Import a synthetic ENEX fixture with known supported/unsupported items and compare source with output."
+    }
+  ],
+  "evidence": [],
+  "completed_experiments": []
+}

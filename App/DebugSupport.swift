@@ -7,6 +7,9 @@ import SwiftData
 ///  -openSampleEditor  routes straight into a new Editor
 ///  -hasCompletedWelcome YES   (handled automatically by UserDefaults launch args)
 enum DebugLaunch {
+    static var seedMinimalTable: Bool { args.contains("-seedMinimalTable") }
+    static var seedMinimalFolder: Bool { args.contains("-seedMinimalFolder") }
+    static var openSeededFolder: Bool { args.contains("-openSeededFolder") }
     static var seedSampleNotes: Bool { args.contains("-seedSampleNotes") }
     /// Seeds the sample timeline shifted back a week, so nothing lands on today — the case where
     /// Home must still anchor on `Today` rather than opening on `Yesterday`.
@@ -345,6 +348,22 @@ enum DebugLaunch {
             // would greet the *next* test with a recovery sheet over Home. Reset means reset.
             UserDefaultsRetainedRecording().forget()
             AVAudioRecorderService.purgeAbandonedRecordings()
+        }
+        if seedMinimalTable {
+            if (try? context.fetchCount(FetchDescriptor<Note>())) == 0 {
+                context.insert(Note(title: "Table undo fixture", body: "Notes\n| Base | Nights |\n| --- | --- |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter"))
+                try? context.save()
+            }
+            return
+        }
+        if seedMinimalFolder {
+            if (try? context.fetchCount(FetchDescriptor<Note>())) == 0 {
+                let folder = Project(name: "Learning")
+                context.insert(folder)
+                context.insert(Note(title: "Minimal folder note", body: "Synthetic navigation fixture.", projectID: folder.id))
+                try? context.save()
+            }
+            return
         }
         if seedRetainedRecording { DebugVoice.plantRetainedRecording() }
         if seedConflictCopy {

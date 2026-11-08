@@ -51,8 +51,8 @@ final class VoiceRetryUITests: XCTestCase {
                       "the failure never told the user the recording survived")
         XCTAssertTrue(app.buttons["Retry"].exists, "Retry is missing")
         XCTAssertTrue(app.buttons["Delete Recording"].exists, "Delete Recording is missing")
-        // The failure stays on the capture surface — a Quick Voice capture has no note to go back to.
-        XCTAssertFalse(app.buttons["New note"].isHittable, "the failure bounced back to Home")
+        // The library stays up under the capsule. The failure has not been dismissed.
+        XCTAssertTrue(app.buttons["New note"].exists, "Quick Voice replaced the library")
     }
 
     /// Deleting is deleting: no transcript, no note, and no way back to the recording.

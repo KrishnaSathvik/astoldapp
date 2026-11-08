@@ -8,7 +8,8 @@ final class NavigationUITests: XCTestCase {
 
     private func launchedApp() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes"]
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes",
+                               "-iCloudSyncEnabled", "NO", "-appLockEnabled", "NO"]
         app.launch()
         // Home is ready when the New note button exists.
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
@@ -58,7 +59,7 @@ final class NavigationUITests: XCTestCase {
     func testAnExistingNotesBackButtonIsAlsoTheChevronAlone() {
         let app = launchedApp()
         let note = app.buttons
-            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Alaska trip idea"))
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Random thoughts at night"))
             .firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 8), "seeded note should exist")
         note.tap()
@@ -82,7 +83,7 @@ final class NavigationUITests: XCTestCase {
     func testExistingNoteOpensForReadingWithoutTheKeyboard() {
         let app = launchedApp()
         let note = app.buttons
-            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Alaska trip idea"))
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Random thoughts at night"))
             .firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 8), "seeded note should exist")
         note.tap()
@@ -99,7 +100,7 @@ final class NavigationUITests: XCTestCase {
     func testTappingBodyStartsEditingAndOffersNoDoneButton() {
         let app = launchedApp()
         let note = app.buttons
-            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Alaska trip idea"))
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Random thoughts at night"))
             .firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 8))
         note.tap()
@@ -118,7 +119,7 @@ final class NavigationUITests: XCTestCase {
     func testSwipeToDeleteRemovesNote() {
         let app = launchedApp()
         let note = app.buttons
-            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Alaska trip idea"))
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Random thoughts at night"))
             .firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 8), "seeded note should exist")
         note.swipeLeft()
@@ -136,7 +137,7 @@ final class NavigationUITests: XCTestCase {
 
     func testSettingsPagePushesAndPops() {
         let app = launchedApp()
-        tap(app.buttons["Settings"], "settings button")
+        tap(app.buttons["Profile"], "profile button")
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 8), "Settings should push")
         back(app)
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 8), "Should return to library")
@@ -144,7 +145,7 @@ final class NavigationUITests: XCTestCase {
 
     func testSettingsAboutAndPrivacyPushAndPop() {
         let app = launchedApp()
-        tap(app.buttons["Settings"], "settings button")
+        tap(app.buttons["Profile"], "profile button")
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 8))
 
         tap(app.buttons["What is As Told"], "What is As Told row")
@@ -179,7 +180,7 @@ final class NavigationUITests: XCTestCase {
 
     @MainActor func testSettingsAccessibilityAudit() throws {
         let app = launchedApp()
-        tap(app.buttons["Settings"], "settings button")
+        tap(app.buttons["Profile"], "profile button")
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 8))
         try app.performAccessibilityAudit(for: Self.enforcedAudits)
     }
@@ -188,7 +189,7 @@ final class NavigationUITests: XCTestCase {
     @MainActor func testEditorAccessibilityAudit() throws {
         let app = launchedApp()
         let note = app.buttons
-            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Alaska trip idea"))
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Random thoughts at night"))
             .firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 8))
         note.tap()
@@ -198,7 +199,7 @@ final class NavigationUITests: XCTestCase {
 
     func testThemePickerOpensAndSelectsDark() {
         let app = launchedApp()
-        tap(app.buttons["Settings"], "settings button")
+        tap(app.buttons["Profile"], "profile button")
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 8))
 
         tap(app.staticTexts["Theme"], "Theme row")
@@ -218,7 +219,8 @@ final class EditorChromeUITests: XCTestCase {
 
     private func launchedApp() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes"]
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes",
+                               "-iCloudSyncEnabled", "NO", "-appLockEnabled", "NO"]
         app.launch()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
         return app
@@ -226,7 +228,7 @@ final class EditorChromeUITests: XCTestCase {
 
     private func openSeededNote(_ app: XCUIApplication) {
         let note = app.buttons
-            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Alaska trip idea"))
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Random thoughts at night"))
             .firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 8), "seeded note should exist")
         note.tap()
@@ -277,7 +279,8 @@ final class CalendarDayNotesUITests: XCTestCase {
 
     private func launchedApp() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes"]
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes",
+                               "-pinnedNow", "2026-11-15T12:00:00", "-iCloudSyncEnabled", "NO"]
         app.launch()
         XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 15), "Home did not appear")
         return app
@@ -290,7 +293,8 @@ final class CalendarDayNotesUITests: XCTestCase {
 
     private static func dayIdentifier(daysAgo: Int) -> String {
         let cal = Calendar.current
-        let date = cal.date(byAdding: .day, value: -daysAgo, to: .now)!
+        let today = cal.date(from: DateComponents(year: 2026, month: 11, day: 15, hour: 12))!
+        let date = cal.date(byAdding: .day, value: -daysAgo, to: today)!
         let c = cal.dateComponents([.year, .month, .day], from: date)
         return String(format: "day-%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
@@ -400,23 +404,22 @@ final class LibraryUITests: XCTestCase {
 
     func testLibraryShowsProjectsAndNotesSections() {
         let app = launchedApp()
-        XCTAssertTrue(app.staticTexts["PROJECTS"].waitForExistence(timeout: 8)
-                      || app.staticTexts["Projects"].waitForExistence(timeout: 2),
-                      "Projects section should be present")
+        XCTAssertTrue(app.staticTexts["FOLDERS"].waitForExistence(timeout: 8)
+                      || app.staticTexts["Folders"].waitForExistence(timeout: 2),
+                      "Folders section should be present")
         XCTAssertTrue(app.staticTexts["NOTES"].waitForExistence(timeout: 2)
                       || app.staticTexts["Notes"].waitForExistence(timeout: 2),
                       "Notes section should be present")
-        // Empty library still shows the Projects section cue or the New Project action.
-        let emptyCue = app.staticTexts["No projects yet"].waitForExistence(timeout: 3)
-            || app.buttons["New Project"].waitForExistence(timeout: 2)
+        let emptyCue = app.staticTexts["No folders yet"].waitForExistence(timeout: 3)
+            || app.buttons["New Folder"].waitForExistence(timeout: 2)
             || app.buttons["library-new-project"].waitForExistence(timeout: 2)
-        XCTAssertTrue(emptyCue, "Projects section should offer empty cue or New Project")
+        XCTAssertTrue(emptyCue, "Folders section should offer an empty cue or New Folder")
     }
 
     func testLibraryListsStandaloneNotesWithoutPeriodHeadings() {
         let app = launchedApp()
         XCTAssertTrue(app.buttons
-            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Alaska trip idea"))
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "Random thoughts at night"))
             .firstMatch
             .waitForExistence(timeout: 8), "seeded notes should appear under Notes")
         XCTAssertFalse(app.staticTexts["Today"].exists, "period headings are retired")
@@ -428,13 +431,14 @@ final class LibraryUITests: XCTestCase {
     func testLibraryFooterOffersCalendarAndSettings() {
         let app = launchedApp()
         XCTAssertTrue(app.buttons["Calendar"].waitForExistence(timeout: 8))
-        XCTAssertTrue(app.buttons["Settings"].exists)
+        XCTAssertTrue(app.buttons["Profile"].exists)
+        XCTAssertFalse(app.buttons["Settings"].exists)
         XCTAssertTrue(app.buttons["New voice note"].exists, "Quick Voice stays in the header")
     }
 
     func testEmptyLibraryNamesBothEmptyStates() {
         let app = launchedApp(seed: nil)
-        XCTAssertTrue(app.staticTexts["No projects yet"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["No folders yet"].waitForExistence(timeout: 8))
         let notesEmpty = app.staticTexts["No standalone notes"].waitForExistence(timeout: 5)
             || app.staticTexts["No notes yet"].waitForExistence(timeout: 2)
         XCTAssertTrue(notesEmpty)
