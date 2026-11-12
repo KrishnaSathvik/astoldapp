@@ -10,6 +10,7 @@ struct MacSidebarView: View {
     @Environment(\.modelContext) private var context
     @Environment(FolderMutations.self) private var folderMutations
     @Environment(\.openWindow) private var openWindow
+    @Environment(AppLockModel.self) private var lock: AppLockModel?
 
     @Query(filter: #Predicate<Note> { $0.deletedAt == nil },
            sort: \Note.updatedAt, order: .reverse)
@@ -127,6 +128,7 @@ struct MacSidebarView: View {
             }
             .onDeleteCommand(perform: deleteSelection)
             .clipped()
+            .absentBehindLock(lock?.contentIsProtected == true)
 
             VStack(spacing: 2) {
                 sidebarSearch

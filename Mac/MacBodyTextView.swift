@@ -127,11 +127,15 @@ struct MacBodyTextView: NSViewRepresentable {
         let composing = tv.hasMarkedText()
         if !context.coordinator.isApplyingEdit, !composing, tv.string != text {
             let selection = tv.selectedRange()
+            // Inside a SwiftUI update: AppKit reports these selection changes, and they must not be
+            // written back as state. The editor redraws its toolbar from `bodyText` changing instead.
+            context.coordinator.isApplyingExternalText = true
             tv.string = text
             let length = (tv.string as NSString).length
             let location = min(selection.location, length)
             tv.setSelectedRange(NSRange(location: location, length: min(selection.length, length - location)))
             context.coordinator.restyle(tv)
+            context.coordinator.isApplyingExternalText = false
         }
     }
 
@@ -195,6 +199,8 @@ struct MacBodyTextView: NSViewRepresentable {
         /// stays on the same lines does not repaint the note (iOS `renderedSourceLines`).
         private var renderedSourceLines: ClosedRange<Int>??
         private var previousCaret = 0
+        /// True only while `updateNSView` applies text SwiftUI already holds.
+        var isApplyingExternalText = false
 
         /// Re-applies structure styling (attributes only) and rebuilds the cards it made room for.
         /// Only the code block the caret is in shows its source; every other block stays a card.
@@ -352,7 +358,7 @@ struct MacBodyTextView: NSViewRepresentable {
 
         func textViewDidChangeSelection(_ notification: Notification) {
             guard let tv = notification.object as? NSTextView, !isApplyingEdit else { return }
-            defer { parent.actions?.onSelectionChange?() }
+            defer { if !isApplyingExternalText { parent.actions?.onSelectionChange?() } }
             let selection = tv.selectedRange()
             guard selection.length == 0 else {
                 syncBindings(tv)

@@ -1,0 +1,108 @@
+AT010-PROBE didChangeSelection hit 1
+0   Yourly.debug.dylib                  0x00000001023612e8 $s6Yourly10AT010ProbeO3hityySSFZ + 864
+1   Yourly.debug.dylib                  0x0000000102364b80 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CF + 2916
+2   Yourly.debug.dylib                  0x00000001023653e0 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CFTo + 156
+3   UIKitCore                           0x00000001867da24c -[UITextView textInputDidChangeSelection:] + 60
+4   UIKitCore                           0x00000001867ab320 -[UITextInputController _sendDelegateChangeNotificationsForText:selection:replacement:characterRange:] + 132
+5   UIKit                               0x00000001d27a5b3c -[UITextInputControllerAccessibility _sendDelegateChangeNotificationsForText:selection:] + 80
+6   UIKitCore                           0x00000001867ac714 __46-[UITextInputController setSelectedTextRange:]_block_invoke_3 + 192
+7   UIKitCore                           0x00000001867acd14 __52-[UITextInputController _coordinateSelectionChange:]_block_invoke + 96
+8   UIFoundation                        0x00000001851a6e14 -[NSTextStorage coordinateReading:] + 48
+9   UIKitCore                           0x00000001867acc90 -[UITextInputController _coordinateSelectionChange:] + 116
+10  UIKitCore                           0x00000001867ac2d4 -[UITextInputController setSelectedTextRange:] + 516
+11  UIKitCore                           0x00000001867ac958 -[UITextInputController setSelectedRange:afterDelta:appliedToRange:] + 104
+12  UIKitCore                           0x00000001867db0e4 -[UITextView setSelectedRange:] + 60
+13  UIKit                               0x00000001d27af0ec -[UITextViewAccessibility setSelectedRange:] + 204
+14  UIKitCore                           0x00000001867cebb4 -[UITextView setAttributedText:] + 1576
+15  UIKit                               0x00000001d27aef18 -[UITextViewAccessibility setAttributedText:] + 164
+16  UIKitCore                           0x00000001867dab34 -[UITextView setText:] + 104
+17  Yourly.debug.dylib                  0x00000001023567b4 $s6Yourly12BodyTextViewV10makeUIView7contextAA08NotePageD0C7SwiftUI0F20RepresentableContextVyACG_tF + 1084
+18  Yourly.debug.dylib                  0x000000010236b340 $s6Yourly12BodyTextViewV7SwiftUI19UIViewRepresentableAadEP04makeG07context0G4TypeQzAD0gH7ContextVyxG_tFTW + 52
+19  SwiftUI                             0x00000001ddb8fb80 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV04makeD8Provider7context10UIViewTypeQzAA0cdE7ContextVyADyxGG_tF + 244
+20  SwiftUI                             0x00000001ddb90058 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyxGAA04CoredE0A2aFP04makeD8Provider7context0cdN0QzAA0cdE7ContextVyxG_tFTW + 20
+21  SwiftUICore                         0x00000001de2186ac $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_AA17UncheckedSendableVyAFGyScMYcXEfU_ + 156
+22  SwiftUICore                         0x00000001de218538 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_ + 64
+23  SwiftUICore                         0x00000001de21f05c $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_TA + 48
+24  SwiftUICore                         0x00000001de3663b8 $s7SwiftUI26RepresentableContextValuesV9asCurrent2doxxyXE_tlF + 196
+25  SwiftUICore                         0x00000001de2184a0 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_ + 416
+AT010-PROBE didChangeSelection hit 1
+0   Yourly.debug.dylib                  0x00000001062992e8 $s6Yourly10AT010ProbeO3hityySSFZ + 864
+1   Yourly.debug.dylib                  0x000000010629cb80 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CF + 2916
+2   Yourly.debug.dylib                  0x000000010629d3e0 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CFTo + 156
+3   UIKitCore                           0x00000001867da24c -[UITextView textInputDidChangeSelection:] + 60
+4   UIKitCore                           0x00000001867ab320 -[UITextInputController _sendDelegateChangeNotificationsForText:selection:replacement:characterRange:] + 132
+5   UIKit                               0x00000001d27a5b3c -[UITextInputControllerAccessibility _sendDelegateChangeNotificationsForText:selection:] + 80
+6   UIKitCore                           0x00000001867ac714 __46-[UITextInputController setSelectedTextRange:]_block_invoke_3 + 192
+7   UIKitCore                           0x00000001867acd14 __52-[UITextInputController _coordinateSelectionChange:]_block_invoke + 96
+8   UIFoundation                        0x00000001851a6e14 -[NSTextStorage coordinateReading:] + 48
+9   UIKitCore                           0x00000001867acc90 -[UITextInputController _coordinateSelectionChange:] + 116
+10  UIKitCore                           0x00000001867ac2d4 -[UITextInputController setSelectedTextRange:] + 516
+11  UIKitCore                           0x00000001867ac958 -[UITextInputController setSelectedRange:afterDelta:appliedToRange:] + 104
+12  UIKitCore                           0x00000001867db0e4 -[UITextView setSelectedRange:] + 60
+13  UIKit                               0x00000001d27af0ec -[UITextViewAccessibility setSelectedRange:] + 204
+14  UIKitCore                           0x00000001867cebb4 -[UITextView setAttributedText:] + 1576
+15  UIKit                               0x00000001d27aef18 -[UITextViewAccessibility setAttributedText:] + 164
+16  UIKitCore                           0x00000001867dab34 -[UITextView setText:] + 104
+17  Yourly.debug.dylib                  0x000000010628e7b4 $s6Yourly12BodyTextViewV10makeUIView7contextAA08NotePageD0C7SwiftUI0F20RepresentableContextVyACG_tF + 1084
+18  Yourly.debug.dylib                  0x00000001062a3340 $s6Yourly12BodyTextViewV7SwiftUI19UIViewRepresentableAadEP04makeG07context0G4TypeQzAD0gH7ContextVyxG_tFTW + 52
+19  SwiftUI                             0x00000001ddb8fb80 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV04makeD8Provider7context10UIViewTypeQzAA0cdE7ContextVyADyxGG_tF + 244
+20  SwiftUI                             0x00000001ddb90058 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyxGAA04CoredE0A2aFP04makeD8Provider7context0cdN0QzAA0cdE7ContextVyxG_tFTW + 20
+21  SwiftUICore                         0x00000001de2186ac $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_AA17UncheckedSendableVyAFGyScMYcXEfU_ + 156
+22  SwiftUICore                         0x00000001de218538 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_ + 64
+23  SwiftUICore                         0x00000001de21f05c $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_TA + 48
+24  SwiftUICore                         0x00000001de3663b8 $s7SwiftUI26RepresentableContextValuesV9asCurrent2doxxyXE_tlF + 196
+25  SwiftUICore                         0x00000001de2184a0 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_ + 416
+AT010-PROBE didChangeSelection hit 1
+0   Yourly.debug.dylib                  0x0000000105e592e8 $s6Yourly10AT010ProbeO3hityySSFZ + 864
+1   Yourly.debug.dylib                  0x0000000105e5cb80 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CF + 2916
+2   Yourly.debug.dylib                  0x0000000105e5d3e0 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CFTo + 156
+3   UIKitCore                           0x00000001867da24c -[UITextView textInputDidChangeSelection:] + 60
+4   UIKitCore                           0x00000001867ab320 -[UITextInputController _sendDelegateChangeNotificationsForText:selection:replacement:characterRange:] + 132
+5   UIKit                               0x00000001d27a5b3c -[UITextInputControllerAccessibility _sendDelegateChangeNotificationsForText:selection:] + 80
+6   UIKitCore                           0x00000001867ac714 __46-[UITextInputController setSelectedTextRange:]_block_invoke_3 + 192
+7   UIKitCore                           0x00000001867acd14 __52-[UITextInputController _coordinateSelectionChange:]_block_invoke + 96
+8   UIFoundation                        0x00000001851a6e14 -[NSTextStorage coordinateReading:] + 48
+9   UIKitCore                           0x00000001867acc90 -[UITextInputController _coordinateSelectionChange:] + 116
+10  UIKitCore                           0x00000001867ac2d4 -[UITextInputController setSelectedTextRange:] + 516
+11  UIKitCore                           0x00000001867ac958 -[UITextInputController setSelectedRange:afterDelta:appliedToRange:] + 104
+12  UIKitCore                           0x00000001867db0e4 -[UITextView setSelectedRange:] + 60
+13  UIKit                               0x00000001d27af0ec -[UITextViewAccessibility setSelectedRange:] + 204
+14  UIKitCore                           0x00000001867cebb4 -[UITextView setAttributedText:] + 1576
+15  UIKit                               0x00000001d27aef18 -[UITextViewAccessibility setAttributedText:] + 164
+16  UIKitCore                           0x00000001867dab34 -[UITextView setText:] + 104
+17  Yourly.debug.dylib                  0x0000000105e4e7b4 $s6Yourly12BodyTextViewV10makeUIView7contextAA08NotePageD0C7SwiftUI0F20RepresentableContextVyACG_tF + 1084
+18  Yourly.debug.dylib                  0x0000000105e63340 $s6Yourly12BodyTextViewV7SwiftUI19UIViewRepresentableAadEP04makeG07context0G4TypeQzAD0gH7ContextVyxG_tFTW + 52
+19  SwiftUI                             0x00000001ddb8fb80 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV04makeD8Provider7context10UIViewTypeQzAA0cdE7ContextVyADyxGG_tF + 244
+20  SwiftUI                             0x00000001ddb90058 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyxGAA04CoredE0A2aFP04makeD8Provider7context0cdN0QzAA0cdE7ContextVyxG_tFTW + 20
+21  SwiftUICore                         0x00000001de2186ac $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_AA17UncheckedSendableVyAFGyScMYcXEfU_ + 156
+22  SwiftUICore                         0x00000001de218538 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_ + 64
+23  SwiftUICore                         0x00000001de21f05c $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_TA + 48
+24  SwiftUICore                         0x00000001de3663b8 $s7SwiftUI26RepresentableContextValuesV9asCurrent2doxxyXE_tlF + 196
+25  SwiftUICore                         0x00000001de2184a0 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_ + 416
+AT010-PROBE didChangeSelection hit 1
+0   Yourly.debug.dylib                  0x00000001061852e8 $s6Yourly10AT010ProbeO3hityySSFZ + 864
+1   Yourly.debug.dylib                  0x0000000106188b80 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CF + 2916
+2   Yourly.debug.dylib                  0x00000001061893e0 $s6Yourly12BodyTextViewV11CoordinatorC04textD18DidChangeSelectionyySo06UITextD0CFTo + 156
+3   UIKitCore                           0x00000001867da24c -[UITextView textInputDidChangeSelection:] + 60
+4   UIKitCore                           0x00000001867ab320 -[UITextInputController _sendDelegateChangeNotificationsForText:selection:replacement:characterRange:] + 132
+5   UIKit                               0x00000001d27a5b3c -[UITextInputControllerAccessibility _sendDelegateChangeNotificationsForText:selection:] + 80
+6   UIKitCore                           0x00000001867ac714 __46-[UITextInputController setSelectedTextRange:]_block_invoke_3 + 192
+7   UIKitCore                           0x00000001867acd14 __52-[UITextInputController _coordinateSelectionChange:]_block_invoke + 96
+8   UIFoundation                        0x00000001851a6e14 -[NSTextStorage coordinateReading:] + 48
+9   UIKitCore                           0x00000001867acc90 -[UITextInputController _coordinateSelectionChange:] + 116
+10  UIKitCore                           0x00000001867ac2d4 -[UITextInputController setSelectedTextRange:] + 516
+11  UIKitCore                           0x00000001867ac958 -[UITextInputController setSelectedRange:afterDelta:appliedToRange:] + 104
+12  UIKitCore                           0x00000001867db0e4 -[UITextView setSelectedRange:] + 60
+13  UIKit                               0x00000001d27af0ec -[UITextViewAccessibility setSelectedRange:] + 204
+14  UIKitCore                           0x00000001867cebb4 -[UITextView setAttributedText:] + 1576
+15  UIKit                               0x00000001d27aef18 -[UITextViewAccessibility setAttributedText:] + 164
+16  UIKitCore                           0x00000001867dab34 -[UITextView setText:] + 104
+17  Yourly.debug.dylib                  0x000000010617a7b4 $s6Yourly12BodyTextViewV10makeUIView7contextAA08NotePageD0C7SwiftUI0F20RepresentableContextVyACG_tF + 1084
+18  Yourly.debug.dylib                  0x000000010618f340 $s6Yourly12BodyTextViewV7SwiftUI19UIViewRepresentableAadEP04makeG07context0G4TypeQzAD0gH7ContextVyxG_tFTW + 52
+19  SwiftUI                             0x00000001ddb8fb80 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV04makeD8Provider7context10UIViewTypeQzAA0cdE7ContextVyADyxGG_tF + 244
+20  SwiftUI                             0x00000001ddb90058 $s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyxGAA04CoredE0A2aFP04makeD8Provider7context0cdN0QzAA0cdE7ContextVyxG_tFTW + 20
+21  SwiftUICore                         0x00000001de2186ac $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_AA17UncheckedSendableVyAFGyScMYcXEfU_ + 156
+22  SwiftUICore                         0x00000001de218538 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_ + 64
+23  SwiftUICore                         0x00000001de21f05c $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_AGyXEfU0_TA + 48
+24  SwiftUICore                         0x00000001de3663b8 $s7SwiftUI26RepresentableContextValuesV9asCurrent2doxxyXE_tlF + 196
+25  SwiftUICore                         0x00000001de2184a0 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_4HostQzSgyXEfU4_AGyXEfU_ + 416

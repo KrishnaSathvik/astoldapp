@@ -90,8 +90,15 @@ struct VoiceCapsule: View {
                     .foregroundStyle(.white)
                     .frame(width: 32, height: 32)
                     .background(Color.white.opacity(0.16), in: Circle())
+                    // Grown by the same uneven amounts it gives back below, so the glyph stays put.
+                    .padding(.leading, -Metrics.pauseLeadingInset)
+                    .padding(.trailing, -Metrics.pauseTrailingInset)
+                    .frame(height: Metrics.controlTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(.leading, Metrics.pauseLeadingInset)
+            .padding(.trailing, Metrics.pauseTrailingInset)
             .accessibilityLabel(paused ? "Resume" : "Pause")
             .accessibilityHint(paused
                 ? "Continues this recording where it stopped"
@@ -106,8 +113,11 @@ struct VoiceCapsule: View {
                     .foregroundStyle(Color(white: 0.12))
                     .frame(width: 32, height: 32)
                     .background(Color.white, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .frame(width: Metrics.controlTarget, height: Metrics.controlTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(.horizontal, Metrics.doneInset)
             .accessibilityLabel("Done")
             .accessibilityHint(isQuickVoice
                 ? "Stops recording and turns it into a note"
@@ -283,17 +293,23 @@ struct VoiceCapsule: View {
     }
 
     private func capsuleButton(_ title: String, prominent: Bool, action: @escaping () -> Void) -> some View {
-        Button(title, action: action)
-            .buttonStyle(.plain)
-            .font(.system(size: 14, weight: prominent ? .semibold : .regular))
-            .foregroundStyle(prominent ? Color(white: 0.12) : .white)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 36)
-            .background {
-                if prominent {
-                    Capsule().fill(Color.white)
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 14, weight: prominent ? .semibold : .regular))
+                .foregroundStyle(prominent ? Color(white: 0.12) : .white)
+                .padding(.horizontal, 12)
+                .frame(minHeight: 36)
+                .background {
+                    if prominent {
+                        Capsule().fill(Color.white)
+                    }
                 }
-            }
+                // Width too: a short title such as "OK" draws narrower than one target.
+                .frame(minWidth: Metrics.actionTarget, minHeight: Metrics.actionTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.vertical, Metrics.actionInset)
     }
 
     // MARK: Time
@@ -319,6 +335,26 @@ struct VoiceCapsule: View {
         static let width: CGFloat = 320
         static let height: CGFloat = 56
         static let expandedWidth: CGFloat = 300
+        // Invisible touch area only: the drawn controls keep their size and place. Each 44-point
+        // target gives back 12 points, so it still takes the 32 it always did in the row. The extra
+        // reaches only into the 10-point gaps: Pause's 4 and Done's 6 fill the gap between them
+        // exactly, Pause's other 8 goes over the waveform, which takes no touches, and Done's other
+        // 6 stops short of Discard's own 44-point target.
+        #if os(iOS)
+        static let controlTarget: CGFloat = 44
+        static let pauseLeadingInset: CGFloat = -8
+        static let pauseTrailingInset: CGFloat = -4
+        static let doneInset: CGFloat = -6
+        static let actionTarget: CGFloat = 44
+        static let actionInset: CGFloat = -4
+        #else
+        static let controlTarget: CGFloat = 32
+        static let pauseLeadingInset: CGFloat = 0
+        static let pauseTrailingInset: CGFloat = 0
+        static let doneInset: CGFloat = 0
+        static let actionTarget: CGFloat = 36
+        static let actionInset: CGFloat = 0
+        #endif
     }
 }
 

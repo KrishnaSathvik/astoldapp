@@ -167,6 +167,11 @@ enum DebugLaunch {
     static var openPrivacy: Bool { args.contains("-openPrivacy") }
     static var openTheme: Bool { args.contains("-openTheme") }
     static var forceLocked: Bool { args.contains("-forceLocked") }
+    /// Value after `-debugLockCode` — a code lock held in memory, for lock isolation UI tests.
+    static var lockCode: String? {
+        guard let i = args.firstIndex(of: "-debugLockCode"), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
     /// Wipe all notes on launch — used by UI tests so each starts from a clean, seeded store.
     static var resetStore: Bool { args.contains("-resetStore") }
     /// Value after `-searchQuery` — presets the Home search field for screenshots.
@@ -1405,4 +1410,27 @@ enum DebugVoice {
     }
 }
 
+#endif
+
+#if DEBUG
+/// In-memory lock credentials for UI tests. Never touches the Keychain.
+final class DebugMemoryPasscodeStore: PasscodeStoring, @unchecked Sendable {
+    private var record: Data?
+
+    init(code: String) { record = AppPasscode.makeRecord(code) }
+
+    func hasPasscode() -> Bool { record != nil }
+    func set(_ code: String) -> Bool {
+        record = AppPasscode.makeRecord(code)
+        return record != nil
+    }
+    func matches(_ code: String) -> Bool { record.map { AppPasscode.matches(code, record: $0) } ?? false }
+    func clear() { record = nil }
+}
+
+final class DebugMemorySecurityStore: AppLockSecurityStoring, @unchecked Sendable {
+    private var record = AppLockSecurityRecord()
+    func load() -> AppLockSecurityRecord { record }
+    func save(_ record: AppLockSecurityRecord) { self.record = record }
+}
 #endif

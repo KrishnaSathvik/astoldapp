@@ -112,17 +112,27 @@ struct CalendarPage: View {
 
     // MARK: Month
 
+    private func monthArrow(_ label: String, _ systemImage: String, by months: Int) -> some View {
+        Button { step(months) } label: {
+            Image(systemName: systemImage)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(label)
+        // Outside the button, so the target stays 44 tall while the header keeps its height.
+        .padding(.vertical, -8)
+    }
+
     private var monthHeader: some View {
         HStack {
             Text(monthTitle)
                 .font(.ds.homeTitle)
                 .foregroundStyle(Color.ds.textPrimary)
             Spacer()
-            Button { step(-1) } label: { Image(systemName: "chevron.left") }
-                .accessibilityLabel("Previous month")
-                .padding(.trailing, DSSpacing.s3)
-            Button { step(1) } label: { Image(systemName: "chevron.right") }
-                .accessibilityLabel("Next month")
+            monthArrow("Previous month", "chevron.left", by: -1)
+            monthArrow("Next month", "chevron.right", by: 1)
+                // The right chevron stays on the page margin; only its target reaches past it.
+                .padding(.trailing, -16)
         }
         // Sage, like every other control on this page — the arrows move the calendar, so they wear
         // the calendar's colour rather than the app's general accent.

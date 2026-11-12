@@ -211,6 +211,8 @@ Severity follows the requested definition: P0 requires demonstrated content loss
 
 ### AT-010 — P2 — SwiftUI lifecycle warnings remain unexplained
 
+**Batch 6 status: reproduced, root-caused and fixed — 2026-11-11.** Both sources are editor bridges writing state from a synchronous selection callback during a SwiftUI update: Mac `updateNSView` → `onSelectionChange` → `styleTick`; iOS `makeUIView` → `selectedRange` binding. Captured stacks, an A/B on the baseline, and 24 + 4 → 0 warnings. See [BATCH_6.md](BATCH_6.md).
+
 **Classification:** reproduced runtime diagnostic, impact unverified. **Release impact:** investigate before trusting lifecycle stability; not automatically a crash or content-loss finding.
 
 **Repro:** run Mac persistence/lifecycle suites; SwiftUI emits “Modifying state during view update, this will cause undefined behavior.” Current result bundle attributes warnings to hosted `MacNotePersistenceTests`; the iOS fake-service VoiceRetry UI run also emits this warning, so it is not exclusively a unit-fixture diagnostic. Tests pass their content assertions. Missing temporary-store errors also occur after synthetic fixture cleanup; SDK metadata/keyboard/display warnings are distinct categories.
@@ -218,6 +220,8 @@ Severity follows the requested definition: P0 requires demonstrated content loss
 **Files:** `Tests/AsToldMacTests/MacNotePersistenceTests.swift`, `MacNoteEditorView.swift`, native body-view bindings; [summary](evidence/mac-unit-summary.json), [log](evidence/mac-unit.log). **Smallest fix:** capture call stacks and isolate application updates versus fixture teardown; correct the demonstrated source, not blanket asynchronous dispatch. **Regression:** lifecycle and standalone app reproduction with no new warnings; exact text/undo/ownership unchanged. **Dependencies:** reliable hosted teardown. **Confidence:** high diagnostic reproduction; causality unresolved.
 
 ### AT-011 — P2 — Home Calendar fails the automated touch-target audit
+
+**Batch 6 status: resolved in focused coverage — 2026-11-11.** The Home audit and `.hitRegion` audits pass. Home, month arrows and voice controls measure at least 44 × 44 with no overlap at 375 and 440 points and at Accessibility XXXL. Drawn glyphs are pixel-identical to the baseline. See [BATCH_6.md](BATCH_6.md). **Owner decision (2026-11-11):** capping the Home icon glyphs at the second-largest standard text size is accepted, provided labels and hit targets stay accessible at larger settings.
 
 **Classification:** automated accessibility failure; the attached element image identifies the Home Calendar icon. [Issue text](evidence/ios-small-attachments/D63971F1-B40B-49BA-9F12-F3C3E3C2C085.txt), [flagged element](evidence/ios-small-attachments/D0B48817-83A7-448A-B913-0E1E1AE4D01F.png). **Precondition:** smallest supported iPhone, Home/Calendar, default and larger text. **Expected:** core targets ≥44×44 points with nonoverlapping hit regions. **Source:** Home labels are 36×36; Profile is 40×40; month arrows have no explicit minimum. A label frame alone does not prove the actual hit region.
 
@@ -250,6 +254,18 @@ Severity follows the requested definition: P0 requires demonstrated content loss
 **Classification:** reproduced layout failure in both appearances. **Preconditions/repro:** November 2026 seeded calendar at 640×452. Expected: complete month grid and usable selected-day region with distinct boundaries. Actual: the separator crosses the final calendar week (29/30), and the selected-day note region is reduced to a clipped first-row sliver. [Light](evidence/screenshots/mac-light-calendar-640.png), [dark](evidence/screenshots/mac-dark-calendar-640.png); [typical-width/height comparison](evidence/screenshots/mac-light-calendar-1180.png). This is rendered geometry evidence, not a claim that calendar membership data is lost.
 
 **Files:** `Mac/MacWorkspaceView.swift:150–166` competing flexible month/day layout, `:206` header; `Features/Calendar/MonthGrid.swift:75–104` minimum day size/spacing. **Smallest fix:** make compact-height layout honor the month grid's required height and provide a usable scrolling day region; settle the existing single-scroll/two-region contract before broad restructuring. Fix AT-013's header expansion first, then validate remaining overflow. **Regression:** 4/5/6-week months, minimum/typical heights, 0/1/3/11 selected-day notes, every day and note reachable by mouse and keyboard, both themes. **Dependencies:** AT-013; compact-height choice authorized and focused native/visual verification completed in Batch 4; distinct from AT-005's data freshness risk. **Confidence:** high in original reproduction and subsequent focused repair verification. **Release impact:** original minimum-window failure is resolved; broader release gates remain open.
+
+### AT-016 — P2 — iPhone Calendar breaks at the largest accessibility text size
+
+**Recorded 2026-11-11 (found during Batch 6; pre-existing, not caused by it). Status: open — accessibility defect, assigned to the design pass. Not cosmetic polish.**
+
+**Classification:** reproduced accessibility layout failure. **Precondition/repro:** iPhone Calendar at Accessibility XXXL text, 375 and 440 points. **Expected:** the month name and every day number stay readable. **Actual:** the month title hyphenates ("No-vember") and day numbers collapse to "…", so the month cannot be read or navigated by date. [SE 375](evidence/batch-6/screenshots/se-375-calendar-ax-xxxl.png), [Pro Max 440](evidence/batch-6/screenshots/max-440-calendar-ax-xxxl.png). The month arrows themselves meet 44 × 44 (AT-011). **Files:** `Features/Calendar/CalendarPage.swift`, `Features/Calendar/MonthGrid.swift`. **Smallest fix:** an accessibility-size layout for the header and grid that keeps the month name whole and the day numbers legible (for example a stacked header and a scaled or alternative grid), decided in the design pass. **Regression:** every Dynamic Type size including AX5 on 375 and 440 points, VoiceOver day labels, selection and month navigation. **Confidence:** high, repeated on two device sizes.
+
+### AT-017 — P1 — Undoing a multi-line conversion does not take one step
+
+**Recorded 2026-11-11. Status: open — correctness defect, independently reproduced on the committed baseline.**
+
+**Classification:** reproduced UI-test failure, present before Batch 6. `StructuredEditorUITests.testUndoingAMultiLineConversionTakesOneStep` fails 2/2 on commit `87a91a5` and 2/2 on the Batch 6 tree, with the same failure. No earlier batch report recorded it. **Expected:** one Undo restores the lines exactly as they were before a multi-line structure conversion. **Actual:** the test's single-step Undo assertion fails. **Evidence:** `evidence/batch-6/undo-before-{1,2}.log` and `undo-after-{1,2}.log` (kept locally and in the encrypted backup; raw logs are not committed). **Files:** iOS structured-text conversion and its undo grouping in `Features/Editor/` (not yet traced). **Smallest action:** trace whether the conversion registers several undo actions or the test drives input differently from a user, then fix the demonstrated cause; do not change the test to pass. **Regression:** byte-exact restore after one Undo and Redo, single and multi-line, list and checklist conversions, both platforms' parity tests. **Dependencies:** the verbatim and undo contract in `RULES.md`. **Confidence:** high that the failure reproduces; root cause unknown.
 
 ## 5. Current milestone status
 
@@ -309,7 +325,7 @@ Keep fake service seams and independent disk-reopen tests. Keep successful-trans
 
 ## 9. Accepted fix backlog (updated during Batch 5)
 
-The user's seven-batch order supersedes the original audit ordering. **Batches 1–5 are complete within documented coverage. Batches 6–7 remain untouched.**
+The user's seven-batch order supersedes the original audit ordering. **Batches 1–6 are complete within documented coverage. Batch 7 remains untouched.** New open findings recorded after Batch 6: AT-016 (Calendar accessibility text, design pass) and AT-017 (multi-line Undo, correctness).
 
 | Batch | Scope / status | Acceptance and constraints |
 |---|---|---|
@@ -318,10 +334,10 @@ The user's seven-batch order supersedes the original audit ordering. **Batches 1
 | **3** | **AT-003/004 reproduced and repaired locally.** | Focused units 42 iOS / 37 Mac pass, exit 0; all four native folder Retry journeys have passing results per platform. Partial-write, repeated-event, cursor, disk-reopen and editor-ownership checks pass. Full suites not rerun; real cloud remains unverified. [BATCH_3.md](BATCH_3.md). |
 | **4** | AT-013/014/015 — **resolved in focused native/visual coverage; 6/6 + 4/4 calendar repeats, normal exit 0**; [BATCH_4.md](BATCH_4.md) | **Repair compact headers before finalizing calendar height.** Coordinate action-row/header height with calendar space; clip/sidebar background above pinned controls. Both themes, 640×452 and typical sizes, 4/5/6-week months and reachable notes; preserve fixed 270-point sidebar and two panels. |
 | **5** | AT-005 — **resolved within focused local date/freshness/native-navigation coverage**; [BATCH_5.md](BATCH_5.md) | Local/fake remote create/delete/restore, two-window invalidation, month selection, midnight/DST/timezone/year boundaries and all busy-day notes reachable. No new calendar features. |
-| **6** | AT-010/011 — touch targets, lifecycle diagnostics, accessibility; **not started** | Measured iPhone hit regions, VoiceOver/keyboard/large text, stack-backed lifecycle warning investigation; preserve text, selection, undo and ownership. Passing capture assertions do not waive visual defects. |
+| **6** | AT-010/011 — **AT-011 resolved in focused coverage; AT-010 reproduced, stack-traced on both platforms and fixed (28 → 0 warnings)**; [BATCH_6.md](BATCH_6.md) | Measured iPhone hit regions, VoiceOver/keyboard/large text, stack-backed lifecycle warning investigation; preserve text, selection, undo and ownership. Passing capture assertions do not waive visual defects. |
 | **7** | AT-006/009 — recovery decision and distribution/device/cloud gates; **not started** | Explicit pending-text privacy/product decision before new durable storage; owner-led signed distribution, approved Mac relay/authentication, real voice corpus, physical-device interruption/authentication and actual multi-device cloud checks. No deploy or cloud change authorized here. |
 
-AT-012 remains optional calendar polish, after correctness and compact layout; it is not a new release blocker. **Batch 5 is complete within its focused scope. Batch 6 is next in the accepted backlog but has not started; Batch 7 remains unstarted.** Do not undo the implemented M1/M2/M3 repairs or start later batches merely to make the suite look green.
+AT-012 remains optional calendar polish, after correctness and compact layout; it is not a new release blocker. **Batches 5 and 6 are complete within their focused scope ([BATCH_6.md](BATCH_6.md), 2026-11-11). Batch 7 remains unstarted.** Do not undo the implemented M1/M2/M3 repairs or start later batches merely to make the suite look green.
 
 ## 10. Release blockers and open proof
 

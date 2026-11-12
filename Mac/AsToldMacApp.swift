@@ -68,7 +68,7 @@ struct AsToldMacApp: App {
         .modelContainer(container)
         .defaultSize(width: 1180, height: 760)
         .commands {
-            MacLibraryCommands()
+            MacLibraryCommands(lock: lock)
             MacFormatCommands()
             MacVoiceCommands()
         }

@@ -158,6 +158,7 @@ final class VoiceCaptureModel {
     /// Client-side mirror of the relay's duration limit. The relay is still the authority — this
     /// only spares the user from talking past a limit that would reject the upload anyway.
     private let maxRecordingDuration: Duration
+    private let minimumKeptRecording: Duration
     private var limitTask: Task<Void, Never>?
 
     init(recorder: AudioRecording,
@@ -165,6 +166,7 @@ final class VoiceCaptureModel {
          consent: TranscriptionConsentStoring? = nil,
          allowance: VoiceAllowanceStoring? = nil,
          maxRecordingDuration: Duration = VoiceLimits.maxRecordingDuration,
+         minimumKeptRecording: Duration = VoiceLimits.minimumKeptRecording,
          now: @escaping @Sendable () -> Date = Date.init,
          retention: RetainedRecordingStoring = UserDefaultsRetainedRecording(),
          origin: RetainedVoiceRecording.Origin = .quickVoice,
@@ -183,6 +185,7 @@ final class VoiceCaptureModel {
             ? UserDefaultsVoiceAllowance()
             : AlwaysAvailableVoiceAllowance())
         self.maxRecordingDuration = maxRecordingDuration
+        self.minimumKeptRecording = minimumKeptRecording
         self.onTranscript = onTranscript
     }
 
@@ -355,14 +358,15 @@ final class VoiceCaptureModel {
                                          ending: ending,
                                          recorded: recorded.elapsed(at: clock.now),
                                          finished: finished)
-        guard finished.isTranscribable else {
+        guard finished.isTranscribable || hasUnmeasuredAudio(finished) else {
             release()                        // nothing was captured, so there is nothing to keep
             phase = .failed(.noSpeech)
             return
         }
-        guard ending != .unexpected else {
+        guard ending != .unexpected, finished.isTranscribable else {
             // Kept and handed back to the user with an explanation — never uploaded on the
-            // assumption that a recording which ended by itself ended when they meant it to.
+            // assumption that a recording which ended by itself ended when they meant it to, and
+            // never uploaded unasked when it could not be measured.
             //
             // Remembered across the process only once the disclosure has been accepted. A first
             // recording that has never been asked about may not be persisted for a later surface to
@@ -378,6 +382,14 @@ final class VoiceCaptureModel {
         // The audio stays on disk while the question is open; nothing is sent until it is answered.
         guard consent.hasConsented else { phase = .needsConsent; return }
         transcribe(finished.url)
+    }
+
+    /// Whether a file that could not be measured may still hold words.
+    ///
+    /// A failed measurement says something about the container, not about what was said, so on its
+    /// own it is never a reason to delete. The recorded clock and a non-empty file are.
+    private func hasUnmeasuredAudio(_ finished: FinishedRecording) -> Bool {
+        (finished.bytes ?? 0) > 0 && recorded.elapsed(at: clock.now) >= minimumKeptRecording
     }
 
     /// **Transcribe** what survived an unexpected stop — the user's decision, never the app's.
@@ -486,8 +498,8 @@ final class VoiceCaptureModel {
         finishing = nil
         abandonTranscription()
         recorder.cancel()
+        forgetIfRemembered(audio?.url)
         audio = nil
-        retention.forget()
         recorded = RecordedDuration()
         phase = .idle
     }
@@ -591,7 +603,14 @@ final class VoiceCaptureModel {
     /// recorder aborting its own live file comes through here.
     private func release() {
         if let url = audio?.url { recorder.cleanup(url) }
+        forgetIfRemembered(audio?.url)
         audio = nil
+    }
+
+    /// Only this capture's own recording. The memory may be pointing at an earlier recording that is
+    /// still inside its 24 hours, and another capture ending is not a decision about that one.
+    private func forgetIfRemembered(_ url: URL?) {
+        guard let url, retention.remembered?.url.lastPathComponent == url.lastPathComponent else { return }
         retention.forget()
     }
 

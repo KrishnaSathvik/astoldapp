@@ -42,6 +42,60 @@ enum AppPasscode {
     }
 }
 
+/// Lock state that must survive a relaunch. Holds no code and no biometric data.
+struct AppLockSecurityRecord: Codable, Equatable, Sendable {
+    var failedAttempts = 0
+    var lastFailure: Date?
+    var retryNotBefore: Date?
+    var biometricBaseline: Data?
+}
+
+protocol AppLockSecurityStoring: Sendable {
+    func load() -> AppLockSecurityRecord
+    func save(_ record: AppLockSecurityRecord)
+}
+
+/// Progressive waits after repeated wrong codes. Capped, so the owner is never locked out for good.
+enum AppLockThrottle {
+    private static let steps: [TimeInterval] = [30, 60, 300, 900, 3_600]
+    private static let freeAttempts = 4
+
+    static func delay(afterFailures failures: Int) -> TimeInterval {
+        guard failures > freeAttempts else { return 0 }
+        return steps[min(failures - freeAttempts - 1, steps.count - 1)]
+    }
+}
+
+/// Kept in the Keychain on this device, so reinstalling or relaunching does not clear a wait.
+final class KeychainAppLockSecurityStore: AppLockSecurityStoring, @unchecked Sendable {
+    private let identity: [String: Any] = [
+        kSecClass as String: kSecClassGenericPassword,
+        kSecAttrService as String: "com.astold.app.lock-security",
+        kSecAttrAccount as String: "state",
+    ]
+
+    func load() -> AppLockSecurityRecord {
+        var query = identity
+        query[kSecReturnData as String] = true
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
+        var item: CFTypeRef?
+        guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess, let data = item as? Data,
+              let record = try? JSONDecoder().decode(AppLockSecurityRecord.self, from: data) else {
+            return AppLockSecurityRecord()
+        }
+        return record
+    }
+
+    func save(_ record: AppLockSecurityRecord) {
+        guard let data = try? JSONEncoder().encode(record) else { return }
+        SecItemDelete(identity as CFDictionary)
+        var item = identity
+        item[kSecValueData as String] = data
+        item[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        SecItemAdd(item as CFDictionary, nil)
+    }
+}
+
 protocol PasscodeStoring: Sendable {
     func hasPasscode() -> Bool
     @discardableResult func set(_ code: String) -> Bool

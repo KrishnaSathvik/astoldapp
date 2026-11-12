@@ -195,6 +195,8 @@ struct EditorView: View {
             }
             if model == nil {
                 model = EditorModel(note: note, context: context)
+                // UIKit opens a note with its caret after the last character.
+                bodySelection = NSRange(location: (note.body as NSString).length, length: 0)
                 // A note created by the compose button is still an empty draft here — that, and only
                 // that, means "the user came to write", so only that opens the keyboard.
                 if note.isEmptyDraft { bodyFocused = true }

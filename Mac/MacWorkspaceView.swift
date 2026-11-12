@@ -339,6 +339,7 @@ private struct MacCalendarLayout: View {
 /// Search results in the workspace while the sidebar field has a query. Clearing the field returns to
 /// what was showing before; choosing a result opens the note where it lives.
 struct MacSearchPane: View {
+    @Environment(AppLockModel.self) private var lock: AppLockModel?
     @Bindable var navigation: MacNavigation
 
     @Query(filter: #Predicate<Note> { $0.deletedAt == nil },
@@ -404,6 +405,7 @@ struct MacSearchPane: View {
                 }
                 .frame(maxWidth: 736)
                 .frame(maxWidth: .infinity)
+                .absentBehindLock(lock?.contentIsProtected == true)
             }
         }
         .background(Color.ds.canvas)

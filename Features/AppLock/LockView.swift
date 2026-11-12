@@ -1,19 +1,19 @@
 import SwiftUI
 
-/// Locked root. Face ID and Touch ID use Apple's prompt. A device with neither asks for a
-/// six-digit code on this screen — never the system passcode page.
+/// Locked root. A lock turned on with Face ID or Touch ID uses Apple's prompt, which falls back to the
+/// device passcode. A lock turned on with a chosen code asks for it here. This screen only ever opens
+/// an existing lock: setup and Cancel belong to Settings, inside an unlocked session.
 struct LockView: View {
     var lock: AppLockModel
     var onUnlock: () -> Void
 
     var body: some View {
         Group {
-            if lock.usesDeviceAuthentication {
+            switch lock.unlockMethod {
+            case .deviceAuthentication:
                 biometry
-            } else if lock.hasChosenCode {
-                ChosenCodeEntry { lock.unlock(withPasscode: $0) }
-            } else {
-                ChosenCodeSetup(showsCancel: true, onCancel: { lock.disable() }) { lock.enable(withPasscode: $0) }
+            case .chosenCode:
+                ChosenCodeEntry(lock: lock)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -34,9 +34,32 @@ struct LockView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("lock-unlock")
+            if lock.needsDevicePasscodeForBiometricChange {
+                Text("Face ID or Touch ID changed. Use your device passcode to unlock.")
+                    .font(.ds.preview)
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("lock-enrollment-changed")
+            } else if lock.deviceAuthenticationIsUnavailable {
+                Text("Set a passcode for this device in Settings, then try again.")
+                    .font(.ds.preview)
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("lock-unavailable")
+            }
             Spacer()
         }
         .padding(.horizontal, DSSpacing.screenH)
+    }
+}
+
+extension View {
+    /// Stops a live content tree from acting behind the lock, without destroying open notes or a
+    /// recording. On iPhone the whole window is also hidden (`AppLockWindowController`), because
+    /// `accessibilityHidden` does not reach content hosted inside a NavigationStack.
+    func protectedBehindLock(_ isProtected: Bool) -> some View {
+        disabled(isProtected)
+            .accessibilityHidden(isProtected)
     }
 }
 
@@ -65,7 +88,7 @@ struct ChosenCodeSetup: View {
     private var detail: String {
         if saveFailed { return "That code couldn't be saved." }
         if mismatch { return "Those codes don't match." }
-        if first == nil { return "As Told asks for this code to open." }
+        if first == nil { return "As Told asks for this code to open. Your device passcode can reset it." }
         return "Enter the same code once more."
     }
 
@@ -92,24 +115,51 @@ struct ChosenCodeSetup: View {
 
 /// Entry for a code already chosen. A miss stays on this screen.
 struct ChosenCodeEntry: View {
-    var onUnlock: (String) -> Bool
+    var lock: AppLockModel
 
     @State private var wrong = false
     @State private var attempt = 0
 
     var body: some View {
-        PasscodePad(
-            title: "Enter your code",
-            detail: wrong ? "That code doesn't match." : "Your notes are locked.",
-            showsCancel: false,
-            onCancel: {},
-            onComplete: { code in
-                if onUnlock(code) { return }
-                wrong = true
-                attempt += 1
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            let wait = lock.codeRetryDelay
+            VStack(spacing: 0) {
+                PasscodePad(
+                    title: "Enter your code",
+                    detail: detail(wait: wait),
+                    showsCancel: false,
+                    isEnabled: wait == 0,
+                    onCancel: {},
+                    onComplete: submit
+                )
+                .id(attempt)
+
+                if lock.canRecoverChosenCode {
+                    Button("Forgot your code?") {
+                        Task { _ = await lock.recoverChosenCode() }
+                    }
+                    .font(.ds.preview)
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .frame(minHeight: 44)
+                    .padding(.bottom, DSSpacing.s4)
+                    .accessibilityIdentifier("lock-code-forgot")
+                }
             }
-        )
-        .id(attempt)
+        }
+    }
+
+    private func detail(wait: TimeInterval) -> String {
+        if wait > 0 {
+            let duration = Duration.seconds(wait.rounded(.up))
+            return "Try again in \(duration.formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide)))."
+        }
+        return wrong ? "That code doesn't match." : "Your notes are locked."
+    }
+
+    private func submit(_ code: String) {
+        if lock.unlock(withPasscode: code) { return }
+        wrong = true
+        attempt += 1
     }
 }
 
@@ -118,6 +168,7 @@ private struct PasscodePad: View {
     var title: String
     var detail: String
     var showsCancel: Bool
+    var isEnabled = true
     var onCancel: () -> Void
     var onComplete: (String) -> Void
 
@@ -172,6 +223,7 @@ private struct PasscodePad: View {
                 }
             }
             .padding(.bottom, DSSpacing.s10)
+            .disabled(!isEnabled)
         }
         .padding(.horizontal, DSSpacing.s6)
         .frame(maxWidth: 420)

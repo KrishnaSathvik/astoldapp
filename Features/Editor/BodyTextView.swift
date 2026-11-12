@@ -111,9 +111,13 @@ struct BodyTextView: UIViewRepresentable {
         // is a page that flows, not a document with a measuring stick down its side.
         tv.showsVerticalScrollIndicator = false
         tv.showsHorizontalScrollIndicator = false
+        // UIKit reports the caret it places here, and this runs inside a SwiftUI update, where the
+        // report must not be written back. The editor already knows the caret starts at the end.
+        context.coordinator.isConfiguring = true
         tv.text = text
         EditorTrace.mark("text assigned (\(text.utf16.count) UTF-16)")
         EditorTrace.measure("first restyle") { context.coordinator.restyle(tv) }
+        context.coordinator.isConfiguring = false
 
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
         tap.delegate = context.coordinator
@@ -273,6 +277,8 @@ struct BodyTextView: UIViewRepresentable {
 
     final class Coordinator: NSObject, UITextViewDelegate, UITextFieldDelegate, UIGestureRecognizerDelegate {
         var parent: BodyTextView
+        /// True only while `makeUIView` gives the new view its first text.
+        var isConfiguring = false
         var checkboxTap: UITapGestureRecognizer?
         /// The sideways drag that scrolls a wide preformatted card. See `CardPanRule`.
         var cardPan: UIPanGestureRecognizer?
@@ -617,6 +623,12 @@ struct BodyTextView: UIViewRepresentable {
             tv.selectedRange = NSRange(location: min(caret.location, tv.text.utf16.count), length: 0)
         }
 
+        /// The caret, as UIKit now has it, unless this is the view being built.
+        private func publishSelection(_ tv: UITextView) {
+            guard !isConfiguring, parent.selectedRange != tv.selectedRange else { return }
+            parent.selectedRange = tv.selectedRange
+        }
+
         /// Pushes the view's state back to SwiftUI, but only on a real change: an external update runs
         /// inside `updateUIView`, where writing an unchanged value would still mutate observed state.
         private func syncBindings(_ tv: UITextView) {
@@ -794,7 +806,7 @@ struct BodyTextView: UIViewRepresentable {
             // The caret can reach an empty last line without any text change at all — by tapping, or by
             // opening a note that already ends in one — so this cannot live in `restyle` alone.
             syncTypingAttributes(tv)
-            if parent.selectedRange != tv.selectedRange { parent.selectedRange = tv.selectedRange }
+            publishSelection(tv)
 
             // Moving the caret is what puts a block into — and out of — its source form, and no text
             // changed, so nothing else would redraw it. Deliberately narrow: only while the keyboard is
@@ -813,6 +825,7 @@ struct BodyTextView: UIViewRepresentable {
         /// would spend that turn looking at a card their caret was already inside.
         func textViewDidBeginEditing(_ tv: UITextView) {
             restyle(tv)
+            publishSelection(tv)
             if !parent.isFocused { parent.isFocused = true }
         }
 

@@ -1,0 +1,575 @@
+AT010-PROBE hit 1
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 2
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 3
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+--
+AT010-PROBE hit 4
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 5
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 6
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+--
+AT010-PROBE hit 7
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 8
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 9
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+--
+AT010-PROBE hit 10
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 11
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 12
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+--
+AT010-PROBE hit 13
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 14
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 15
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+--
+AT010-PROBE hit 16
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 17
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 18
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+--
+AT010-PROBE hit 19
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 20
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 21
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+--
+AT010-PROBE hit 22
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   UIFoundation                        0x00000001933c6df4 -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:] + 288
+10  UIFoundation                        0x00000001933db490 -[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 128
+11  UIFoundation                        0x00000001933e5b10 -[NSTextStorage endEditing] + 84
+12  AppKit                              0x0000000191e803cc -[NSTextView replaceCharactersInRange:withString:] + 388
+13  AsToldMac.debug.dylib               0x00000001019ba854 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 1936
+14  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+15  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+16  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+17  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+18  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+19  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+20  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+21  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+--
+AT010-PROBE hit 23
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019ba9f0 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2348
+10  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+11  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+12  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+13  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+14  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+15  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+16  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+17  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+18  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+19  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+20  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180
+21  SwiftUICore                         0x000000023b96afd0 $s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ + 1468
+--
+AT010-PROBE hit 24
+0   AsToldMac.debug.dylib               0x00000001019c0010 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF6$deferL_yyF + 488
+1   AsToldMac.debug.dylib               0x00000001019bfdb0 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVF + 3264
+2   AsToldMac.debug.dylib               0x00000001019c0398 $s9AsToldMac0C12BodyTextViewV11CoordinatorC04textF18DidChangeSelectionyy10Foundation12NotificationVFTo + 264
+3   CoreFoundation                      0x000000018d8819ec __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148
+4   CoreFoundation                      0x000000018d90e0bc ___CFXRegistrationPost_block_invoke + 92
+5   CoreFoundation                      0x000000018d90e000 _CFXRegistrationPost + 440
+6   CoreFoundation                      0x000000018d850408 _CFXNotificationPost + 740
+7   Foundation                          0x000000018f0874a4 -[NSNotificationCenter postNotificationName:object:userInfo:] + 88
+8   AppKit                              0x0000000191dfe6a0 -[NSTextView(NSSharing) setSelectedRanges:affinity:stillSelecting:] + 3348
+9   AsToldMac.debug.dylib               0x00000001019b98c8 $s9AsToldMac0C12BodyTextViewV11CoordinatorC7restyle_7editingySo06NSTextF0C_SbSgtF + 2048
+10  AsToldMac.debug.dylib               0x00000001019baa10 $s9AsToldMac0C12BodyTextViewV12updateNSView_7contextySo08NSScrollF0C_7SwiftUI0H20RepresentableContextVyACGtF + 2380
+11  AsToldMac.debug.dylib               0x00000001019c17f8 $s9AsToldMac0C12BodyTextViewV7SwiftUI19NSViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW + 60
+12  SwiftUI                             0x00000001c32f8f5c $s7SwiftUI32PlatformViewRepresentableAdaptor33_38FE679A85C91B802D25DB73BF37B09FLLV06updateD8Provider_7contexty10NSViewTypeQz_AA0cdE7ContextVyADyxGGtF + 448
+13  SwiftUICore                         0x000000023aeaf244 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ + 876
+14  SwiftUICore                         0x000000023b96a3d8 $s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF + 284
+15  SwiftUICore                         0x000000023aeaee54 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ + 764
+16  SwiftUICore                         0x000000023aead1b4 $s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ + 5484
+17  SwiftUICore                         0x000000023ae86ad8 $s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA + 32
+18  AttributeGraph                      0x00000001c4373384 _ZN2AG5Graph11UpdateStack6updateEv + 496
+19  AttributeGraph                      0x00000001c4382c58 _ZN2AG8Subgraph6updateEj + 972
+20  SwiftUICore                         0x000000023b41b7a0 $s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm + 368
+21  SwiftUICore                         0x000000023b3fe760 $s7SwiftUI9GraphHostC17flushTransactionsyyF + 180

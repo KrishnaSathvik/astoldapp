@@ -34,6 +34,10 @@ enum VoiceLimits {
     static let maxRecordingSeconds = 300
     static var maxRecordingDuration: Duration { .seconds(maxRecordingSeconds) }
 
+    /// How much recorded time makes a file that cannot be measured worth keeping. Below this it is an
+    /// accidental tap, not a thought; above it the file may hold words, so it is never deleted unasked.
+    static let minimumKeptRecording: Duration = .seconds(1)
+
     /// How long a recording kept after a retryable transcription failure may live before it is
     /// deleted unretried — **24 hours**, locked 2026-08-27 (`RULES.md` §2, `docs/10-voice-v2.md`
     /// §13, where the rule names this constant `voiceRetryLifetime`).

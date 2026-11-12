@@ -4,6 +4,19 @@ import AVFoundation
 import AppKit
 #endif
 
+/// The parts of `AVAudioRecorder` that decide whether a recording's file gets closed. A seam so the
+/// finalization order can be proven without a microphone.
+protocol AudioFileWriter: AnyObject {
+    var isRecording: Bool { get }
+    @discardableResult func record() -> Bool
+    func pause()
+    func stop()
+    func updateMeters()
+    func averagePower(forChannel channelNumber: Int) -> Float
+}
+
+extension AVAudioRecorder: AudioFileWriter {}
+
 /// Real recorder: AVAudioRecorder → temporary mono AAC `.m4a` with a random name in the app's
 /// temp dir, file-protected. Temp audio never goes to Photos/Documents and is deleted on
 /// cancel/cleanup (RULES.md §3, docs/04-voice-transcription.md §6–7).
@@ -29,7 +42,7 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
     /// "Transcribing…" forever.
     static let finalizationDeadline: Duration = .seconds(3)
 
-    private var recorder: AVAudioRecorder?
+    private var recorder: AudioFileWriter?
     private var currentURL: URL?
     private var interruptionObserver: NSObjectProtocol?
     private var routeObserver: NSObjectProtocol?
@@ -46,6 +59,8 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
     private var isFinishing = false
     /// So an encode error followed by a finish callback reports one ending rather than two.
     private var hasReportedUnexpectedStop = false
+    /// The encoder has said it is finished, so there is nothing left to stop or wait for.
+    private var hasWriterFinished = false
 
     var onCaptureEnded: ((RecordingStop) -> Void)?
 
@@ -103,13 +118,19 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         )
         #endif
 
-        self.recorder = recorder
-        self.currentURL = url
-        isFinishing = false
-        hasReportedUnexpectedStop = false
+        adopt(recorder, writingTo: url)
         observeInterruptions()
         observeRouteChanges()
         return url
+    }
+
+    /// Take charge of a writer that has begun recording into `url`.
+    func adopt(_ writer: AudioFileWriter, writingTo url: URL) {
+        recorder = writer
+        currentURL = url
+        isFinishing = false
+        hasReportedUnexpectedStop = false
+        hasWriterFinished = false
     }
 
     /// `AVAudioRecorder.pause()` holds the file open, and `record()` continues writing into it — so a
@@ -120,8 +141,10 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         recorder?.pause()
     }
 
+    /// A recorder that cannot reopen the microphone has ended the capture, whatever the app believes.
     func resume() {
-        _ = recorder?.record()
+        guard let recorder, !recorder.record() else { return }
+        reportUnexpectedStop()
     }
 
     /// Close the recorder, wait for the encoder to say so, and measure what it left behind.
@@ -134,10 +157,11 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         endSessionObservation()
         guard let recorder, let url = currentURL else { return nil }
 
-        // A recorder that has already stopped — an encode error, or the system taking it — has
-        // already closed its file. There is nothing to wait for, and waiting would be waiting for a
-        // callback that has been and gone.
-        if recorder.isRecording {
+        // Only the encoder's own report means the file is closed. `isRecording` cannot answer that:
+        // it is false while paused, by the user or by a call, and an open file with no `stop()` has
+        // no container to measure (LA-001). If the system already stopped it without saying so,
+        // `stop()` does nothing and the deadline ends the wait.
+        if !hasWriterFinished {
             isFinishing = true
             await withCheckedContinuation { continuation in
                 finalization = continuation
@@ -214,6 +238,20 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         guard let finalization else { return }
         self.finalization = nil
         finalization.resume()
+    }
+
+    /// The encoder's account of a finish. One this class asked for releases `finish()` to go and
+    /// measure the file; one nobody asked for is the recorder ending the capture on its own.
+    func writerDidFinish(successfully: Bool) {
+        hasWriterFinished = true
+        resolveFinalization()
+        if !successfully || !isFinishing { reportUnexpectedStop() }
+    }
+
+    func writerDidFail() {
+        hasWriterFinished = true
+        resolveFinalization()
+        reportUnexpectedStop()
     }
 
     /// The recorder stopped and nobody asked it to. Report it once, as its own kind of ending.
@@ -438,20 +476,14 @@ extension AVAudioRecorderService: AVAudioRecorderDelegate {
     nonisolated func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder,
                                                      successfully flag: Bool) {
         Task { @MainActor [weak self] in
-            guard let self else { return }
-            // The finish this class asked for: release `finish()` to go and measure the file.
-            self.resolveFinalization()
-            // A finish nobody asked for is the recorder ending the capture on its own.
-            if !flag || !self.isFinishing { self.reportUnexpectedStop() }
+            self?.writerDidFinish(successfully: flag)
         }
     }
 
     nonisolated func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder,
                                                       error: Error?) {
         Task { @MainActor [weak self] in
-            guard let self else { return }
-            self.resolveFinalization()
-            self.reportUnexpectedStop()
+            self?.writerDidFail()
         }
     }
 }

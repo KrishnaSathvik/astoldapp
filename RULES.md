@@ -240,7 +240,7 @@ These are treated as fixed product constraints unless intentionally changed.
 - Only a **successful transcript** consumes allowance. Cancelled, rejected, failed, and `no_speech`
   requests MUST NOT. See `docs/04-voice-transcription.md` §14.
 - V1 voice target languages: English, Telugu, Hindi, Telugu+English, Hindi+English.
-- Face ID / device authentication lock is **optional** and opt-in. On a device with Face ID or Touch ID, the lock uses Apple's authentication, and Cancel leaves the notes covered. On a device with neither, As Told asks for a six-digit code chosen in the app, on the app's own lock screen — not the system passcode page. That code is stored only as a salted hash in the Keychain on that device. As Told never sees biometric data. (Amended 2026-10-17.)
+- Face ID / device authentication lock is **optional** and opt-in. On a device with Face ID or Touch ID, the lock uses Apple's authentication, and Cancel leaves the notes covered. On a device with neither, As Told asks for a six-digit code chosen in the app, on the app's own lock screen — not the system passcode page. That code is stored only as a salted hash in the Keychain on that device. As Told never sees biometric data. (Amended 2026-10-17.) **How a lock opens is fixed when it is turned on**, not by what the sensor reports at launch (amended 2026-11-08, LA-002): a lock with a chosen code always asks for that code, and every other enabled lock asks Apple's authentication, which falls back to the device passcode when biometrics are locked out, denied or removed. Wrong-code delays, code recovery, enrollment changes and what stays inaccessible while locked are defined in §3.
 - App content MUST be obscured in the app switcher when privacy lock is enabled.
 - Appearance is user-selectable in Profile → Settings → **Theme**: Light / Dark / Use device settings
   (default = system). Persisted across launches; applied via `preferredColorScheme` at the app root.
@@ -471,8 +471,15 @@ says so before the retry rather than after it. Editor internals are never persis
   still finishes and transcribes: the user knows a call arrived, and nobody is told a recorder failed.
 - **Finalization is a step, not a label** (added 2026-08-30). No upload begins until the recorder has
   confirmed it stopped and the container it wrote has been **measured** on-device. A file with no
-  usable duration is refused locally rather than uploaded — the relay measures the same way and would
-  refuse it anyway. `Phase.finishing` is where this happens, and it is the only way out of a capture.
+  usable duration is never uploaded automatically — the relay measures the same way and would refuse
+  it anyway. `Phase.finishing` is where this happens, and it is the only way out of a capture.
+- **Every open recording MUST be stopped before it is measured, and a failed measurement is not proof
+  of silence** (added 2026-11-08, LA-001). `AVAudioRecorder.isRecording` is false while paused, by the
+  user or by a call, so it MUST NOT decide whether `stop()` runs; only the encoder's own report that it
+  finished may skip it. A file that cannot be measured but is non-empty, from at least
+  `VoiceLimits.minimumKeptRecording` of recorded time, MUST be kept and offered through the two
+  held-audio controls: send it, or delete it. Sending it is the user's decision. Only a file that is
+  empty, or shorter than that, is deleted as no speech.
 - **A transient route observation is not proof the microphone is gone** (corrected 2026-08-30). Route
   change notifications are delivered *while the route is changing*, so `currentRoute.inputs` is
   momentarily empty during transitions a recording survives intact. An empty read MUST be escalated to
@@ -602,6 +609,24 @@ extended to carry note-derived data.
 - App lock is opt-in; authenticate at enable time and on return to active.
 - When lock is enabled and the app leaves active state, note content MUST be covered before the system
   snapshot — readable text MUST NOT remain in the app-switcher snapshot or behind the lock UI.
+- The lock screen MUST only open an existing lock. Failure, cancellation, lockout, denied permission, removed
+  enrollment or missing hardware MUST NOT reveal notes, turn the lock off, or offer first-time setup. Turning the
+  lock on or off belongs to Settings, inside an unlocked session (2026-11-08, LA-002).
+- While locked, the library MUST be inaccessible, not only covered (2026-11-08, LA-007). Nothing protected is built
+  before the first unlock of a launch. After that, note and folder content, open sheets and full-screen covers, the
+  keyboard and editor focus, window titles, menu commands and secondary windows MUST NOT expose or change protected
+  content, and an open note or recording MUST survive the lock. `accessibilityHidden` alone is not sufficient: it does
+  not reach content inside an iPhone NavigationStack, or the rows of a Mac `List`, so the iPhone hides its main window
+  and Mac lists leave the window.
+- Repeated wrong codes for a chosen code MUST wait progressively: four free attempts, then 30 seconds, 1, 5 and
+  15 minutes, then 1 hour for each further failure (2026-11-08, LA-011). The count is kept in the device Keychain and
+  MUST survive relaunch. A wrong code MUST NOT delete notes, turn the lock off, or lock the owner out permanently.
+- A forgotten chosen code MAY be reset only by a successful Apple device-owner authentication (2026-11-08). On a
+  device that can do so, it MUST be the device passcode prompt. It MUST NOT be reset because biometrics are
+  unavailable, failed or were cancelled, and As Told MUST NOT imitate the system passcode screen or hold a recovery
+  credential. Such a code is an additional privacy barrier, not an independent security factor, and setup MUST say so.
+- A changed biometric enrollment MUST NOT open an existing lock on its own. The next unlock MUST pass the device
+  passcode, and only that success adopts the new enrollment (2026-11-08).
 - App lock is an access gate, NOT a claim of end-to-end encryption. MUST NOT market beyond the threat model.
 
 ### Temporary audio
@@ -612,6 +637,8 @@ extended to carry note-derived data.
   on launch beyond the allowed retry lifetime. The launch sweep spares exactly one file: the single
   recording retained after a retryable failure, and only while it is inside `VoiceLimits.retryLifetime`
   (§2). Everything else in the temporary directory is abandoned by definition and goes.
+- The launch sweep MUST run only once per launch, because a later sweep would delete a live recording. A capture
+  ending MUST forget only its own retained recording, never another still inside its 24 hours (2026-11-08, LA-001).
 
 ### Analytics
 

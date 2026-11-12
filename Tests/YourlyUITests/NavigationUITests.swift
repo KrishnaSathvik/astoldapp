@@ -30,6 +30,89 @@ final class NavigationUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
     }
 
+    /// LA-002. The simulator has no Face ID, which is the state that used to turn an existing lock into
+    /// first-time setup. It must show the lock, offer no way to set up or cancel, and build no library.
+    func testAnEnabledLockWithoutBiometricsStaysLockedAndHidesTheLibrary() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes",
+                               "-iCloudSyncEnabled", "NO", "-appLockEnabled", "YES"]
+        app.launch()
+        XCTAssertTrue(app.buttons["lock-unlock"].waitForExistence(timeout: 15), "lock screen did not appear")
+        XCTAssertFalse(app.buttons["lock-code-cancel"].exists, "a protected library offered Cancel")
+        XCTAssertFalse(app.buttons["1"].exists, "a protected library offered code setup")
+        assertLibraryIsNotInTheTree(app)
+    }
+
+    private func assertLibraryIsNotInTheTree(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertFalse(app.buttons["New note"].exists, "library controls are in the tree", file: file, line: line)
+        XCTAssertFalse(app.descendants(matching: .any)["library-list"].exists, "the library is in the tree", file: file, line: line)
+        XCTAssertFalse(app.staticTexts["Random thoughts at night"].exists, "note text is in the tree", file: file, line: line)
+    }
+
+    private func launchedCodeLock() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes",
+                               "-iCloudSyncEnabled", "NO", "-debugLockCode", "123456"]
+        app.launch()
+        return app
+    }
+
+    private func enterCode(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.buttons["1"].waitForExistence(timeout: 15), "code entry did not appear", file: file, line: line)
+        for digit in "123456" { app.buttons[String(digit)].tap() }
+        XCTAssertTrue(app.buttons["1"].waitForNonExistence(timeout: 8), "the code did not unlock", file: file, line: line)
+    }
+
+    private func leaveAndReturn(_ app: XCUIApplication) {
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10), "the app did not go to the background")
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "the app did not return")
+    }
+
+    func testRelockingRemovesTheLibraryAndUnlockingRestoresIt() {
+        let app = launchedCodeLock()
+        XCTAssertTrue(app.buttons["1"].waitForExistence(timeout: 15))
+        assertLibraryIsNotInTheTree(app)
+        enterCode(app)
+        XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 8), "Home did not appear")
+        leaveAndReturn(app)
+        XCTAssertTrue(app.buttons["1"].waitForExistence(timeout: 10), "the app did not relock")
+        assertLibraryIsNotInTheTree(app)
+        enterCode(app)
+        XCTAssertTrue(app.buttons["New note"].waitForExistence(timeout: 8), "Home was not restored")
+    }
+
+    func testAFullScreenCoverIsNotExposedByTheLockAndComesBack() {
+        let app = launchedCodeLock()
+        enterCode(app)
+        tap(app.buttons["library-new-project"], "New Folder")
+        XCTAssertTrue(app.textFields["new-folder-name"].waitForExistence(timeout: 8), "New Folder did not open")
+        leaveAndReturn(app)
+        XCTAssertTrue(app.buttons["1"].waitForExistence(timeout: 10), "the lock is not in front of the cover")
+        XCTAssertFalse(app.textFields["new-folder-name"].exists, "the cover is exposed while locked")
+        enterCode(app)
+        XCTAssertTrue(app.textFields["new-folder-name"].waitForExistence(timeout: 8), "the cover was not restored")
+    }
+
+    func testAnOpenNoteIsHiddenTakesNoKeyboardWhileLockedAndIsRestored() {
+        let app = launchedCodeLock()
+        enterCode(app)
+        tap(app.buttons["New note"], "New note")
+        XCTAssertTrue(app.buttons["Back to notes"].waitForExistence(timeout: 8), "the editor did not open")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8), "a new note should have the keyboard")
+        app.typeText("Private words")
+        leaveAndReturn(app)
+        XCTAssertTrue(app.buttons["1"].waitForExistence(timeout: 10), "the app did not relock")
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "the keyboard is still up behind the lock")
+        XCTAssertFalse(app.buttons["Back to notes"].exists, "the editor is in the tree while locked")
+        XCTAssertFalse(app.textViews.firstMatch.exists, "the note text is in the tree while locked")
+        enterCode(app)
+        XCTAssertTrue(app.buttons["Back to notes"].waitForExistence(timeout: 8), "the open note was not restored")
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 8))
+        XCTAssertEqual(app.textViews.firstMatch.value as? String, "Private words", "the note changed across the lock")
+    }
+
     func testComposeThenBackReturnsHome() {
         let app = launchedApp()
         tap(app.buttons["New note"], "New note")
@@ -176,6 +259,90 @@ final class NavigationUITests: XCTestCase {
     @MainActor func testHomeAccessibilityAudit() throws {
         let app = launchedApp()
         try app.performAccessibilityAudit(for: Self.enforcedAudits)
+    }
+
+    /// The audit answers whether anything is too small. This answers what was measured, and whether
+    /// neighbours took each other's taps.
+    private func assertTouchTargets(_ controls: [XCUIElement], in app: XCUIApplication,
+                                    file: StaticString = #filePath, line: UInt = #line) {
+        let screen = app.windows.firstMatch.frame
+        let frames = controls.map { control -> CGRect in
+            XCTAssertTrue(control.waitForExistence(timeout: 8), "missing \(control)", file: file, line: line)
+            return control.frame
+        }
+        print("touch-targets \(Int(screen.width))pt: " + frames.map { "\($0.width)x\($0.height)" }.joined(separator: " "))
+        let evidence = XCTAttachment(screenshot: app.screenshot())
+        evidence.lifetime = .keepAlways
+        add(evidence)
+        for (index, frame) in frames.enumerated() {
+            XCTAssertGreaterThanOrEqual(frame.width, 44, "control \(index) width", file: file, line: line)
+            XCTAssertGreaterThanOrEqual(frame.height, 44, "control \(index) height", file: file, line: line)
+            XCTAssertTrue(screen.contains(frame), "control \(index) leaves the screen", file: file, line: line)
+            for other in frames[(index + 1)...] {
+                let overlap = frame.intersection(other)
+                XCTAssertTrue(overlap.isNull || overlap.width < 0.5 || overlap.height < 0.5,
+                              "control \(index) overlaps a neighbour by \(overlap)", file: file, line: line)
+            }
+        }
+    }
+
+    private func homeControls(_ app: XCUIApplication) -> [XCUIElement] {
+        ["Profile", "Calendar", "New Folder", "New note", "New voice note"].map { app.buttons[$0] }
+    }
+
+    @MainActor func testHomeTouchTargets() {
+        let app = launchedApp()
+        assertTouchTargets(homeControls(app), in: app)
+    }
+
+    @MainActor func testHomeTouchTargetsAtTheLargestAccessibilityText() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore", "-seedSampleNotes",
+                               "-iCloudSyncEnabled", "NO", "-appLockEnabled", "NO",
+                               "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        assertTouchTargets(homeControls(app), in: app)
+        tap(app.buttons["Calendar"], "calendar button")
+        XCTAssertTrue(app.buttons["Next month"].waitForExistence(timeout: 8))
+        assertTouchTargets([app.buttons["Previous month"], app.buttons["Next month"]], in: app)
+    }
+
+    @MainActor func testCalendarTouchTargetsAndAudit() throws {
+        let app = launchedApp()
+        tap(app.buttons["Calendar"], "calendar button")
+        assertTouchTargets([app.buttons["Previous month"], app.buttons["Next month"]], in: app)
+        try app.performAccessibilityAudit(for: .hitRegion)
+    }
+
+    private func launchedQuickVoice(_ fake: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-hasCompletedWelcome", "YES", "-resetStore",
+                               "-iCloudSyncEnabled", "NO", "-appLockEnabled", "NO", fake]
+        app.launch()
+        XCTAssertTrue(app.buttons["New voice note"].waitForExistence(timeout: 15))
+        app.buttons["New voice note"].tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 10), "the capture did not start")
+        return app
+    }
+
+    @MainActor func testVoiceCapsuleTouchTargetsWhileRecordingAndPaused() throws {
+        let app = launchedQuickVoice("-voiceFakeSuccess")
+        assertTouchTargets([app.buttons["Pause"], app.buttons["Done"], app.buttons["Discard Recording"]], in: app)
+        app.buttons["Pause"].tap()
+        XCTAssertTrue(app.buttons["Resume"].waitForExistence(timeout: 5))
+        assertTouchTargets([app.buttons["Resume"], app.buttons["Done"], app.buttons["Discard Recording"]], in: app)
+        try app.performAccessibilityAudit(for: .hitRegion)
+        app.buttons["Resume"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5), "a tap must still reach Resume")
+    }
+
+    @MainActor func testVoiceFailureActionsTouchTargets() {
+        let app = launchedQuickVoice("-voiceFakeFailure")
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.buttons["Retry"].waitForExistence(timeout: 10), "the failure did not appear")
+        let actions = app.buttons.allElementsBoundByIndex.filter { ["Retry", "Delete Recording"].contains($0.label) }
+        XCTAssertEqual(actions.count, 2)
+        assertTouchTargets(actions, in: app)
     }
 
     @MainActor func testSettingsAccessibilityAudit() throws {

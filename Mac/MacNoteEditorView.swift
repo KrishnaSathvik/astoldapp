@@ -97,6 +97,7 @@ private struct MacNoteEditorContent: View {
     var onClosed: () -> Void
 
     @Environment(\.modelContext) private var context
+    @Environment(AppLockModel.self) private var lock: AppLockModel?
     @Environment(SyncController.self) private var sync: SyncController?
     @Environment(EditorSaveRegistry.self) private var editorSaves: EditorSaveRegistry?
     @Environment(\.scenePhase) private var scenePhase
@@ -257,7 +258,7 @@ private struct MacNoteEditorContent: View {
         .sheet(item: $readingTable) { item in
             MacTableReaderView(table: item.table) { readingTable = nil }
         }
-        .focusedSceneValue(\.macEditorActions, editorActions)
+        .focusedSceneValue(\.macEditorActions, lock?.contentIsProtected == true ? nil : editorActions)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("mac-note-editor")
     }

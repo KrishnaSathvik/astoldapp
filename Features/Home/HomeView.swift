@@ -186,13 +186,17 @@ struct HomeView: View {
 
     /// Drawn in the safe area, not the navigation bar. The bar flattens these glyphs to gray.
     private var libraryHeader: some View {
-        HStack(spacing: DSSpacing.s6) {
+        // Each control is a 44-point target around a smaller glyph. The 8 points taken out of the
+        // spacing, and the negative padding below, leave every glyph where it was drawn before.
+        HStack(spacing: DSSpacing.s4) {
             Button { showingProfile = true } label: {
                 Image(systemName: "person.fill")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Color.ds.iconProfile)
                     .frame(width: 40, height: 40)
                     .background(Color.ds.iconProfile.opacity(0.14), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Profile")
@@ -214,6 +218,11 @@ struct HomeView: View {
                 showingQuickVoice = true
             }
         }
+        // Five fixed targets share this row, so the glyphs stop growing before they collide.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .padding(.leading, -2)
+        .padding(.trailing, -4)
+        .padding(.vertical, -2)
     }
 
     private func libraryHeaderButton(
@@ -229,6 +238,8 @@ struct HomeView: View {
                 .font(.title3.weight(.medium))
                 .foregroundStyle(tint)
                 .frame(width: 36, height: 36)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)

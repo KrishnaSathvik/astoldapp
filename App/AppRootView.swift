@@ -9,16 +9,14 @@ struct AppRootView: View {
     @Environment(SyncController.self) private var sync
     @AppStorage("hasCompletedWelcome") private var hasCompletedWelcome = false
 
-    @State private var lock = AppLockModel(
-        enabled: UserDefaults.standard.bool(forKey: "appLockEnabled"),
-        authenticator: DeviceAuthenticator(),
-        usesDeviceAuthentication: AppLockCopy.hasBiometry
-    )
+    @State private var lock = AppRootView.makeLock()
     @State private var themeStore = ThemeStore()
     @State private var editorSaves = EditorSaveRegistry()
+    @State private var lockWindow = AppLockWindowController()
 
     var body: some View {
         ZStack {
+            if lock.hasOpenedSinceLaunch {
             main
                 .safeAreaInset(edge: .top) {
                     if editorSaves.hasDetachedFailures {
@@ -28,18 +26,20 @@ struct AppRootView: View {
                 .environment(editorSaves)
                 .environment(lock)
                 .environment(themeStore)
-
-            switch lock.phase {
-            case .covered:
-                PrivacyCover().transition(.opacity)
-            case .locked:
-                LockView(lock: lock) { Task { await lock.attemptUnlock() } }.transition(.opacity)
-            case .unlocked:
-                #if DEBUG
-                if DebugLaunch.forceLocked { LockView(lock: lock, onUnlock: {}) }
-                #endif
+                .protectedBehindLock(lock.contentIsProtected)
+            } else {
+                // Nothing protected is built until the first unlock of this launch.
+                Color.ds.canvas.ignoresSafeArea()
             }
+
+            if lock.contentIsProtected {
+                PrivacyCover().transition(.opacity)
+            }
+            #if DEBUG
+            if DebugLaunch.forceLocked { LockView(lock: lock, onUnlock: {}) }
+            #endif
         }
+        .background(MainWindowReader { lockWindow.attach(to: $0, lock: lock, theme: themeStore) })
         .preferredColorScheme(themeStore.colorScheme)
         .animation(DSMotion.fast, value: lock.phase)
         // `onChange(of: scenePhase)` never fires for the scene's *initial* active value, so a cold
@@ -68,6 +68,20 @@ struct AppRootView: View {
                 break
             }
         }
+    }
+
+    private static func makeLock() -> AppLockModel {
+        #if DEBUG
+        if let code = DebugLaunch.lockCode {
+            return AppLockModel(enabled: true, authenticator: DeviceAuthenticator(),
+                                usesDeviceAuthentication: false,
+                                passcodes: DebugMemoryPasscodeStore(code: code),
+                                security: DebugMemorySecurityStore())
+        }
+        #endif
+        return AppLockModel(enabled: UserDefaults.standard.bool(forKey: "appLockEnabled"),
+                            authenticator: DeviceAuthenticator(),
+                            usesDeviceAuthentication: AppLockCopy.hasBiometry)
     }
 
     @ViewBuilder private var main: some View {
@@ -101,6 +115,81 @@ struct AppRootView: View {
                 }
         } else {
             WelcomeView(onContinue: { hasCompletedWelcome = true })
+        }
+    }
+}
+
+/// Hands over the UIWindow that holds the app's content.
+private struct MainWindowReader: UIViewRepresentable {
+    var onWindow: (UIWindow) -> Void
+
+    final class Probe: UIView {
+        var onWindow: ((UIWindow) -> Void)?
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if let window { onWindow?(window) }
+        }
+    }
+
+    func makeUIView(context: Context) -> Probe {
+        let probe = Probe()
+        probe.onWindow = onWindow
+        return probe
+    }
+
+    func updateUIView(_ uiView: Probe, context: Context) {}
+}
+
+private struct AppLockSurface: View {
+    var lock: AppLockModel
+
+    var body: some View {
+        if lock.phase == .locked {
+            LockView(lock: lock) { Task { await lock.attemptUnlock() } }
+        } else {
+            PrivacyCover()
+        }
+    }
+}
+
+/// The lock boundary after the first unlock. The main window, with every sheet and cover presented
+/// from it, is hidden, which removes it from drawing, the accessibility tree and key input. It stays
+/// alive, so open notes and a running recording are untouched. Tearing the view tree down instead
+/// would end recordings and lose navigation (`docs/research/as-told-final-audit/APP_LOCK_SECURITY_COMPLETION.md`).
+@MainActor
+private final class AppLockWindowController {
+    private weak var mainWindow: UIWindow?
+    private var lockWindow: UIWindow?
+    private var theme: ThemeStore?
+
+    func attach(to window: UIWindow, lock: AppLockModel, theme: ThemeStore) {
+        guard mainWindow !== window, lockWindow == nil, let scene = window.windowScene else { return }
+        mainWindow = window
+        self.theme = theme
+        let cover = UIWindow(windowScene: scene)
+        cover.windowLevel = window.windowLevel + 1
+        cover.rootViewController = UIHostingController(rootView: AppLockSurface(lock: lock))
+        lockWindow = cover
+        lock.onPhaseChange = { [weak self] phase in self?.apply(phase) }
+        apply(lock.phase)
+    }
+
+    private func apply(_ phase: AppLockModel.Phase) {
+        guard let mainWindow, let lockWindow else { return }
+        if phase == .unlocked {
+            mainWindow.isHidden = false
+            mainWindow.makeKey()
+            lockWindow.isHidden = true
+        } else {
+            switch theme?.colorScheme {
+            case .dark: lockWindow.overrideUserInterfaceStyle = .dark
+            case .light: lockWindow.overrideUserInterfaceStyle = .light
+            default: lockWindow.overrideUserInterfaceStyle = .unspecified
+            }
+            mainWindow.endEditing(true)
+            lockWindow.isHidden = false
+            lockWindow.makeKey()
+            mainWindow.isHidden = true
         }
     }
 }

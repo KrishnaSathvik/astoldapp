@@ -40,6 +40,8 @@ struct MacRootView: View {
     }
 
     var body: some View {
+        Group {
+        if lock.hasOpenedSinceLaunch {
         HStack(spacing: 0) {
             if showsSidebar {
                 MacSidebarView(
@@ -70,16 +72,24 @@ struct MacRootView: View {
                         .padding(.vertical, DSSpacing.s4)
                 }
             }
-            .navigationTitle(windowTitle)
+            // The Window menu, Mission Control and accessibility all read this title.
+            .navigationTitle(lock.contentIsProtected ? "As Told" : windowTitle)
             .toolbar(removing: .title)
         }
+        } else {
+            // Nothing protected is built until the first unlock of this launch.
+            Color.ds.canvas
+        }
+        }
+        .background(MacLockWindowGuard(isProtected: lock.contentIsProtected))
         .background(Color.ds.canvas.ignoresSafeArea())
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         .frame(minWidth: 640, minHeight: 420)
         .preferredColorScheme(themeStore.colorScheme)
         // Monochrome controls: segmented pickers, switches and selection take the brand ink, not blue.
         .tint(Color.ds.accent)
-        .focusedSceneValue(\.macWindowActions, windowActions)
+        // No menu command may act on a library that is covered or locked.
+        .focusedSceneValue(\.macWindowActions, lock.contentIsProtected ? nil : windowActions)
         .overlay(alignment: .bottom) {
             if deletion.pending != nil {
                 UndoBanner(message: deletion.pendingNotes.count > 1
@@ -103,6 +113,7 @@ struct MacRootView: View {
                 SaveFailureBanner { editorSaves.retryDetached() }
             }
         }
+        .protectedBehindLock(lock.contentIsProtected)
         .overlay {
             if lock.phase == .covered {
                 PrivacyCover()
@@ -111,7 +122,7 @@ struct MacRootView: View {
             }
         }
         .animation(DSMotion.fast, value: lock.phase)
-        .sheet(item: $recovered) { recording in
+        .sheet(item: Binding(get: { lock.contentIsProtected ? nil : recovered }, set: { recovered = $0 })) { recording in
             MacRecoveredRecordingSheet(recording: recording,
                                        onTranscribed: { text, delivery in
                                            captureQuickVoiceNote(text, projectID: nil, delivery: delivery)
@@ -325,6 +336,41 @@ struct MacWindowActions {
     var canGoBack: Bool
 }
 
+/// Takes an existing window's focus and presented surfaces out of reach while the library is protected.
+@MainActor
+extension View {
+    /// `accessibilityHidden` does not reach the rows of a native `List`, so a list of notes leaves
+    /// the window while locked. Its selection lives outside it, and comes back with it.
+    @ViewBuilder
+    func absentBehindLock(_ isProtected: Bool) -> some View {
+        if isProtected { Color.clear } else { self }
+    }
+}
+
+enum MacLockIsolation {
+    static func apply(isProtected: Bool, to window: NSWindow) {
+        // Sheets, alerts and popovers are separate windows, so the lock drawn in this one can't cover them.
+        for surface in window.sheets + (window.childWindows ?? []) {
+            surface.contentView?.isHidden = isProtected
+            surface.alphaValue = isProtected ? 0 : 1
+            surface.ignoresMouseEvents = isProtected
+            if isProtected { surface.makeFirstResponder(nil) }
+        }
+        if isProtected { window.makeFirstResponder(nil) }
+    }
+}
+
+private struct MacLockWindowGuard: NSViewRepresentable {
+    var isProtected: Bool
+
+    func makeNSView(context: Context) -> NSView { NSView() }
+
+    func updateNSView(_ view: NSView, context: Context) {
+        guard let window = view.window else { return }
+        MacLockIsolation.apply(isProtected: isProtected, to: window)
+    }
+}
+
 struct MacWindowActionsKey: FocusedValueKey {
     typealias Value = MacWindowActions
 }
@@ -337,12 +383,14 @@ extension FocusedValues {
 }
 
 struct MacLibraryCommands: Commands {
+    var lock: AppLockModel
     @FocusedValue(\.macWindowActions) private var actions
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
             Button("New Note") {
+                guard !lock.contentIsProtected else { return }
                 if let actions { actions.newNote() } else { openWindow(id: MacScene.main) }
             }
             .keyboardShortcut("n", modifiers: .command)
