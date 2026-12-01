@@ -1,0 +1,4 @@
+Synthetic seeded UI only. The editor is present; the outer workspace identifier replaces child IDs.
+
+Button, 0xc8865a580, {{444.0, 112.0}, {81.5, 24.0}}, identifier: 'mac-workspace', label: 'Back to Learning' <AX element pid: 28231, token: R24AAAAAAABvY29jZAAAAAAAAAA=>
+TextField, 0xc8865a6c0, {{451.0, 151.0}, {802.0, 32.0}}, identifier: 'mac-workspace', placeholderValue: 'Title', value: Yellowstone notes <AX element pid: 28231, token: R24AAAAAAABvY29jZQAAAAAAAAA=>

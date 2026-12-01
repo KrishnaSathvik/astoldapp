@@ -59,6 +59,33 @@ describe('Mac app identity — Apple-signed AppTransaction', () => {
     ).rejects.toBeInstanceOf(AppIdentityError);
   });
 
+  describe('production relay allowlisting Production + its App Review Sandbox mirror', () => {
+    const both = () => verifier([PROD, SANDBOX]);
+
+    it('accepts a signed Production transaction as Production', async () => {
+      await expect(both().verify(signedAppTransaction())).resolves.toMatchObject({ environment: 'Production' });
+    });
+
+    it('accepts a signed Sandbox (App Review) transaction as Sandbox, so status checks hit the Sandbox API', async () => {
+      await expect(both().verify(signedAppTransaction({ receiptType: 'Sandbox' }))).resolves.toMatchObject({
+        environment: 'Sandbox',
+      });
+    });
+
+    it('still refuses tampered, untrusted-root, Xcode, wrong-bundle and wrong-app-id transactions', async () => {
+      const refused = [
+        both().verify(tamper(signedAppTransaction({ receiptType: 'Sandbox' }), { appTransactionId: '1' })),
+        verifier([PROD, SANDBOX], [ROGUE_ROOT]).verify(signedAppTransaction({ receiptType: 'Sandbox' })),
+        both().verify(signedAppTransaction({ receiptType: 'Xcode' })),
+        both().verify(signedAppTransaction({ receiptType: 'Sandbox', bundleId: 'com.other.app' })),
+        both().verify(signedAppTransaction({ receiptType: 'Sandbox', appAppleId: 999 })),
+        both().verify(signedAppTransaction({ appAppleId: 999 })),
+        both().verify('dev-identity:abcdefgh-1234'),
+      ];
+      for (const attempt of refused) await expect(attempt).rejects.toBeInstanceOf(AppIdentityError);
+    });
+  });
+
   it('a tampered payload fails signature verification', async () => {
     const forged = tamper(signedAppTransaction(), { appTransactionId: '1' });
     await expect(verifier([PROD]).verify(forged)).rejects.toBeInstanceOf(AppIdentityError);

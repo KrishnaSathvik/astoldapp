@@ -1,7 +1,13 @@
 .split {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(36px, 5vw, 72px);
   align-items: center;
+}
+
+.copy,
+.media {
+  min-width: 0;
 }
 
 .copy {
@@ -22,9 +28,9 @@
   justify-content: center;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 760px) {
   .split {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   /* The device sits on the section's own edge. Centring it inside its half
@@ -39,7 +45,7 @@
   }
 
   .mediaLed {
-    grid-template-columns: 0.85fr 1fr;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   }
 
   .reverse .copy {
@@ -51,6 +57,6 @@
   }
 
   .reverse.mediaLed {
-    grid-template-columns: 1fr 0.85fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   }
 }

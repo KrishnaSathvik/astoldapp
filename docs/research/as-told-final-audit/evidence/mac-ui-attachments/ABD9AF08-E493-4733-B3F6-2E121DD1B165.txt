@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  ↪︎Find: Descendants matching type Window
+    ↪︎Find: First Match

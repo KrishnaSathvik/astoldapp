@@ -1,0 +1,110 @@
+Attributes: Application, 0x105314bb0, pid: 77505, label: 'As Told'
+Element subtree:
+ →Application, 0x105314bb0, pid: 77505, label: 'As Told'
+    Window (Main), 0x10530fd50, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10531e880, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10531e4f0, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x105313fb0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x10530b0f0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x10531d940, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10531ce00, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10531ca80, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x10531c700, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x10531ec00, {{0.0, 0.0}, {440.0, 956.0}}
+                        Button, 0x10531c370, {{24.0, 70.0}, {40.0, 40.0}}, identifier: 'library-profile', label: 'Profile'
+                        Button, 0x10531bff0, {{208.0, 81.0}, {20.0, 18.3}}, identifier: 'Calendar', label: 'Calendar'
+                        Button, 0x10531bc60, {{266.7, 80.0}, {28.0, 20.0}}, identifier: 'library-new-project', label: 'New Folder'
+                        Button, 0x10531b900, {{329.0, 79.3}, {21.3, 21.3}}, identifier: 'New note', label: 'New note'
+                        Button, 0x10531b580, {{390.7, 79.3}, {15.0, 21.7}}, identifier: 'New voice note', label: 'New voice note'
+                        CollectionView, 0x10531aa90, {{0.0, 114.0}, {440.0, 842.0}}, identifier: 'library-list'
+                          Other, 0x10531a720, {{0.0, -1570.0}, {440.0, 1840.0}}
+                          Cell, 0x1053193b0, {{0.0, 114.0}, {440.0, 52.0}}
+                            Other, 0x105319040, {{0.0, 114.0}, {440.0, 52.0}}
+                              Other, 0x105314640, {{0.0, 114.0}, {440.0, 52.0}}
+                                Other, 0x1053142d0, {{0.0, 114.0}, {440.0, 52.0}}
+                            Other, 0x105312e60, {{0.0, 114.0}, {440.0, 52.0}}
+                              Other, 0x105307080, {{0.0, 114.0}, {440.0, 52.0}}
+                                Other, 0x105318960, {{0.0, 114.0}, {440.0, 52.0}}
+                                  StaticText, 0x10531afe0, {{20.0, 133.0}, {76.7, 18.0}}, label: 'Folders'
+                                  Button, 0x10530c7e0, {{376.0, 119.0}, {44.0, 44.0}}, identifier: 'library-more', label: 'More'
+                                    Button, 0x105317b00, {{376.0, 119.0}, {44.0, 44.0}}
+                                      Image, 0x10531ded0, {{376.0, 119.0}, {44.0, 44.0}}, identifier: 'ellipsis', label: 'More'
+                          Other, 0x10531fc10, {{0.0, 114.0}, {440.0, 842.0}}
+                            Other, 0x105322380, {{0.0, 815.2}, {440.0, 140.8}}
+                          Other, 0x105329790, {{0.0, 114.0}, {440.0, 842.0}}
+                          Cell, 0x105323870, {{0.0, 166.0}, {440.0, 52.0}}
+                            Other, 0x105328270, {{0.0, 166.0}, {440.0, 52.0}}
+                              Other, 0x105326090, {{0.0, 166.0}, {440.0, 52.0}}
+                                Other, 0x10532b750, {{0.0, 166.0}, {440.0, 52.0}}
+                            Other, 0x10532b870, {{0.0, 166.0}, {440.0, 52.0}}
+                              Other, 0x10532b990, {{0.0, 166.0}, {440.0, 52.0}}
+                                Other, 0x10532bab0, {{0.0, 166.0}, {440.0, 52.0}}
+                                  Button, 0x10532bbd0, {{0.0, 166.0}, {440.0, 52.0}}, identifier: 'library-project-606BA936-77BC-4703-884E-BF037FF9C040', label: 'Learning'
+                                    Image, 0x10532bcf0, {{22.0, 184.3}, {19.0, 15.3}}, identifier: 'folder', label: 'Move'
+                                    StaticText, 0x10532be10, {{51.0, 181.8}, {69.3, 20.3}}, label: 'Learning'
+                                    Image, 0x10532bf30, {{413.0, 186.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                          Cell, 0x10532c050, {{0.0, 218.0}, {440.0, 52.0}}
+                            Other, 0x10532c170, {{0.0, 218.0}, {440.0, 52.0}}
+                              Other, 0x10532c290, {{0.0, 218.0}, {440.0, 52.0}}
+                                Other, 0x10532c3b0, {{0.0, 218.0}, {440.0, 52.0}}
+                            Other, 0x10532c4d0, {{0.0, 218.0}, {440.0, 52.0}}
+                              Other, 0x10532c5f0, {{0.0, 218.0}, {440.0, 52.0}}
+                                Other, 0x10532c710, {{0.0, 218.0}, {440.0, 52.0}}
+                                  Button, 0x10532c830, {{0.0, 218.0}, {440.0, 52.0}}, identifier: 'library-project-2539339B-A80C-4FC5-A836-4EBD050A574C', label: 'Work'
+                                    Image, 0x10532c950, {{22.0, 236.3}, {19.0, 15.3}}, identifier: 'folder', label: 'Move'
+                                    StaticText, 0x10532ca70, {{51.0, 233.8}, {41.7, 20.3}}, label: 'Work'
+                                    Image, 0x10532cb90, {{413.0, 238.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                          Other, 0x10532ccb0, {{51.0, 217.0}, {369.0, 1.0}}
+                          Other, 0x10532cdd0, {{0.0, 270.0}, {440.0, 1904.7}}
+                          Cell, 0x10532cef0, {{0.0, 270.0}, {440.0, 52.0}}
+                            Other, 0x10532d010, {{0.0, 270.0}, {440.0, 52.0}}
+                              Other, 0x10532d130, {{0.0, 270.0}, {440.0, 52.0}}
+                                Other, 0x10532d250, {{0.0, 270.0}, {440.0, 52.0}}
+                            Other, 0x10532d370, {{0.0, 270.0}, {440.0, 52.0}}
+                              Other, 0x10532d490, {{0.0, 270.0}, {440.0, 52.0}}
+                                Other, 0x10532d5b0, {{0.0, 270.0}, {440.0, 52.0}}
+                                  StaticText, 0x10532d6d0, {{0.0, 270.0}, {440.0, 52.0}}, label: 'Notes'
+                          Other, 0x10532d7f0, {{51.0, 269.0}, {369.0, 1.0}}
+                          Cell, 0x10532d910, {{0.0, 322.0}, {440.0, 74.3}}
+                            Other, 0x10532da30, {{0.0, 322.0}, {440.0, 74.3}}
+                              Other, 0x10532db50, {{0.0, 322.0}, {440.0, 74.3}}
+                                Other, 0x10532dc70, {{0.0, 322.0}, {440.0, 74.3}}
+                            Other, 0x10532dd90, {{0.0, 322.0}, {440.0, 74.3}}
+                              Other, 0x10532deb0, {{0.0, 322.0}, {440.0, 74.3}}
+                                Other, 0x10532dfd0, {{0.0, 322.0}, {440.0, 74.3}}
+                                  Button, 0x10532e0f0, {{0.0, 322.0}, {440.0, 74.3}}, identifier: 'library-note-92C42641-50A2-4B07-ABEA-205FDB95D052', label: 'I don't know why but today I suddenly started thinking about that summer and how quiet everything felt.'
+                                    StaticText, 0x10532e210, {{16.0, 326.0}, {408.0, 66.3}}, label: 'I don't know why but today I suddenly started thinking about that summer and how quiet everything felt.'
+                          Cell, 0x10532e330, {{0.0, 396.3}, {440.0, 94.3}}
+                            Other, 0x10532e450, {{0.0, 396.3}, {440.0, 94.3}}
+                              Other, 0x10532e570, {{0.0, 396.3}, {440.0, 94.3}}
+                                Other, 0x10532e690, {{0.0, 396.3}, {440.0, 94.3}}
+                            Other, 0x10532e7b0, {{0.0, 396.3}, {440.0, 94.3}}
+                              Other, 0x10532e8d0, {{0.0, 396.3}, {440.0, 94.3}}
+                                Other, 0x10532e9f0, {{0.0, 396.3}, {440.0, 94.3}}
+                                  Button, 0x10532eb10, {{0.0, 396.3}, {440.0, 94.3}}, identifier: 'library-note-62B9C894-7652-49B9-B0D1-C7E0FBB90206', label: 'Random thoughts at night. It's weird how some songs take you back to a place you didn't even realize you missed.'
+                                    StaticText, 0x10532ec30, {{16.0, 412.3}, {206.3, 20.3}}, label: 'Random thoughts at night'
+                                    StaticText, 0x10532ed50, {{16.0, 436.7}, {383.3, 38.0}}, label: 'It's weird how some songs take you back to a place you didn't even realize you missed.'
+                          Other, 0x10532ee70, {{16.0, 395.3}, {404.0, 1.0}}
+                          Other, 0x10532ef90, {{16.0, 489.7}, {404.0, 1.0}}
+                          Other, 0x10532f0b0, {{407.0, 142.0}, {30.0, 728.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x10532f1d0, {{434.0, 746.0}, {3.0, 7.0}}
+                          Other, 0x10532f2f0, {{407.0, 142.0}, {30.0, 728.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x10532f410, {{434.0, 746.0}, {3.0, 7.0}}
+                Other, 0x10532f530, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10532f650, {{0.0, 0.0}, {440.0, 956.0}}
+                    Toolbar, 0x10532f770, {{0.0, 870.0}, {440.0, 86.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x10532f890, {{28.0, 880.0}, {384.0, 48.0}}
+                        Other, 0x10532f9b0, {{28.0, 880.0}, {384.0, 48.0}}
+                          Other, 0x10532fad0, {{28.0, 880.0}, {0.0, 0.0}}
+                            Other, 0x10532fbf0, {{28.0, 880.0}, {384.0, 48.0}}
+                              Other, 0x10532fd10, {{28.0, 880.0}, {384.0, 48.0}}
+                                Other, 0x10532fe30, {{33.0, 885.0}, {374.0, 38.0}}
+                                  SearchField, 0x10532ff50, {{33.0, 885.0}, {374.0, 38.0}}, label: 'Search notes', placeholderValue: 'Search notes'
+                                    Image, 0x105330070, {{46.0, 894.3}, {20.3, 18.7}}, identifier: 'magnifyingglass', label: 'Search'
+Path to element:
+ →Application, 0x105314bb0, pid: 77505, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x1064061b0, pid: 77505, label: 'As Told'
+  }

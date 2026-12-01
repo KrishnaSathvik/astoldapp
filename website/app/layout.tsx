@@ -8,11 +8,11 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'As Told — Private Notes, Voice & Writing for iPhone',
+    default: 'As Told — Private Notes, Voice & Writing',
     template: '%s · As Told',
   },
   description:
-    'A private writing space for iPhone. Write it or say it — multilingual voice transcription, headings, lists, tables and code — and keep it on your device.',
+    'A private writing space for iPhone and Mac. Write it or say it — multilingual voice transcription, headings, lists, tables and code — and keep it on your devices.',
   applicationName: SITE_NAME,
   /* Renders <meta name="apple-itunes-app">, which is the Safari smart banner on
      iOS — the one place a visitor already holding the right device can install
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
     ],
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F8F7F3',
+  themeColor: '#FFFFFF',
   colorScheme: 'light',
 };
 

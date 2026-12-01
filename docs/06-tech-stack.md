@@ -32,7 +32,7 @@
 | Framework | Fastify |
 | Validation | Zod or JSON-schema/Fastify schema |
 | OpenAI | Official OpenAI Node SDK |
-| Model | `gpt-4o-transcribe` |
+| Model | `gpt-transcribe` |
 | Rate limit | Redis-backed in production if needed |
 | Integrity | App Attest verification |
 | Deployment | small container/service |
@@ -151,21 +151,22 @@ It is simpler for a bounded recording workflow.
 
 ## Recommended
 
-**`gpt-4o-transcribe`** — the flagship file-transcription model, verified end-to-end (spoken clip →
-relay → accurate verbatim transcript). The relay default is `gpt-4o-transcribe` (see
-`transcription-service/`).
+**`gpt-transcribe`** — the production file-transcription model since 2026-11-26
+(`transcription-service/`). OpenAI recommends it for a completed recording. Its JSON body adds
+`languages: [{ code }]`, which the relay maps to the string array the apps already decode.
+Published rate $0.0045/min.
 
-Other file-transcription models on the account (benchmark before switching, Phase 11):
-`gpt-transcribe` (sibling, similar quality), `gpt-4o-mini-transcribe` (faster/cheaper, slightly lower
-accuracy), `whisper-1` (returns detected language via `verbose_json`, but weaker on low-resource
-languages / code-switching), `gpt-4o-transcribe-diarize` (speaker labels — not needed here).
+**`gpt-4o-transcribe`** — the previous production model. Deprecated 2026-08-26, shutdown
+2027-02-26. `gpt-4o-mini-transcribe`, `whisper-1`, and `gpt-4o-transcribe-diarize` share that
+shutdown. `gpt-live-transcribe` is for continuous audio and is not a candidate. A later corpus
+run can still compare arms; it does not hold the current default.
 
 Useful capabilities for this product include:
 
 - original-language transcription
 - expected-language context
 - transcription prompting/context (our static verbatim prompt)
-- json/text response formats (no per-language detection field for the gpt-4o family)
+- json response (`gpt-4o-transcribe` omits language detection; `gpt-transcribe` returns `{ code }` entries)
 
 ### Why not Realtime first
 

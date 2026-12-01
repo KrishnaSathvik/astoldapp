@@ -16,24 +16,22 @@ export const TAGLINE = 'Write it. Say it. Keep it.';
 export const PROMISE = 'Anything you want to put into words.';
 
 /**
- * One link, and the CTA.
+ * The product, and nothing else.
  *
- * It was `Product · Voice · Privacy · Support` until 2026-08-29, which is a
- * documentation portal's header, not a product's: the wordmark already *is*
- * Product, and Privacy and Support are utility destinations that the footer has
- * carried the whole time. Repeating them up top made every page — including the
- * legal ones — open with a site directory.
+ * The wordmark is Home. Features explains what As Told does, without screenshots.
+ * iPhone and Mac are the two native apps, so each one can show its own window.
+ * Voice is a capability of the product, not a fourth destination — it lives on
+ * `/features`, and `/voice` redirects there. Privacy, Support, and Terms stay in
+ * the footer.
  *
- * `Voice` stays because it is the only secondary page that is product, and it is
- * the half of As Told a visitor cannot see from the homepage's first screen.
- *
- * `Multilingual` was a top-level item until 2026-08-29 as well, which made a
- * capability of voice read as one of the four things As Told is. It isn't a
- * pillar — it is how voice behaves — so it lives inside `/voice` now, and
- * `/languages` stays a reachable page rather than a destination the site
- * advertises (`RULES.md` §7, "Language claims").
+ * `Multilingual` is how voice behaves, not a pillar (`RULES.md` §7, "Language
+ * claims"). `/languages` stays a reachable page. It is not in this list.
  */
-export const PRIMARY_NAV = [{ href: '/voice', label: 'Voice' }] as const;
+export const PRIMARY_NAV = [
+  { href: '/features', label: 'Features' },
+  { href: '/iphone', label: 'iPhone' },
+  { href: '/mac', label: 'Mac' },
+] as const;
 
 /**
  * Legal and support, and the only place they appear. The header used to carry
@@ -59,32 +57,29 @@ export const APP_STORE_ID = '6804007726';
 export const APP_STORE_URL = `https://apps.apple.com/us/app/as-told/id${APP_STORE_ID}`;
 
 /**
- * Deliberately `null`, and not an oversight.
- *
- * A support contact for App Store Connect does exist. It is recorded once — in
- * `docs/08-positioning-marketing.md`, under "Outstanding" — and is not repeated
- * here, because it is a personal mailbox: setting it below would print it as
- * plain text on three public pages, where it would be scraped within days. App
- * Review needs a contact; the website does not need to publish one. The public
- * support surface on the listing is the `/support` URL.
- *
- * So `SupportContact` renders the self-service answer instead, which is true:
- * the FAQ and the app's own Writing help are where the answers are.
- *
- * When there is a real mailbox on the astold.app domain, set it here — a bare
- * address, no `mailto:` — and Support, Privacy, and Terms all become a real
- * contact line at once. Nothing else needs editing.
+ * The Mac App Store listing, when one exists. There isn't one yet — a lookup
+ * for this Apple ID returns iPhone and iPad only — so the Mac button uses the
+ * same listing until this is a real Mac URL.
  */
-export const SUPPORT_EMAIL: string | null = null;
+export const MAC_APP_STORE_URL = APP_STORE_URL;
+
+/**
+ * The public mailbox on astold.app. Support, Privacy, and Terms read this one
+ * constant. A bare address, no `mailto:`. It is not shown in the footer.
+ */
+export const SUPPORT_EMAIL: string | null = 'support@astold.app';
 
 type PageMetaInput = {
   title: string;
   description: string;
   path: string;
+  /** Social card. Defaults to the general image. */
+  image?: string;
 };
 
-export function pageMetadata({ title, description, path }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, image = '/og.png' }: PageMetaInput): Metadata {
   const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+  const imageUrl = `${SITE_URL}${image}`;
   return {
     title,
     description,
@@ -97,7 +92,7 @@ export function pageMetadata({ title, description, path }: PageMetaInput): Metad
       description,
       images: [
         {
-          url: `${SITE_URL}/og.png`,
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: `${SITE_NAME} — ${PROMISE} ${TAGLINE}`,
@@ -108,7 +103,7 @@ export function pageMetadata({ title, description, path }: PageMetaInput): Metad
       card: 'summary_large_image',
       title,
       description,
-      images: [`${SITE_URL}/og.png`],
+      images: [imageUrl],
     },
   };
 }

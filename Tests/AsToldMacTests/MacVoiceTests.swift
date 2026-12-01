@@ -443,7 +443,7 @@ struct MacVoiceConfigurationTests {
     }
 
     @Test func theDebugTestHostCarriesNoBakedInRelay() {
-        // Only the Beta configuration sets MacVoiceRelayURL; Debug and Release leave it empty.
+        // Release (production) and Beta (staging) set MacVoiceRelayURL; Debug leaves it empty.
         #expect(MacTranscriptionConfig.configuredRelayURL == nil)
     }
 

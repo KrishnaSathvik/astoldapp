@@ -78,7 +78,7 @@ final class StructuredEditorUITests: XCTestCase {
         // own top inset (`NotePageView`). Measure down from the title instead — gap, the body's top
         // inset, and half a line of body text — so this aims at the box rather than at a number that
         // happened to work.
-        let title = app.textFields["Title"]
+        let title = app.textViews["Title"]
         XCTAssertTrue(title.waitForExistence(timeout: 5), "the note's title did not appear")
         app.coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: field.frame.minX + 8, dy: title.frame.maxY + 30))
@@ -193,7 +193,7 @@ final class StructuredEditorUITests: XCTestCase {
         tapMenuItem("Select All", in: app, longPressing: field)
         tapMenuItem("Copy", in: app, longPressing: nil)
 
-        let title = app.textFields["Title"]
+        let title = app.textViews["Title"]
         XCTAssertTrue(title.waitForExistence(timeout: 5), "title field did not appear")
         title.tap()
         tapMenuItem("Paste", in: app, longPressing: title)

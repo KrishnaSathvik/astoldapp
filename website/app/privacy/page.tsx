@@ -32,8 +32,7 @@ export default function PrivacyPage() {
     <DocLayout
       eyebrow="Private by design"
       title="Your writing stays yours."
-      lede="No sign-up, no cloud library of your writing, and voice that is transcribed faithfully and not kept. This page explains exactly what that means."
-      updated="August 2026"
+      lede="No sign-up. Notes stay on your devices unless you turn on iCloud sync. Voice is transcribed faithfully and not kept. This page explains exactly what that means."
       toc={TOC}
     >
       <Prose>
@@ -45,9 +44,8 @@ export default function PrivacyPage() {
               something down.
             </li>
             <li>
-              <strong>Your notes stay on your device.</strong> They&rsquo;re stored locally on
-              your iPhone. There is no cloud copy and no sync, so deleting the app deletes them
-              with it.
+              <strong>Your notes stay on your devices.</strong> They are stored locally on your
+              iPhone and your Mac. iCloud sync is off until you turn it on.
             </li>
             <li>
               <strong>Voice leaves the device only when you ask.</strong> A recording is sent for
@@ -77,29 +75,25 @@ export default function PrivacyPage() {
 
         <h2 id="notes">Where your notes live</h2>
         <p>
-          Your note library is kept locally, in the app&rsquo;s own storage on your iPhone. As
-          Told doesn&rsquo;t require an account and doesn&rsquo;t sync your notes to a server you
-          don&rsquo;t control. Because there&rsquo;s no account, there is nothing tying your notes
-          to an identity.
+          Your note library is kept on the device, in the app&rsquo;s own storage, on iPhone and
+          on Mac. As Told doesn&rsquo;t require an account. Because there is no account, nothing
+          ties your notes to an identity of ours.
         </p>
         <p>
-          Search and the calendar run against your own device, which is also why they stay fast
-          and work without a connection. In this version there is no built-in sync or backup
-          service, and As Told does not keep a separate cloud copy of your notes.
+          Search, folders and the calendar run on the device, which is also why they stay fast and
+          work without a connection.
         </p>
         <p>
-          Keeping your notes on the device also means iOS controls their lifetime. If you delete As
-          Told, iOS deletes the app&rsquo;s local data — and the notes in it — along with the app,
-          and As Told has no copy elsewhere to restore them from.
+          <strong>iCloud sync is optional, and off until you turn it on</strong> in Settings. It
+          uses the Apple Account already signed in to iCloud on that device. As Told never asks
+          for a password. Turning it on copies your notes to your private iCloud so other devices
+          on the same Apple Account can stay in step. Turning it off keeps every note on the
+          device.
         </p>
         <p>
-          Offloading the app instead of deleting it, from iPhone Storage in Settings, keeps that
-          data in place. Whether a device backup or a transfer to a new iPhone brings your notes
-          back depends on your own Apple backup settings.
-        </p>
-        <p>
-          If a future version adds optional device-to-device sync, it will be exactly that —{' '}
-          <strong>optional</strong>, clearly explained, and off unless you turn it on.
+          Deleting As Told deletes the copy stored on that device. If sync was never on, there is
+          no other copy. Offloading the iPhone app instead of deleting it, from iPhone Storage in
+          Settings, keeps the local data in place.
         </p>
 
         <h2 id="voice">Voice &amp; transcription</h2>
@@ -238,7 +232,7 @@ export default function PrivacyPage() {
 
         <h2 id="changes">Changes to this page</h2>
         <p>
-          If these practices change, this page and the date at the top are updated. Material
+          If these practices change, this page is updated. Material
           changes will be reflected before a new version relies on them.
         </p>
 

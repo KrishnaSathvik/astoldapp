@@ -183,7 +183,8 @@ extension TableCardView.Palette {
             surface: UIColor(Color.ds.surface),
             text: UIColor(Color.ds.textPrimary),
             secondaryText: UIColor(Color.ds.textSecondary),
-            separator: UIColor(Color.ds.textTertiary).withAlphaComponent(0.35),
+            // The separator role, so Increase Contrast strengthens the grid (B3).
+            separator: UIColor(Color.ds.separator),
             headerFill: UIColor(Color.ds.textPrimary).withAlphaComponent(0.045),
             accent: UIColor(Color.ds.accent)
         )

@@ -398,8 +398,12 @@ struct EditorSaveFailureTests {
         #expect(model.body == "- ")
         fails = false
         #expect(model.finish() == .discarded)
-        #expect(discards == 1)
-        #expect(try context.fetchCount(FetchDescriptor<Note>()) == 0)
+        // LA-015 (2026-11-11): a note that had saved words is not destroyed when emptied — it goes to
+        // Recently Deleted holding them. Only a draft that never held words is removed outright.
+        #expect(discards == 0)
+        #expect(try context.fetchCount(FetchDescriptor<Note>()) == 1)
+        #expect(note.deletedAt != nil)
+        #expect(note.body == "Original")
     }
 }
 

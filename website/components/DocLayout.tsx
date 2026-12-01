@@ -9,8 +9,6 @@ type Props = {
   eyebrow?: string;
   title: ReactNode;
   lede?: ReactNode;
-  /** Utility pages carry a "Last updated" line. */
-  updated?: string;
   /**
    * Quiet anchor navigation for a long document. Desktop only — below 1060px it
    * disappears and the page is one column. A privacy policy is a wall of text;
@@ -26,7 +24,7 @@ type Props = {
  * marketing composition with a narrow bar of text stranded on the left of a
  * 1440px screen.
  */
-export function DocLayout({ eyebrow, title, lede, updated, toc, children }: Props) {
+export function DocLayout({ eyebrow, title, lede, toc, children }: Props) {
   const active = useActiveHeading(toc);
 
   return (
@@ -55,7 +53,6 @@ export function DocLayout({ eyebrow, title, lede, updated, toc, children }: Prop
           {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
           <h1>{title}</h1>
           {lede ? <p className={`lede ${styles.lede}`}>{lede}</p> : null}
-          {updated ? <p className={styles.updated}>Last updated · {updated}</p> : null}
         </header>
         {children}
       </div>

@@ -219,6 +219,29 @@ struct MultiLineConversionUndoTests {
         #expect(harness.canUndo == false, "the conversion left more than one step on the stack")
     }
 
+    /// AT-017: the lines are *typed* first, as a writer does, with the run loop turning between keys the
+    /// way real input events end UIKit's undo groups. The conversion must still be one undo step.
+    @Test(arguments: [BlockStyle.bullet, .numbered, .checklist])
+    func convertingTypedLinesIsExactlyOneUndoStep(style: BlockStyle) async {
+        let harness = StructuredEditorUndoTests.Harness("", caret: 0)
+        for piece in ["M", "i", "l", "k", "\n", "E", "g", "g", "s", "\n", "B", "r", "e", "a", "d"] {
+            harness.type(piece)
+            try? await Task.sleep(for: .milliseconds(15))
+        }
+        #expect(harness.source == "Milk\nEggs\nBread")
+        harness.textView.selectAll(nil)
+        try? await Task.sleep(for: .milliseconds(50))
+        let actions = BodyEditorActions()
+        harness.coordinator.bind(actions, to: harness.textView)
+        actions.apply(style)
+        try? await Task.sleep(for: .milliseconds(50))
+        #expect(harness.source != "Milk\nEggs\nBread", "the conversion did not happen")
+
+        harness.undo()
+
+        #expect(harness.source == "Milk\nEggs\nBread", "one undo left \(String(reflecting: harness.source))")
+    }
+
     @Test func redoPutsTheConversionBack() {
         let harness = converted(to: .bullet)
         let converted = harness.source

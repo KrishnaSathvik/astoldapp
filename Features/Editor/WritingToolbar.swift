@@ -92,6 +92,8 @@ struct WritingToolbar: View {
             icon("textformat", selected: current == .heading || current == .subheading)
         }
         .accessibilityLabel("Style")
+        // The plate says a heading style is on; so does VoiceOver, as it does for the shortcuts.
+        .accessibilityAddTraits(current == .heading || current == .subheading ? [.isSelected] : [])
     }
 
     private func shortcut(_ style: BlockStyle, symbol: String) -> some View {
@@ -102,15 +104,15 @@ struct WritingToolbar: View {
         .accessibilityAddTraits(current == style ? [.isSelected] : [])
     }
 
-    /// The microphone keeps the clearest accent on the bar. Voice is not a feature bolted to the side
-    /// of the editor — it is the other way to write the same note — and it reads as one control among
-    /// the writing controls now rather than a lone island in the corner.
+    /// The microphone keeps the clearest accent on the bar: Voice violet, the same function accent as
+    /// Home's mic (RULES.md §4 accent policy, B3 — it was graphite here and violet on Home). Voice is
+    /// not a feature bolted to the side of the editor — it is the other way to write the same note.
     private var voice: some View {
         Button { onVoice() } label: {
             Image(systemName: "mic.fill")
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(Color.ds.accent)
-                .frame(width: 44, height: 44)
+                .dsScaledFont(size: 16, relativeTo: .body, maxSize: Self.glyphCap, weight: .semibold)
+                .foregroundStyle(Color.ds.iconVoice)
+                .frame(width: DSLayout.touchTarget, height: DSLayout.touchTarget)
         }
         .accessibilityLabel("Start recording")
         .accessibilityHint(appendsToEnd
@@ -118,16 +120,27 @@ struct WritingToolbar: View {
             : "Adds what you say at the cursor")
     }
 
+    /// Glyphs follow Dynamic Type up to here, which still fits the fixed 44-pt targets.
+    static let glyphCap: CGFloat = 22
+
+    /// Not `DSIconButtonStyle`: the Style control is a `Menu`, whose label a button style can't reach,
+    /// and every control on the bar carries a selected plate the shared style doesn't have. The
+    /// geometry is the shared one — 44-pt target — and the selected plate is `accent` with an `onAccent`
+    /// glyph (B5; `selection` in B3, a 14 % alpha of the accent before that).
     private func icon(_ symbol: String, selected: Bool) -> some View {
         Image(systemName: symbol)
-            .font(.system(size: 16, weight: .medium))
-            .foregroundStyle(selected ? Color.ds.accent : Color.ds.textPrimary)
+            .dsScaledFont(size: 16, relativeTo: .body, maxSize: Self.glyphCap, weight: selected ? .semibold : .medium)
+            // Selected inverts: `onAccent` on an `accent` plate (B5). The `selection` plate it replaced
+            // measured 1.07:1 against the bar in Light and 1.1:1 in Dark — present, but not visible.
+            // Inverted, it is the same mark the Calendar uses for its selected day, and it is told by
+            // a filled shape and a heavier glyph as well as by tone; VoiceOver hears `.isSelected`.
+            .foregroundStyle(selected ? Color.ds.onAccent : Color.ds.textPrimary)
             // The tap target stays 44 points whatever the glyph does inside it.
-            .frame(width: 44, height: 44)
+            .frame(width: DSLayout.touchTarget, height: DSLayout.touchTarget)
             .background {
                 if selected {
                     RoundedRectangle(cornerRadius: DSRadius.medium, style: .continuous)
-                        .fill(Color.ds.accent.opacity(0.14))
+                        .fill(Color.ds.accent)
                         .padding(DSSpacing.s1)
                 }
             }

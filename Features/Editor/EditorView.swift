@@ -310,9 +310,11 @@ struct EditorView: View {
                 .accessibilityLabel(origin.backAccessibilityLabel)
             }
             ToolbarItem(placement: .principal) {
+                // Quiet but readable: `caption` in `textSecondary` (B3). It was `.footnote` — not a
+                // design-system role — in the legacy tertiary grey at 2.52:1.
                 Text(dateText)
-                    .font(.footnote)
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .font(.ds.caption)
+                    .foregroundStyle(Color.ds.textSecondary)
                     .lineLimit(1)
                     .accessibilityLabel("Last edited \(dateText)")
             }
@@ -377,7 +379,7 @@ struct EditorView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { writingLayer(model) }
         .padding(.horizontal, DSSpacing.screenH)
         .padding(.top, DSSpacing.s4)
-        .animation(DSMotion.fast, value: isEditing)
+        .dsAnimation(DSMotion.fast, value: isEditing)
     }
 
     /// Everything a writer does to the note, in one place, directly above the keyboard: its structure
@@ -417,9 +419,9 @@ struct EditorView: View {
             }
             .padding(.top, DSSpacing.s4)
             .padding(.bottom, DSSpacing.s4)
-            .animation(DSMotion.fast, value: education.showsVoiceStructureTip)
-            .animation(DSMotion.fast, value: bodyFocused)
-            .animation(DSMotion.fast, value: titleFocused)
+            .dsAnimation(DSMotion.fast, value: education.showsVoiceStructureTip)
+            .dsAnimation(DSMotion.fast, value: bodyFocused)
+            .dsAnimation(DSMotion.fast, value: titleFocused)
         }
     }
 

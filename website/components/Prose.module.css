@@ -15,7 +15,6 @@
   font-size: clamp(1.45rem, 2.2vw, 1.78rem);
   /* Anchored from the table of contents. */
   scroll-margin-top: calc(var(--header-h) + 28px);
-  color: var(--ink);
 }
 
 .prose h2:first-child {

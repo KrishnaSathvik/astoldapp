@@ -1,4 +1,4 @@
-import { APP_STORE_URL } from '@/lib/site';
+import { APP_STORE_URL, MAC_APP_STORE_URL } from '@/lib/site';
 import styles from './AppStoreButton.module.css';
 
 type Props = {
@@ -29,5 +29,32 @@ export function AppStoreButton({ size = 'full' }: Props) {
     >
       Get As Told
     </a>
+  );
+}
+
+/**
+ * Apple's own badges, unmodified. The drawn phone and desktop marks were not
+ * these, and a homemade Apple logo is not allowed either.
+ */
+export function StoreBadge({ platform }: { platform: 'iphone' | 'mac' }) {
+  const mac = platform === 'mac';
+  return (
+    <a className={styles.badge} href={mac ? MAC_APP_STORE_URL : APP_STORE_URL}>
+      <img
+        src={mac ? '/assets/badges/mac-app-store.svg' : '/assets/badges/app-store.svg'}
+        alt={mac ? 'Download on the Mac App Store' : 'Download on the App Store'}
+        width={mac ? 156 : 120}
+        height={40}
+      />
+    </a>
+  );
+}
+
+export function StoreButtons() {
+  return (
+    <div className={styles.pair}>
+      <StoreBadge platform="iphone" />
+      <StoreBadge platform="mac" />
+    </div>
   );
 }

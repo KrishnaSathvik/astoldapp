@@ -1,0 +1,94 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -destination "platform=iOS Simulator,id=15892DC2-A7EA-43A4-872D-5AC3129481F8" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-ios -parallel-testing-enabled NO "-only-testing:YourlyUITests/B7ListGutterUITests"
+
+2026-11-24 18:32:13.467041-0600 YourlyUITests-Runner[37277:13609270] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-24 18:32:14.115.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-24 18:32:14.116.
+Test Suite 'B7ListGutterUITests' started at 2026-11-24 18:32:14.116.
+Test Case '-[YourlyUITests.B7ListGutterUITests testAtTheLargestTextNumberingContinuesPastNine]' started.
+    t =     0.00s Start Test at 2026-11-24 18:32:14.120
+    t =     0.15s Set Up
+    t =     0.15s Open com.astold.app
+    t =     0.15s     Launch com.astold.app
+    t =     1.31s         Setting up automation session
+    t =     2.31s         Wait for com.astold.app to idle
+    t =     4.64s Waiting 15.0s for TextView (First Match) to exist
+    t =     5.72s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     5.72s         Checking existence of `TextView (First Match)`
+    t =     5.83s Tap TextView (First Match)
+    t =     5.83s     Wait for com.astold.app to idle
+    t =     5.84s     Find the TextView (First Match)
+    t =     5.88s     Check for interrupting elements affecting TextView
+    t =     5.92s     Synthesize event
+    t =     6.34s     Wait for com.astold.app to idle
+    t =     6.90s Type '9. Nine
+Ten
+
+After' into TextView at {{20.0, 90.0}, {335.0, 493.0}}
+    t =     6.90s     Wait for com.astold.app to idle
+    t =     6.90s     Find the TextView at {{20.0, 90.0}, {335.0, 493.0}}
+    t =     6.95s     Check for interrupting elements affecting TextView
+    t =     6.98s     Synthesize event
+    t =     7.49s     Wait for com.astold.app to idle
+    t =     7.51s Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     7.55s Tear Down
+Test Case '-[YourlyUITests.B7ListGutterUITests testAtTheLargestTextNumberingContinuesPastNine]' passed (7.948 seconds).
+Test Case '-[YourlyUITests.B7ListGutterUITests testAtTheLargestTextTheWholeRingTicks]' started.
+    t =     0.00s Start Test at 2026-11-24 18:32:22.068
+    t =     0.03s Set Up
+    t =     0.04s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:37320
+    t =     1.39s         Setting up automation session
+    t =     2.23s         Wait for com.astold.app to idle
+    t =     3.77s Waiting 15.0s for TextView (First Match) to exist
+    t =     4.84s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     4.84s         Checking existence of `TextView (First Match)`
+    t =     4.96s Tap TextView (First Match)
+    t =     4.96s     Wait for com.astold.app to idle
+    t =     4.96s     Find the TextView (First Match)
+    t =     5.01s     Check for interrupting elements affecting TextView
+    t =     5.04s     Synthesize event
+    t =     5.34s     Wait for com.astold.app to idle
+    t =     5.34s Type '- [ ] Task' into TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     5.34s     Wait for com.astold.app to idle
+    t =     5.34s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     5.43s     Check for interrupting elements affecting TextView
+    t =     5.47s     Synthesize event
+    t =     5.84s     Wait for com.astold.app to idle
+    t =     5.98s Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     6.05s Waiting 5.0s for "Title" TextView to exist
+    t =     7.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextView`
+    t =     7.13s         Checking existence of `"Title" TextView`
+    t =     7.18s Find the "- [ ] Task" TextView
+    t =     7.22s Find the "Title" TextView
+    t =     7.25s Tap Target Application 'com.astold.app'[0.00, 0.00] -> (72.0, 210.0)
+    t =     7.25s     Wait for com.astold.app to idle
+    t =     7.26s     Find the Target Application 'com.astold.app'
+    t =     7.28s     Check for interrupting elements affecting "As Told" Application
+    t =     7.30s     Synthesize event
+    t =     7.30s         Find the Target Application 'com.astold.app'
+    t =     7.33s         Find the Target Application 'com.astold.app'
+    t =     7.35s         Find the Target Application 'com.astold.app'
+    t =     7.66s     Wait for com.astold.app to idle
+    t =     8.78s Checking `Expect predicate `value == "- [x] Task"` for object "- [x] Task" TextView`
+    t =     8.78s     Find the "- [x] Task" TextView
+    t =     8.84s Tear Down
+Test Case '-[YourlyUITests.B7ListGutterUITests testAtTheLargestTextTheWholeRingTicks]' passed (9.073 seconds).
+Test Suite 'B7ListGutterUITests' passed at 2026-11-24 18:32:31.142.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 17.021 (17.026) seconds
+Test Suite 'YourlyUITests.xctest' passed at 2026-11-24 18:32:31.142.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 17.021 (17.026) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 18:32:31.143.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 17.021 (17.028) seconds
+2026-11-24 18:32:31.509 xcodebuild[37245:13608984] [MT] IDETestOperationsObserverDebug: 19.112 elapsed -- Testing started completed.
+2026-11-24 18:32:31.509 xcodebuild[37245:13608984] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-24 18:32:31.509 xcodebuild[37245:13608984] [MT] IDETestOperationsObserverDebug: 19.112 sec, +19.112 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-ios/Logs/Test/Test-Yourly-2026.11.24_18-32-12--0600.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

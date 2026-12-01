@@ -15,38 +15,35 @@ npm run typecheck
 
 | Route | What it is |
 |---|---|
-| `/` | The product story: hero → write or speak → voice → writing → paste & code → share + privacy → light/dark → CTA |
-| `/voice` | How voice capture works, end to end — six sections |
-| `/languages` | A search landing page for multilingual voice: a hero, three principles, the accuracy note. **Nothing on the site links to it** — see "Language framing" below |
+| `/` | The product story, in six sections: hero, write or say, shape, find again, both devices, close |
+| `/features` | Every capability, in type. No screenshots. Consent, storage, and recovery sit under the list |
+| `/iphone` | The iPhone experience: library, the note, calendar. Two or three screens |
+| `/mac` | The Mac window: the sidebar, the note, calendar and search |
+| `/languages` | A search landing page for multilingual voice. Not in the nav. Linked from Support |
 | `/privacy` | The privacy document |
-| `/support` | FAQ, grouped: writing, paste, voice, privacy & storage, recovery |
+| `/support` | FAQ |
 | `/terms` | The terms document |
 
-Primary navigation is **Voice**, plus the CTA — one link, one row, at every width.
+Primary navigation is **Features · iPhone · Mac**. The wordmark is Home. There is no
+button in the header. Below 720px the three links move into Menu. The footer is
+Privacy, Support, and Terms.
 
-It was `Product · Voice · Privacy · Support` until 2026-08-29. The wordmark already is Product, and
-Privacy, Support and Terms are utility destinations the footer has carried the whole time; a header
-that repeats them opens every page — the legal ones included — with a site directory instead of a
-product. `Voice` stays because it is the only secondary page that is *product*, and it is the half
-of As Told a visitor cannot see from the homepage's first screen.
+Voice is not a page. It is a feature, so `/voice`, `/voice-notes`, and `/voice-notes.html` redirect
+to `/features`. Home still shows speaking once, beside writing.
 
-`Multilingual` was a top-level item until 2026-08-29 as well; how voice treats languages is a
-property of voice, not a fourth thing the product is, so `/languages` keeps its URL and its place in
-the sitemap, is reached from neither `/` nor `/voice`, and is linked only from the Support answer
+`Multilingual` is how voice behaves, not a destination (`RULES.md` §7, "Language claims"), so
+`/languages` keeps its URL and a lower place in the sitemap, and is linked from the Support answer
 that names the tested groups.
 
-Old URLs are redirected permanently in `next.config.ts` — `/voice-notes` → `/voice`,
-`/multilingual` → `/languages`, `/private-notes` → `/privacy`, and the `.html` spellings of
-each (Vercel's old `cleanUrls` published both). `/private-notes` is retired as a page: its
-subject was privacy, and that content now lives on `/` and `/privacy`.
+Old URLs are redirected permanently in `next.config.ts` — `/multilingual` → `/languages`,
+`/private-notes` → `/privacy`, and the `.html` spellings of each.
 
 ## Three rules for this site
 
 1. **Light theme only.** The site does not follow `prefers-color-scheme`; there is a single
    palette in `app/globals.css`, taken from the app's own light tokens
-   (`docs/03-design-system.md` §15) so the site and the product read as one thing. The app's
-   *dark mode* still appears on the page — as a screenshot in the Light/Dark section — because
-   that is product content, not site chrome.
+   (`docs/03-design-system.md` §15) so the site and the product read as one thing. Light, Dark,
+   or follow-the-device is a setting, named on Features. It is not a section of the site.
 
 2. **Every screenshot is the real app, at its current capability.** No mockups, no illustrated
    UI, and no screenshot older than the feature it illustrates. The `og.png` social card is
@@ -171,21 +168,21 @@ Every file has exactly one job:
 
 | File | Raw | Where it appears |
 |---|---|---|
-| `home-light` | `01-home-light` | `/` hero, `og.png` |
+| `home-light` | `01-home-light` | `/iphone` hero, `og.png` |
 | `home-dark` | `02-home-dark` | (held) |
-| `quickvoice-light` | `03-quickvoice-listening`, **00:21** | `/` Write-or-speak (Speak), `/voice` One tap from Home, `/languages` hero |
-| `quickvoice-paused-light` | `04-quickvoice-paused`, **00:23** | `/` Pause. Think. Keep going., `/voice` Pause and resume |
-| `voice-note-light` | `05-voice-note-titleless` | `/` Write-or-speak (Keep), `/voice` Your words become a note |
-| `structure-light` | `06-japan-trip-light` | `/` Structure, `/` Light/Dark |
-| `toolbar-light` | `07-japan-trip-keyboard-up` | (held) |
+| `quickvoice-light` | `03-quickvoice-listening`, **00:21** | `/` Say, `/languages` hero |
+| `quickvoice-paused-light` | `04-quickvoice-paused`, **00:23** | held |
+| `voice-note-light` | `05-voice-note-titleless` | held |
+| `structure-light` | `06-japan-trip-light` | `/` hero, `/iphone` writing |
+| `toolbar-light` | `07-japan-trip-keyboard-up` | `/iphone` writing |
 | `checklist-light` | `08-launch-checklist` | `/` Write-or-speak (Write) |
-| `calendar-light` | `09-calendar` | `/` Find it again |
+| `calendar-light` | `09-calendar` | `/iphone` return |
 | `table-light` | `10-trip-budget` | `/` Paste |
 | `code-light` | `11-monthly-units-query` | `/` Code |
-| `structure-dark` | `12-japan-trip-dark` | `/` Light/Dark |
-| `retry-light` | `14-voice-recovery` | `/` If something goes wrong, `/voice` If something goes wrong |
-| `note-light` | `15-weekend-plan` | (held) |
-| `consent-light` | `16-voice-consent` | `/voice` Your recording. Your choice. |
+| `structure-dark` | `12-japan-trip-dark` | held |
+| `retry-light` | `14-voice-recovery` | held |
+| `note-light` | `15-weekend-plan` | `/` Write |
+| `consent-light` | `16-voice-consent` | held |
 
 **After re-encoding, `rm -rf .next/cache/images` and restart the dev server before you look.**
 Next's image optimizer caches by URL and serves a stale entry (revalidating in the background) when a

@@ -19,7 +19,7 @@ struct SearchResultsView: View {
                     Spacer()
                     Text("No notes found.")
                         .font(.ds.noteBody)
-                        .foregroundStyle(Color.ds.textPrimary)
+                        .foregroundStyle(Color.ds.textSecondary)
                     Spacer()
                 }
                 .frame(maxWidth: .infinity)
@@ -27,14 +27,16 @@ struct SearchResultsView: View {
                 List {
                     ForEach(results) { note in
                         Button { onSelect(note) } label: { SearchResultRow(note: note) }
-                            .buttonStyle(.plain)
+                            .buttonStyle(DSRowPressStyle())
                             .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
+                            // The library's leading edge, so results line up under the search field
+                            // and with the rows they came from.
                             .listRowInsets(EdgeInsets(
                                 top: DSSpacing.s3,
-                                leading: DSSpacing.s4,
+                                leading: DSSpacing.screenH,
                                 bottom: DSSpacing.s3,
-                                trailing: DSSpacing.s4
+                                trailing: DSSpacing.screenH
                             ))
                     }
                 }

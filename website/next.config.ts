@@ -7,8 +7,9 @@ import type { NextConfig } from 'next';
  */
 const legacyRedirects = [
   ['/index.html', '/'],
-  ['/voice-notes', '/voice'],
-  ['/voice-notes.html', '/voice'],
+  ['/voice', '/features'],
+  ['/voice-notes', '/features'],
+  ['/voice-notes.html', '/features'],
   ['/multilingual', '/languages'],
   ['/multilingual.html', '/languages'],
   // `/private-notes` is retired as a page; its subject is privacy.

@@ -59,7 +59,8 @@ private struct MacNoteOpenElsewhere: View {
         VStack(spacing: DSSpacing.s3) {
             Image(systemName: "macwindow.on.rectangle")
                 .font(.system(size: 26, weight: .light))
-                .foregroundStyle(Color.ds.textTertiary)
+                .foregroundStyle(Color.ds.textSecondary)
+                .accessibilityHidden(true)
             Text("“\(MacNoteSummary(note).title)” is open in another window")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Color.ds.textPrimary)
@@ -106,6 +107,9 @@ private struct MacNoteEditorContent: View {
     @State private var didFinish = false
 
     @State private var titleText: String = ""
+    /// Bound only so a normalized paste can put the caret back after the pasted words (B7); while
+    /// the title is typed into normally SwiftUI keeps it, and nothing here writes it.
+    @State private var titleSelection: TextSelection?
     @State private var bodyText: String = ""
     @State private var saveTask: Task<Void, Never>?
     @State private var editorActions = MacBodyEditorActions()
@@ -127,18 +131,36 @@ private struct MacNoteEditorContent: View {
                             .padding(.leading, -8)
                             .padding(.bottom, DSSpacing.s4)
                     }
-                    TextField("Title", text: $titleText, axis: .vertical)
-                        .font(.system(size: 26, weight: .bold))
+                    // Wraps at its full size at every window width (B6 checked: it never truncates).
+                    // The iPhone's title rules apply (RULES.md §4, B5): Return moves on to the body
+                    // and inserts nothing; a pasted line break becomes one space; a stored title
+                    // that already holds a break is shown as it is.
+                    TextField("Title", text: $titleText, selection: $titleSelection, axis: .vertical)
+                        .font(.ds.pageTitle)
                         .foregroundStyle(Color.ds.textPrimary)
                         .textFieldStyle(.plain)
                         .disabled(voice != nil)
-                        .onChange(of: titleText) { _, _ in scheduleSave() }
+                        .onSubmit { editorActions.focusBodyText() }
+                        .onChange(of: titleText) { old, new in
+                            let edit = NoteTitleRules.applyEdit(from: old, to: new)
+                            if edit.text != new {
+                                titleText = edit.text
+                                if let caret = edit.caret,
+                                   let point = edit.text.index(edit.text.startIndex, offsetBy: caret,
+                                                               limitedBy: edit.text.endIndex) {
+                                    titleSelection = TextSelection(insertionPoint: point)
+                                }
+                                if edit.movesToBody { editorActions.focusBodyText() }
+                                return
+                            }
+                            scheduleSave()
+                        }
                         .accessibilityIdentifier("mac-note-title")
 
                     HStack(alignment: .center, spacing: DSSpacing.s2) {
                         Text(note.updatedAt.formatted(date: .long, time: .shortened))
                             .font(.system(size: 12))
-                            .foregroundStyle(Color.ds.textTertiary)
+                            .foregroundStyle(Color.ds.textSecondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         MacShareButton(
                             enabled: NoteSharePayload.make(title: titleText, body: bodyText) != nil,
@@ -239,6 +261,14 @@ private struct MacNoteEditorContent: View {
             editorActions.startVoice = startVoice
             MacEditorRegistry.shared.register(editorActions, for: note.id)
             #if DEBUG
+            NSLog("A3PROBE editor appear hook=\(MacTestStore.typeThenQuit != nil) empty=\(bodyText.isEmpty)")
+            if let text = MacTestStore.typeThenQuit, bodyText.isEmpty {
+                bodyText = text                       // as a keystroke: onChange arms the autosave
+                // Quit until it takes; the autosave is held off (below), so only the quit path can save.
+                Task { @MainActor in
+                    for _ in 0..<100 { NSApp.terminate(nil); try? await Task.sleep(for: .milliseconds(100)) }
+                }
+            }
             if MacDebugVoice.autoStart == "note" {
                 Task { try? await Task.sleep(for: .milliseconds(600)); startVoice() }
             }
@@ -334,8 +364,13 @@ private struct MacNoteEditorContent: View {
     private func scheduleSave() {
         guard !didFinish else { return }
         saveTask?.cancel()
+        var delay = Duration.milliseconds(400)
+        #if DEBUG
+        // The quit check must show what the quit path saves, not what the autosave already saved.
+        if MacTestStore.typeThenQuit != nil { delay = .seconds(60) }
+        #endif
         saveTask = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(400))
+            try? await Task.sleep(for: delay)
             guard !Task.isCancelled else { return }
             persist()
         }

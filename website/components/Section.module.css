@@ -10,12 +10,9 @@
   padding-top: 0;
 }
 
-.warm {
-  background: var(--bg-warm);
-}
-
+.warm,
 .deep {
-  background: var(--bg-deep);
+  background: var(--bg);
 }
 
 /* Consecutive bands of the same tone shouldn't double their padding into a

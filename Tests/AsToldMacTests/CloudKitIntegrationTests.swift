@@ -151,4 +151,70 @@ struct CloudKitIntegrationTests {
             .deleteRecordZone(withID: SyncRecordCoding.zoneID)
         SyncRecordCoding.zoneName = "Library"
     }
+
+    /// Writes every field the current app can send, into a throwaway Development zone, then deletes
+    /// that zone. CloudKit adds a Development field only when a save includes it, so a note that never
+    /// sets `deletedAt` or a body over the asset limit leaves those fields out of a later Production
+    /// deploy. The real `Library` zone is not used.
+    @Test func developmentSchemaCoversEveryFieldInAThrowawayZone() async throws {
+        let zone = "AsToldSchema-\(UUID().uuidString.prefix(8))"
+        SyncRecordCoding.zoneName = zone
+        let zoneID = SyncRecordCoding.zoneID
+        let database = CKContainer(identifier: SyncController.containerIdentifier).privateCloudDatabase
+        let device = try Device()
+        defer { device.cleanUp() }
+        do {
+            await device.controller.enable()
+            #expect(device.controller.phase == .on, "phase: \(device.controller.phase)")
+            guard device.controller.phase == .on else {
+                _ = try? await database.deleteRecordZone(withID: zoneID)
+                SyncRecordCoding.zoneName = "Library"
+                return
+            }
+
+            let projectID = UUID()
+            let context = ModelContext(device.container)
+            let project = Project(id: projectID, name: "Schema probe")
+            let note = Note(title: "Schema probe", body: "short body", projectID: projectID)
+            note.conflictOf = UUID()
+            context.insert(project)
+            context.insert(note)
+            try context.save()
+            try await device.settle()
+
+            note.body = String(repeating: "a", count: SyncRecordCoding.inlineBodyLimit + 1)
+            note.updatedAt = .now
+            let deletedAt = Date(timeIntervalSince1970: 1_700_000_000)
+            note.deletedAt = deletedAt
+            project.deletedAt = deletedAt
+            project.updatedAt = deletedAt
+            try context.save()
+            try await device.settle(.seconds(120))
+
+            let noteRecord = try await database.record(for: SyncRecordCoding.recordID(note.id))
+            let projectRecord = try await database.record(for: SyncRecordCoding.recordID(projectID))
+            #expect(noteRecord.recordType == SyncRecordCoding.noteType)
+            #expect(noteRecord[SyncRecordCoding.Key.title] != nil)
+            #expect(noteRecord[SyncRecordCoding.Key.bodyAsset] is CKAsset)
+            #expect(noteRecord[SyncRecordCoding.Key.createdAt] != nil)
+            #expect(noteRecord[SyncRecordCoding.Key.updatedAt] != nil)
+            #expect(noteRecord[SyncRecordCoding.Key.deletedAt] != nil)
+            #expect(noteRecord[SyncRecordCoding.Key.projectID] != nil)
+            #expect(noteRecord[SyncRecordCoding.Key.conflictOf] != nil)
+            #expect(noteRecord[SyncRecordCoding.Key.formatVersion] != nil)
+            #expect(projectRecord.recordType == SyncRecordCoding.projectType)
+            #expect(projectRecord[SyncRecordCoding.Key.name] != nil)
+            #expect(projectRecord[SyncRecordCoding.Key.createdAt] != nil)
+            #expect(projectRecord[SyncRecordCoding.Key.updatedAt] != nil)
+            #expect(projectRecord[SyncRecordCoding.Key.deletedAt] != nil)
+            #expect(projectRecord[SyncRecordCoding.Key.formatVersion] != nil)
+            #expect(noteRecord[SyncRecordCoding.Key.body] == nil)
+            _ = try? await database.deleteRecordZone(withID: zoneID)
+            SyncRecordCoding.zoneName = "Library"
+        } catch {
+            _ = try? await database.deleteRecordZone(withID: zoneID)
+            SyncRecordCoding.zoneName = "Library"
+            throw error
+        }
+    }
 }

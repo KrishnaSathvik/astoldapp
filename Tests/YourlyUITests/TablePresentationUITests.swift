@@ -188,7 +188,7 @@ final class EditorPresentationUITests: XCTestCase {
 
         // Handing the keyboard to the title takes it off the body. The title rides the body's scroll
         // (`NotePageView`), so it has to be brought back into view before it can be tapped.
-        let title = app.textFields["Title"]
+        let title = app.textViews["Title"]
         for _ in 0..<4 where !title.isHittable { field.swipeDown() }
         XCTAssertTrue(title.isHittable, "could not scroll the title back into view")
         title.tap()
@@ -219,7 +219,7 @@ final class EditorPresentationUITests: XCTestCase {
         // is still above the viewport raises "activation point invalid" rather than answering false,
         // which fails the test on the harness rather than on the product.
         for _ in 0..<5 { field.swipeDown() }
-        let title = app.textFields["Title"]
+        let title = app.textViews["Title"]
         XCTAssertTrue(title.waitForExistence(timeout: 5), "the title never came into view")
         title.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
 

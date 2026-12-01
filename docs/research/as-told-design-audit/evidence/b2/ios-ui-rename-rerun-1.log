@@ -1,0 +1,126 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/b6f7702c-5f32-44c4-a3c0-f15a36b19a5a/scratchpad/dd-ios -parallel-testing-enabled NO "-only-testing:YourlyUITests/FolderPersistenceUITests/testRenameFailureRetainsTheOriginalNameUntilRetry" -resultBundlePath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/b6f7702c-5f32-44c4-a3c0-f15a36b19a5a/scratchpad/rename-1-28138.xcresult
+
+Writing result bundle at path:
+	/private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/b6f7702c-5f32-44c4-a3c0-f15a36b19a5a/scratchpad/rename-1-28138.xcresult
+
+2026-11-12 14:06:07.930 xcodebuild[13717:44986458] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 14:06:11.065139-0600 YourlyUITests-Runner[14011:44987233] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-12 14:06:12.420.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-12 14:06:12.421.
+Test Suite 'FolderPersistenceUITests' started at 2026-11-12 14:06:12.421.
+Test Case '-[YourlyUITests.FolderPersistenceUITests testRenameFailureRetainsTheOriginalNameUntilRetry]' started.
+    t =     0.00s Start Test at 2026-11-12 14:06:12.422
+    t =     0.09s Set Up
+    t =     0.09s Open com.astold.app
+    t =     0.10s     Launch com.astold.app
+2026-11-12 14:06:12.875 xcodebuild[13717:44986458] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 14:06:12.875 xcodebuild[13717:44986458] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 14:06:12.959 xcodebuild[13717:44986458] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.77s         Setting up automation session
+    t =     3.40s         Wait for com.astold.app to idle
+    t =     5.43s Waiting 10.0s for "New Folder" Button to exist
+    t =     6.50s     Checking `Expect predicate `existsNoRetry == 1` for object "New Folder" Button`
+    t =     6.51s         Checking existence of `"New Folder" Button`
+    t =     6.68s Press "Learning" StaticText for 1.0 seconds
+    t =     6.68s     Wait for com.astold.app to idle
+    t =     6.68s     Find the "Learning" StaticText
+    t =     6.71s     Check for interrupting elements affecting "Learning" StaticText
+    t =     6.78s     Synthesize event
+    t =     8.02s     Wait for com.astold.app to idle
+    t =     8.72s Tap "Rename…" Button
+    t =     8.72s     Wait for com.astold.app to idle
+    t =     8.73s     Find the "Rename…" Button
+    t =     8.78s     Check for interrupting elements affecting "Rename…" Button
+    t =     8.81s     Synthesize event
+    t =     9.10s     Wait for com.astold.app to idle
+    t =     9.96s Waiting 5.0s for TextField (First Match) to exist
+    t =    11.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    11.04s         Checking existence of `TextField (First Match)`
+    t =    11.11s Tap TextField (First Match)
+    t =    11.11s     Wait for com.astold.app to idle
+    t =    11.11s     Find the TextField (First Match)
+    t =    11.15s     Check for interrupting elements affecting "Name" TextField
+    t =    11.23s     Synthesize event
+    t =    11.53s     Wait for com.astold.app to idle
+    t =    12.26s Type 'a' key with modifiers '⌘' (0x10)
+    t =    12.26s     Wait for com.astold.app to idle
+    t =    12.26s     Find the Target Application 'com.astold.app'
+    t =    12.31s     Check for interrupting elements affecting "As Told" Application
+    t =    12.37s     Synthesize event
+    t =    12.72s     Wait for com.astold.app to idle
+    t =    13.01s Type 'Study' into "Name" TextField
+    t =    13.01s     Wait for com.astold.app to idle
+    t =    13.02s     Find the "Name" TextField
+    t =    13.07s     Check for interrupting elements affecting "Name" TextField
+    t =    13.11s     Synthesize event
+    t =    13.39s     Wait for com.astold.app to idle
+    t =    13.63s Tap "Rename" Button
+    t =    13.63s     Wait for com.astold.app to idle
+    t =    13.63s     Find the "Rename" Button
+    t =    13.68s     Check for interrupting elements affecting "Rename" Button
+    t =    13.71s     Synthesize event
+    t =    14.01s     Wait for com.astold.app to idle
+    t =    14.34s Waiting 5.0s for "retry-note-save" Button to exist
+    t =    15.40s     Checking `Expect predicate `existsNoRetry == 1` for object "retry-note-save" Button`
+    t =    15.41s         Checking existence of `"retry-note-save" Button`
+    t =    15.44s Checking existence of `"Learning" StaticText`
+    t =    15.46s Checking existence of `"Study" StaticText`
+    t =    15.48s Waiting 5.0s for "retry-note-save" Button to exist
+    t =    16.55s     Checking `Expect predicate `existsNoRetry == 1` for object "retry-note-save" Button`
+    t =    16.55s         Checking existence of `"retry-note-save" Button`
+    t =    16.60s Tap "retry-note-save" Button
+    t =    16.60s     Wait for com.astold.app to idle
+    t =    16.61s     Find the "retry-note-save" Button
+    t =    16.64s     Check for interrupting elements affecting "retry-note-save" Button
+    t =    16.67s     Synthesize event
+    t =    16.99s     Wait for com.astold.app to idle
+    t =    16.99s Waiting 5.0s for "retry-note-save" Button to not exist
+    t =    18.07s     Checking `Expect predicate `existsNoRetry == 0` for object "retry-note-save" Button`
+    t =    18.07s         Checking existence of `"retry-note-save" Button`
+    t =    18.08s Waiting 5.0s for "Study" StaticText to exist
+    t =    19.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Study" StaticText`
+    t =    19.16s         Checking existence of `"Study" StaticText`
+    t =    19.19s         Capturing element debug description
+    t =    20.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Study" StaticText`
+    t =    20.16s         Checking existence of `"Study" StaticText`
+    t =    20.18s         Capturing element debug description
+    t =    21.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Study" StaticText`
+    t =    21.15s         Checking existence of `"Study" StaticText`
+    t =    21.19s         Capturing element debug description
+    t =    22.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Study" StaticText`
+    t =    22.16s         Checking existence of `"Study" StaticText`
+    t =    22.19s         Capturing element debug description
+    t =    23.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Study" StaticText`
+    t =    23.09s         Checking existence of `"Study" StaticText`
+    t =    23.12s         Capturing element debug description
+    t =    23.12s     Checking existence of `"Study" StaticText`
+    t =    23.14s Collecting debug information to assist test failure triage
+    t =    23.14s     Requesting snapshot of accessibility hierarchy for app with pid 14331
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyUITests/NavigationHandoffUITests.swift:263: error: -[YourlyUITests.FolderPersistenceUITests testRenameFailureRetainsTheOriginalNameUntilRetry] : XCTAssertTrue failed
+    t =    23.22s Tear Down
+Test Case '-[YourlyUITests.FolderPersistenceUITests testRenameFailureRetainsTheOriginalNameUntilRetry]' failed (23.536 seconds).
+Test Suite 'FolderPersistenceUITests' failed at 2026-11-12 14:06:35.958.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.536 (23.537) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-12 14:06:35.958.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.536 (23.537) seconds
+Test Suite 'Selected tests' failed at 2026-11-12 14:06:35.959.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.536 (23.539) seconds
+2026-11-12 14:06:36.177 xcodebuild[13717:44986458] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 14:06:36.179 xcodebuild[13717:44986458] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 14:06:36.209 xcodebuild[13717:44986458] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 14:06:36.209 xcodebuild[13717:44986458] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 14:06:54.570 xcodebuild[13717:44986458] [MT] IDETestOperationsObserverDebug: 46.806 elapsed -- Testing started completed.
+2026-11-12 14:06:54.570 xcodebuild[13717:44986458] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-12 14:06:54.570 xcodebuild[13717:44986458] [MT] IDETestOperationsObserverDebug: 46.807 sec, +46.807 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/b6f7702c-5f32-44c4-a3c0-f15a36b19a5a/scratchpad/rename-1-28138.xcresult
+
+Failing tests:
+	FolderPersistenceUITests.testRenameFailureRetainsTheOriginalNameUntilRetry()
+
+** TEST EXECUTE FAILED **
+
+Testing started

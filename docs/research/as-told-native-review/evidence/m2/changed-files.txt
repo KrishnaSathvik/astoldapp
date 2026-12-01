@@ -1,0 +1,15 @@
+Features/Editor/EditorModel.swift
+Features/Editor/EditorView.swift
+Mac/AsToldMacApp.swift
+Mac/MacNoteEditorView.swift
+Tests/AsToldMacTests/MacNotePersistenceTests.swift
+Tests/YourlyTests/EditorModelTests.swift
+App/AppRootView.swift
+Mac/MacRootView.swift
+Core/Persistence/NoteDeletion.swift
+Core/Persistence/RecentlyDeletedNotes.swift
+Features/Home/HomeView.swift
+Features/Calendar/CalendarPage.swift
+Tests/YourlyTests/NoteStoreDeleteTests.swift
+Core/Persistence/EditorSaveSession.swift
+Core/DesignSystem/SaveFailureBanner.swift

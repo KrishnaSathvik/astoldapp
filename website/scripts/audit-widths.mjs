@@ -14,7 +14,7 @@
 import { chromium } from 'playwright';
 
 const BASE = process.argv[2] ?? 'http://localhost:3000';
-const ROUTES = ['/', '/voice', '/languages', '/privacy', '/support', '/terms'];
+const ROUTES = ['/', '/features', '/iphone', '/mac', '/languages', '/privacy', '/support', '/terms'];
 const WIDTHS = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1728];
 
 const browser = await chromium.launch();

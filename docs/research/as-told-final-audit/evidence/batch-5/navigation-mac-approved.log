@@ -1,0 +1,207 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never "-only-testing:AsToldMacUITests/MacCompactLayoutUITests/testCalendarVisitMonthTodayAndBack" -resultBundlePath /private/tmp/as-told-batch5-navigation-mac-approved.xcresult
+
+Writing result bundle at path:
+	/private/tmp/as-told-batch5-navigation-mac-approved.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00006030-001A10893C28001C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00006030-001A10893C28001C, name:My Mac }
+2026-11-05 10:45:19.447968-0600 AsToldMacUITests-Runner[35034:18746609] [Default] Running tests...
+Test Suite 'Selected tests' started at 2026-11-05 10:45:19.649.
+Test Suite 'AsToldMacUITests.xctest' started at 2026-11-05 10:45:19.649.
+Test Suite 'MacCompactLayoutUITests' started at 2026-11-05 10:45:19.650.
+Test Case '-[AsToldMacUITests.MacCompactLayoutUITests testCalendarVisitMonthTodayAndBack]' started.
+    t =     0.00s Start Test at 2026-11-05 10:45:19.650
+    t =     1.41s Set Up
+    t =     1.55s Open com.astold.app
+    t =     1.55s     Launch com.astold.app
+2026-11-05 10:45:22.081 xcodebuild[34981:18745940] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-05 10:45:22.081 xcodebuild[34981:18745940] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.92s         Wait for accessibility to load
+    t =     4.67s         Setting up automation session
+    t =     4.72s         Wait for com.astold.app to idle
+    t =     4.73s Open com.astold.app
+    t =     4.73s     Activate com.astold.app
+    t =     4.74s         Wait for com.astold.app to idle
+    t =     4.74s Waiting 10.0s for Window (First Match) to exist
+    t =     5.78s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =     5.78s         Checking existence of `Window (First Match)`
+    t =     5.90s         Capturing element debug description
+    t =     6.83s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =     6.83s         Checking existence of `Window (First Match)`
+    t =     6.86s         Capturing element debug description
+    t =     7.79s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =     7.79s         Checking existence of `Window (First Match)`
+    t =     7.82s         Capturing element debug description
+    t =     8.83s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =     8.83s         Checking existence of `Window (First Match)`
+    t =     8.88s         Capturing element debug description
+    t =     9.82s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =     9.82s         Checking existence of `Window (First Match)`
+    t =     9.85s         Capturing element debug description
+    t =    10.78s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    10.79s         Checking existence of `Window (First Match)`
+    t =    10.84s         Capturing element debug description
+    t =    11.78s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    11.78s         Checking existence of `Window (First Match)`
+    t =    11.83s         Capturing element debug description
+    t =    12.77s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    12.77s         Checking existence of `Window (First Match)`
+    t =    12.84s         Capturing element debug description
+    t =    13.78s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    13.78s         Checking existence of `Window (First Match)`
+    t =    13.82s         Capturing element debug description
+    t =    14.75s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    14.75s         Checking existence of `Window (First Match)`
+    t =    14.81s         Capturing element debug description
+    t =    14.81s     Checking existence of `Window (First Match)`
+    t =    14.84s Collecting debug information to assist test failure triage
+    t =    14.84s     Requesting snapshot of accessibility hierarchy for app with pid 35041
+    t =    14.91s Requesting snapshot of accessibility hierarchy for app with pid 35041
+    t =    14.91s Using snapshot previously cached by application
+    t =    14.91s Requesting snapshot of accessibility hierarchy for app with pid 35041
+    t =    14.95s Added attachment named 'initial-zero-window-state'
+    t =    14.96s Get number of matches for: Descendants matching type Window
+    t =    14.99s Type 'n' key with modifiers '⌘' (0x10)
+    t =    14.99s     Wait for com.astold.app to idle
+    t =    14.99s     Find the Target Application 'com.astold.app'
+    t =    15.01s     Check for interrupting elements affecting "As Told" Application
+    t =    15.02s     Open com.astold.app
+    t =    15.03s         Activate com.astold.app
+    t =    15.16s             Wait for com.astold.app to idle
+    t =    15.18s     Synthesize event
+2026-11-05 10:45:34.834541-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-11-05 10:45:34.836992-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    15.95s     Wait for com.astold.app to idle
+    t =    15.96s Waiting 10.0s for Window (First Match) to exist
+    t =    17.00s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    17.00s         Checking existence of `Window (First Match)`
+    t =    17.01s Find the Window (First Match)
+    t =    17.02s Press "main-AppWindow-1" Window[1.00, 1.00] -> (-2.0, -2.0) for 0.2 seconds, then drag to "main-AppWindow-1" Window[1.00, 1.00] -> (-2.0, -2.0) -> (0.0, 0.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    17.02s     Wait for com.astold.app to idle
+    t =    17.02s     Find the "main-AppWindow-1" Window
+    t =    17.03s     Check for interrupting elements affecting "main-AppWindow-1" Window
+    t =    17.33s     Found 1 interrupting element:
+    t =    17.33s Window at {{397.0, 108.0}, {1062.0, 748.0}} from Application 'com.seewillow.WillowMac'
+    t =    17.33s     Invoking UI interruption monitors for Window at {{397.0, 108.0}, {1062.0, 748.0}} from Application 'com.seewillow.WillowMac'
+    t =    17.33s Checking for user permission dialogs...
+    t =    17.33s             Checking existence of `StaticText (Elements matching predicate 'value MATCHES[c] ".+ would like ((to|full) access|to find) .+"')`
+    t =    17.53s             Checking existence of `StaticText (Elements matching predicate 'title CONTAINS[c] "Trust This "')`
+    t =    17.61s Checking for Bluetooth Setup Assistant...
+    t =    17.61s             Find the Window at {{397.0, 108.0}, {1062.0, 748.0}}
+    t =    17.66s Checking for Notification Center Banners...
+    t =    17.66s Checking for basic alerts
+    t =    17.67s             Checking existence of `"dashboard" Window`
+    t =    17.73s             Find the "dashboard" Window
+    t =    17.81s             Find the "dashboard" Window
+    t =    17.86s No monitors handled UI interruption, checking to see if element still exists...
+    t =    17.87s             Checking existence of `"dashboard" Window`
+    t =    17.93s Did not handle the interruption, but will attempt to continue…
+    t =    17.93s     Synthesize event
+2026-11-05 10:45:37.585568-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    17.94s         Find the "main-AppWindow-1" Window
+    t =    17.95s         Find the "main-AppWindow-1" Window
+    t =    17.97s         Find the "main-AppWindow-1" Window
+    t =    17.98s         Find the "main-AppWindow-1" Window
+    t =    18.54s     Wait for com.astold.app to idle
+    t =    18.55s Find the "main-AppWindow-1" Window
+    t =    18.56s Find the "main-AppWindow-1" Window
+    t =    18.57s Find the "day-2026-11-15" Button
+    t =    18.74s Checking existence of `"11 notes" StaticText`
+    t =    18.80s Click "Next month" Button
+    t =    18.80s     Wait for com.astold.app to idle
+    t =    18.81s     Find the "Next month" Button
+    t =    18.87s     Check for interrupting elements affecting "chevron.right" Button
+    t =    18.91s     Synthesize event
+2026-11-05 10:45:38.571585-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    19.45s     Wait for com.astold.app to idle
+    t =    19.46s Find the "day-2026-12-01" Button
+    t =    19.52s Checking existence of `"No notes on this day." StaticText`
+    t =    19.59s Checking existence of `"11 notes" StaticText`
+    t =    19.65s Click "Next month" Button
+    t =    19.65s     Wait for com.astold.app to idle
+    t =    19.66s     Find the "Next month" Button
+    t =    19.74s     Check for interrupting elements affecting "chevron.right" Button
+    t =    19.77s     Synthesize event
+2026-11-05 10:45:39.426842-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    20.33s     Wait for com.astold.app to idle
+    t =    20.34s Find the "day-2027-01-01" Button
+    t =    20.52s Click "Today" Button
+    t =    20.52s     Wait for com.astold.app to idle
+    t =    20.52s     Find the "Today" Button
+    t =    20.59s     Check for interrupting elements affecting "Today" Button
+    t =    20.72s     Synthesize event
+2026-11-05 10:45:40.376224-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    21.31s     Wait for com.astold.app to idle
+    t =    21.32s Find the "day-2026-11-15" Button
+    t =    21.41s Checking existence of `"11 notes" StaticText`
+    t =    21.48s Click "day-2026-11-14" Button
+    t =    21.48s     Wait for com.astold.app to idle
+    t =    21.48s     Find the "day-2026-11-14" Button
+    t =    21.55s     Check for interrupting elements affecting "day-2026-11-14" Button
+    t =    21.58s     Synthesize event
+2026-11-05 10:45:41.234801-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    22.12s     Wait for com.astold.app to idle
+    t =    22.13s Waiting 5.0s for Button (First Match) to exist
+    t =    23.17s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    23.17s         Checking existence of `Button (First Match)`
+    t =    23.23s Find the "day-2026-11-14" Button
+    t =    23.31s Click Button (First Match)
+    t =    23.31s     Wait for com.astold.app to idle
+    t =    23.32s     Find the Button (First Match)
+    t =    23.36s     Check for interrupting elements affecting "mac-calendar-note-F39AAB8A-A307-46B8-BEAF-01E687EC2578" Button
+    t =    23.39s     Found 1 interrupting element:
+    t =    23.39s Window at {{397.0, 108.0}, {1062.0, 748.0}} from Application 'com.seewillow.WillowMac'
+    t =    23.39s     Invoking UI interruption monitors for Window at {{397.0, 108.0}, {1062.0, 748.0}} from Application 'com.seewillow.WillowMac'
+    t =    23.39s Checking for user permission dialogs...
+    t =    23.39s             Checking existence of `StaticText (Elements matching predicate 'value MATCHES[c] ".+ would like ((to|full) access|to find) .+"')`
+    t =    23.49s             Checking existence of `StaticText (Elements matching predicate 'title CONTAINS[c] "Trust This "')`
+    t =    23.55s Checking for Bluetooth Setup Assistant...
+    t =    23.55s             Find the Window at {{397.0, 108.0}, {1062.0, 748.0}}
+    t =    23.61s Checking for Notification Center Banners...
+    t =    23.61s Checking for basic alerts
+    t =    23.61s             Checking existence of `"dashboard" Window`
+    t =    23.67s             Find the "dashboard" Window
+    t =    23.73s             Find the "dashboard" Window
+    t =    23.78s No monitors handled UI interruption, checking to see if element still exists...
+    t =    23.79s             Checking existence of `"dashboard" Window`
+    t =    23.84s Did not handle the interruption, but will attempt to continue…
+    t =    23.85s     Synthesize event
+2026-11-05 10:45:43.500805-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+<unknown>:0: warning: -[AsToldMacUITests.MacCompactLayoutUITests testCalendarVisitMonthTodayAndBack] : Modifying state during view update, this will cause undefined behavior.
+    t =    24.52s     Wait for com.astold.app to idle
+    t =    24.52s Waiting 5.0s for TextView (First Match) to exist
+    t =    25.56s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    25.56s         Checking existence of `TextView (First Match)`
+    t =    25.63s Find the TextView (First Match)
+    t =    25.66s Click "Back to Calendar" Button
+    t =    25.67s     Wait for com.astold.app to idle
+    t =    25.67s     Find the "Back to Calendar" Button
+    t =    25.73s     Check for interrupting elements affecting "mac-back" Button
+    t =    25.78s     Synthesize event
+2026-11-05 10:45:45.425499-0600 AsToldMacUITests-Runner[35034:18746609] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    26.35s     Wait for com.astold.app to idle
+    t =    26.36s Find the "day-2026-11-14" Button
+    t =    26.43s Waiting 5.0s for "mac-calendar-note-F39AAB8A-A307-46B8-BEAF-01E687EC2578" Button to exist
+    t =    27.46s     Checking `Expect predicate `existsNoRetry == 1` for object "mac-calendar-note-F39AAB8A-A307-46B8-BEAF-01E687EC2578" Button`
+    t =    27.46s         Checking existence of `"mac-calendar-note-F39AAB8A-A307-46B8-BEAF-01E687EC2578" Button`
+    t =    27.52s Tear Down
+    t =    27.52s     Terminate com.astold.app:35041
+Test Case '-[AsToldMacUITests.MacCompactLayoutUITests testCalendarVisitMonthTodayAndBack]' passed (28.854 seconds).
+Test Suite 'MacCompactLayoutUITests' passed at 2026-11-05 10:45:48.505.
+	 Executed 1 test, with 0 failures (0 unexpected) in 28.854 (28.856) seconds
+Test Suite 'AsToldMacUITests.xctest' passed at 2026-11-05 10:45:48.507.
+	 Executed 1 test, with 0 failures (0 unexpected) in 28.854 (28.858) seconds
+Test Suite 'Selected tests' passed at 2026-11-05 10:45:48.508.
+	 Executed 1 test, with 0 failures (0 unexpected) in 28.854 (28.859) seconds
+2026-11-05 10:45:48.826 xcodebuild[34981:18745940] [MT] IDETestOperationsObserverDebug: 30.538 elapsed -- Testing started completed.
+2026-11-05 10:45:48.826 xcodebuild[34981:18745940] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-05 10:45:48.826 xcodebuild[34981:18745940] [MT] IDETestOperationsObserverDebug: 30.538 sec, +30.538 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/as-told-batch5-navigation-mac-approved.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

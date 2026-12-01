@@ -1,0 +1,45 @@
+.meet {
+  padding-top: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(8px, 2vw, 20px);
+}
+
+.meetGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  justify-items: center;
+}
+
+.meetCopy {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.meetCopy :global(.lede) {
+  margin-top: 1rem;
+  max-width: 34rem;
+}
+
+.cta {
+  margin-top: 1.5rem;
+}
+
+.para {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: var(--body-sm);
+}
+
+
+@media (min-width: 740px) {
+  .meetGrid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: end;
+  }
+
+  .meetCopy {
+    justify-self: start;
+    width: auto;
+  }
+}

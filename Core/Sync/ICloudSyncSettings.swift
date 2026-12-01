@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The iCloud Sync section of Settings, the same on iPhone and Mac. Functional, minimal styling; the
-/// final visual pass is M7.
+/// The iCloud Sync section of Settings, the same on iPhone and Mac (B4: labelled toggle, shared text
+/// actions).
 ///
 /// Turning sync on is the moment notes leave the device, so it is confirmed in words first. Turning it
 /// off never deletes anything, and says so.
@@ -11,22 +11,29 @@ struct ICloudSyncSettings: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.s2) {
-            HStack(alignment: .firstTextBaseline) {
+            // The label is the Toggle's own (B4), so the row is one control with one name, laid out by
+            // the system at every text size — not a Text beside a `labelsHidden()` switch that could
+            // drift out of line with it. The binding is unchanged.
+            Toggle(isOn: Binding(
+                get: { sync.isEnabled },
+                set: { on in
+                    if on { choice = .enable } else { sync.disable() }
+                }
+            )) {
                 Text("iCloud Sync")
                     .font(.ds.editorBody)
                     .foregroundStyle(Color.ds.textPrimary)
-                Spacer(minLength: DSSpacing.s4)
-                Toggle("iCloud Sync", isOn: Binding(
-                    get: { sync.isEnabled },
-                    set: { on in
-                        if on { choice = .enable } else { sync.disable() }
-                    }
-                ))
-                .labelsHidden()
-                .disabled(!SyncController.isBuiltWithICloud)
-                .accessibilityHint("Uses the Apple Account already signed in to iCloud. As Told has no account.")
+                    #if os(iOS)
+                    .frame(minHeight: DSLayout.touchTarget)
+                    #else
+                    // A Mac switch sits straight after its label; filling the row puts it trailing,
+                    // in line with the Lock switch above it (B6).
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    #endif
             }
-            .padding(.vertical, DSSpacing.s1)
+            .tint(Color.ds.accent)
+            .disabled(!SyncController.isBuiltWithICloud)
+            .accessibilityHint("Uses the Apple Account already signed in to iCloud. As Told has no account.")
 
             if !statusText.isEmpty {
                 Text(statusText)
@@ -42,16 +49,20 @@ struct ICloudSyncSettings: View {
     }
 
     @ViewBuilder private var action: some View {
-        switch sync.phase {
-        case .differentAccount:
-            Button("Sync With This Account…") { choice = .account }
-        case .iCloudDataRemoved:
-            Button("Upload Library Again…") { choice = .reupload }
-        case .on where sync.issue != nil:
-            Button("Try Again") { Task { await sync.syncNow() } }
-        default:
-            EmptyView()
+        // The shared quiet text action (B4): primary ink and a 44-pt target, not the system tint.
+        Group {
+            switch sync.phase {
+            case .differentAccount:
+                Button("Sync With This Account…") { choice = .account }
+            case .iCloudDataRemoved:
+                Button("Upload Library Again…") { choice = .reupload }
+            case .on where sync.issue != nil:
+                Button("Try Again") { Task { await sync.syncNow() } }
+            default:
+                EmptyView()
+            }
         }
+        .buttonStyle(DSTextButtonStyle())
     }
 
     private var statusText: String {
@@ -221,42 +232,22 @@ private struct SyncChoiceSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ZStack {
-                Text(choice.title)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(Color.ds.textPrimary)
-                HStack {
-                    Button("Cancel") { dismiss() }
-                        .font(.body)
-                        .foregroundStyle(Color.ds.textPrimary)
-                    Spacer()
-                    Button {
-                        onConfirm()
-                        dismiss()
-                    } label: {
-                        Image(systemName: "checkmark")
-                            .font(.title3.weight(.semibold))
-                            .foregroundStyle(Color.ds.iconCompose)
-                            .frame(width: 36, height: 36)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(choice.confirmTitle)
-                    .accessibilityIdentifier("icloud-sync-confirm")
+            DSSheetHeader(
+                title: choice.title,
+                onCancel: { dismiss() },
+                confirm: .init(accessibilityLabel: choice.confirmTitle, identifier: "icloud-sync-confirm") {
+                    onConfirm()
+                    dismiss()
                 }
-            }
-            .padding(.horizontal, DSSpacing.s6)
-            .padding(.top, DSSpacing.s3)
-            .padding(.bottom, DSSpacing.s8)
+            )
+            .padding(.bottom, DSSpacing.s6)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: DSSpacing.s8) {
-                    ForEach(Array(choice.sections.enumerated()), id: \.offset) { index, section in
+                    ForEach(Array(choice.sections.enumerated()), id: \.offset) { _, section in
                         VStack(alignment: .leading, spacing: DSSpacing.s4) {
-                            LibrarySectionHeader(
-                                title: section.0,
-                                tint: index == 0 ? Color.ds.iconCalendar : Color.ds.iconCompose
-                            )
-                            .padding(.horizontal, DSSpacing.s6)
+                            DSSectionHeader(section.0)
+                                .padding(.horizontal, DSSpacing.s6)
                             ForEach(Array(section.1.enumerated()), id: \.offset) { _, row in
                                 VStack(alignment: .leading, spacing: DSSpacing.s1) {
                                     Text(row.0)
@@ -299,14 +290,15 @@ struct ConflictCopyNotice: View {
                 .font(.ds.caption)
                 .foregroundStyle(Color.ds.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+            // Shared text actions (B4): Keep Both in primary ink, Delete This Copy in the semantic
+            // `destructive` role, both 44-pt targets — they were `.borderless` in the system tint.
             HStack(spacing: DSSpacing.s4) {
                 Button("Keep Both", action: onKeepBoth)
                     .accessibilityHint("Keeps this version as its own note")
                 Button("Delete This Copy", role: .destructive, action: onDeleteCopy)
                     .accessibilityHint("Removes this version. The other version stays.")
             }
-            .font(.ds.caption)
-            .buttonStyle(.borderless)
+            .buttonStyle(DSTextButtonStyle())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)

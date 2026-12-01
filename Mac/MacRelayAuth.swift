@@ -280,6 +280,13 @@ struct StoreKitAppTransactions: MacAppTransactionProviding {
     func signedAppTransaction() async throws -> String {
         do {
             let result = try await AppTransaction.shared
+            if case .verified(let transaction) = result {
+                MacAppIdentityRecord.store(
+                    bundleID: transaction.bundleID,
+                    environment: transaction.environment.rawValue,
+                    appID: transaction.appID
+                )
+            }
             return result.jwsRepresentation
         } catch {
             #if DEBUG

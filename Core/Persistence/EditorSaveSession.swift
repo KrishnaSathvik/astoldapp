@@ -40,21 +40,38 @@ final class EditorSaveSession {
     private let removeEmpty: (Note) throws -> Void
     private var generation = 0
     private var pendingDiscard = false
+    /// Where writing this session could not save is kept until it can (AT-006). Its file is this
+    /// session's alone: the session deletes it on its next success and never touches any other.
+    private let drafts: FailedSaveDraftStoring
+    private let draftID = UUID()
+    private var hasDraft = false
+    private let now: () -> Date
+    /// The last content that reached disk **with words in it** (LA-015). Autosave writes the emptying
+    /// as it happens, so by the time the writer leaves, the baseline is already empty; this is what
+    /// remembers what they were.
+    private var lastSavedWords: SavedEditorContent?
 
     init(note: Note, write: @escaping (Note) throws -> Void,
-         removeEmpty: @escaping (Note) throws -> Void) {
+         removeEmpty: @escaping (Note) throws -> Void,
+         drafts: FailedSaveDraftStoring = NoFailedSaveDrafts(),
+         now: @escaping () -> Date = Date.init) {
         self.note = note
+        self.drafts = drafts
+        self.now = now
         initialTitle = note.title
         // A newly inserted or already-mutated model is not evidence of a durable initial value.
         // Check this note, not context.hasChanges: unrelated drafts must not stamp a read note.
-        baseline = note.modelContext != nil && !note.hasChanges ? SavedEditorContent(note) : nil
+        let durable = note.modelContext != nil && !note.hasChanges ? SavedEditorContent(note) : nil
+        baseline = durable
+        if let durable, !Note.isEmptyDraft(title: durable.title, body: durable.body) { lastSavedWords = durable }
         self.write = write
         self.removeEmpty = removeEmpty
     }
 
     convenience init(note: Note, context: ModelContext) {
         let store = SwiftDataNoteStore(context: context)
-        self.init(note: note, write: store.save, removeEmpty: store.discardIfEmpty)
+        self.init(note: note, write: store.save, removeEmpty: store.discardIfEmpty,
+                  drafts: FileFailedSaveDrafts.forContext(context))
     }
 
     var hasUnsavedChanges: Bool {
@@ -80,13 +97,33 @@ final class EditorSaveSession {
             guard generation == attempt else { return .superseded }
             // Capture before writing: a callback may have made newer edits during the write.
             baseline = candidate
+            if !Note.isEmptyDraft(title: title, body: body) { lastSavedWords = candidate }
             hasSaveFailure = false
+            resolveDraft()
             return .saved
         } catch {
             guard generation == attempt else { return .superseded }
             hasSaveFailure = true
+            keepDraft(title: title, body: body)
             return .failed
         }
+    }
+
+    /// Keep the words that did not save where a terminated process cannot take them. Replaced on every
+    /// further failure, so it always holds the latest text this session tried to save. If even this
+    /// write fails, the words survive only in memory — which is all that was true before AT-006.
+    private func keepDraft(title: String?, body: String) {
+        guard !Note.isEmptyDraft(title: title, body: body) else { resolveDraft(); return }
+        let draft = FailedSaveDraft(id: draftID, noteID: note.id, title: title, body: body,
+                                    projectID: note.projectID, failedAt: now())
+        do { try drafts.keep(draft); hasDraft = true } catch {}
+    }
+
+    /// The words are on disk in the note itself now, or were deliberately emptied: nothing to recover.
+    private func resolveDraft() {
+        guard hasDraft else { return }
+        drafts.remove(draftID)
+        hasDraft = false
     }
 
     @discardableResult
@@ -96,6 +133,12 @@ final class EditorSaveSession {
         generation += 1
         let attempt = generation
         pendingDiscard = true
+        // The user emptied the note. Earlier words that failed to save are not something to bring back.
+        resolveDraft()
+        // A note that once held words is not an abandoned draft: emptying it and leaving is deleting
+        // it, and a deleted note stays recoverable in Recently Deleted for 30 days (`RULES.md` §1,
+        // LA-015). It goes there holding the last words it had, so restoring it restores them.
+        if let words = lastSavedWords { return moveToRecentlyDeleted(keeping: words, attempt: attempt) }
         do {
             try removeEmpty(note)
             guard generation == attempt else { return .superseded }
@@ -104,6 +147,29 @@ final class EditorSaveSession {
             pendingDiscard = false
             return .discarded
         } catch {
+            guard generation == attempt else { return .superseded }
+            hasSaveFailure = true
+            return .failed
+        }
+    }
+
+    private func moveToRecentlyDeleted(keeping words: SavedEditorContent, attempt: Int) -> EditorSaveOutcome {
+        let emptied = (title: note.title, body: note.body)
+        note.title = words.title
+        note.body = words.body
+        note.deletedAt = now()
+        do {
+            try write(note)
+            guard generation == attempt else { return .superseded }
+            isDiscarded = true
+            hasSaveFailure = false
+            pendingDiscard = false
+            return .discarded
+        } catch {
+            // Not deleted: the note stays exactly as the writer left it, and Retry tries again.
+            note.deletedAt = nil
+            note.title = emptied.title
+            note.body = emptied.body
             guard generation == attempt else { return .superseded }
             hasSaveFailure = true
             return .failed
@@ -120,7 +186,8 @@ final class EditorSaveSession {
 }
 
 /// App-owned sessions survive leaving an editor or closing one Mac window. Only failed/pending
-/// sessions remain after their last editor leaves. No recovery file, model or sync policy is added.
+/// sessions remain after their last editor leaves. A failed session also keeps its words on disk
+/// (`FailedSaveDraft`, AT-006); no model or sync policy is added.
 @MainActor @Observable
 final class EditorSaveRegistry {
     private struct Entry {
@@ -135,15 +202,23 @@ final class EditorSaveRegistry {
 
     init(makeSession: @escaping (Note, ModelContext) -> EditorSaveSession = {
         #if DEBUG
-        // UI verification only: never enabled for a disk-backed library or a release build.
-        if ProcessInfo.processInfo.arguments.contains("-failNextEditorSaveForTests"),
-           $1.container.configurations.allSatisfy({ $0.isStoredInMemoryOnly }) {
+        // UI verification only: never a release build, and never a real library — an in-memory one, or
+        // (iPhone has no in-memory launch) one `-resetStore` has just emptied for the test.
+        let args = ProcessInfo.processInfo.arguments
+        var isTestLibrary = $1.container.configurations.allSatisfy({ $0.isStoredInMemoryOnly })
+            || args.contains("-resetStore")
+        #if os(macOS)
+        if MacTestStore.url != nil { isTestLibrary = true }
+        #endif
+        if args.contains("-failNextEditorSaveForTests") || args.contains("-failEditorSavesForTests"),
+           isTestLibrary {
             let store = SwiftDataNoteStore(context: $1)
             var failNext = true
+            let failAlways = ProcessInfo.processInfo.arguments.contains("-failEditorSavesForTests")
             return EditorSaveSession(note: $0, write: { note in
-                if failNext { failNext = false; throw CocoaError(.fileWriteUnknown) }
+                if failNext || failAlways { failNext = false; throw CocoaError(.fileWriteUnknown) }
                 try store.save(note)
-            }, removeEmpty: { try store.discardIfEmpty($0) })
+            }, removeEmpty: { try store.discardIfEmpty($0) }, drafts: FileFailedSaveDrafts.forContext($1))
         }
         #endif
         return EditorSaveSession(note: $0, context: $1)
@@ -215,6 +290,24 @@ final class EditorSaveRegistry {
         guard let entry = entries[id] else { return .unchanged }
         if let flush = entry.flushEditor { return flush() }
         return entry.session.hasUnsavedChanges ? entry.session.retry() : .unchanged
+    }
+
+    /// The app is quitting (A3, LA-004): commit every open editor's live buffer — its pending debounce
+    /// and an open table cell included — and give every detached failed session one more attempt.
+    /// Whatever still fails has already left its words in a recovery draft (`FailedSaveDraft`), so
+    /// quitting never needs to be held up for it. Returns how many sessions still could not save.
+    @discardableResult
+    func flushAllForTermination() -> Int {
+        var stillFailing = 0
+        for id in Array(entries.keys) {
+            guard let entry = entries[id] else { continue }
+            let outcome: EditorSaveOutcome
+            if let flush = entry.flushEditor { outcome = flush() }
+            else if entry.session.hasUnsavedChanges { outcome = entry.session.retry() }
+            else { continue }
+            if !outcome.succeeded && outcome != .superseded { stillFailing += 1 }
+        }
+        return stillFailing
     }
 
     var hasSessions: Bool { !entries.isEmpty }

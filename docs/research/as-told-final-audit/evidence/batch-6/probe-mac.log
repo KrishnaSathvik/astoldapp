@@ -1,0 +1,40 @@
+    export ENABLE_TESTABILITY\=YES
+    export ENABLE_TESTING_SEARCH_PATHS\=NO
+    export SKIP_COPYING_TEST_FRAMEWORKS\=YES
+    export SWIFT_ENABLE_TESTABILITY\=YES
+    export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks
+    export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib
+    export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+◇ Test openEditLeaveAndReopen() started.
+2026-11-11 19:06:40.882679-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:40.889099-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:40.894859-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:41.275705-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:41.285575-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:41.295097-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:41.732475-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:41.741055-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:41.748377-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.214815-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.221279-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.227360-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.614624-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.620880-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.627097-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.977492-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.984519-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:42.991271-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:43.339261-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:43.346173-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:43.352736-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:43.710131-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:43.718550-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+2026-11-11 19:06:43.724774-0600 AsToldMac[15245:38767068] [SwiftUI] Modifying state during view update, this will cause undefined behavior.
+✔ Test openEditLeaveAndReopen() passed after 3.324 seconds.
+✔ Suite MacEditorTitleLifecycleTests passed after 3.325 seconds.
+✔ Test run with 1 test in 1 suite passed after 3.325 seconds.
+** TEST SUCCEEDED **
+exit 0

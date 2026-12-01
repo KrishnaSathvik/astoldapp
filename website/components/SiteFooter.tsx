@@ -4,9 +4,8 @@ import { PROMISE, UTILITY_NAV } from '@/lib/site';
 import styles from './SiteFooter.module.css';
 
 /**
- * Utility and legal only. The product story belongs to the header and the page;
- * listing every section down here is what made the old footer feel like a
- * sitemap.
+ * The mark, the promise, and the legal links. Features, iPhone, and Mac stay
+ * in the header. No button here.
  */
 export function SiteFooter() {
   return (
@@ -17,7 +16,10 @@ export function SiteFooter() {
             <Image src="/assets/mark-160.webp" alt="" width={22} height={22} />
             As Told
           </Link>
-          <p className={styles.promise}>{PROMISE}</p>
+          <p className={styles.promise}>
+            {PROMISE}
+            <span className={styles.copyright}>© 2026 As Told</span>
+          </p>
         </div>
 
         <nav className={styles.links} aria-label="Legal and support">
@@ -28,7 +30,6 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <div className={`wrap ${styles.copyright}`}>© 2026 As Told</div>
     </footer>
   );
 }

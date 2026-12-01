@@ -1,0 +1,275 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -destination "platform=iOS Simulator,id=15892DC2-A7EA-43A4-872D-5AC3129481F8" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-ios -parallel-testing-enabled NO "-only-testing:YourlyUITests/B4SurfacesUITests/testCodeEntryAtTheLargestTextKeepsEveryKeyReachable" "-only-testing:YourlyUITests/StructuredEditorUITests/testPastingPlainTextFromAnotherAppIsInsertedVerbatim" "-only-testing:YourlyUITests/StructuredEditorUITests/testPastedPlainTextWithLeadingMarkersArrivesCharacterForCharacter"
+
+2026-11-24 19:07:22.917294-0600 YourlyUITests-Runner[74664:13716284] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-24 19:07:23.871.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-24 19:07:23.873.
+Test Suite 'B4SurfacesUITests' started at 2026-11-24 19:07:23.873.
+Test Case '-[YourlyUITests.B4SurfacesUITests testCodeEntryAtTheLargestTextKeepsEveryKeyReachable]' started.
+    t =     0.00s Start Test at 2026-11-24 19:07:23.874
+    t =     0.07s Set Up
+    t =     0.08s Open com.astold.app
+    t =     0.08s     Launch com.astold.app
+    t =     1.37s         Setting up automation session
+    t =     2.34s         Wait for com.astold.app to idle
+    t =     3.71s Waiting 15.0s for "1" Button to exist
+    t =     4.78s     Checking `Expect predicate `existsNoRetry == 1` for object "1" Button`
+    t =     4.78s         Checking existence of `"1" Button`
+    t =     4.87s Find the "1" Button
+    t =     4.89s Find the Window (First Match)
+    t =     4.90s Find the "lock-digit-1" Button
+    t =     4.91s Find the "lock-digit-1" Button
+    t =     4.93s Find the Window (First Match)
+    t =     4.93s Find the "lock-digit-1" Button
+    t =     4.94s Find the "lock-digit-1" Button
+    t =     4.96s Find the Window (First Match)
+    t =     4.96s Find the "lock-digit-1" Button
+    t =     4.98s Waiting 8.0s for "lock-digit-1" Button to exist
+    t =     6.05s     Checking `Expect predicate `existsNoRetry == 1` for object "lock-digit-1" Button`
+    t =     6.05s         Checking existence of `"lock-digit-1" Button`
+    t =     6.08s Find the "lock-digit-1" Button
+    t =     6.09s Find the Window (First Match)
+    t =     6.10s Find the "3" Button
+    t =     6.12s Find the Window (First Match)
+    t =     6.12s Find the "lock-digit-3" Button
+    t =     6.13s Find the "lock-digit-3" Button
+    t =     6.15s Find the Window (First Match)
+    t =     6.15s Find the "lock-digit-3" Button
+    t =     6.17s Find the "lock-digit-3" Button
+    t =     6.18s Find the Window (First Match)
+    t =     6.19s Find the "lock-digit-3" Button
+    t =     6.20s Waiting 8.0s for "lock-digit-3" Button to exist
+    t =     7.28s     Checking `Expect predicate `existsNoRetry == 1` for object "lock-digit-3" Button`
+    t =     7.28s         Checking existence of `"lock-digit-3" Button`
+    t =     7.30s Find the "lock-digit-3" Button
+    t =     7.32s Find the Window (First Match)
+    t =     7.33s Find the "0" Button
+    t =     7.35s Find the Window (First Match)
+    t =     7.35s Find the "lock-digit-0" Button
+    t =     7.38s Swipe up Target Application 'com.astold.app'
+    t =     7.38s     Wait for com.astold.app to idle
+    t =     7.38s     Find the Target Application 'com.astold.app'
+    t =     7.39s     Check for interrupting elements affecting "As Told" Application
+    t =     7.42s     Synthesize event
+    t =     7.85s     Wait for com.astold.app to idle
+    t =     8.31s Find the "lock-digit-0" Button
+    t =     8.34s Find the Window (First Match)
+    t =     8.34s Find the "lock-digit-0" Button
+    t =     8.36s Find the "lock-digit-0" Button
+    t =     8.38s Find the Window (First Match)
+    t =     8.39s Find the "lock-digit-0" Button
+    t =     8.40s Waiting 8.0s for "lock-digit-0" Button to exist
+    t =     9.48s     Checking `Expect predicate `existsNoRetry == 1` for object "lock-digit-0" Button`
+    t =     9.48s         Checking existence of `"lock-digit-0" Button`
+    t =     9.50s Find the "lock-digit-0" Button
+    t =     9.52s Find the Window (First Match)
+    t =     9.53s Find the "Delete" Button
+    t =     9.54s Find the Window (First Match)
+    t =     9.55s Find the "delete.left" Button
+    t =     9.56s Find the "delete.left" Button
+    t =     9.58s Find the Window (First Match)
+    t =     9.59s Find the "delete.left" Button
+    t =     9.60s Find the "delete.left" Button
+    t =     9.61s Find the Window (First Match)
+    t =     9.62s Find the "delete.left" Button
+    t =     9.63s Waiting 8.0s for "delete.left" Button to exist
+    t =    10.71s     Checking `Expect predicate `existsNoRetry == 1` for object "delete.left" Button`
+    t =    10.71s         Checking existence of `"delete.left" Button`
+    t =    10.73s Find the "delete.left" Button
+    t =    10.74s Find the Window (First Match)
+    t =    10.74s Find the "1" Button
+    t =    10.76s Find the "lock-digit-1" Button
+    t =    10.78s Find the "lock-digit-1" Button
+    t =    10.80s Tap "lock-digit-1" Button
+    t =    10.80s     Wait for com.astold.app to idle
+    t =    10.80s     Find the "lock-digit-1" Button
+    t =    10.81s     Check for interrupting elements affecting "lock-digit-1" Button
+    t =    10.82s     Synthesize event
+    t =    11.12s     Wait for com.astold.app to idle
+    t =    11.12s Find the "2" Button
+    t =    11.15s Find the "lock-digit-2" Button
+    t =    11.17s Find the "lock-digit-2" Button
+    t =    11.19s Tap "lock-digit-2" Button
+    t =    11.19s     Wait for com.astold.app to idle
+    t =    11.19s     Find the "lock-digit-2" Button
+    t =    11.20s     Check for interrupting elements affecting "lock-digit-2" Button
+    t =    11.22s     Synthesize event
+    t =    11.51s     Wait for com.astold.app to idle
+    t =    11.52s Find the "3" Button
+    t =    11.55s Find the "lock-digit-3" Button
+    t =    11.56s Find the "lock-digit-3" Button
+    t =    11.59s Tap "lock-digit-3" Button
+    t =    11.59s     Wait for com.astold.app to idle
+    t =    11.59s     Find the "lock-digit-3" Button
+    t =    11.60s     Check for interrupting elements affecting "lock-digit-3" Button
+    t =    11.61s     Synthesize event
+    t =    11.91s     Wait for com.astold.app to idle
+    t =    11.91s Find the "4" Button
+    t =    11.94s Find the "lock-digit-4" Button
+    t =    11.95s Find the "lock-digit-4" Button
+    t =    11.97s Tap "lock-digit-4" Button
+    t =    11.97s     Wait for com.astold.app to idle
+    t =    11.97s     Find the "lock-digit-4" Button
+    t =    11.98s     Check for interrupting elements affecting "lock-digit-4" Button
+    t =    11.99s     Synthesize event
+    t =    12.29s     Wait for com.astold.app to idle
+    t =    12.30s Find the "5" Button
+    t =    12.34s Find the "lock-digit-5" Button
+    t =    12.36s Find the "lock-digit-5" Button
+    t =    12.38s Tap "lock-digit-5" Button
+    t =    12.38s     Wait for com.astold.app to idle
+    t =    12.39s     Find the "lock-digit-5" Button
+    t =    12.40s     Check for interrupting elements affecting "lock-digit-5" Button
+    t =    12.41s     Synthesize event
+    t =    12.70s     Wait for com.astold.app to idle
+    t =    12.71s Find the "6" Button
+    t =    12.75s Find the "lock-digit-6" Button
+    t =    12.77s Find the "lock-digit-6" Button
+    t =    12.79s Tap "lock-digit-6" Button
+    t =    12.79s     Wait for com.astold.app to idle
+    t =    12.79s     Find the "lock-digit-6" Button
+    t =    12.80s     Check for interrupting elements affecting "lock-digit-6" Button
+    t =    12.81s     Synthesize event
+    t =    13.10s     Wait for com.astold.app to idle
+    t =    13.41s Waiting 8.0s for "New note" Button to exist
+    t =    14.50s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    14.50s         Checking existence of `"New note" Button`
+    t =    14.60s Tear Down
+Test Case '-[YourlyUITests.B4SurfacesUITests testCodeEntryAtTheLargestTextKeepsEveryKeyReachable]' passed (14.889 seconds).
+Test Suite 'B4SurfacesUITests' passed at 2026-11-24 19:07:38.763.
+	 Executed 1 test, with 0 failures (0 unexpected) in 14.889 (14.890) seconds
+Test Suite 'StructuredEditorUITests' started at 2026-11-24 19:07:38.763.
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastedPlainTextWithLeadingMarkersArrivesCharacterForCharacter]' started.
+    t =     0.00s Start Test at 2026-11-24 19:07:38.764
+    t =     0.03s Set Up
+    t =     0.05s Open com.astold.app
+    t =     0.05s     Launch com.astold.app
+    t =     0.05s         Terminate com.astold.app:74723
+    t =     1.37s         Setting up automation session
+    t =     2.23s         Wait for com.astold.app to idle
+    t =     3.96s Waiting 15.0s for TextView (First Match) to exist
+    t =     5.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     5.02s         Checking existence of `TextView (First Match)`
+    t =     5.11s Tap TextView (First Match)
+    t =     5.11s     Wait for com.astold.app to idle
+    t =     5.12s     Find the TextView (First Match)
+    t =     5.16s     Check for interrupting elements affecting TextView
+    t =     5.19s     Synthesize event
+    t =     5.49s     Wait for com.astold.app to idle
+    t =     5.49s Press TextView at {{20.0, 90.0}, {335.0, 233.0}} for 1.2 seconds
+    t =     5.49s     Wait for com.astold.app to idle
+    t =     5.49s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     5.66s     Check for interrupting elements affecting TextView
+    t =     5.70s     Synthesize event
+    t =     7.13s     Wait for com.astold.app to idle
+    t =     7.84s Waiting 5.0s for "Paste" MenuItem to exist
+    t =     8.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Paste" MenuItem`
+    t =     8.92s         Checking existence of `"Paste" MenuItem`
+    t =     9.00s Tap "Paste" MenuItem
+    t =     9.00s     Wait for com.astold.app to idle
+    t =     9.00s     Find the "Paste" MenuItem
+    t =     9.04s     Check for interrupting elements affecting "Paste" MenuItem
+    t =     9.08s     Synthesize event
+    t =     9.37s     Wait for com.astold.app to idle
+    t =    10.76s Checking `Expect predicate `value == "# this isn't a heading
+- this isn't a bullet"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    10.76s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =    10.80s Tear Down
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastedPlainTextWithLeadingMarkersArrivesCharacterForCharacter]' passed (11.026 seconds).
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' started.
+    t =     0.00s Start Test at 2026-11-24 19:07:49.791
+    t =     0.03s Set Up
+    t =     0.04s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:74971
+    t =     1.36s         Setting up automation session
+    t =     2.19s         Wait for com.astold.app to idle
+    t =     3.69s Waiting 15.0s for TextView (First Match) to exist
+    t =     4.75s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     4.76s         Checking existence of `TextView (First Match)`
+    t =     4.85s Tap TextView (First Match)
+    t =     4.85s     Wait for com.astold.app to idle
+    t =     4.85s     Find the TextView (First Match)
+    t =     4.90s     Check for interrupting elements affecting TextView
+    t =     4.93s     Synthesize event
+    t =     5.22s     Wait for com.astold.app to idle
+    t =     5.29s Press TextView at {{20.0, 90.0}, {335.0, 233.0}} for 1.2 seconds
+    t =     5.29s     Wait for com.astold.app to idle
+    t =     5.68s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     5.76s     Check for interrupting elements affecting TextView
+    t =     5.80s     Synthesize event
+    t =     7.22s     Wait for com.astold.app to idle
+    t =     8.05s Waiting 5.0s for "Paste" MenuItem to exist
+    t =     9.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Paste" MenuItem`
+    t =     9.11s         Checking existence of `"Paste" MenuItem`
+    t =     9.18s Tap "Paste" MenuItem
+    t =     9.18s     Wait for com.astold.app to idle
+    t =     9.18s     Find the "Paste" MenuItem
+    t =     9.22s     Check for interrupting elements affecting "Paste" MenuItem
+    t =     9.25s     Synthesize event
+    t =     9.54s     Wait for com.astold.app to idle
+    t =    10.90s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    10.90s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =    10.97s     Capturing element debug description
+    t =    11.04s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    11.09s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    11.13s         Find: Descendants matching type TextView
+    t =    11.13s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    11.91s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    11.91s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    11.98s     Capturing element debug description
+    t =    12.05s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    12.10s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    12.14s         Find: Descendants matching type TextView
+    t =    12.14s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    12.92s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    12.92s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    12.97s     Capturing element debug description
+    t =    13.04s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    13.08s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    13.12s         Find: Descendants matching type TextView
+    t =    13.12s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    13.92s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    13.92s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    13.97s     Capturing element debug description
+    t =    14.04s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    14.08s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    14.12s         Find: Descendants matching type TextView
+    t =    14.12s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    14.84s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    14.84s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    14.91s     Capturing element debug description
+    t =    14.98s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    15.03s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+    t =    15.07s         Find: Descendants matching type TextView
+    t =    15.07s         Requesting snapshot of accessibility hierarchy for app with pid 75162
+<unknown>:0: error: -[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim] : Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: "Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}".
+    t =    15.14s Tear Down
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' failed (15.382 seconds).
+Test Suite 'StructuredEditorUITests' failed at 2026-11-24 19:08:05.173.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 26.408 (26.409) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-24 19:08:05.173.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 41.297 (41.300) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 19:08:05.174.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 41.297 (41.303) seconds
+2026-11-24 19:18:05.520 xcodebuild[74639:13716081]  IDETestOperationsObserverDebug: Failure collecting diagnostics from simulator: Timed out after 600.0 seconds while waiting for a response from the invoked process
+2026-11-24 19:18:05.580 xcodebuild[74639:13716058] [MT] IDETestOperationsObserverDebug: 644.299 elapsed -- Testing started completed.
+2026-11-24 19:18:05.580 xcodebuild[74639:13716058] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-24 19:18:05.580 xcodebuild[74639:13716058] [MT] IDETestOperationsObserverDebug: 644.299 sec, +644.299 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-ios/Logs/Test/Test-Yourly-2026.11.24_19-07-21--0600.xcresult
+
+Failing tests:
+	StructuredEditorUITests.testPastingPlainTextFromAnotherAppIsInsertedVerbatim()
+
+** TEST EXECUTE FAILED **
+
+Testing started

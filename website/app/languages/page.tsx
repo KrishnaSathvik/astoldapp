@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/site';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata({
-  title: 'Multilingual Voice Notes for iPhone',
+  title: 'Multilingual Voice Notes',
   description:
     'Speak naturally across languages without choosing one first. As Told is designed for multilingual voice notes and natural code-switching, with no forced translation.',
   path: '/languages',
@@ -32,9 +32,9 @@ export const metadata = pageMetadata({
  * and it cannot be read as a list of which languages are allowed.
  *
  * `/multilingual` still 308s here (`next.config.ts`), and the route stays in the
- * sitemap — but it is out of the primary navigation and out of the footer, and
- * neither `/` nor `/voice` links to it, because how voice treats languages is a
- * property of voice, not a fourth thing the product is.
+ * sitemap — but it is out of the primary navigation and out of the footer.
+ * Neither Home nor Features links to it, because how voice treats languages is
+ * a property of voice, not a destination (`RULES.md` §7, "Language claims").
  */
 export default function LanguagesPage() {
   return (
@@ -70,8 +70,8 @@ export default function LanguagesPage() {
           wide
         >
           <p className={styles.note}>
-            <Link className="textlink" href="/voice">
-              How voice works →
+            <Link className="textlink" href="/features#voice">
+              See features →
             </Link>
           </p>
         </SectionIntro>

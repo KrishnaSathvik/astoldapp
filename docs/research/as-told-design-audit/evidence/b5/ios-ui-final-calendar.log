@@ -1,0 +1,1020 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=FA3CCD82-0E9F-4AD0-B497-FAB4B49495AE" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/16b31ed8-d14f-4a07-898f-3f0fc8ae624b/scratchpad/dd-ui -parallel-testing-enabled NO "-only-testing:YourlyUITests/B5SurfacesUITests" "-only-testing:YourlyUITests/NavigationUITests/testCalendarPagePushesAndPops" "-only-testing:YourlyUITests/NavigationUITests/testCalendarTouchTargetsAndAudit" "-only-testing:YourlyUITests/CalendarDayNotesUITests" "-only-testing:YourlyTests/CalendarEditorAccessibilityTests"
+
+2026-11-24 15:46:50.371 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Suite 'Selected tests' started at 2026-11-24 15:47:18.811.
+Test Suite 'YourlyTests.xctest' started at 2026-11-24 15:47:18.812.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-24 15:47:18.812.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 15:47:18.812.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite CalendarEditorAccessibilityTests started.
+◇ Test sevenAccessibleDaysFitTheNarrowestPhone() started.
+✔ Test sevenAccessibleDaysFitTheNarrowestPhone() passed after 0.001 seconds.
+◇ Test dayNumbersScaleToAReadableCapThatFitsTheCircle() started.
+✔ Test dayNumbersScaleToAReadableCapThatFitsTheCircle() passed after 0.001 seconds.
+◇ Test sheetHeaderTargetsSurviveTheMediumDetentScale() started.
+✔ Test sheetHeaderTargetsSurviveTheMediumDetentScale() passed after 0.001 seconds.
+◇ Test lineBreaksInATitleBecomeSpaces() started.
+✔ Test lineBreaksInATitleBecomeSpaces() passed after 0.001 seconds.
+◇ Test returnInTheTitleMovesToTheBodyWithoutANewline() started.
+2026-11-24 15:47:18.866134-0600 Yourly[59558:13000544] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x106e33150; frame = (0 0; 393 852); gestureRecognizers = <NSArray: 0x600000c3ab80>; layer = <UIWindowLayer: 0x60000174a640>>, key window is <UIWindow: 0x106e121c0; frame = (0 0; 402 874); gestureRecognizers = <NSArray: 0x600000c31c20>; layer = <UIWindowLayer: 0x6000017275c0>>)
+2026-11-24 15:47:18.905583-0600 Yourly[59558:13000544] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x106e33150; frame = (0 0; 393 852); gestureRecognizers = <NSArray: 0x600000c3ab80>; layer = <UIWindowLayer: 0x60000174a640>>, key window is <UIWindow: 0x106e121c0; frame = (0 0; 402 874); gestureRecognizers = <NSArray: 0x600000c31c20>; layer = <UIWindowLayer: 0x6000017275c0>>)
+✔ Test returnInTheTitleMovesToTheBodyWithoutANewline() passed after 0.072 seconds.
+◇ Test pastedLineBreaksArriveAsSpaces() started.
+2026-11-24 15:47:18.917767-0600 Yourly[59558:13000544] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10882bb00; frame = (0 0; 393 852); gestureRecognizers = <NSArray: 0x600000c515f0>; layer = <UIWindowLayer: 0x6000017566c0>>, key window is <UIWindow: 0x106e121c0; frame = (0 0; 402 874); gestureRecognizers = <NSArray: 0x600000c31c20>; layer = <UIWindowLayer: 0x6000017275c0>>)
+✔ Test pastedLineBreaksArriveAsSpaces() passed after 0.011 seconds.
+◇ Test anExistingLineBreakIsNotRewrittenByShowingIt() started.
+✔ Test anExistingLineBreakIsNotRewrittenByShowingIt() passed after 0.005 seconds.
+◇ Test theBodyStartsBelowAWrappedTitle() started.
+✔ Test theBodyStartsBelowAWrappedTitle() passed after 0.006 seconds.
+◇ Test focusAndPlaceholderFollowTheTitle() started.
+2026-11-24 15:47:18.937486-0600 Yourly[59558:13000544] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10882ea10; frame = (0 0; 393 852); gestureRecognizers = <NSArray: 0x600000c57c30>; layer = <UIWindowLayer: 0x600001728c00>>, key window is <UIWindow: 0x106e121c0; frame = (0 0; 402 874); gestureRecognizers = <NSArray: 0x600000c31c20>; layer = <UIWindowLayer: 0x6000017275c0>>)
+✔ Test focusAndPlaceholderFollowTheTitle() passed after 0.006 seconds.
+✔ Suite CalendarEditorAccessibilityTests passed after 0.111 seconds.
+✔ Test run with 9 tests in 1 suite passed after 0.112 seconds.
+2026-11-24 15:47:18.956 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:47:18.958 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:47:19.300 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:47:19.916855-0600 YourlyUITests-Runner[59618:13000786] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-24 15:47:23.197.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-24 15:47:23.197.
+Test Suite 'B5SurfacesUITests' started at 2026-11-24 15:47:23.197.
+Test Case '-[YourlyUITests.B5SurfacesUITests testALongTitleAtTheLargestTextStaysAboveTheKeyboard]' started.
+    t =     0.00s Start Test at 2026-11-24 15:47:23.198
+    t =     0.60s Set Up
+    t =     0.61s Open com.astold.app
+    t =     0.61s     Launch com.astold.app
+2026-11-24 15:47:24.204 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:47:24.205 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:47:24.290 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.21s         Setting up automation session
+    t =     2.13s         Wait for com.astold.app to idle
+    t =     3.69s Waiting 15.0s for "Title" TextView to exist
+    t =     4.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextView`
+    t =     4.73s         Checking existence of `"Title" TextView`
+    t =     4.82s Tap "Title" TextView[0.97, 0.50]
+    t =     4.82s     Wait for com.astold.app to idle
+    t =     4.82s     Find the "Title" TextView
+    t =     4.84s     Check for interrupting elements affecting "Title" TextView
+    t =     4.88s     Synthesize event
+    t =     4.88s         Find the "Title" TextView
+    t =     4.90s         Find the "Title" TextView
+    t =     4.92s         Find the "Title" TextView
+    t =     5.33s     Wait for com.astold.app to idle
+    t =     6.13s Waiting 5.0s for Keyboard (First Match) to exist
+    t =     7.17s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =     7.17s         Checking existence of `Keyboard (First Match)`
+    t =     7.21s Type ' from the long win...' into "Title" TextView
+    t =     7.21s     Wait for com.astold.app to idle
+    t =     7.22s     Find the "Title" TextView
+    t =     7.27s     Check for interrupting elements affecting "Title" TextView
+    t =     7.31s     Synthesize event
+    t =     8.66s     Wait for com.astold.app to idle
+    t =     9.17s Find the "Title" TextView
+    t =     9.22s Find the Keyboard (First Match)
+B5 AX5 title (20.0, 0.0, 362.0, 531.0) keyboard (0.0, 583.0, 402.0, 233.0)
+    t =     9.23s Find the "Title" TextView
+    t =     9.27s Find the Keyboard at {{0.0, 583.0}, {402.0, 233.0}}
+    t =     9.28s Type '
+' into Target Application 'com.astold.app'
+    t =     9.28s     Wait for com.astold.app to idle
+    t =     9.29s     Find the Target Application 'com.astold.app'
+    t =     9.31s     Check for interrupting elements affecting "As Told" Application
+    t =     9.35s     Synthesize event
+    t =     9.35s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =     9.60s     Wait for com.astold.app to idle
+    t =     9.74s Waiting 5.0s for "Style" Button to exist
+    t =    10.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    10.78s         Checking existence of `"Style" Button`
+    t =    10.81s Tear Down
+Test Case '-[YourlyUITests.B5SurfacesUITests testALongTitleAtTheLargestTextStaysAboveTheKeyboard]' passed (11.143 seconds).
+Test Case '-[YourlyUITests.B5SurfacesUITests testALongTitleWrapsAndReturnMovesToTheBody]' started.
+    t =     0.00s Start Test at 2026-11-24 15:47:34.343
+    t =     0.03s Set Up
+    t =     0.04s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:59715
+2026-11-24 15:47:34.414 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:47:34.415 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:47:35.454 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:47:35.454 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:47:35.469 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.32s         Setting up automation session
+    t =     2.20s         Wait for com.astold.app to idle
+    t =     3.55s Waiting 15.0s for "Title" TextView to exist
+    t =     4.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextView`
+    t =     4.59s         Checking existence of `"Title" TextView`
+    t =     4.67s Find the "Title" TextView
+    t =     4.69s Tap "Title" TextView[0.97, 0.50]
+    t =     4.69s     Wait for com.astold.app to idle
+    t =     4.69s     Find the "Title" TextView
+    t =     4.71s     Check for interrupting elements affecting "Title" TextView
+    t =     4.73s     Synthesize event
+    t =     4.73s         Find the "Title" TextView
+    t =     4.74s         Find the "Title" TextView
+    t =     4.76s         Find the "Title" TextView
+    t =     5.06s     Wait for com.astold.app to idle
+    t =     5.07s Waiting 5.0s for Keyboard (First Match) to exist
+    t =     6.11s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =     6.11s         Checking existence of `Keyboard (First Match)`
+    t =     6.13s Type ' from the long win...' into "Title" TextView
+    t =     6.13s     Wait for com.astold.app to idle
+    t =     6.13s     Find the "Title" TextView
+    t =     6.17s     Check for interrupting elements affecting "Title" TextView
+    t =     6.20s     Synthesize event
+    t =     7.13s     Wait for com.astold.app to idle
+    t =     7.14s Find the "Title" TextView
+    t =     7.17s Find the "Title" TextView
+    t =     7.20s Checking existence of `"Style" Button`
+    t =     7.23s Type '
+' into Target Application 'com.astold.app'
+    t =     7.23s     Wait for com.astold.app to idle
+    t =     7.23s     Find the Target Application 'com.astold.app'
+    t =     7.25s     Check for interrupting elements affecting "As Told" Application
+    t =     7.28s     Synthesize event
+    t =     7.28s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =     7.52s     Wait for com.astold.app to idle
+    t =     7.83s Waiting 5.0s for "Style" Button to exist
+    t =     8.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =     8.87s         Checking existence of `"Style" Button`
+    t =     8.93s Find the "Title" TextView
+    t =     8.96s Find the "Title" TextView
+    t =     8.99s Find the "Style" Button
+    t =     9.02s Find the "Title" TextView
+    t =     9.05s Tear Down
+Test Case '-[YourlyUITests.B5SurfacesUITests testALongTitleWrapsAndReturnMovesToTheBody]' passed (9.326 seconds).
+Test Case '-[YourlyUITests.B5SurfacesUITests testCalendarAtTheLargestTextKeepsTheMonthAndEveryDayReadable]' started.
+    t =     0.00s Start Test at 2026-11-24 15:47:43.669
+    t =     0.02s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:59911
+2026-11-24 15:47:43.714 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:47:43.714 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:47:44.759 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:47:44.759 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:47:44.770 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.30s         Setting up automation session
+    t =     2.09s         Wait for com.astold.app to idle
+    t =     3.83s Waiting 15.0s for "Next month" Button to exist
+    t =     4.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Next month" Button`
+    t =     4.87s         Checking existence of `"Next month" Button`
+    t =     5.03s Checking existence of `"November 2026" StaticText`
+    t =     5.06s Find the Window (First Match)
+    t =     5.07s Find the "November 2026" StaticText
+    t =     5.10s Find the "Previous month" Button
+    t =     5.13s Find the "Next month" Button
+B5 month title (20.0, 132.0, 297.0, 141.66666666666663) previous (8.0, 273.66666666666663, 44.0, 44.0) next (60.0, 273.66666666666663, 44.0, 44.0)
+    t =     5.17s Find the "November 2026" StaticText
+    t =     5.21s Find the "chevron.right" Button
+    t =     5.24s Find the "November 2026" StaticText
+    t =     5.28s Find the "chevron.left" Button
+    t =     5.31s Find the "November 2026" StaticText
+    t =     5.35s Find the "chevron.right" Button
+    t =     5.38s Find the "chevron.right" Button
+    t =     5.42s Find the "chevron.left" Button
+    t =     5.45s Find the "chevron.left" Button
+    t =     5.49s Checking existence of `"day-2026-11-01" Button`
+    t =     5.52s Find the "day-2026-11-01" Button
+    t =     5.57s Checking existence of `"day-2026-11-01" Button`
+    t =     5.60s Find the "day-2026-11-01" Button
+    t =     5.64s Checking existence of `"day-2026-11-01" Button`
+    t =     5.67s Find the "day-2026-11-01" Button
+    t =     5.71s Checking existence of `"day-2026-11-01" Button`
+    t =     5.74s Find the "day-2026-11-01" Button
+    t =     5.78s Checking existence of `"day-2026-11-01" Button`
+    t =     5.81s Find the "day-2026-11-01" Button
+    t =     5.85s Find the "day-2026-11-01" Button
+    t =     5.89s Find the "day-2026-11-01" Button
+    t =     5.92s Checking existence of `"day-2026-11-02" Button`
+    t =     5.95s Find the "day-2026-11-02" Button
+    t =     5.99s Checking existence of `"day-2026-11-02" Button`
+    t =     6.02s Find the "day-2026-11-02" Button
+    t =     6.06s Checking existence of `"day-2026-11-02" Button`
+    t =     6.10s Find the "day-2026-11-02" Button
+    t =     6.14s Checking existence of `"day-2026-11-02" Button`
+    t =     6.17s Find the "day-2026-11-02" Button
+    t =     6.21s Checking existence of `"day-2026-11-02" Button`
+    t =     6.25s Find the "day-2026-11-02" Button
+    t =     6.29s Find the "day-2026-11-02" Button
+    t =     6.33s Find the "day-2026-11-02" Button
+    t =     6.36s Checking existence of `"day-2026-11-03" Button`
+    t =     6.39s Find the "day-2026-11-03" Button
+    t =     6.43s Checking existence of `"day-2026-11-03" Button`
+    t =     6.46s Find the "day-2026-11-03" Button
+    t =     6.50s Checking existence of `"day-2026-11-03" Button`
+    t =     6.54s Find the "day-2026-11-03" Button
+    t =     6.59s Checking existence of `"day-2026-11-03" Button`
+    t =     6.63s Find the "day-2026-11-03" Button
+    t =     6.67s Checking existence of `"day-2026-11-03" Button`
+    t =     6.70s Find the "day-2026-11-03" Button
+    t =     6.74s Find the "day-2026-11-03" Button
+    t =     6.77s Find the "day-2026-11-03" Button
+    t =     6.81s Checking existence of `"day-2026-11-04" Button`
+    t =     6.84s Find the "day-2026-11-04" Button
+    t =     6.88s Checking existence of `"day-2026-11-04" Button`
+    t =     6.91s Find the "day-2026-11-04" Button
+    t =     6.95s Checking existence of `"day-2026-11-04" Button`
+    t =     6.98s Find the "day-2026-11-04" Button
+    t =     7.02s Checking existence of `"day-2026-11-04" Button`
+    t =     7.05s Find the "day-2026-11-04" Button
+    t =     7.09s Checking existence of `"day-2026-11-04" Button`
+    t =     7.13s Find the "day-2026-11-04" Button
+    t =     7.16s Find the "day-2026-11-04" Button
+    t =     7.20s Find the "day-2026-11-04" Button
+    t =     7.23s Checking existence of `"day-2026-11-05" Button`
+    t =     7.26s Find the "day-2026-11-05" Button
+    t =     7.30s Checking existence of `"day-2026-11-05" Button`
+    t =     7.33s Find the "day-2026-11-05" Button
+    t =     7.37s Checking existence of `"day-2026-11-05" Button`
+    t =     7.41s Find the "day-2026-11-05" Button
+    t =     7.45s Checking existence of `"day-2026-11-05" Button`
+    t =     7.49s Find the "day-2026-11-05" Button
+    t =     7.53s Checking existence of `"day-2026-11-05" Button`
+    t =     7.56s Find the "day-2026-11-05" Button
+    t =     7.60s Find the "day-2026-11-05" Button
+    t =     7.63s Find the "day-2026-11-05" Button
+    t =     7.67s Checking existence of `"day-2026-11-06" Button`
+    t =     7.70s Find the "day-2026-11-06" Button
+    t =     7.74s Checking existence of `"day-2026-11-06" Button`
+    t =     7.77s Find the "day-2026-11-06" Button
+    t =     7.81s Checking existence of `"day-2026-11-06" Button`
+    t =     7.84s Find the "day-2026-11-06" Button
+    t =     7.89s Checking existence of `"day-2026-11-06" Button`
+    t =     7.93s Find the "day-2026-11-06" Button
+    t =     7.98s Checking existence of `"day-2026-11-06" Button`
+    t =     8.02s Find the "day-2026-11-06" Button
+    t =     8.05s Find the "day-2026-11-06" Button
+    t =     8.09s Find the "day-2026-11-06" Button
+    t =     8.12s Checking existence of `"day-2026-11-07" Button`
+    t =     8.15s Find the "day-2026-11-07" Button
+    t =     8.19s Checking existence of `"day-2026-11-07" Button`
+    t =     8.23s Find the "day-2026-11-07" Button
+    t =     8.27s Checking existence of `"day-2026-11-07" Button`
+    t =     8.30s Find the "day-2026-11-07" Button
+    t =     8.34s Checking existence of `"day-2026-11-07" Button`
+    t =     8.37s Find the "day-2026-11-07" Button
+    t =     8.41s Checking existence of `"day-2026-11-07" Button`
+    t =     8.45s Find the "day-2026-11-07" Button
+    t =     8.48s Find the "day-2026-11-07" Button
+    t =     8.52s Find the "day-2026-11-07" Button
+    t =     8.56s Checking existence of `"day-2026-11-08" Button`
+    t =     8.60s Find the "day-2026-11-08" Button
+    t =     8.64s Checking existence of `"day-2026-11-08" Button`
+    t =     8.67s Find the "day-2026-11-08" Button
+    t =     8.72s Checking existence of `"day-2026-11-08" Button`
+    t =     8.75s Find the "day-2026-11-08" Button
+    t =     8.79s Checking existence of `"day-2026-11-08" Button`
+    t =     8.82s Find the "day-2026-11-08" Button
+    t =     8.86s Checking existence of `"day-2026-11-08" Button`
+    t =     8.90s Find the "day-2026-11-08" Button
+    t =     8.93s Find the "day-2026-11-08" Button
+    t =     8.97s Find the "day-2026-11-08" Button
+    t =     9.00s Checking existence of `"day-2026-11-09" Button`
+    t =     9.04s Find the "day-2026-11-09" Button
+    t =     9.08s Checking existence of `"day-2026-11-09" Button`
+    t =     9.11s Find the "day-2026-11-09" Button
+    t =     9.15s Checking existence of `"day-2026-11-09" Button`
+    t =     9.19s Find the "day-2026-11-09" Button
+    t =     9.23s Checking existence of `"day-2026-11-09" Button`
+    t =     9.26s Find the "day-2026-11-09" Button
+    t =     9.30s Checking existence of `"day-2026-11-09" Button`
+    t =     9.34s Find the "day-2026-11-09" Button
+    t =     9.37s Find the "day-2026-11-09" Button
+    t =     9.41s Find the "day-2026-11-09" Button
+    t =     9.45s Checking existence of `"day-2026-11-10" Button`
+    t =     9.48s Find the "day-2026-11-10" Button
+    t =     9.52s Checking existence of `"day-2026-11-10" Button`
+    t =     9.55s Find the "day-2026-11-10" Button
+    t =     9.59s Checking existence of `"day-2026-11-10" Button`
+    t =     9.63s Find the "day-2026-11-10" Button
+    t =     9.67s Checking existence of `"day-2026-11-10" Button`
+    t =     9.70s Find the "day-2026-11-10" Button
+    t =     9.74s Checking existence of `"day-2026-11-10" Button`
+    t =     9.77s Find the "day-2026-11-10" Button
+    t =     9.81s Find the "day-2026-11-10" Button
+    t =     9.84s Find the "day-2026-11-10" Button
+    t =     9.88s Checking existence of `"day-2026-11-11" Button`
+    t =     9.91s Find the "day-2026-11-11" Button
+    t =     9.95s Checking existence of `"day-2026-11-11" Button`
+    t =     9.98s Find the "day-2026-11-11" Button
+    t =    10.02s Checking existence of `"day-2026-11-11" Button`
+    t =    10.06s Find the "day-2026-11-11" Button
+    t =    10.10s Checking existence of `"day-2026-11-11" Button`
+    t =    10.13s Find the "day-2026-11-11" Button
+    t =    10.17s Checking existence of `"day-2026-11-11" Button`
+    t =    10.20s Find the "day-2026-11-11" Button
+    t =    10.24s Find the "day-2026-11-11" Button
+    t =    10.27s Find the "day-2026-11-11" Button
+    t =    10.31s Checking existence of `"day-2026-11-12" Button`
+    t =    10.34s Find the "day-2026-11-12" Button
+    t =    10.38s Checking existence of `"day-2026-11-12" Button`
+    t =    10.41s Find the "day-2026-11-12" Button
+    t =    10.45s Checking existence of `"day-2026-11-12" Button`
+    t =    10.48s Find the "day-2026-11-12" Button
+    t =    10.52s Checking existence of `"day-2026-11-12" Button`
+    t =    10.56s Find the "day-2026-11-12" Button
+    t =    10.60s Checking existence of `"day-2026-11-12" Button`
+    t =    10.63s Find the "day-2026-11-12" Button
+    t =    10.66s Find the "day-2026-11-12" Button
+    t =    10.70s Find the "day-2026-11-12" Button
+    t =    10.74s Checking existence of `"day-2026-11-13" Button`
+    t =    10.77s Find the "day-2026-11-13" Button
+    t =    10.81s Checking existence of `"day-2026-11-13" Button`
+    t =    10.84s Find the "day-2026-11-13" Button
+    t =    10.88s Checking existence of `"day-2026-11-13" Button`
+    t =    10.91s Find the "day-2026-11-13" Button
+    t =    10.95s Checking existence of `"day-2026-11-13" Button`
+    t =    10.98s Find the "day-2026-11-13" Button
+    t =    11.02s Checking existence of `"day-2026-11-13" Button`
+    t =    11.06s Find the "day-2026-11-13" Button
+    t =    11.09s Find the "day-2026-11-13" Button
+    t =    11.13s Find the "day-2026-11-13" Button
+    t =    11.16s Checking existence of `"day-2026-11-14" Button`
+    t =    11.19s Find the "day-2026-11-14" Button
+    t =    11.23s Checking existence of `"day-2026-11-14" Button`
+    t =    11.26s Find the "day-2026-11-14" Button
+    t =    11.31s Checking existence of `"day-2026-11-14" Button`
+    t =    11.34s Find the "day-2026-11-14" Button
+    t =    11.38s Checking existence of `"day-2026-11-14" Button`
+    t =    11.41s Find the "day-2026-11-14" Button
+    t =    11.45s Checking existence of `"day-2026-11-14" Button`
+    t =    11.48s Find the "day-2026-11-14" Button
+    t =    11.52s Find the "day-2026-11-14" Button
+    t =    11.55s Find the "day-2026-11-14" Button
+    t =    11.59s Checking existence of `"day-2026-11-15" Button`
+    t =    11.62s Find the "day-2026-11-15" Button
+    t =    11.66s Checking existence of `"day-2026-11-15" Button`
+    t =    11.69s Find the "day-2026-11-15" Button
+    t =    11.73s Checking existence of `"day-2026-11-15" Button`
+    t =    11.77s Find the "day-2026-11-15" Button
+    t =    11.81s Checking existence of `"day-2026-11-15" Button`
+    t =    11.84s Find the "day-2026-11-15" Button
+    t =    11.88s Checking existence of `"day-2026-11-15" Button`
+    t =    11.92s Find the "day-2026-11-15" Button
+    t =    11.95s Find the "day-2026-11-15" Button
+    t =    11.98s Find the "day-2026-11-15" Button
+    t =    12.02s Checking existence of `"day-2026-11-16" Button`
+    t =    12.05s Find the "day-2026-11-16" Button
+    t =    12.09s Checking existence of `"day-2026-11-16" Button`
+    t =    12.12s Find the "day-2026-11-16" Button
+    t =    12.16s Checking existence of `"day-2026-11-16" Button`
+    t =    12.20s Find the "day-2026-11-16" Button
+    t =    12.24s Checking existence of `"day-2026-11-16" Button`
+    t =    12.27s Find the "day-2026-11-16" Button
+    t =    12.31s Checking existence of `"day-2026-11-16" Button`
+    t =    12.34s Find the "day-2026-11-16" Button
+    t =    12.38s Find the "day-2026-11-16" Button
+    t =    12.41s Find the "day-2026-11-16" Button
+    t =    12.45s Checking existence of `"day-2026-11-17" Button`
+    t =    12.48s Find the "day-2026-11-17" Button
+    t =    12.52s Checking existence of `"day-2026-11-17" Button`
+    t =    12.56s Find the "day-2026-11-17" Button
+    t =    12.60s Checking existence of `"day-2026-11-17" Button`
+    t =    12.63s Find the "day-2026-11-17" Button
+    t =    12.68s Checking existence of `"day-2026-11-17" Button`
+    t =    12.71s Find the "day-2026-11-17" Button
+    t =    12.75s Checking existence of `"day-2026-11-17" Button`
+    t =    12.78s Find the "day-2026-11-17" Button
+    t =    12.82s Find the "day-2026-11-17" Button
+    t =    12.85s Find the "day-2026-11-17" Button
+    t =    12.89s Checking existence of `"day-2026-11-18" Button`
+    t =    12.92s Find the "day-2026-11-18" Button
+    t =    12.96s Checking existence of `"day-2026-11-18" Button`
+    t =    12.99s Find the "day-2026-11-18" Button
+    t =    13.03s Checking existence of `"day-2026-11-18" Button`
+    t =    13.06s Find the "day-2026-11-18" Button
+    t =    13.11s Checking existence of `"day-2026-11-18" Button`
+    t =    13.14s Find the "day-2026-11-18" Button
+    t =    13.18s Checking existence of `"day-2026-11-18" Button`
+    t =    13.21s Find the "day-2026-11-18" Button
+    t =    13.25s Find the "day-2026-11-18" Button
+    t =    13.28s Find the "day-2026-11-18" Button
+    t =    13.31s Checking existence of `"day-2026-11-19" Button`
+    t =    13.35s Find the "day-2026-11-19" Button
+    t =    13.39s Checking existence of `"day-2026-11-19" Button`
+    t =    13.42s Find the "day-2026-11-19" Button
+    t =    13.46s Checking existence of `"day-2026-11-19" Button`
+    t =    13.49s Find the "day-2026-11-19" Button
+    t =    13.53s Checking existence of `"day-2026-11-19" Button`
+    t =    13.56s Find the "day-2026-11-19" Button
+    t =    13.60s Checking existence of `"day-2026-11-19" Button`
+    t =    13.63s Find the "day-2026-11-19" Button
+    t =    13.67s Find the "day-2026-11-19" Button
+    t =    13.70s Find the "day-2026-11-19" Button
+    t =    13.74s Checking existence of `"day-2026-11-20" Button`
+    t =    13.77s Find the "day-2026-11-20" Button
+    t =    13.81s Checking existence of `"day-2026-11-20" Button`
+    t =    13.84s Find the "day-2026-11-20" Button
+    t =    13.88s Checking existence of `"day-2026-11-20" Button`
+    t =    13.92s Find the "day-2026-11-20" Button
+    t =    13.96s Checking existence of `"day-2026-11-20" Button`
+    t =    13.99s Find the "day-2026-11-20" Button
+    t =    14.03s Checking existence of `"day-2026-11-20" Button`
+    t =    14.07s Find the "day-2026-11-20" Button
+    t =    14.10s Find the "day-2026-11-20" Button
+    t =    14.14s Find the "day-2026-11-20" Button
+    t =    14.17s Checking existence of `"day-2026-11-21" Button`
+    t =    14.20s Find the "day-2026-11-21" Button
+    t =    14.24s Checking existence of `"day-2026-11-21" Button`
+    t =    14.28s Find the "day-2026-11-21" Button
+    t =    14.32s Checking existence of `"day-2026-11-21" Button`
+    t =    14.35s Find the "day-2026-11-21" Button
+    t =    14.39s Checking existence of `"day-2026-11-21" Button`
+    t =    14.42s Find the "day-2026-11-21" Button
+    t =    14.46s Checking existence of `"day-2026-11-21" Button`
+    t =    14.49s Find the "day-2026-11-21" Button
+    t =    14.53s Find the "day-2026-11-21" Button
+    t =    14.56s Find the "day-2026-11-21" Button
+    t =    14.60s Checking existence of `"day-2026-11-22" Button`
+    t =    14.63s Find the "day-2026-11-22" Button
+    t =    14.68s Checking existence of `"day-2026-11-22" Button`
+    t =    14.71s Find the "day-2026-11-22" Button
+    t =    14.75s Checking existence of `"day-2026-11-22" Button`
+    t =    14.78s Find the "day-2026-11-22" Button
+    t =    14.82s Checking existence of `"day-2026-11-22" Button`
+    t =    14.85s Find the "day-2026-11-22" Button
+    t =    14.89s Checking existence of `"day-2026-11-22" Button`
+    t =    14.93s Find the "day-2026-11-22" Button
+    t =    14.96s Find the "day-2026-11-22" Button
+    t =    15.00s Find the "day-2026-11-22" Button
+    t =    15.03s Checking existence of `"day-2026-11-23" Button`
+    t =    15.06s Find the "day-2026-11-23" Button
+    t =    15.10s Checking existence of `"day-2026-11-23" Button`
+    t =    15.13s Find the "day-2026-11-23" Button
+    t =    15.17s Checking existence of `"day-2026-11-23" Button`
+    t =    15.21s Find the "day-2026-11-23" Button
+    t =    15.25s Checking existence of `"day-2026-11-23" Button`
+    t =    15.28s Find the "day-2026-11-23" Button
+    t =    15.32s Checking existence of `"day-2026-11-23" Button`
+    t =    15.35s Find the "day-2026-11-23" Button
+    t =    15.39s Find the "day-2026-11-23" Button
+    t =    15.42s Find the "day-2026-11-23" Button
+    t =    15.45s Checking existence of `"day-2026-11-24" Button`
+    t =    15.49s Find the "day-2026-11-24" Button
+    t =    15.53s Checking existence of `"day-2026-11-24" Button`
+    t =    15.56s Find the "day-2026-11-24" Button
+    t =    15.60s Checking existence of `"day-2026-11-24" Button`
+    t =    15.64s Find the "day-2026-11-24" Button
+    t =    15.68s Checking existence of `"day-2026-11-24" Button`
+    t =    15.71s Find the "day-2026-11-24" Button
+    t =    15.75s Checking existence of `"day-2026-11-24" Button`
+    t =    15.79s Find the "day-2026-11-24" Button
+    t =    15.82s Find the "day-2026-11-24" Button
+    t =    15.86s Find the "day-2026-11-24" Button
+    t =    15.89s Checking existence of `"day-2026-11-25" Button`
+    t =    15.93s Find the "day-2026-11-25" Button
+    t =    15.97s Checking existence of `"day-2026-11-25" Button`
+    t =    16.00s Find the "day-2026-11-25" Button
+    t =    16.04s Checking existence of `"day-2026-11-25" Button`
+    t =    16.07s Find the "day-2026-11-25" Button
+    t =    16.11s Checking existence of `"day-2026-11-25" Button`
+    t =    16.14s Find the "day-2026-11-25" Button
+    t =    16.18s Checking existence of `"day-2026-11-25" Button`
+    t =    16.21s Find the "day-2026-11-25" Button
+    t =    16.25s Find the "day-2026-11-25" Button
+    t =    16.28s Find the "day-2026-11-25" Button
+    t =    16.32s Checking existence of `"day-2026-11-26" Button`
+    t =    16.36s Find the "day-2026-11-26" Button
+    t =    16.41s Checking existence of `"day-2026-11-26" Button`
+    t =    16.44s Find the "day-2026-11-26" Button
+    t =    16.48s Checking existence of `"day-2026-11-26" Button`
+    t =    16.52s Find the "day-2026-11-26" Button
+    t =    16.56s Checking existence of `"day-2026-11-26" Button`
+    t =    16.59s Find the "day-2026-11-26" Button
+    t =    16.63s Checking existence of `"day-2026-11-26" Button`
+    t =    16.67s Find the "day-2026-11-26" Button
+    t =    16.70s Find the "day-2026-11-26" Button
+    t =    16.74s Find the "day-2026-11-26" Button
+    t =    16.77s Checking existence of `"day-2026-11-27" Button`
+    t =    16.80s Find the "day-2026-11-27" Button
+    t =    16.84s Checking existence of `"day-2026-11-27" Button`
+    t =    16.88s Find the "day-2026-11-27" Button
+    t =    16.92s Checking existence of `"day-2026-11-27" Button`
+    t =    16.95s Find the "day-2026-11-27" Button
+    t =    16.99s Checking existence of `"day-2026-11-27" Button`
+    t =    17.02s Find the "day-2026-11-27" Button
+    t =    17.06s Checking existence of `"day-2026-11-27" Button`
+    t =    17.09s Find the "day-2026-11-27" Button
+    t =    17.13s Find the "day-2026-11-27" Button
+    t =    17.16s Find the "day-2026-11-27" Button
+    t =    17.20s Checking existence of `"day-2026-11-28" Button`
+    t =    17.23s Find the "day-2026-11-28" Button
+    t =    17.27s Checking existence of `"day-2026-11-28" Button`
+    t =    17.31s Find the "day-2026-11-28" Button
+    t =    17.35s Checking existence of `"day-2026-11-28" Button`
+    t =    17.38s Find the "day-2026-11-28" Button
+    t =    17.42s Checking existence of `"day-2026-11-28" Button`
+    t =    17.46s Find the "day-2026-11-28" Button
+    t =    17.50s Checking existence of `"day-2026-11-28" Button`
+    t =    17.53s Find the "day-2026-11-28" Button
+    t =    17.56s Find the "day-2026-11-28" Button
+    t =    17.60s Find the "day-2026-11-28" Button
+    t =    17.63s Checking existence of `"day-2026-11-29" Button`
+    t =    17.67s Find the "day-2026-11-29" Button
+    t =    17.71s Checking existence of `"day-2026-11-29" Button`
+    t =    17.74s Find the "day-2026-11-29" Button
+    t =    17.79s Checking existence of `"day-2026-11-29" Button`
+    t =    17.82s Find the "day-2026-11-29" Button
+    t =    17.86s Checking existence of `"day-2026-11-29" Button`
+    t =    17.90s Find the "day-2026-11-29" Button
+    t =    17.94s Checking existence of `"day-2026-11-29" Button`
+    t =    17.97s Find the "day-2026-11-29" Button
+    t =    18.01s Find the "day-2026-11-29" Button
+    t =    18.04s Find the "day-2026-11-29" Button
+    t =    18.08s Checking existence of `"day-2026-11-30" Button`
+    t =    18.11s Find the "day-2026-11-30" Button
+    t =    18.15s Checking existence of `"day-2026-11-30" Button`
+    t =    18.18s Find the "day-2026-11-30" Button
+    t =    18.22s Checking existence of `"day-2026-11-30" Button`
+    t =    18.25s Find the "day-2026-11-30" Button
+    t =    18.29s Checking existence of `"day-2026-11-30" Button`
+    t =    18.33s Find the "day-2026-11-30" Button
+    t =    18.37s Checking existence of `"day-2026-11-30" Button`
+    t =    18.41s Find the "day-2026-11-30" Button
+    t =    18.45s Find the "day-2026-11-30" Button
+    t =    18.48s Find the "day-2026-11-30" Button
+    t =    18.53s Tear Down
+Test Case '-[YourlyUITests.B5SurfacesUITests testCalendarAtTheLargestTextKeepsTheMonthAndEveryDayReadable]' passed (18.786 seconds).
+Test Case '-[YourlyUITests.B5SurfacesUITests testCalendarNavigationAndSelectionAtTheLargestText]' started.
+    t =     0.00s Start Test at 2026-11-24 15:48:02.456
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:60089
+2026-11-24 15:48:02.509 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:02.509 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:03.540 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:48:03.540 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:48:03.564 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.30s         Setting up automation session
+    t =     2.11s         Wait for com.astold.app to idle
+    t =     3.63s Waiting 15.0s for "Next month" Button to exist
+    t =     4.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Next month" Button`
+    t =     4.67s         Checking existence of `"Next month" Button`
+    t =     4.81s Tap "Next month" Button
+    t =     4.81s     Wait for com.astold.app to idle
+    t =     4.81s     Find the "Next month" Button
+    t =     4.85s     Check for interrupting elements affecting "chevron.right" Button
+    t =     4.88s     Synthesize event
+    t =     5.17s     Wait for com.astold.app to idle
+    t =     5.17s Waiting 5.0s for "December 2026" StaticText to exist
+    t =     6.21s     Checking `Expect predicate `existsNoRetry == 1` for object "December 2026" StaticText`
+    t =     6.21s         Checking existence of `"December 2026" StaticText`
+    t =     6.24s Tap "Previous month" Button
+    t =     6.24s     Wait for com.astold.app to idle
+    t =     6.25s     Find the "Previous month" Button
+    t =     6.28s     Check for interrupting elements affecting "chevron.left" Button
+    t =     6.31s     Synthesize event
+    t =     6.60s     Wait for com.astold.app to idle
+    t =     6.61s Waiting 5.0s for "November 2026" StaticText to exist
+    t =     7.63s     Checking `Expect predicate `existsNoRetry == 1` for object "November 2026" StaticText`
+    t =     7.63s         Checking existence of `"November 2026" StaticText`
+    t =     7.77s Find the "day-2026-11-10" Button
+    t =     7.91s Find the "day-2026-11-10" Button
+    t =     7.98s Find the "day-2026-11-10" Button
+    t =     8.05s Find the "day-2026-11-10" Button
+    t =     8.12s Tap "day-2026-11-10" Button
+    t =     8.12s     Wait for com.astold.app to idle
+    t =     8.12s     Find the "day-2026-11-10" Button
+    t =     8.16s     Check for interrupting elements affecting "day-2026-11-10" Button
+    t =     8.22s     Synthesize event
+    t =     8.52s     Wait for com.astold.app to idle
+    t =     8.53s Find the "day-2026-11-10" Button
+    t =     8.57s Find the "day-2026-11-18" Button
+    t =     8.61s Tear Down
+Test Case '-[YourlyUITests.B5SurfacesUITests testCalendarNavigationAndSelectionAtTheLargestText]' passed (8.900 seconds).
+Test Case '-[YourlyUITests.B5SurfacesUITests testMoveHeaderTargetIsAtLeast44Rendered]' started.
+    t =     0.00s Start Test at 2026-11-24 15:48:11.358
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:60410
+2026-11-24 15:48:11.413 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:11.414 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:12.450 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:48:12.450 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:48:12.462 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.31s         Setting up automation session
+    t =     2.50s         Wait for com.astold.app to idle
+    t =     4.20s Waiting 15.0s for "Random thoughts at night" StaticText to exist
+    t =     5.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Random thoughts at night" StaticText`
+    t =     5.23s         Checking existence of `"Random thoughts at night" StaticText`
+    t =     5.34s Press "Random thoughts at night" StaticText for 1.0 seconds
+    t =     5.34s     Wait for com.astold.app to idle
+    t =     5.35s     Find the "Random thoughts at night" StaticText
+    t =     5.39s     Check for interrupting elements affecting "Random thoughts at night" StaticText
+    t =     5.42s     Synthesize event
+    t =     6.64s     Wait for com.astold.app to idle
+    t =     7.25s Tap "Move to Folder…" Button
+    t =     7.25s     Wait for com.astold.app to idle
+    t =     7.26s     Find the "Move to Folder…" Button
+    t =     7.32s     Check for interrupting elements affecting "Move to Folder…" Button
+    t =     7.36s     Synthesize event
+    t =     7.67s     Wait for com.astold.app to idle
+    t =     8.53s Waiting 5.0s for "Move to Folder" StaticText to exist
+    t =     9.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Move to Folder" StaticText`
+    t =     9.54s         Checking existence of `"Move to Folder" StaticText`
+    t =    10.60s Find the "Cancel" Button
+B5 Move Cancel (27.203980099502488, 430.3897180762852, 50.570480928689875, 46.08955223880605)
+    t =    10.65s Find the "Cancel" Button
+    t =    10.68s Find the "Cancel" Button
+    t =    10.70s Tap "Cancel" Button
+    t =    10.70s     Wait for com.astold.app to idle
+    t =    10.71s     Find the "Cancel" Button
+    t =    10.73s     Check for interrupting elements affecting "Cancel" Button
+    t =    10.76s     Synthesize event
+    t =    11.05s     Wait for com.astold.app to idle
+    t =    11.42s Waiting 2.0s for "Move to Folder" StaticText to exist
+    t =    12.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Move to Folder" StaticText`
+    t =    12.43s         Checking existence of `"Move to Folder" StaticText`
+    t =    12.46s         Capturing element debug description
+    t =    13.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Move to Folder" StaticText`
+    t =    13.43s         Checking existence of `"Move to Folder" StaticText`
+    t =    13.46s         Capturing element debug description
+    t =    13.46s     Checking existence of `"Move to Folder" StaticText`
+    t =    13.48s Collecting debug information to assist test failure triage
+    t =    13.48s     Requesting snapshot of accessibility hierarchy for app with pid 60580
+    t =    13.52s Tear Down
+Test Case '-[YourlyUITests.B5SurfacesUITests testMoveHeaderTargetIsAtLeast44Rendered]' passed (13.748 seconds).
+Test Case '-[YourlyUITests.B5SurfacesUITests testNewFolderHeaderTargetsAreAtLeast44Rendered]' started.
+    t =     0.00s Start Test at 2026-11-24 15:48:25.107
+    t =     0.04s Set Up
+    t =     0.04s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:60580
+2026-11-24 15:48:25.170 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:25.170 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:26.186 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:48:26.186 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:48:26.201 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.29s         Setting up automation session
+    t =     2.18s         Wait for com.astold.app to idle
+    t =     3.75s Waiting 15.0s for "new-folder-name" TextField to exist
+    t =     4.75s     Checking `Expect predicate `existsNoRetry == 1` for object "new-folder-name" TextField`
+    t =     4.75s         Checking existence of `"new-folder-name" TextField`
+    t =     5.87s Find the "Cancel" Button
+B5 New Folder Cancel (27.203980099502488, 430.3897180762852, 50.570480928689875, 46.08955223880605)
+    t =     5.95s Find the "Cancel" Button
+    t =     6.01s Find the "Cancel" Button
+    t =     6.06s Type 'Trips' into "new-folder-name" TextField
+    t =     6.06s     Wait for com.astold.app to idle
+    t =     6.06s     Find the "new-folder-name" TextField
+    t =     6.10s     Check for interrupting elements affecting "new-folder-name" TextField
+    t =     6.15s     Synthesize event
+    t =     6.43s     Wait for com.astold.app to idle
+    t =     6.62s Find the "Create folder" Button
+B5 New Folder Create (334.0, 78.0, 48.0, 48.0)
+    t =     6.68s Find the "new-folder-create" Button
+    t =     6.73s Find the "new-folder-create" Button
+    t =     6.78s Tap "new-folder-create" Button
+    t =     6.78s     Wait for com.astold.app to idle
+    t =     6.78s     Find the "new-folder-create" Button
+    t =     6.83s     Check for interrupting elements affecting "new-folder-create" Button
+    t =     6.87s     Synthesize event
+    t =     7.16s     Wait for com.astold.app to idle
+    t =     7.44s Waiting 10.0s for "Back to Trips" Button to exist
+    t =     8.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to Trips" Button`
+    t =     8.46s         Checking existence of `"Back to Trips" Button`
+    t =     8.56s Tear Down
+Test Case '-[YourlyUITests.B5SurfacesUITests testNewFolderHeaderTargetsAreAtLeast44Rendered]' passed (8.857 seconds).
+Test Case '-[YourlyUITests.B5SurfacesUITests testTheToolbarMarksTheSelectedStyle]' started.
+    t =     0.00s Start Test at 2026-11-24 15:48:33.966
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:60803
+2026-11-24 15:48:34.019 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:34.019 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:35.055 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:48:35.055 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:48:35.073 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.31s         Setting up automation session
+    t =     2.30s         Wait for com.astold.app to idle
+    t =     4.38s Waiting 10.0s for "Bulleted List" Button to exist
+    t =     5.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Bulleted List" Button`
+    t =     5.40s         Checking existence of `"Bulleted List" Button`
+    t =     5.48s Find the "Bulleted List" Button
+    t =     5.51s Tap "list.bullet" Button
+    t =     5.51s     Wait for com.astold.app to idle
+    t =     5.51s     Find the "list.bullet" Button
+    t =     5.54s     Check for interrupting elements affecting "list.bullet" Button
+    t =     5.57s     Synthesize event
+    t =     5.86s     Wait for com.astold.app to idle
+    t =     5.86s Find the "list.bullet" Button
+    t =     5.89s Find the "Checklist" Button
+    t =     5.92s Tear Down
+Test Case '-[YourlyUITests.B5SurfacesUITests testTheToolbarMarksTheSelectedStyle]' passed (6.200 seconds).
+Test Suite 'B5SurfacesUITests' passed at 2026-11-24 15:48:40.166.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 76.962 (76.969) seconds
+Test Suite 'CalendarDayNotesUITests' started at 2026-11-24 15:48:40.168.
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testADayWithNoNotesSaysSoInPlace]' started.
+    t =     0.00s Start Test at 2026-11-24 15:48:40.169
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:60961
+2026-11-24 15:48:40.218 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:40.219 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:41.241 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:48:41.241 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:48:41.248 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.28s         Setting up automation session
+    t =     2.15s         Wait for com.astold.app to idle
+    t =     3.66s Waiting 15.0s for "New note" Button to exist
+    t =     4.69s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     4.69s         Checking existence of `"New note" Button`
+    t =     4.80s Tap "Calendar" Button
+    t =     4.80s     Wait for com.astold.app to idle
+    t =     4.81s     Find the "Calendar" Button
+    t =     4.83s     Check for interrupting elements affecting "Calendar" Button
+    t =     4.86s     Synthesize event
+    t =     5.15s     Wait for com.astold.app to idle
+    t =     5.63s Waiting 8.0s for "Calendar" NavigationBar to exist
+    t =     6.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" NavigationBar`
+    t =     6.67s         Checking existence of `"Calendar" NavigationBar`
+    t =     6.79s Tap "day-2026-11-11" Button
+    t =     6.79s     Wait for com.astold.app to idle
+    t =     6.79s     Find the "day-2026-11-11" Button
+    t =     6.83s     Check for interrupting elements affecting "day-2026-11-11" Button
+    t =     6.87s     Synthesize event
+    t =     7.16s     Wait for com.astold.app to idle
+    t =     7.16s Waiting 8.0s for "Nothing written on this day." StaticText to exist
+    t =     8.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Nothing written on this day." StaticText`
+    t =     8.19s         Checking existence of `"Nothing written on this day." StaticText`
+    t =     8.25s Checking existence of `"Calendar" NavigationBar`
+    t =     8.29s Tear Down
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testADayWithNoNotesSaysSoInPlace]' passed (8.519 seconds).
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testANoteOpenedFromTheCalendarOffersNoDeleteAndReturnsThere]' started.
+    t =     0.00s Start Test at 2026-11-24 15:48:48.689
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:61087
+2026-11-24 15:48:48.738 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:48.738 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:48:49.769 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:48:49.769 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:48:49.783 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.29s         Setting up automation session
+    t =     2.30s         Wait for com.astold.app to idle
+    t =     3.75s Waiting 15.0s for "New note" Button to exist
+    t =     4.79s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     4.79s         Checking existence of `"New note" Button`
+    t =     4.89s Tap "Calendar" Button
+    t =     4.89s     Wait for com.astold.app to idle
+    t =     4.90s     Find the "Calendar" Button
+    t =     4.92s     Check for interrupting elements affecting "Calendar" Button
+    t =     4.94s     Synthesize event
+    t =     5.24s     Wait for com.astold.app to idle
+    t =     5.68s Waiting 8.0s for "Calendar" NavigationBar to exist
+    t =     6.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" NavigationBar`
+    t =     6.68s         Checking existence of `"Calendar" NavigationBar`
+    t =     6.76s Tap "day-2026-11-13" Button
+    t =     6.77s     Wait for com.astold.app to idle
+    t =     6.77s     Find the "day-2026-11-13" Button
+    t =     6.81s     Check for interrupting elements affecting "day-2026-11-13" Button
+    t =     6.88s     Synthesize event
+    t =     7.17s     Wait for com.astold.app to idle
+    t =     7.17s Waiting 8.0s for Button (First Match) to exist
+    t =     8.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.18s         Checking existence of `Button (First Match)`
+    t =     8.21s Tap Button (First Match)
+    t =     8.21s     Wait for com.astold.app to idle
+    t =     8.21s     Find the Button (First Match)
+    t =     8.24s     Check for interrupting elements affecting "Work ideas. New project direction looks promising. Need to research a couple of the tradeoffs before the sync." Button
+    t =     8.27s     Synthesize event
+    t =     8.56s     Wait for com.astold.app to idle
+    t =     9.41s Waiting 8.0s for "Back to calendar" Button to exist
+    t =    10.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to calendar" Button`
+    t =    10.42s         Checking existence of `"Back to calendar" Button`
+    t =    10.47s Checking existence of `"More actions" Button`
+    t =    10.49s Checking existence of `"Delete Note" Button`
+    t =    10.51s Tap "Back to calendar" Button
+    t =    10.51s     Wait for com.astold.app to idle
+    t =    10.51s     Find the "Back to calendar" Button
+    t =    10.53s     Check for interrupting elements affecting "chevron.left" Button
+    t =    10.55s     Synthesize event
+    t =    10.85s     Wait for com.astold.app to idle
+    t =    11.56s Waiting 8.0s for "Calendar" NavigationBar to exist
+    t =    12.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" NavigationBar`
+    t =    12.57s         Checking existence of `"Calendar" NavigationBar`
+    t =    12.61s Waiting 8.0s for Button (First Match) to exist
+    t =    13.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.62s         Checking existence of `Button (First Match)`
+    t =    13.66s Tear Down
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testANoteOpenedFromTheCalendarOffersNoDeleteAndReturnsThere]' passed (13.911 seconds).
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testOpeningANoteFromTheCalendarReturnsToTheCalendar]' started.
+    t =     0.00s Start Test at 2026-11-24 15:49:02.600
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:61227
+2026-11-24 15:49:02.649 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:02.649 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:03.666 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:49:03.666 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:49:03.681 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.28s         Setting up automation session
+    t =     2.20s         Wait for com.astold.app to idle
+    t =     3.73s Waiting 15.0s for "New note" Button to exist
+    t =     4.73s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     4.73s         Checking existence of `"New note" Button`
+    t =     4.84s Tap "Calendar" Button
+    t =     4.84s     Wait for com.astold.app to idle
+    t =     4.85s     Find the "Calendar" Button
+    t =     4.87s     Check for interrupting elements affecting "Calendar" Button
+    t =     4.89s     Synthesize event
+    t =     5.18s     Wait for com.astold.app to idle
+    t =     5.60s Waiting 8.0s for "Calendar" NavigationBar to exist
+    t =     6.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" NavigationBar`
+    t =     6.63s         Checking existence of `"Calendar" NavigationBar`
+    t =     6.73s Tap "day-2026-11-13" Button
+    t =     6.73s     Wait for com.astold.app to idle
+    t =     6.74s     Find the "day-2026-11-13" Button
+    t =     6.77s     Check for interrupting elements affecting "day-2026-11-13" Button
+    t =     6.80s     Synthesize event
+    t =     7.10s     Wait for com.astold.app to idle
+    t =     7.10s Waiting 8.0s for Button (First Match) to exist
+    t =     8.12s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.12s         Checking existence of `Button (First Match)`
+    t =     8.17s Tap Button (First Match)
+    t =     8.17s     Wait for com.astold.app to idle
+    t =     8.18s     Find the Button (First Match)
+    t =     8.20s     Check for interrupting elements affecting "Work ideas. New project direction looks promising. Need to research a couple of the tradeoffs before the sync." Button
+    t =     8.23s     Synthesize event
+    t =     8.52s     Wait for com.astold.app to idle
+    t =     9.37s Waiting 8.0s for "Back to calendar" Button to exist
+    t =    10.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to calendar" Button`
+    t =    10.40s         Checking existence of `"Back to calendar" Button`
+    t =    10.43s Checking existence of `"Back to notes" Button`
+    t =    10.45s Get number of matches for: Descendants matching type StaticText
+    t =    10.46s Tap "Back to calendar" Button
+    t =    10.46s     Wait for com.astold.app to idle
+    t =    10.46s     Find the "Back to calendar" Button
+    t =    10.48s     Check for interrupting elements affecting "chevron.left" Button
+    t =    10.51s     Synthesize event
+    t =    10.80s     Wait for com.astold.app to idle
+    t =    11.52s Waiting 8.0s for "Calendar" NavigationBar to exist
+    t =    12.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" NavigationBar`
+    t =    12.56s         Checking existence of `"Calendar" NavigationBar`
+    t =    12.62s Waiting 8.0s for Button (First Match) to exist
+    t =    13.63s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.63s         Checking existence of `Button (First Match)`
+    t =    13.69s Checking existence of `"New note" Button`
+    t =    13.74s Tear Down
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testOpeningANoteFromTheCalendarReturnsToTheCalendar]' passed (13.978 seconds).
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testTappingADayListsThatDaysNotesOnTheCalendar]' started.
+    t =     0.00s Start Test at 2026-11-24 15:49:16.579
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:61473
+2026-11-24 15:49:16.632 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:16.632 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:17.663 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:49:17.663 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:49:17.679 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.30s         Setting up automation session
+    t =     2.22s         Wait for com.astold.app to idle
+    t =     3.67s Waiting 15.0s for "New note" Button to exist
+    t =     4.71s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     4.71s         Checking existence of `"New note" Button`
+    t =     4.83s Tap "Calendar" Button
+    t =     4.83s     Wait for com.astold.app to idle
+    t =     4.83s     Find the "Calendar" Button
+    t =     4.86s     Check for interrupting elements affecting "Calendar" Button
+    t =     4.90s     Synthesize event
+    t =     5.20s     Wait for com.astold.app to idle
+    t =     5.66s Waiting 8.0s for "Calendar" NavigationBar to exist
+    t =     6.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" NavigationBar`
+    t =     6.68s         Checking existence of `"Calendar" NavigationBar`
+    t =     6.76s Tap "day-2026-11-13" Button
+    t =     6.76s     Wait for com.astold.app to idle
+    t =     6.76s     Find the "day-2026-11-13" Button
+    t =     6.80s     Check for interrupting elements affecting "day-2026-11-13" Button
+    t =     6.83s     Synthesize event
+    t =     7.12s     Wait for com.astold.app to idle
+    t =     7.13s Waiting 8.0s for Button (First Match) to exist
+    t =     8.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.15s         Checking existence of `Button (First Match)`
+    t =     8.19s Checking existence of `Button (First Match)`
+    t =     8.26s Checking existence of `"Calendar" NavigationBar`
+    t =     8.29s Tap "day-2026-11-14" Button
+    t =     8.29s     Wait for com.astold.app to idle
+    t =     8.30s     Find the "day-2026-11-14" Button
+    t =     8.33s     Check for interrupting elements affecting "day-2026-11-14" Button
+    t =     8.36s     Synthesize event
+    t =     8.65s     Wait for com.astold.app to idle
+    t =     8.66s Waiting 8.0s for Button (First Match) to exist
+    t =     9.68s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.68s         Checking existence of `Button (First Match)`
+    t =     9.72s Checking existence of `Button (First Match)`
+    t =     9.80s Tear Down
+Test Case '-[YourlyUITests.CalendarDayNotesUITests testTappingADayListsThatDaysNotesOnTheCalendar]' passed (10.060 seconds).
+Test Suite 'CalendarDayNotesUITests' passed at 2026-11-24 15:49:26.639.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 46.468 (46.472) seconds
+Test Suite 'NavigationUITests' started at 2026-11-24 15:49:26.640.
+Test Case '-[YourlyUITests.NavigationUITests testCalendarPagePushesAndPops]' started.
+    t =     0.00s Start Test at 2026-11-24 15:49:26.642
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.03s         Terminate com.astold.app:61725
+2026-11-24 15:49:26.688 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:26.689 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:27.715 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:49:27.715 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:49:27.731 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.29s         Setting up automation session
+    t =     2.38s         Wait for com.astold.app to idle
+    t =     3.95s Waiting 15.0s for "New note" Button to exist
+    t =     4.98s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     4.98s         Checking existence of `"New note" Button`
+    t =     5.20s Waiting 8.0s for "Calendar" Button to exist
+    t =     6.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" Button`
+    t =     6.22s         Checking existence of `"Calendar" Button`
+    t =     6.27s Tap "Calendar" Button
+    t =     6.27s     Wait for com.astold.app to idle
+    t =     6.27s     Find the "Calendar" Button
+    t =     6.29s     Check for interrupting elements affecting "Calendar" Button
+    t =     6.32s     Synthesize event
+    t =     6.61s     Wait for com.astold.app to idle
+    t =     7.12s Waiting 8.0s for "Calendar" NavigationBar to exist
+    t =     8.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" NavigationBar`
+    t =     8.16s         Checking existence of `"Calendar" NavigationBar`
+    t =     8.34s Tap Button (Element at index 0)
+    t =     8.35s     Wait for com.astold.app to idle
+    t =     8.35s     Find the Button (Element at index 0)
+    t =     8.39s     Check for interrupting elements affecting "BackButton" Button
+    t =     8.43s     Synthesize event
+    t =     8.74s     Wait for com.astold.app to idle
+    t =     9.58s Waiting 8.0s for "New note" Button to exist
+    t =    10.60s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    10.60s         Checking existence of `"New note" Button`
+    t =    10.63s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testCalendarPagePushesAndPops]' passed (10.858 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testCalendarTouchTargetsAndAudit]' started.
+    t =     0.00s Start Test at 2026-11-24 15:49:37.502
+    t =     0.03s Set Up
+    t =     0.04s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:61893
+2026-11-24 15:49:37.560 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:37.561 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:38.596 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:49:38.596 xcodebuild[58689:12995995] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:49:38.614 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.31s         Setting up automation session
+    t =     2.19s         Wait for com.astold.app to idle
+    t =     3.60s Waiting 15.0s for "New note" Button to exist
+    t =     4.62s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     4.63s         Checking existence of `"New note" Button`
+    t =     4.76s Waiting 8.0s for "Calendar" Button to exist
+    t =     5.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" Button`
+    t =     5.79s         Checking existence of `"Calendar" Button`
+    t =     5.83s Tap "Calendar" Button
+    t =     5.83s     Wait for com.astold.app to idle
+    t =     5.83s     Find the "Calendar" Button
+    t =     5.86s     Check for interrupting elements affecting "Calendar" Button
+    t =     5.89s     Synthesize event
+    t =     6.18s     Wait for com.astold.app to idle
+    t =     6.64s Find the Window (First Match)
+    t =     6.65s Waiting 8.0s for "Previous month" Button to exist
+    t =     7.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Previous month" Button`
+    t =     7.68s         Checking existence of `"Previous month" Button`
+    t =     7.78s Find the "Previous month" Button
+    t =     7.81s Waiting 8.0s for "Next month" Button to exist
+    t =     8.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Next month" Button`
+    t =     8.84s         Checking existence of `"Next month" Button`
+    t =     8.89s Find the "Next month" Button
+touch-targets 402pt: 44.00000000000006x44.0 44.0x44.0
+    t =     8.93s Find the Target Application 'com.astold.app'
+    t =     9.13s Added attachment named 'Screenshot of Target Application 'com.astold.app'.png'
+    t =     9.49s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testCalendarTouchTargetsAndAudit]' passed (9.718 seconds).
+Test Suite 'NavigationUITests' passed at 2026-11-24 15:49:47.218.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 20.576 (20.578) seconds
+Test Suite 'YourlyUITests.xctest' passed at 2026-11-24 15:49:47.220.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 144.005 (144.022) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 15:49:47.221.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 144.005 (144.024) seconds
+2026-11-24 15:49:47.267 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:47.267 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:47.290 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:47.291 xcodebuild[58689:12995995] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:49:47.595 xcodebuild[58689:12995995] [MT] IDETestOperationsObserverDebug: 185.213 elapsed -- Testing started completed.
+2026-11-24 15:49:47.595 xcodebuild[58689:12995995] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-24 15:49:47.595 xcodebuild[58689:12995995] [MT] IDETestOperationsObserverDebug: 185.213 sec, +185.213 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/16b31ed8-d14f-4a07-898f-3f0fc8ae624b/scratchpad/dd-ui/Logs/Test/Test-Yourly-2026.11.24_15-46-42--0600.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

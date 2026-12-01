@@ -1,6 +1,69 @@
 import SwiftUI
 import UIKit
 
+/// The note's title, as it is edited: a text view that **wraps** rather than a one-line field (B5).
+///
+/// The field it replaced could only shrink a long title to fit and then truncate it — "Yellowstone
+/// no…" at the largest text sizes (B3 §7). This one keeps the 28-point title role at every length and
+/// lets the words take as many lines as they need. It does not scroll on its own: the body's text view
+/// is still the page's only scroller, and it reserves exactly as much room as this view measures.
+///
+/// **A title is still one line of text.** It wraps on screen, but it never *contains* a line break:
+/// Return hands the caret to the body (exactly what Done did on the old field), and pasted or
+/// dictated line breaks become spaces, which is what the one-line field did with them too. A title
+/// that already holds a line break — written somewhere else — is shown as it is and never rewritten
+/// just by being looked at. See `NoteTitleRules`.
+@MainActor
+final class NoteTitleTextView: UITextView {
+    /// UITextView has no placeholder of its own, so this is the "Title" an empty note shows.
+    let placeholderLabel = UILabel()
+
+    init() {
+        super.init(frame: .zero, textContainer: nil)
+        isScrollEnabled = false
+        textContainerInset = .zero
+        textContainer.lineFragmentPadding = 0
+        backgroundColor = .clear
+        font = StructuredTextStyle.editorTitleFont()
+        textColor = UIColor(Color.ds.textPrimary)
+        adjustsFontForContentSizeCategory = true
+        returnKeyType = .done
+        enablesReturnKeyAutomatically = false
+        // Same handle, same spoken name as the field it replaced.
+        accessibilityIdentifier = "Title"
+        accessibilityLabel = "Title"
+
+        placeholderLabel.font = StructuredTextStyle.editorTitleFont()
+        placeholderLabel.adjustsFontForContentSizeCategory = true
+        placeholderLabel.textColor = UIColor(Color.ds.textSecondary)
+        placeholderLabel.numberOfLines = 0
+        placeholderLabel.isAccessibilityElement = false   // the view itself is called "Title"
+        placeholderLabel.isUserInteractionEnabled = false
+        addSubview(placeholderLabel)
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+    override var text: String! {
+        didSet { refreshPlaceholder() }
+    }
+
+    /// Shown only while there is no title.
+    func refreshPlaceholder() {
+        placeholderLabel.isHidden = !(text ?? "").isEmpty
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        placeholderLabel.frame = CGRect(
+            x: 0, y: 0, width: bounds.width,
+            height: ceil(placeholderLabel.sizeThatFits(CGSize(width: bounds.width, height: .greatestFiniteMagnitude)).height)
+        )
+    }
+}
+
+// `NoteTitleRules` lives in Core/Persistence/TitleNormalization.swift (shared with the Mac, B6).
+
 /// The chrome a note carries above its first line: the optional title.
 ///
 /// The **date used to live here too**, and moved to the navigation bar on 2026-08-26 when the header
@@ -9,11 +72,11 @@ import UIKit
 ///
 /// Deliberately **not** a subview of the text view. A `UITextView` is an accessibility element in its
 /// own right, so a control nested inside one disappears from VoiceOver — and from the UI tests that
-/// tap `Title`. Kept as a sibling it stays a real, reachable text field, and `NotePageView` is what
+/// tap `Title`. Kept as a sibling it stays a real, reachable text view, and `NotePageView` is what
 /// makes it travel with the text.
 @MainActor
 final class NotePageHeaderView: UIView {
-    let titleField = UITextField()
+    let titleField = NoteTitleTextView()
 
     /// The gap between the title and the first line of body text — the spacing the SwiftUI `VStack`
     /// used to supply (docs/03-design-system.md §4.7).
@@ -21,33 +84,26 @@ final class NotePageHeaderView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-
-        titleField.font = StructuredTextStyle.editorTitleFont()
-        titleField.textColor = UIColor(Color.ds.textPrimary)
-        titleField.adjustsFontForContentSizeCategory = true
-        titleField.borderStyle = .none          // "title has no box" (docs/03-design-system.md §4.7)
-        titleField.backgroundColor = .clear
-        titleField.returnKeyType = .done
-        titleField.enablesReturnKeyAutomatically = false
-        titleField.accessibilityIdentifier = "Title"
+        // "Title has no box" (docs/03-design-system.md §4.7). The title keeps its 28-point role at
+        // every length: it wraps instead of shrinking (B5), so a long title is as large as a short one.
         setPlaceholder("Title")
         addSubview(titleField)
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
-    /// The placeholder is attributed rather than plain because the design system's tertiary token —
-    /// not UIKit's own placeholder grey — is what "Title" is written in.
+    /// The placeholder is drawn in the design system's `textSecondary` — not UIKit's own placeholder
+    /// grey. Secondary rather than the legacy tertiary (2.52:1) since B3: a placeholder is the only
+    /// instruction an empty page gives, so it must be readable, and it is still plainly lighter than a
+    /// title.
     private func setPlaceholder(_ text: String) {
-        titleField.attributedPlaceholder = NSAttributedString(
-            string: text,
-            attributes: [.foregroundColor: UIColor(Color.ds.textTertiary)]
-        )
+        titleField.placeholderLabel.text = text
+        titleField.refreshPlaceholder()
     }
 
-    /// Only the title field takes touches. Everything else in the header — the date, the empty space
-    /// beside it — falls through to the text view underneath, so a drag that starts on the header
-    /// still scrolls the page and a tap beside the date still puts the caret in the body.
+    /// Only the title takes touches. Everything else in the header — the empty space beside a short
+    /// title — falls through to the text view underneath, so a drag that starts on the header still
+    /// scrolls the page and a tap beside the title still puts the caret in the body.
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
         return hit === self ? nil : hit
@@ -61,8 +117,10 @@ final class NotePageHeaderView: UIView {
     }
 
     /// The height the header occupies at `width` — what the text view reserves above its first line.
+    /// Grows a line at a time as a long title wraps.
     func height(forWidth width: CGFloat) -> CGFloat {
-        fittingHeight(of: titleField, width: width)
+        max(fittingHeight(of: titleField, width: width),
+            fittingHeight(of: titleField.placeholderLabel, width: width))
     }
 
     private func fittingHeight(of view: UIView, width: CGFloat) -> CGFloat {
@@ -102,7 +160,7 @@ final class NotePageView: UIView {
         addSubview(header)
 
         placeholderLabel.font = StructuredTextStyle.bodyFont()
-        placeholderLabel.textColor = UIColor(Color.ds.textTertiary)
+        placeholderLabel.textColor = UIColor(Color.ds.textSecondary)
         placeholderLabel.adjustsFontForContentSizeCategory = true
         placeholderLabel.numberOfLines = 0
         placeholderLabel.isUserInteractionEnabled = false
@@ -234,6 +292,42 @@ final class NotePageView: UIView {
             responder = current.next
         }
         return nil
+    }
+
+    /// The title changed size or its caret moved: lay the page out again so the body starts below the
+    /// title's last line, then keep the title's caret on screen.
+    ///
+    /// The title is not a scroll view — the body's text view scrolls the whole page — so nothing in
+    /// UIKit follows a caret that is typing in the title. A long title at the largest text sizes, with
+    /// the keyboard up, would otherwise grow under the keyboard. The page's own bounds already end at
+    /// the keyboard (SwiftUI's keyboard safe area), so "visible" is simply `bounds`.
+    func titleDidChange() {
+        setNeedsLayout()
+        layoutIfNeeded()
+        revealTitleCaret()
+    }
+
+    func revealTitleCaret() {
+        let title = header.titleField
+        guard title.isFirstResponder, let end = title.selectedTextRange?.end else { return }
+        let caret = title.convert(title.caretRect(for: end), to: self)
+        guard caret.height > 0, caret.minY.isFinite else { return }
+        let inset = textView.adjustedContentInset
+        let margin = DSSpacing.s2
+        let top = inset.top, bottom = bounds.height - inset.bottom - margin
+        var offset = textView.contentOffset.y
+        if caret.maxY > bottom {
+            offset += caret.maxY - bottom
+        } else if caret.minY < top {
+            offset -= top - caret.minY
+        } else {
+            return
+        }
+        let maxOffset = max(-inset.top, textView.contentSize.height + inset.bottom - bounds.height)
+        offset = min(max(offset, -inset.top), maxOffset)
+        if abs(offset - textView.contentOffset.y) > 0.5 {
+            textView.setContentOffset(CGPoint(x: textView.contentOffset.x, y: offset), animated: false)
+        }
     }
 
     /// Moves the header and the placeholder with the text.

@@ -1,0 +1,1237 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never "-only-testing:YourlyTests/TableCellEditingFlowTests" "-only-testing:YourlyTests/TableCellCommitLifecycleTests" "-only-testing:YourlyTests/StructuredEditorUndoTests" "-only-testing:YourlyTests/SyncTwoDeviceTests" "-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls" -resultBundlePath /private/tmp/as-told-batch2-undo-substitutions.xcresult
+
+Writing result bundle at path:
+	/private/tmp/as-told-batch2-undo-substitutions.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'YourlyUITests' in project 'Yourly'
+        ➜ Explicit dependency on target 'Yourly' in project 'Yourly'
+    Target 'YourlyTests' in project 'Yourly'
+        ➜ Explicit dependency on target 'Yourly' in project 'Yourly'
+    Target 'Yourly' in project 'Yourly' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/krishnasathvikmantripragada/iOS apps/as told/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 5f85480030d93be47c5b36e6e810d097
+Build description path: /tmp/as-told-batch2-ios/Build/Intermediates.noindex/XCBuildData/5f85480030d93be47c5b36e6e810d097.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Yourly.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+
+SwiftDriver Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ BodyTextView.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Features/Editor/BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Features/Editor/BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile BodyTextView.swift
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Features/Editor/BodyTextView.swift:222:37: warning: result of call to 'measure' is unused [#NoUsage]
+ 220 |                 page.afterNavigationTransition {
+ 221 |                     if isFocused, isEditable, !tv.isFirstResponder {
+ 222 |                         EditorTrace.measure("body becomeFirstResponder") { tv.becomeFirstResponder() }
+     |                                     `- warning: result of call to 'measure' is unused [#NoUsage]
+ 223 |                         #if DEBUG
+ 224 |                         // Screenshot hook only. Focus lands the caret at the end of the note; the
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Features/Editor/BodyTextView.swift:264:33: warning: result of call to 'measure' is unused [#NoUsage]
+ 262 |             DispatchQueue.main.async {
+ 263 |                 if wantsFocus, !field.isFirstResponder {
+ 264 |                     EditorTrace.measure("title becomeFirstResponder") { field.becomeFirstResponder() }
+     |                                 `- warning: result of call to 'measure' is unused [#NoUsage]
+ 265 |                 }
+ 266 |             }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Yourly (in target 'Yourly' from project 'Yourly')
+
+SwiftCompile normal arm64 (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+
+SwiftDriver\ Compilation Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Yourly (in target 'Yourly' from project 'Yourly')
+
+SwiftDriver\ Compilation\ Requirements Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.abi.json (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.abi.json /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftsourceinfo (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib normal (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -filelist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.LinkFileList -install_name @rpath/Yourly.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    construct-stub-executor-link-file-list /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Yourly' from project 'Yourly')
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly normal (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app-Simulated.xcent.der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly
+
+ExtractAppIntentsMetadata (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Yourly --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.astold.app --output /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app --target-triple arm64-apple-ios26.0-simulator --binary-file /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly --dependency-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_dependency_info.dat --stringsdata-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList --metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.DependencyMetadataFileList --static-metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-04 14:59:00.311 appintentsmetadataprocessor[23193:15810470] Starting appintentsmetadataprocessor export
+2026-11-04 14:59:00.314 appintentsmetadataprocessor[23193:15810470] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Info.plist /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/App/Info.plist (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/assetcatalog_generated_info.plist -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Info.plist
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Info.plist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/empty-YourlyTests.plist (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/empty-YourlyTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Info.plist
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests normal (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -filelist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly -Xlinker -object_path_lto -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name YourlyTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.astold.tests --output /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests --dependency-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_dependency_info.dat --stringsdata-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList --metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests.DependencyMetadataFileList --static-metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-04 14:59:01.454 appintentsmetadataprocessor[23230:15810612] Starting appintentsmetadataprocessor export
+2026-11-04 14:59:01.456 appintentsmetadataprocessor[23230:15810612] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib
+/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib: replacing existing signature
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app.xcent --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app
+
+Validate /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-validationUtility /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Info.plist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/empty-YourlyUITests.plist (in target 'YourlyUITests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/empty-YourlyUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Info.plist
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-11-04 14:59:02.224 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Suite 'Selected tests' started at 2026-11-04 14:59:09.703.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:59:09.704.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:59:09.704.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:59:09.705.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test togglingAChecklistItemUndoesInOneStep() started.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+✔ Test togglingAChecklistItemUndoesInOneStep() passed after 0.655 seconds.
+◇ Test continuingAListUndoesInOneStep() started.
+2026-11-04 14:59:10.380266-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x1050153c0>.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+✔ Test continuingAListUndoesInOneStep() passed after 0.047 seconds.
+◇ Test demotingWithBackspaceUndoesInOneStep() started.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+2026-11-04 14:59:10.503820-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104e243b0>.
+✔ Test demotingWithBackspaceUndoesInOneStep() passed after 0.078 seconds.
+◇ Test undoRestoresTheStructureStylingAndACaretOutsideTheMarker() started.
+2026-11-04 14:59:10.504809-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x1050542b0>.
+2026-11-04 14:59:10.515984-0600 Yourly[23370:15811675] [CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+✔ Test undoRestoresTheStructureStylingAndACaretOutsideTheMarker() passed after 0.068 seconds.
+◇ Test typingReturnInsideAListIsExactlyOneUndoStep() started.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+2026-11-04 14:59:10.615817-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104e411c0>.
+✔ Test typingReturnInsideAListIsExactlyOneUndoStep() passed after 0.043 seconds.
+◇ Test backspacingAMarkerAwayIsExactlyOneUndoStep() started.
+2026-11-04 14:59:10.616812-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x1050542b0>.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+✔ Test backspacingAMarkerAwayIsExactlyOneUndoStep() passed after 0.071 seconds.
+◇ Test redoReappliesTheStructuralEdit() started.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+2026-11-04 14:59:10.756668-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x103828100>.
+✔ Test redoReappliesTheStructuralEdit() passed after 0.069 seconds.
+◇ Test aVoiceTranscriptUndoesInOneStep() started.
+2026-11-04 14:59:10.757673-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104c58cd0>.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=false grouping=1
+✔ Test aVoiceTranscriptUndoesInOneStep() passed after 0.050 seconds.
+✔ Suite StructuredEditorUndoTests passed after 1.087 seconds.
+◇ Suite SyncTwoDeviceTests started.
+◇ Test aNoteWrittenOnOneDeviceArrivesIntactOnTheOther() started.
+2026-11-04 14:59:10.901518-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-9BEC2C20-7924-4A11-BA53-4F49C81985BE.store
+2026-11-04 14:59:10.901587-0600 Yourly[23370:15811672] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:10.901788-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-9BEC2C20-7924-4A11-BA53-4F49C81985BE.store-shm
+2026-11-04 14:59:10.901826-0600 Yourly[23370:15811672] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:10.902100-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-9BEC2C20-7924-4A11-BA53-4F49C81985BE.store-wal
+2026-11-04 14:59:10.902173-0600 Yourly[23370:15811672] [logging] invalidated open fd: 18 (0x11)
+2026-11-04 14:59:10.902269-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-72750635-BFE9-4E85-95A3-07EFC9CBC92A.store
+2026-11-04 14:59:10.902331-0600 Yourly[23370:15811672] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:10.902500-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-72750635-BFE9-4E85-95A3-07EFC9CBC92A.store-shm
+2026-11-04 14:59:10.902558-0600 Yourly[23370:15811672] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:10.902767-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-72750635-BFE9-4E85-95A3-07EFC9CBC92A.store-wal
+2026-11-04 14:59:10.902861-0600 Yourly[23370:15811672] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:10.904516-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-A1B306DC-D059-4CDD-9A74-B8FE36EB7CAB.store
+2026-11-04 14:59:10.904547-0600 Yourly[23370:15811624] [logging] invalidated open fd: 11 (0x11)
+2026-11-04 14:59:10.904755-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-A1B306DC-D059-4CDD-9A74-B8FE36EB7CAB.store-shm
+2026-11-04 14:59:10.904777-0600 Yourly[23370:15811624] [logging] invalidated open fd: 13 (0x11)
+2026-11-04 14:59:10.904908-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-A1B306DC-D059-4CDD-9A74-B8FE36EB7CAB.store-wal
+2026-11-04 14:59:10.904930-0600 Yourly[23370:15811624] [logging] invalidated open fd: 12 (0x11)
+2026-11-04 14:59:10.905064-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3D886290-A919-43B3-BD3B-C57906DDB86A.store
+2026-11-04 14:59:10.905092-0600 Yourly[23370:15811624] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:10.905233-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3D886290-A919-43B3-BD3B-C57906DDB86A.store-shm
+2026-11-04 14:59:10.905254-0600 Yourly[23370:15811624] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:10.905393-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3D886290-A919-43B3-BD3B-C57906DDB86A.store-wal
+2026-11-04 14:59:10.905429-0600 Yourly[23370:15811624] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:10.906104-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104b26430>.
+✔ Test aNoteWrittenOnOneDeviceArrivesIntactOnTheOther() passed after 0.098 seconds.
+◇ Test anEmptyDraftIsNeverUploaded() started.
+2026-11-04 14:59:10.917088-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-C47D4CCD-1EF9-4156-87BE-C81CD2A0768F.store
+2026-11-04 14:59:10.917163-0600 Yourly[23370:15811672] [logging] invalidated open fd: 11 (0x11)
+2026-11-04 14:59:10.917370-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-C47D4CCD-1EF9-4156-87BE-C81CD2A0768F.store-shm
+2026-11-04 14:59:10.917397-0600 Yourly[23370:15811672] [logging] invalidated open fd: 13 (0x11)
+2026-11-04 14:59:10.917539-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-C47D4CCD-1EF9-4156-87BE-C81CD2A0768F.store-wal
+2026-11-04 14:59:10.917573-0600 Yourly[23370:15811672] [logging] invalidated open fd: 12 (0x11)
+2026-11-04 14:59:10.917724-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-B7D5AC95-9A27-4140-9DF9-1EDA504946F7.store
+2026-11-04 14:59:10.917748-0600 Yourly[23370:15811672] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:10.917901-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-B7D5AC95-9A27-4140-9DF9-1EDA504946F7.store-shm
+2026-11-04 14:59:10.917929-0600 Yourly[23370:15811672] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:10.918091-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-B7D5AC95-9A27-4140-9DF9-1EDA504946F7.store-wal
+2026-11-04 14:59:10.918117-0600 Yourly[23370:15811672] [logging] invalidated open fd: 15 (0x11)
+✔ Test anEmptyDraftIsNeverUploaded() passed after 0.011 seconds.
+◇ Test anEditFromOneSideIsTakenWhenTheOtherDidNotEdit() started.
+2026-11-04 14:59:10.956417-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-E271D58A-D0CC-49D0-A4B8-C3093CFD65B0.store
+2026-11-04 14:59:10.956476-0600 Yourly[23370:15811678] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:10.956702-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-E271D58A-D0CC-49D0-A4B8-C3093CFD65B0.store-shm
+2026-11-04 14:59:10.956742-0600 Yourly[23370:15811678] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:10.956945-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-E271D58A-D0CC-49D0-A4B8-C3093CFD65B0.store-wal
+2026-11-04 14:59:10.956975-0600 Yourly[23370:15811678] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:10.957125-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-EFAC8497-8C58-4C1F-ABDC-5FFD3E9C7DE6.store
+2026-11-04 14:59:10.957151-0600 Yourly[23370:15811678] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:10.957300-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-EFAC8497-8C58-4C1F-ABDC-5FFD3E9C7DE6.store-shm
+2026-11-04 14:59:10.957321-0600 Yourly[23370:15811678] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:10.957511-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-EFAC8497-8C58-4C1F-ABDC-5FFD3E9C7DE6.store-wal
+2026-11-04 14:59:10.957545-0600 Yourly[23370:15811678] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:10.958259-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-6B7DCEC2-297B-442E-853C-0A016243DE2E.store
+2026-11-04 14:59:10.958282-0600 Yourly[23370:15811678] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:10.958432-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-6B7DCEC2-297B-442E-853C-0A016243DE2E.store-shm
+2026-11-04 14:59:10.958457-0600 Yourly[23370:15811678] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:10.958622-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-6B7DCEC2-297B-442E-853C-0A016243DE2E.store-wal
+2026-11-04 14:59:10.958645-0600 Yourly[23370:15811678] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:10.958785-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3B50A199-B70A-478A-B60E-71F86F16FB1F.store
+2026-11-04 14:59:10.958805-0600 Yourly[23370:15811678] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:10.958972-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3B50A199-B70A-478A-B60E-71F86F16FB1F.store-shm
+2026-11-04 14:59:10.959001-0600 Yourly[23370:15811678] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:10.959310-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3B50A199-B70A-478A-B60E-71F86F16FB1F.store-wal
+2026-11-04 14:59:10.959337-0600 Yourly[23370:15811678] [logging] invalidated open fd: 18 (0x11)
+✔ Test anEditFromOneSideIsTakenWhenTheOtherDidNotEdit() passed after 0.041 seconds.
+◇ Test simultaneousOfflineEditsKeepBothVersionsOnBothDevices() started.
+2026-11-04 14:59:10.999419-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-472A9C00-9C05-43EC-9857-45B4ECE0A1E1.store
+2026-11-04 14:59:10.999498-0600 Yourly[23370:15811624] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:10.999831-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-472A9C00-9C05-43EC-9857-45B4ECE0A1E1.store-shm
+2026-11-04 14:59:10.999871-0600 Yourly[23370:15811624] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.000560-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-472A9C00-9C05-43EC-9857-45B4ECE0A1E1.store-wal
+2026-11-04 14:59:11.000607-0600 Yourly[23370:15811624] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.001183-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-AC59329B-2B7F-436C-A727-7EB2F327CCCF.store
+2026-11-04 14:59:11.001230-0600 Yourly[23370:15811624] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.001796-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-AC59329B-2B7F-436C-A727-7EB2F327CCCF.store-shm
+2026-11-04 14:59:11.001830-0600 Yourly[23370:15811624] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.002404-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-AC59329B-2B7F-436C-A727-7EB2F327CCCF.store-wal
+2026-11-04 14:59:11.002439-0600 Yourly[23370:15811624] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.004508-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-EA91C231-E67A-4B10-9101-7533755C4D7C.store
+2026-11-04 14:59:11.004562-0600 Yourly[23370:15811672] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.006062-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-EA91C231-E67A-4B10-9101-7533755C4D7C.store-shm
+2026-11-04 14:59:11.006125-0600 Yourly[23370:15811672] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.006639-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-EA91C231-E67A-4B10-9101-7533755C4D7C.store-wal
+2026-11-04 14:59:11.006669-0600 Yourly[23370:15811672] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.007162-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4DB8C1B3-9F1C-46CA-B8C7-169D8771494B.store
+2026-11-04 14:59:11.007207-0600 Yourly[23370:15811672] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.007524-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4DB8C1B3-9F1C-46CA-B8C7-169D8771494B.store-shm
+2026-11-04 14:59:11.007560-0600 Yourly[23370:15811672] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.008316-0600 Yourly[23370:15811672] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4DB8C1B3-9F1C-46CA-B8C7-169D8771494B.store-wal
+2026-11-04 14:59:11.008365-0600 Yourly[23370:15811672] [logging] invalidated open fd: 18 (0x11)
+✔ Test simultaneousOfflineEditsKeepBothVersionsOnBothDevices() passed after 0.049 seconds.
+◇ Test keepingAConflictCopyClearsTheMarkerOnBothDevices() started.
+2026-11-04 14:59:11.058869-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-09296C57-E689-4DB8-AE0B-E304021C5518.store
+2026-11-04 14:59:11.058941-0600 Yourly[23370:15811624] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.059117-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-09296C57-E689-4DB8-AE0B-E304021C5518.store-shm
+2026-11-04 14:59:11.059154-0600 Yourly[23370:15811624] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.059321-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-09296C57-E689-4DB8-AE0B-E304021C5518.store-wal
+2026-11-04 14:59:11.059352-0600 Yourly[23370:15811624] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.059557-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4E04412F-4279-4A39-812E-4AE8A6FDAE2A.store
+2026-11-04 14:59:11.059586-0600 Yourly[23370:15811624] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.059752-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4E04412F-4279-4A39-812E-4AE8A6FDAE2A.store-shm
+2026-11-04 14:59:11.059776-0600 Yourly[23370:15811624] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.059945-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4E04412F-4279-4A39-812E-4AE8A6FDAE2A.store-wal
+2026-11-04 14:59:11.059985-0600 Yourly[23370:15811624] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.060913-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-3BA19A30-A73C-4734-8922-93DD5AE481BF.store
+2026-11-04 14:59:11.060951-0600 Yourly[23370:15811668] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.061138-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-3BA19A30-A73C-4734-8922-93DD5AE481BF.store-shm
+2026-11-04 14:59:11.061162-0600 Yourly[23370:15811668] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.061319-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-3BA19A30-A73C-4734-8922-93DD5AE481BF.store-wal
+2026-11-04 14:59:11.061347-0600 Yourly[23370:15811668] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.061564-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-38FA7D5E-7F06-4159-8098-B7C88D2A4B3A.store
+2026-11-04 14:59:11.061587-0600 Yourly[23370:15811668] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.061771-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-38FA7D5E-7F06-4159-8098-B7C88D2A4B3A.store-shm
+2026-11-04 14:59:11.061796-0600 Yourly[23370:15811668] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.061964-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-38FA7D5E-7F06-4159-8098-B7C88D2A4B3A.store-wal
+2026-11-04 14:59:11.061993-0600 Yourly[23370:15811668] [logging] invalidated open fd: 18 (0x11)
+✔ Test keepingAConflictCopyClearsTheMarkerOnBothDevices() passed after 0.053 seconds.
+◇ Test aDeletionReachesTheOtherDeviceAndSurvivesThePurge(boundaryOffset:) started.
+◇ Test case passing 1 argument boundaryOffset → -1.0 to aDeletionReachesTheOtherDeviceAndSurvivesThePurge(boundaryOffset:) started.
+2026-11-04 14:59:11.112980-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-C3F95CCA-7864-4685-8593-00067031B711.store
+2026-11-04 14:59:11.113046-0600 Yourly[23370:15811624] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.113259-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-C3F95CCA-7864-4685-8593-00067031B711.store-shm
+2026-11-04 14:59:11.113297-0600 Yourly[23370:15811624] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.113459-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-C3F95CCA-7864-4685-8593-00067031B711.store-wal
+2026-11-04 14:59:11.113484-0600 Yourly[23370:15811624] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.113702-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2292FB37-BDF2-4694-B5F5-37DF248807E9.store
+2026-11-04 14:59:11.113741-0600 Yourly[23370:15811624] [logging] invalidated open fd: 18 (0x11)
+2026-11-04 14:59:11.113882-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2292FB37-BDF2-4694-B5F5-37DF248807E9.store-shm
+2026-11-04 14:59:11.113906-0600 Yourly[23370:15811624] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.114096-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2292FB37-BDF2-4694-B5F5-37DF248807E9.store-wal
+2026-11-04 14:59:11.114124-0600 Yourly[23370:15811624] [logging] invalidated open fd: 28 (0x11)
+2026-11-04 14:59:11.114845-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-02A20246-F0F4-4B6B-B0F3-684F96AD9C13.store
+2026-11-04 14:59:11.114876-0600 Yourly[23370:15811624] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.115017-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-02A20246-F0F4-4B6B-B0F3-684F96AD9C13.store-shm
+2026-11-04 14:59:11.115040-0600 Yourly[23370:15811624] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.115207-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-02A20246-F0F4-4B6B-B0F3-684F96AD9C13.store-wal
+2026-11-04 14:59:11.115232-0600 Yourly[23370:15811624] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.115405-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4FD5522D-BA16-440F-A9C7-257698FCAF3A.store
+2026-11-04 14:59:11.115430-0600 Yourly[23370:15811624] [logging] invalidated open fd: 26 (0x11)
+2026-11-04 14:59:11.115564-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4FD5522D-BA16-440F-A9C7-257698FCAF3A.store-shm
+2026-11-04 14:59:11.115586-0600 Yourly[23370:15811624] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.115717-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-4FD5522D-BA16-440F-A9C7-257698FCAF3A.store-wal
+2026-11-04 14:59:11.115738-0600 Yourly[23370:15811624] [logging] invalidated open fd: 27 (0x11)
+​◇ Test case passing 1 argument boundaryOffset → 0.0 to aDeletionReachesTheOtherDeviceAndSurvivesThePurge(boundaryOffset:) started.
+2026-11-04 14:59:11.164164-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-708CC7C5-555A-433B-8A32-55E7267D3CBF.store
+2026-11-04 14:59:11.164239-0600 Yourly[23370:15811668] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.164485-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-708CC7C5-555A-433B-8A32-55E7267D3CBF.store-shm
+2026-11-04 14:59:11.164527-0600 Yourly[23370:15811668] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.164684-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-708CC7C5-555A-433B-8A32-55E7267D3CBF.store-wal
+2026-11-04 14:59:11.164710-0600 Yourly[23370:15811668] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.164904-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-F451183C-44DF-42B9-95BA-ECF0AFE5F9F5.store
+2026-11-04 14:59:11.164945-0600 Yourly[23370:15811668] [logging] invalidated open fd: 18 (0x11)
+2026-11-04 14:59:11.165117-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-F451183C-44DF-42B9-95BA-ECF0AFE5F9F5.store-shm
+2026-11-04 14:59:11.165157-0600 Yourly[23370:15811668] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.165355-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-F451183C-44DF-42B9-95BA-ECF0AFE5F9F5.store-wal
+2026-11-04 14:59:11.165398-0600 Yourly[23370:15811668] [logging] invalidated open fd: 28 (0x11)
+2026-11-04 14:59:11.166328-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-9BEE1D5B-4D26-49E2-9577-A25BD065ADE9.store
+2026-11-04 14:59:11.166364-0600 Yourly[23370:15811668] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.166604-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-9BEE1D5B-4D26-49E2-9577-A25BD065ADE9.store-shm
+2026-11-04 14:59:11.166633-0600 Yourly[23370:15811668] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.166843-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-9BEE1D5B-4D26-49E2-9577-A25BD065ADE9.store-wal
+2026-11-04 14:59:11.166877-0600 Yourly[23370:15811668] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.167110-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-66B32183-E64F-4F46-9A9E-4F404BAA7FFE.store
+2026-11-04 14:59:11.167137-0600 Yourly[23370:15811668] [logging] invalidated open fd: 26 (0x11)
+2026-11-04 14:59:11.167377-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-66B32183-E64F-4F46-9A9E-4F404BAA7FFE.store-shm
+2026-11-04 14:59:11.167405-0600 Yourly[23370:15811668] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.167596-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-66B32183-E64F-4F46-9A9E-4F404BAA7FFE.store-wal
+2026-11-04 14:59:11.167636-0600 Yourly[23370:15811668] [logging] invalidated open fd: 27 (0x11)
+​◇ Test case passing 1 argument boundaryOffset → 1.0 to aDeletionReachesTheOtherDeviceAndSurvivesThePurge(boundaryOffset:) started.
+2026-11-04 14:59:11.215844-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-947A7662-751E-498B-BA1E-897A1E1F6296.store
+2026-11-04 14:59:11.215906-0600 Yourly[23370:15811668] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.216117-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-947A7662-751E-498B-BA1E-897A1E1F6296.store-shm
+2026-11-04 14:59:11.216151-0600 Yourly[23370:15811668] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.216376-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-947A7662-751E-498B-BA1E-897A1E1F6296.store-wal
+2026-11-04 14:59:11.216403-0600 Yourly[23370:15811668] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.216614-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-88FBF7E5-4D40-45FA-84F9-AD9244E803C2.store
+2026-11-04 14:59:11.216642-0600 Yourly[23370:15811668] [logging] invalidated open fd: 18 (0x11)
+2026-11-04 14:59:11.216821-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-88FBF7E5-4D40-45FA-84F9-AD9244E803C2.store-shm
+2026-11-04 14:59:11.216847-0600 Yourly[23370:15811668] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.217016-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-88FBF7E5-4D40-45FA-84F9-AD9244E803C2.store-wal
+2026-11-04 14:59:11.217049-0600 Yourly[23370:15811668] [logging] invalidated open fd: 28 (0x11)
+2026-11-04 14:59:11.217892-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-6FC038E9-6433-4ACB-A64E-0DA298934ADF.store
+2026-11-04 14:59:11.217924-0600 Yourly[23370:15811678] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.218098-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-6FC038E9-6433-4ACB-A64E-0DA298934ADF.store-shm
+2026-11-04 14:59:11.218135-0600 Yourly[23370:15811678] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.218312-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-6FC038E9-6433-4ACB-A64E-0DA298934ADF.store-wal
+2026-11-04 14:59:11.218338-0600 Yourly[23370:15811678] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.218525-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-6FCFE71A-EA2F-44B3-A1F6-A75F59625F45.store
+2026-11-04 14:59:11.218549-0600 Yourly[23370:15811678] [logging] invalidated open fd: 26 (0x11)
+2026-11-04 14:59:11.218714-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-6FCFE71A-EA2F-44B3-A1F6-A75F59625F45.store-shm
+2026-11-04 14:59:11.218743-0600 Yourly[23370:15811678] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.218925-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-6FCFE71A-EA2F-44B3-A1F6-A75F59625F45.store-wal
+2026-11-04 14:59:11.218949-0600 Yourly[23370:15811678] [logging] invalidated open fd: 27 (0x11)
+​✔ Test aDeletionReachesTheOtherDeviceAndSurvivesThePurge(boundaryOffset:) with 3 test cases passed after 0.156 seconds.
+◇ Test restoringJustBeforeRetentionExpiresPropagatesAndSurvivesLaterPurge() started.
+2026-11-04 14:59:11.269954-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-2326ACA8-565B-4B14-9598-9E6213D4866E.store
+2026-11-04 14:59:11.270026-0600 Yourly[23370:15811678] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.270185-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-2326ACA8-565B-4B14-9598-9E6213D4866E.store-shm
+2026-11-04 14:59:11.270223-0600 Yourly[23370:15811678] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.270468-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-2326ACA8-565B-4B14-9598-9E6213D4866E.store-wal
+2026-11-04 14:59:11.270491-0600 Yourly[23370:15811678] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.270688-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-48BB8756-4E9C-422E-A73E-EE7F441F04E9.store
+2026-11-04 14:59:11.270709-0600 Yourly[23370:15811678] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.270909-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-48BB8756-4E9C-422E-A73E-EE7F441F04E9.store-shm
+2026-11-04 14:59:11.270930-0600 Yourly[23370:15811678] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.271141-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-48BB8756-4E9C-422E-A73E-EE7F441F04E9.store-wal
+2026-11-04 14:59:11.271172-0600 Yourly[23370:15811678] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.271974-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-2B1A60C8-D681-45FB-9592-E11A65A1B5A8.store
+2026-11-04 14:59:11.272011-0600 Yourly[23370:15811678] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.272232-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-2B1A60C8-D681-45FB-9592-E11A65A1B5A8.store-shm
+2026-11-04 14:59:11.272259-0600 Yourly[23370:15811678] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.272430-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-2B1A60C8-D681-45FB-9592-E11A65A1B5A8.store-wal
+2026-11-04 14:59:11.272458-0600 Yourly[23370:15811678] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.272647-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-F2F19AD1-83E2-4613-BACA-143717DE8F1E.store
+2026-11-04 14:59:11.272674-0600 Yourly[23370:15811678] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.272865-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-F2F19AD1-83E2-4613-BACA-143717DE8F1E.store-shm
+2026-11-04 14:59:11.272891-0600 Yourly[23370:15811678] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.273054-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-F2F19AD1-83E2-4613-BACA-143717DE8F1E.store-wal
+2026-11-04 14:59:11.273079-0600 Yourly[23370:15811678] [logging] invalidated open fd: 18 (0x11)
+✔ Test restoringJustBeforeRetentionExpiresPropagatesAndSurvivesLaterPurge() passed after 0.053 seconds.
+◇ Test aDeletionPurgedBeforeItWasEverSentStillPropagates() started.
+2026-11-04 14:59:11.331545-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-924700A0-E119-4037-B0F7-2A7DA965C3CD.store
+2026-11-04 14:59:11.331607-0600 Yourly[23370:15811624] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.331865-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-924700A0-E119-4037-B0F7-2A7DA965C3CD.store-shm
+2026-11-04 14:59:11.331897-0600 Yourly[23370:15811624] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.332165-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-924700A0-E119-4037-B0F7-2A7DA965C3CD.store-wal
+2026-11-04 14:59:11.332190-0600 Yourly[23370:15811624] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.332452-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2935D956-09D0-43AE-8CA7-A143F120ECCE.store
+2026-11-04 14:59:11.332474-0600 Yourly[23370:15811624] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.332919-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2935D956-09D0-43AE-8CA7-A143F120ECCE.store-shm
+2026-11-04 14:59:11.332948-0600 Yourly[23370:15811624] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.335474-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2935D956-09D0-43AE-8CA7-A143F120ECCE.store-wal
+2026-11-04 14:59:11.335529-0600 Yourly[23370:15811624] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.336521-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-82ECE31F-6F6B-46C6-99A4-A6F54D2B7511.store
+2026-11-04 14:59:11.336558-0600 Yourly[23370:15811678] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.336995-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-82ECE31F-6F6B-46C6-99A4-A6F54D2B7511.store-shm
+2026-11-04 14:59:11.337020-0600 Yourly[23370:15811678] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.337344-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-82ECE31F-6F6B-46C6-99A4-A6F54D2B7511.store-wal
+2026-11-04 14:59:11.337378-0600 Yourly[23370:15811678] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.337718-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-005000D2-EB55-40DE-B2A6-4B4248341454.store
+2026-11-04 14:59:11.337754-0600 Yourly[23370:15811678] [logging] invalidated open fd: 26 (0x11)
+2026-11-04 14:59:11.338126-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-005000D2-EB55-40DE-B2A6-4B4248341454.store-shm
+2026-11-04 14:59:11.338156-0600 Yourly[23370:15811678] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.338444-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-005000D2-EB55-40DE-B2A6-4B4248341454.store-wal
+2026-11-04 14:59:11.338489-0600 Yourly[23370:15811678] [logging] invalidated open fd: 27 (0x11)
+✔ Test aDeletionPurgedBeforeItWasEverSentStillPropagates() passed after 0.065 seconds.
+◇ Test anEditElsewhereBeatsADeletionHere() started.
+2026-11-04 14:59:11.413224-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-243D6586-7B3C-489E-A5CA-1E4DA41C85FE.store
+2026-11-04 14:59:11.413311-0600 Yourly[23370:15811635] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.413514-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-243D6586-7B3C-489E-A5CA-1E4DA41C85FE.store-shm
+2026-11-04 14:59:11.413553-0600 Yourly[23370:15811635] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.413784-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-243D6586-7B3C-489E-A5CA-1E4DA41C85FE.store-wal
+2026-11-04 14:59:11.413840-0600 Yourly[23370:15811635] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.414074-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-1E959BFA-6B4A-4F28-99F7-2407B0CF871B.store
+2026-11-04 14:59:11.414111-0600 Yourly[23370:15811635] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.414376-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-1E959BFA-6B4A-4F28-99F7-2407B0CF871B.store-shm
+2026-11-04 14:59:11.414413-0600 Yourly[23370:15811635] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.414645-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-1E959BFA-6B4A-4F28-99F7-2407B0CF871B.store-wal
+2026-11-04 14:59:11.414701-0600 Yourly[23370:15811635] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.415742-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-89073B77-F593-4739-ADC7-45DEF6DEFBCF.store
+2026-11-04 14:59:11.415779-0600 Yourly[23370:15811668] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.416156-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-89073B77-F593-4739-ADC7-45DEF6DEFBCF.store-shm
+2026-11-04 14:59:11.416213-0600 Yourly[23370:15811668] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.416684-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-89073B77-F593-4739-ADC7-45DEF6DEFBCF.store-wal
+2026-11-04 14:59:11.416719-0600 Yourly[23370:15811668] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.416930-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-7DB0A1A6-DD1B-47C7-81AD-F6A091BB3293.store
+2026-11-04 14:59:11.416953-0600 Yourly[23370:15811668] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.417171-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-7DB0A1A6-DD1B-47C7-81AD-F6A091BB3293.store-shm
+2026-11-04 14:59:11.417195-0600 Yourly[23370:15811668] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.417445-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-7DB0A1A6-DD1B-47C7-81AD-F6A091BB3293.store-wal
+2026-11-04 14:59:11.417494-0600 Yourly[23370:15811668] [logging] invalidated open fd: 18 (0x11)
+✔ Test anEditElsewhereBeatsADeletionHere() passed after 0.079 seconds.
+◇ Test aRemoteRecordDeletionNeverTakesUnsentEditsWithIt() started.
+2026-11-04 14:59:11.480728-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-D3C33534-74C9-4C8F-B08C-A8C573B66980.store
+2026-11-04 14:59:11.480795-0600 Yourly[23370:15811678] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.481020-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-D3C33534-74C9-4C8F-B08C-A8C573B66980.store-shm
+2026-11-04 14:59:11.481058-0600 Yourly[23370:15811678] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.481278-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-D3C33534-74C9-4C8F-B08C-A8C573B66980.store-wal
+2026-11-04 14:59:11.481305-0600 Yourly[23370:15811678] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.481903-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-AC1CC58D-5AC9-4C4D-BA48-F542D25F0FED.store
+2026-11-04 14:59:11.481946-0600 Yourly[23370:15811678] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.482374-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-AC1CC58D-5AC9-4C4D-BA48-F542D25F0FED.store-shm
+2026-11-04 14:59:11.482406-0600 Yourly[23370:15811678] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.482604-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-AC1CC58D-5AC9-4C4D-BA48-F542D25F0FED.store-wal
+2026-11-04 14:59:11.482640-0600 Yourly[23370:15811678] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.483643-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-513A7AAA-924C-4D0D-852C-D97AA548026E.store
+2026-11-04 14:59:11.483677-0600 Yourly[23370:15811678] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.484249-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-513A7AAA-924C-4D0D-852C-D97AA548026E.store-shm
+2026-11-04 14:59:11.484283-0600 Yourly[23370:15811678] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.484574-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-513A7AAA-924C-4D0D-852C-D97AA548026E.store-wal
+2026-11-04 14:59:11.484601-0600 Yourly[23370:15811678] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.484843-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-7361CF58-73C1-4B9B-BB7B-E2049389673D.store
+2026-11-04 14:59:11.484867-0600 Yourly[23370:15811678] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.485096-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-7361CF58-73C1-4B9B-BB7B-E2049389673D.store-shm
+2026-11-04 14:59:11.485123-0600 Yourly[23370:15811678] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.485470-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-7361CF58-73C1-4B9B-BB7B-E2049389673D.store-wal
+2026-11-04 14:59:11.485507-0600 Yourly[23370:15811678] [logging] invalidated open fd: 18 (0x11)
+✔ Test aRemoteRecordDeletionNeverTakesUnsentEditsWithIt() passed after 0.067 seconds.
+◇ Test aChangeToAnOpenNoteWaitsForTheEditorAndThenKeepsBoth() started.
+2026-11-04 14:59:11.566191-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-B78E784D-6480-4167-AB7E-68C6FF54CC84.store
+2026-11-04 14:59:11.566365-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-B78E784D-6480-4167-AB7E-68C6FF54CC84.store-shm
+2026-11-04 14:59:11.566552-0600 Yourly[23370:15811668] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.566553-0600 Yourly[23370:15811678] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.566778-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-B78E784D-6480-4167-AB7E-68C6FF54CC84.store-wal
+2026-11-04 14:59:11.566815-0600 Yourly[23370:15811678] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.567140-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-0EF91513-8F4D-48BC-AC3C-CBABB90A7350.store
+2026-11-04 14:59:11.567164-0600 Yourly[23370:15811678] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.567593-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-0EF91513-8F4D-48BC-AC3C-CBABB90A7350.store-shm
+2026-11-04 14:59:11.567616-0600 Yourly[23370:15811678] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.567932-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-0EF91513-8F4D-48BC-AC3C-CBABB90A7350.store-wal
+2026-11-04 14:59:11.567961-0600 Yourly[23370:15811678] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.569152-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-8BC57295-39BD-43D1-8EE9-C3F348F703D6.store
+2026-11-04 14:59:11.569186-0600 Yourly[23370:15811678] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.569514-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-8BC57295-39BD-43D1-8EE9-C3F348F703D6.store-shm
+2026-11-04 14:59:11.569538-0600 Yourly[23370:15811678] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.569806-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-8BC57295-39BD-43D1-8EE9-C3F348F703D6.store-wal
+2026-11-04 14:59:11.569828-0600 Yourly[23370:15811678] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.570159-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-277349D5-32FF-4FF2-BD48-0A81DAFBE432.store
+2026-11-04 14:59:11.570181-0600 Yourly[23370:15811678] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.570482-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-277349D5-32FF-4FF2-BD48-0A81DAFBE432.store-shm
+2026-11-04 14:59:11.570512-0600 Yourly[23370:15811678] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.570942-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-277349D5-32FF-4FF2-BD48-0A81DAFBE432.store-wal
+2026-11-04 14:59:11.570975-0600 Yourly[23370:15811678] [logging] invalidated open fd: 18 (0x11)
+✔ Test aChangeToAnOpenNoteWaitsForTheEditorAndThenKeepsBoth() passed after 0.085 seconds.
+◇ Test firstEnableMergesTwoExistingLibrariesWithoutDuplicates() started.
+2026-11-04 14:59:11.628057-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-57822F05-1DD3-4F73-96DF-36E685902265.store
+2026-11-04 14:59:11.628124-0600 Yourly[23370:15811624] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.628300-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-57822F05-1DD3-4F73-96DF-36E685902265.store-shm
+2026-11-04 14:59:11.628333-0600 Yourly[23370:15811624] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.628543-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-57822F05-1DD3-4F73-96DF-36E685902265.store-wal
+2026-11-04 14:59:11.628572-0600 Yourly[23370:15811624] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.628776-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3B44C6CF-1C87-4DC9-9359-878EDB17F4D0.store
+2026-11-04 14:59:11.628808-0600 Yourly[23370:15811624] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.629013-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3B44C6CF-1C87-4DC9-9359-878EDB17F4D0.store-shm
+2026-11-04 14:59:11.629040-0600 Yourly[23370:15811624] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.629267-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-3B44C6CF-1C87-4DC9-9359-878EDB17F4D0.store-wal
+2026-11-04 14:59:11.629302-0600 Yourly[23370:15811624] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.630209-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-96F297A6-00A7-4F7B-ABD0-1F4602A19FED.store
+2026-11-04 14:59:11.630264-0600 Yourly[23370:15811624] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.630461-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-96F297A6-00A7-4F7B-ABD0-1F4602A19FED.store-shm
+2026-11-04 14:59:11.630486-0600 Yourly[23370:15811624] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.630697-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-96F297A6-00A7-4F7B-ABD0-1F4602A19FED.store-wal
+2026-11-04 14:59:11.630725-0600 Yourly[23370:15811624] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.630925-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-B8C1A858-6DC5-4E03-944A-D056EE7296F0.store
+2026-11-04 14:59:11.630949-0600 Yourly[23370:15811624] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.631152-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-B8C1A858-6DC5-4E03-944A-D056EE7296F0.store-shm
+2026-11-04 14:59:11.631177-0600 Yourly[23370:15811624] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.631356-0600 Yourly[23370:15811624] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-B8C1A858-6DC5-4E03-944A-D056EE7296F0.store-wal
+2026-11-04 14:59:11.631388-0600 Yourly[23370:15811624] [logging] invalidated open fd: 18 (0x11)
+✔ Test firstEnableMergesTwoExistingLibrariesWithoutDuplicates() passed after 0.060 seconds.
+◇ Test pendingWorkIsRebuiltFromDiskAfterARelaunch() started.
+2026-11-04 14:59:11.656269-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-67B85B18-6612-47B2-B7C7-FDCB89B678FC.store
+2026-11-04 14:59:11.656342-0600 Yourly[23370:15811668] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.656526-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-67B85B18-6612-47B2-B7C7-FDCB89B678FC.store-shm
+2026-11-04 14:59:11.656620-0600 Yourly[23370:15811668] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.656789-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-67B85B18-6612-47B2-B7C7-FDCB89B678FC.store-wal
+2026-11-04 14:59:11.656822-0600 Yourly[23370:15811668] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.656991-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-EA8C15F8-8D86-442A-837A-75DEA662DEAE.store
+2026-11-04 14:59:11.657025-0600 Yourly[23370:15811668] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.657182-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-EA8C15F8-8D86-442A-837A-75DEA662DEAE.store-shm
+2026-11-04 14:59:11.657215-0600 Yourly[23370:15811668] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.657394-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-EA8C15F8-8D86-442A-837A-75DEA662DEAE.store-wal
+2026-11-04 14:59:11.657419-0600 Yourly[23370:15811668] [logging] invalidated open fd: 18 (0x11)
+✔ Test pendingWorkIsRebuiltFromDiskAfterARelaunch() passed after 0.025 seconds.
+◇ Test movesAndProjectDeletionsNeverDeleteNotes() started.
+2026-11-04 14:59:11.718363-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DA60D37B-8788-4DB6-AE4E-C2171B186666.store
+2026-11-04 14:59:11.718449-0600 Yourly[23370:15811678] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.718721-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DA60D37B-8788-4DB6-AE4E-C2171B186666.store-shm
+2026-11-04 14:59:11.718794-0600 Yourly[23370:15811678] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.719041-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DA60D37B-8788-4DB6-AE4E-C2171B186666.store-wal
+2026-11-04 14:59:11.719086-0600 Yourly[23370:15811678] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.719255-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2BC18CF6-4D0C-4FFD-9410-72DA51322151.store
+2026-11-04 14:59:11.719310-0600 Yourly[23370:15811678] [logging] invalidated open fd: 23 (0x11)
+2026-11-04 14:59:11.719548-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2BC18CF6-4D0C-4FFD-9410-72DA51322151.store-shm
+2026-11-04 14:59:11.719628-0600 Yourly[23370:15811678] [logging] invalidated open fd: 25 (0x11)
+2026-11-04 14:59:11.719870-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-2BC18CF6-4D0C-4FFD-9410-72DA51322151.store-wal
+2026-11-04 14:59:11.719916-0600 Yourly[23370:15811678] [logging] invalidated open fd: 24 (0x11)
+2026-11-04 14:59:11.723327-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DD6190EF-5B02-4064-B4A0-36568603AB8F.store
+2026-11-04 14:59:11.723437-0600 Yourly[23370:15811668] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.723786-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DD6190EF-5B02-4064-B4A0-36568603AB8F.store-shm
+2026-11-04 14:59:11.723831-0600 Yourly[23370:15811668] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.724377-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DD6190EF-5B02-4064-B4A0-36568603AB8F.store-wal
+2026-11-04 14:59:11.724417-0600 Yourly[23370:15811668] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.724669-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-C86BC702-27B2-4C56-B8EE-1233FBC74CBA.store
+2026-11-04 14:59:11.724799-0600 Yourly[23370:15811668] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.725116-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-C86BC702-27B2-4C56-B8EE-1233FBC74CBA.store-shm
+2026-11-04 14:59:11.725229-0600 Yourly[23370:15811668] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.725455-0600 Yourly[23370:15811668] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-C86BC702-27B2-4C56-B8EE-1233FBC74CBA.store-wal
+2026-11-04 14:59:11.725523-0600 Yourly[23370:15811668] [logging] invalidated open fd: 18 (0x11)
+✔ Test movesAndProjectDeletionsNeverDeleteNotes() passed after 0.068 seconds.
+◇ Test rebindingToANewAccountReuploadsWithoutTouchingNotes() started.
+2026-11-04 14:59:11.764079-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DBA57C1B-D281-49AE-8CC3-BB93854DC3D4.store
+2026-11-04 14:59:11.764182-0600 Yourly[23370:15811635] [logging] invalidated open fd: 20 (0x11)
+2026-11-04 14:59:11.764282-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DBA57C1B-D281-49AE-8CC3-BB93854DC3D4.store-shm
+2026-11-04 14:59:11.764310-0600 Yourly[23370:15811635] [logging] invalidated open fd: 22 (0x11)
+2026-11-04 14:59:11.764477-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-DBA57C1B-D281-49AE-8CC3-BB93854DC3D4.store-wal
+2026-11-04 14:59:11.764506-0600 Yourly[23370:15811635] [logging] invalidated open fd: 21 (0x11)
+2026-11-04 14:59:11.765537-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-A6160218-7A96-4C82-83C1-B8D2C8349F9B.store
+2026-11-04 14:59:11.765572-0600 Yourly[23370:15811635] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.765716-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-A6160218-7A96-4C82-83C1-B8D2C8349F9B.store-shm
+2026-11-04 14:59:11.765743-0600 Yourly[23370:15811635] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.765887-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-A6160218-7A96-4C82-83C1-B8D2C8349F9B.store-wal
+2026-11-04 14:59:11.765914-0600 Yourly[23370:15811635] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.766081-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-39BCB6A0-3EC2-4D07-AEB6-E9809B333F79.store
+2026-11-04 14:59:11.766105-0600 Yourly[23370:15811635] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.766267-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-39BCB6A0-3EC2-4D07-AEB6-E9809B333F79.store-shm
+2026-11-04 14:59:11.766301-0600 Yourly[23370:15811635] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.766450-0600 Yourly[23370:15811635] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-39BCB6A0-3EC2-4D07-AEB6-E9809B333F79.store-wal
+2026-11-04 14:59:11.766479-0600 Yourly[23370:15811635] [logging] invalidated open fd: 18 (0x11)
+✔ Test rebindingToANewAccountReuploadsWithoutTouchingNotes() passed after 0.040 seconds.
+◇ Test aRecordFromANewerAppIsLeftAlone() started.
+2026-11-04 14:59:11.780151-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-D5000518-325C-4D05-8141-DBEB821C33B6.store
+2026-11-04 14:59:11.780214-0600 Yourly[23370:15811678] [logging] invalidated open fd: 14 (0x11)
+2026-11-04 14:59:11.780328-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-D5000518-325C-4D05-8141-DBEB821C33B6.store-shm
+2026-11-04 14:59:11.780370-0600 Yourly[23370:15811678] [logging] invalidated open fd: 16 (0x11)
+2026-11-04 14:59:11.780527-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-lib-D5000518-325C-4D05-8141-DBEB821C33B6.store-wal
+2026-11-04 14:59:11.780562-0600 Yourly[23370:15811678] [logging] invalidated open fd: 15 (0x11)
+2026-11-04 14:59:11.780741-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-C73F7C21-0F2C-4A3C-B70B-17D941038515.store
+2026-11-04 14:59:11.780770-0600 Yourly[23370:15811678] [logging] invalidated open fd: 17 (0x11)
+2026-11-04 14:59:11.781055-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-C73F7C21-0F2C-4A3C-B70B-17D941038515.store-shm
+2026-11-04 14:59:11.781084-0600 Yourly[23370:15811678] [logging] invalidated open fd: 19 (0x11)
+2026-11-04 14:59:11.781274-0600 Yourly[23370:15811678] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/krishnasathvikmantripragada/Library/Developer/CoreSimulator/Devices/F39CC887-C232-4476-8F8F-78929281E580/data/Containers/Data/Application/BF8E64F5-1A7F-4951-8BE3-0EB9DC851D80/tmp/sync-meta-C73F7C21-0F2C-4A3C-B70B-17D941038515.store-wal
+2026-11-04 14:59:11.781311-0600 Yourly[23370:15811678] [logging] invalidated open fd: 18 (0x11)
+✔ Test aRecordFromANewerAppIsLeftAlone() passed after 0.014 seconds.
+✔ Suite SyncTwoDeviceTests passed after 0.973 seconds.
+◇ Suite TableCellEditingFlowTests started.
+◇ Test theTableIsOnScreenAsAGridBeforeAnythingIsTapped() started.
+✔ Test theTableIsOnScreenAsAGridBeforeAnythingIsTapped() passed after 0.017 seconds.
+◇ Test aCellEditReachesTheNoteAsCanonicalSource() started.
+2026-11-04 14:59:11.813306-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104c5d660; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cabe10>; layer = <UIWindowLayer: 0x6000017be7c0>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:11.817686-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104c5d660; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cabe10>; layer = <UIWindowLayer: 0x6000017be7c0>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test aCellEditReachesTheNoteAsCanonicalSource() passed after 0.021 seconds.
+◇ Test theGridStaysAGridThroughTheEdit() started.
+2026-11-04 14:59:11.827058-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104b16ac0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000ca6df0>; layer = <UIWindowLayer: 0x6000017b8800>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:11.830369-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104b16ac0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000ca6df0>; layer = <UIWindowLayer: 0x6000017b8800>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test theGridStaysAGridThroughTheEdit() passed after 0.012 seconds.
+◇ Test returnMovesToTheNextCell() started.
+2026-11-04 14:59:11.838717-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104e3dfd0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cb2310>; layer = <UIWindowLayer: 0x6000017e2840>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:11.839622-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104e3dfd0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cb2310>; layer = <UIWindowLayer: 0x6000017e2840>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:11.840617-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104e3dfd0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cb2310>; layer = <UIWindowLayer: 0x6000017e2840>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:11.841450-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104e3dfd0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cb2310>; layer = <UIWindowLayer: 0x6000017e2840>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test returnMovesToTheNextCell() passed after 0.010 seconds.
+◇ Test editingTheLastCellAndAdvancingLeavesTheTable() started.
+2026-11-04 14:59:11.848580-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104b22e80; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cb1ce0>; layer = <UIWindowLayer: 0x6000017e36c0>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:11.849434-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104b22e80; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cb1ce0>; layer = <UIWindowLayer: 0x6000017e36c0>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test editingTheLastCellAndAdvancingLeavesTheTable() passed after 0.008 seconds.
+◇ Test aCellEditIsOneUndoStep() started.
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=true grouping=1
+✘ Test aCellEditIsOneUndoStep() recorded an issue at TableCellInteractionTests.swift:207:9: Expectation failed: harness.source == source
+↳ a cell edit did not undo in one step
+↳ harness.source == source → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Ho| Anchorage | 3 |eward | 2 |
+    After"
+↳   source → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Anchorage | 3 |
+    | Seward | 2 |
+    After"
+✘ Test aCellEditIsOneUndoStep() failed after 0.145 seconds with 1 issue.
+◇ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+◇ Test case passing 1 argument smartDashes → UITextSmartDashesType(rawValue: 0) to aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 0) at TableCellInteractionTests.swift:222:9: Expectation failed: harness.source == edited
+↳ harness.source == edited → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+↳   edited → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+batch2-undo: key=true responder=true smartDashes=0 normalizedRule=true grouping=1
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 0) at TableCellInteractionTests.swift:225:9: Expectation failed: harness.source == source
+↳ harness.source == source → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Ho| Anchorage | 3 |eward | 2 |
+    After"
+↳   source → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Anchorage | 3 |
+    | Seward | 2 |
+    After"
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 0) at TableCellInteractionTests.swift:227:9: Expectation failed: harness.source == edited
+↳ harness.source == edited → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+↳   edited → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+2026-11-04 14:59:12.132234-0600 Yourly[23370:15811672] [CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-11-04 14:59:12.136833-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104e3e1c0>.
+​◇ Test case passing 1 argument smartDashes → UITextSmartDashesType(rawValue: 2) to aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+2026-11-04 14:59:12.138006-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x1050542b0>.
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 2) at TableCellInteractionTests.swift:222:9: Expectation failed: harness.source == edited
+↳ harness.source == edited → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+↳   edited → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+batch2-undo: key=true responder=true smartDashes=2 normalizedRule=true grouping=1
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 2) at TableCellInteractionTests.swift:225:9: Expectation failed: harness.source == source
+↳ harness.source == source → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Ho| Anchorage | 3 |eward | 2 |
+    After"
+↳   source → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Anchorage | 3 |
+    | Seward | 2 |
+    After"
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 2) at TableCellInteractionTests.swift:227:9: Expectation failed: harness.source == edited
+↳ harness.source == edited → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+↳   edited → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+​◇ Test case passing 1 argument smartDashes → UITextSmartDashesType(rawValue: 1) to aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+2026-11-04 14:59:12.293600-0600 Yourly[23370:15811672] [CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 1) at TableCellInteractionTests.swift:222:9: Expectation failed: harness.source == edited
+↳ harness.source == edited → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+↳   edited → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+batch2-undo: key=true responder=true smartDashes=1 normalizedRule=true grouping=1
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 1) at TableCellInteractionTests.swift:225:9: Expectation failed: harness.source == source
+↳ harness.source == source → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Ho| Anchorage | 3 |eward | 2 |
+    After"
+↳   source → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Anchorage | 3 |
+    | Seward | 2 |
+    After"
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) recorded an issue with 1 argument smartDashes → UITextSmartDashesType(rawValue: 1) at TableCellInteractionTests.swift:227:9: Expectation failed: harness.source == edited
+↳ harness.source == edited → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+↳   edited → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Homer | 3 |
+    | Seward | 2 |
+    After"
+2026-11-04 14:59:12.342728-0600 Yourly[23370:15811676] [CandidateGeneration] Result accumulator timeout: 0.250000, exceeded.
+2026-11-04 14:59:12.350920-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104c751f0>.
+​2026-11-04 14:59:12.352100-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104d530c0>.
+✘ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) with 3 test cases failed after 0.353 seconds with 9 issues.
+◇ Test theProseAroundTheTableIsNeverTouched() started.
+2026-11-04 14:59:12.358124-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10386ec50; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cfaf10>; layer = <UIWindowLayer: 0x6000017d2900>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.361443-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10386ec50; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cfaf10>; layer = <UIWindowLayer: 0x6000017d2900>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test theProseAroundTheTableIsNeverTouched() passed after 0.011 seconds.
+◇ Test typingNothingNewCommitsNothing() started.
+2026-11-04 14:59:12.368991-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10385a4b0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000ce16b0>; layer = <UIWindowLayer: 0x6000017ba180>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.370135-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10385a4b0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000ce16b0>; layer = <UIWindowLayer: 0x6000017ba180>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test typingNothingNewCommitsNothing() passed after 0.008 seconds.
+✘ Suite TableCellEditingFlowTests failed after 0.590 seconds with 10 issues.
+◇ Suite TableCellCommitLifecycleTests started.
+◇ Test losingFocusCommitsTheOpenCell() started.
+2026-11-04 14:59:12.378113-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104d5fd70; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c973c0>; layer = <UIWindowLayer: 0x600001756a00>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.381981-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104d5fd70; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c973c0>; layer = <UIWindowLayer: 0x600001756a00>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test losingFocusCommitsTheOpenCell() passed after 0.011 seconds.
+◇ Test committingTwiceCommitsOnce() started.
+2026-11-04 14:59:12.389919-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x103883950; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cc8f60>; layer = <UIWindowLayer: 0x600001774700>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.393287-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x103883950; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000cc8f60>; layer = <UIWindowLayer: 0x600001774700>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test committingTwiceCommitsOnce() passed after 0.011 seconds.
+◇ Test returnFollowedByResignationCommitsOnce() started.
+batch2-undo: key=true responder=false smartDashes=0 normalizedRule=true grouping=1
+✘ Test returnFollowedByResignationCommitsOnce() recorded an issue at TableCellInteractionTests.swift:368:9: Expectation failed: harness.source == source
+↳ one cell edit did not undo in one step
+↳ harness.source == source → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Ho| Anchorage | 3 |eward | 2 |
+    After"
+↳   source → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Anchorage | 3 |
+    | Seward | 2 |
+    After"
+✘ Test returnFollowedByResignationCommitsOnce() failed after 0.134 seconds with 1 issue.
+↳ /// The overlap that made idempotence necessary: Return commits and *then* the field resigns, so a
+↳ /// naive `textFieldDidEndEditing` would write the same text a second time.
+◇ Test aCellEditEndedByFocusLossIsStillOneUndoStep() started.
+batch2-undo: key=true responder=false smartDashes=0 normalizedRule=true grouping=1
+✘ Test aCellEditEndedByFocusLossIsStillOneUndoStep() recorded an issue at TableCellInteractionTests.swift:387:9: Expectation failed: harness.source == source
+↳ five keystrokes in one cell were more than one undo step
+↳ harness.source == source → false
+↳   harness.source → "Notes
+    | Base | Nights |
+    | — | — |
+    | Fa| Anchorage | 3 |eward | 2 |
+    After"
+↳   source → "Notes
+    | Base | Nights |
+    | --- | --- |
+    | Anchorage | 3 |
+    | Seward | 2 |
+    After"
+2026-11-04 14:59:12.659415-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104e52e90>.
+✘ Test aCellEditEndedByFocusLossIsStillOneUndoStep() failed after 0.130 seconds with 1 issue.
+↳ /// One editing session is one undoable step, whichever exit ends it. Typing five characters into a
+↳ /// cell must not put five entries in the undo stack — the keystrokes live in the field, and only
+↳ /// the result ever reaches `body`.
+◇ Test anUntouchedCellCommitsNothingOnAnyExit() started.
+2026-11-04 14:59:12.666519-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104d69820; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000d13150>; layer = <UIWindowLayer: 0x600001816480>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.667076-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104d69820; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000d13150>; layer = <UIWindowLayer: 0x600001816480>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.668274-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104d69820; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000d13150>; layer = <UIWindowLayer: 0x600001816480>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.670337-0600 Yourly[23370:15811356] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x104b2af50>.
+✔ Test anUntouchedCellCommitsNothingOnAnyExit() passed after 0.010 seconds.
+◇ Test tearingDownACardCommitsWhatWasOpenInIt() started.
+2026-11-04 14:59:12.676075-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10505cec0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000d27960>; layer = <UIWindowLayer: 0x6000018166c0>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.679340-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10505cec0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000d27960>; layer = <UIWindowLayer: 0x6000018166c0>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test tearingDownACardCommitsWhatWasOpenInIt() passed after 0.010 seconds.
+◇ Test theFlushIsHarmlessWhenThereIsNothingToCommit() started.
+2026-11-04 14:59:12.686943-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104c9bde0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000caed60>; layer = <UIWindowLayer: 0x6000017ca980>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+2026-11-04 14:59:12.689771-0600 Yourly[23370:15811356] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104c9bde0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000caed60>; layer = <UIWindowLayer: 0x6000017ca980>>, key window is <UIWindow: 0x104c0f180; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c381b0>; layer = <UIWindowLayer: 0x600001730e40>>)
+✔ Test theFlushIsHarmlessWhenThereIsNothingToCommit() passed after 0.010 seconds.
+✘ Suite TableCellCommitLifecycleTests failed after 0.319 seconds with 2 issues.
+✘ Test run with 40 tests in 4 suites failed after 2.971 seconds with 12 issues.
+2026-11-04 14:59:12.703 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:59:12.703 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:59:12.996 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:59:13.742068-0600 YourlyUITests-Runner[23580:15812203] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-04 14:59:14.586.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-04 14:59:14.586.
+Test Suite 'EditorPresentationUITests' started at 2026-11-04 14:59:14.586.
+Test Case '-[YourlyUITests.EditorPresentationUITests testACellEditCommitsUndoesAndRedoesThroughNativeControls]' started.
+    t =     0.00s Start Test at 2026-11-04 14:59:14.587
+    t =     0.07s Set Up
+    t =     0.07s Open com.astold.app
+    t =     0.07s     Launch com.astold.app
+2026-11-04 14:59:15.474 xcodebuild[22867:15809276] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 14:59:15.474 xcodebuild[22867:15809276] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 14:59:15.489 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.09s         Setting up automation session
+    t =     2.18s         Wait for com.astold.app to idle
+    t =     3.92s Waiting 15.0s for TextView (First Match) to exist
+    t =     4.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     4.95s         Checking existence of `TextView (First Match)`
+    t =     5.10s Find the TextView (First Match)
+    t =     5.17s Tap "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView[0.50, 0.80]
+    t =     5.17s     Wait for com.astold.app to idle
+    t =     5.18s     Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     5.20s     Check for interrupting elements affecting "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     5.25s     Synthesize event
+    t =     5.26s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     5.29s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     5.32s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     5.62s     Wait for com.astold.app to idle
+    t =     6.23s Type 'X' into Target Application 'com.astold.app'
+    t =     6.23s     Wait for com.astold.app to idle
+    t =     6.61s     Find the Target Application 'com.astold.app'
+    t =     6.65s     Check for interrupting elements affecting "As Told" Application
+    t =     6.68s     Synthesize event
+    t =     6.68s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =     6.92s     Wait for com.astold.app to idle
+    t =     6.93s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+AfterX" TextView
+    t =     6.98s Type 'z' key with modifiers '⌘' (0x10)
+    t =     6.98s     Wait for com.astold.app to idle
+    t =     6.99s     Find the Target Application 'com.astold.app'
+    t =     7.01s     Check for interrupting elements affecting "As Told" Application
+    t =     7.04s     Synthesize event
+    t =     7.43s     Wait for com.astold.app to idle
+    t =     7.52s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+AfterX" TextView
+    t =     7.58s Waiting 10.0s for "Base, Anchorage, Nights, 3" Other to exist
+    t =     8.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Base, Anchorage, Nights, 3" Other`
+    t =     8.61s         Checking existence of `"Base, Anchorage, Nights, 3" Other`
+    t =     8.74s Tap "Base, Anchorage, Nights, 3" Other
+    t =     8.74s     Wait for com.astold.app to idle
+    t =     8.85s     Find the "Base, Anchorage, Nights, 3" Other
+    t =     8.89s     Check for interrupting elements affecting "Base, Anchorage, Nights, 3" Other
+    t =     8.92s     Synthesize event
+    t =     9.22s     Wait for com.astold.app to idle
+    t =     9.70s Type 'ZZQQ
+' into Target Application 'com.astold.app'
+    t =     9.70s     Wait for com.astold.app to idle
+    t =     9.70s     Find the Target Application 'com.astold.app'
+    t =     9.73s     Check for interrupting elements affecting "As Told" Application
+    t =     9.76s     Synthesize event
+    t =     9.77s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    10.07s     Wait for com.astold.app to idle
+    t =    10.08s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =    10.12s Find the "Base, Nights" Other
+    t =    10.16s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =    10.21s Tap "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView[0.00, 0.00] -> (30.0, 57.3)
+    t =    10.21s     Wait for com.astold.app to idle
+    t =    10.22s     Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =    10.26s     Check for interrupting elements affecting "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =    10.28s     Synthesize event
+    t =    10.29s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =    10.33s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =    10.39s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =    10.72s     Wait for com.astold.app to idle
+    t =    10.76s Requesting snapshot of accessibility hierarchy for app with pid 23630
+    t =    10.87s Requesting snapshot of accessibility hierarchy for app with pid 23630
+    t =    10.92s Requesting snapshot of accessibility hierarchy for app with pid 23630
+    t =    10.96s Find: Descendants matching type TextView
+    t =    10.96s Requesting snapshot of accessibility hierarchy for app with pid 23630
+    t =    11.02s Requesting snapshot of accessibility hierarchy for app with pid 23630
+    t =    11.29s Requesting snapshot of accessibility hierarchy for app with pid 23630
+batch2-native-AX: Attributes: Application, 0x105a3fb50, pid: 23630, label: 'As Told'
+Element subtree:
+ →Application, 0x105a3fb50, pid: 23630, label: 'As Told'
+    Window (Main), 0x105a3f050, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x105a43710, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x105a43830, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x105a435c0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x105a3ec30, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x105a43950, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x105a43a70, {{0.0, 20.0}, {375.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                  Other, 0x105a43b90, {{20.0, 24.0}, {36.0, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                    Other, 0x105a43cb0, {{20.0, 24.0}, {36.0, 36.0}}
+                      Button, 0x105a43eb0, {{28.0, 24.0}, {20.5, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                  Other, 0x105a43fd0, {{104.0, 34.0}, {166.5, 16.0}}
+                    Other, 0x105a440f0, {{104.0, 34.0}, {166.5, 16.0}}
+                      StaticText, 0x105a44210, {{104.0, 34.0}, {166.5, 16.0}}, label: 'Last edited November 4, 2026 at 14:59'
+                  Other, 0x105a44330, {{319.0, 24.0}, {36.0, 36.0}}, identifier: 'Share', label: 'Share note'
+                    Other, 0x105a44450, {{319.0, 24.0}, {36.0, 36.0}}
+                      Button, 0x105a44570, {{323.0, 24.0}, {28.5, 36.0}}, identifier: 'Share', label: 'Share note'
+                Other, 0x105a44690, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x105a447b0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x105a448d0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x105a449f0, {{0.0, 0.0}, {375.0, 667.0}}
+                        Other, 0x105a44b10, {{20.0, 90.0}, {335.0, 233.0}}
+                          Other, 0x105a44c30, {{20.0, 89.0}, {335.0, 28.0}}
+                            TextField, 0x105a44d50, {{20.0, 89.0}, {335.0, 28.0}}, identifier: 'Title', placeholderValue: 'Title', value: Table undo fixture
+                          TextView, 0x105b44b40, {{20.0, 90.0}, {335.0, 233.0}}, value: Notes
+| Base | Nig..., Keyboard Focused
+                            Other, 0x105b43ea0, {{20.0, 169.3}, {335.0, 42.0}}, label: 'Base, Nights'
+                            Other, 0x105b46510, {{20.0, 211.3}, {335.0, 42.0}}, label: 'Base, AnchorageZZQQ, Nights, 3'
+                            Other, 0x105b46630, {{20.0, 253.3}, {335.0, 42.0}}, label: 'Base, Seward, Nights, 2'
+                            Other, 0x105b46770, {{20.0, 89.0}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                              Other, 0x105045bd0, {{20.0, 89.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                Other, 0x105045630, {{12.8, 75.5}, {16.5, 16.5}}
+                                Other, 0x10503bb70, {{20.0, 89.0}, {2.0, 0.0}}
+                              Other, 0x10505f300, {{20.0, 89.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                Other, 0x105a44e70, {{12.8, 75.5}, {16.5, 16.5}}
+                                Other, 0x10503ca00, {{20.0, 89.0}, {2.0, 0.0}}
+                        Button, 0x10505d9d0, {{63.5, 343.0}, {44.0, 44.0}}, label: 'Style'
+                          Button, 0x10cd04240, {{63.5, 343.0}, {44.0, 44.0}}
+                            Image, 0x10505c0c0, {{63.5, 343.0}, {44.0, 44.0}}, identifier: 'textformat', label: 'Text Formatting'
+                        Button, 0x10505ddf0, {{111.5, 343.0}, {44.0, 44.0}}, identifier: 'list.bullet', label: 'Bulleted List'
+                        Button, 0x10cf04250, {{159.5, 343.0}, {44.0, 44.0}}, identifier: 'list.number', label: 'Numbered List'
+                        Button, 0x10567dbb0, {{207.5, 343.0}, {44.0, 44.0}}, identifier: 'checklist', label: 'Checklist'
+                        Button, 0x10563d130, {{268.0, 343.0}, {44.0, 44.0}}, identifier: 'mic.fill', label: 'Start recording'
+                Other, 0x1059353b0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x10563d4c0, {{0.0, 0.0}, {375.0, 667.0}}
+    Window, 0x10563d840, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x10563db90, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x10563df30, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x10563e2b0, {{0.0, 407.0}, {375.0, 260.0}}
+          Other, 0x10563e610, {{0.0, 407.0}, {375.0, 260.0}}, identifier: 'inputView'
+    Window, 0x10563e970, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x10563ecf0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x10563f050, {{0.0, 407.0}, {375.0, 260.0}}
+          Other, 0x10563f3b0, {{0.0, 407.0}, {375.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x10563f710, {{0.0, 407.0}, {375.0, 44.0}}
+              Other, 0x10563faa0, {{0.0, 407.0}, {375.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x10563fe20, {{0.0, -193.0}, {375.0, 1244.0}}
+                  ScrollView, 0x105640190, {{0.0, 407.0}, {375.0, 44.0}}
+                Other, 0x105640500, {{0.0, 407.0}, {375.0, 44.0}}
+                  Other, 0x105640860, {{0.0, 407.0}, {375.0, 44.0}}, label: 'Typing Predictions'
+                    Other, 0x105640bd0, {{0.0, 407.0}, {375.0, 44.0}}
+                      Other, 0x105640f30, {{0.0, 407.0}, {375.0, 44.0}}
+                        Other, 0x1056412c0, {{0.0, 407.0}, {125.0, 44.0}}, label: '“Notes”'
+                        Other, 0x105641640, {{125.0, 407.0}, {125.0, 44.0}}, label: 'Note'
+                        Other, 0x1056419d0, {{250.0, 407.0}, {125.0, 44.0}}, label: 'Noted'
+          Other, 0x105641d20, {{0.0, 407.0}, {375.0, 260.0}}
+            Other, 0x1056420b0, {{0.0, 407.0}, {375.0, 260.0}}
+              Other, 0x105642420, {{0.0, 407.0}, {375.0, 260.0}}
+          Other, 0x105642790, {{0.0, 451.0}, {375.0, 216.0}}
+            Keyboard, 0x105642ae0, {{0.0, 451.0}, {375.0, 216.0}}
+              Other, 0x105642e50, {{0.0, 451.0}, {375.0, 216.0}}
+                Other, 0x1056431c0, {{0.0, 451.0}, {375.0, 216.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x105643530, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1056438a0, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x105643bf0, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x105643f50, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1056442b0, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x105644640, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x105644990, {{4.5, 458.0}, {37.0, 54.0}}, label: 'q'
+                  Key, 0x105644d10, {{41.5, 458.0}, {36.5, 54.0}}, label: 'w'
+                  Key, 0x10505e430, {{78.0, 458.0}, {37.0, 54.0}}, label: 'e'
+                  Key, 0x105061900, {{115.0, 458.0}, {36.5, 54.0}}, label: 'r'
+                  Key, 0x105061a20, {{151.5, 458.0}, {37.0, 54.0}}, label: 't'
+                  Key, 0x105a44f90, {{188.5, 458.0}, {37.0, 54.0}}, label: 'y'
+                  Key, 0x1056450a0, {{225.5, 458.0}, {36.5, 54.0}}, label: 'u'
+                  Key, 0x105645410, {{262.0, 458.0}, {37.0, 54.0}}, label: 'i'
+                  Key, 0x105061b40, {{299.0, 458.0}, {36.5, 54.0}}, label: 'o'
+                  Key, 0x105061c60, {{335.5, 458.0}, {37.0, 54.0}}, label: 'p'
+                  Key, 0x105b46890, {{23.0, 512.0}, {36.5, 54.0}}, label: 'a'
+                  Key, 0x105b469b0, {{59.5, 512.0}, {37.0, 54.0}}, label: 's'
+                  Key, 0x105645760, {{96.5, 512.0}, {37.0, 54.0}}, label: 'd'
+                  Key, 0x105645af0, {{133.5, 512.0}, {36.5, 54.0}}, label: 'f'
+                  Key, 0x105a450b0, {{170.0, 512.0}, {37.0, 54.0}}, label: 'g'
+                  Key, 0x105b46ad0, {{207.0, 512.0}, {36.5, 54.0}}, label: 'h'
+                  Key, 0x105b46bf0, {{243.5, 512.0}, {37.0, 54.0}}, label: 'j'
+                  Key, 0x105b46d10, {{280.5, 512.0}, {37.0, 54.0}}, label: 'k'
+                  Key, 0x105b46e30, {{317.5, 512.0}, {36.5, 54.0}}, label: 'l'
+                  Button, 0x10573ce20, {{4.5, 566.0}, {48.0, 54.0}}, identifier: 'shift', label: 'shift'
+                  Key, 0x105645e40, {{59.5, 566.0}, {37.0, 54.0}}, label: 'z'
+                  Key, 0x105646500, {{96.5, 566.0}, {37.0, 54.0}}, label: 'x'
+                  Key, 0x105646860, {{133.5, 566.0}, {36.5, 54.0}}, label: 'c'
+                  Key, 0x105646be0, {{170.0, 566.0}, {37.0, 54.0}}, label: 'v'
+                  Key, 0x105646f70, {{207.0, 566.0}, {36.5, 54.0}}, label: 'b'
+                  Key, 0x105a451d0, {{243.5, 566.0}, {37.0, 54.0}}, label: 'n'
+                  Key, 0x105a452f0, {{280.5, 566.0}, {37.0, 54.0}}, label: 'm'
+                  Key, 0x105a45410, {{324.5, 566.0}, {48.0, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x105a45530, {{4.5, 620.0}, {46.0, 54.0}}, identifier: 'more', label: 'numbers'
+                  Button, 0x105a45650, {{50.5, 620.0}, {46.0, 54.0}}, identifier: 'emoji', label: 'Emoji'
+                  Button, 0x105a45770, {{96.5, 620.0}, {37.0, 54.0}}, identifier: 'dictation', label: 'Dictate'
+                  Key, 0x105a45890, {{133.5, 620.0}, {147.0, 54.0}}, identifier: 'space', label: ' '
+                  Button, 0x105a459b0, {{280.5, 620.0}, {92.0, 54.0}}, identifier: 'Return', label: 'return'
+Path to element:
+ →Application, 0x105a3fb50, pid: 23630, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x1056472f0, pid: 23630, label: 'As Told'
+  }
+
+    t =    11.34s Find the Target Application 'com.astold.app'
+    t =    11.45s Added attachment named 'Screenshot of Target Application 'com.astold.app'.png'
+    t =    11.45s Type 'z' key with modifiers '⌘' (0x10)
+    t =    11.45s     Wait for com.astold.app to idle
+    t =    11.45s     Find the Target Application 'com.astold.app'
+    t =    11.48s     Check for interrupting elements affecting "As Told" Application
+    t =    11.51s     Synthesize event
+    t =    11.86s     Wait for com.astold.app to idle
+    t =    12.02s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyUITests/TablePresentationUITests.swift:263: error: -[YourlyUITests.EditorPresentationUITests testACellEditCommitsUndoesAndRedoesThroughNativeControls] : XCTAssertEqual failed: ("Optional("Notes\n| Base | Nights |\n| — | — |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter")") is not equal to ("Optional("Notes\n| Base | Nights |\n| --- | --- |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter")")
+    t =    12.13s Tear Down
+Test Case '-[YourlyUITests.EditorPresentationUITests testACellEditCommitsUndoesAndRedoesThroughNativeControls]' failed (12.388 seconds).
+Test Suite 'EditorPresentationUITests' failed at 2026-11-04 14:59:26.976.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.388 (12.389) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-04 14:59:26.977.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.388 (12.390) seconds
+Test Suite 'Selected tests' failed at 2026-11-04 14:59:26.977.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.388 (12.391) seconds
+2026-11-04 14:59:27.041 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:59:27.041 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:59:27.054 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:59:27.054 xcodebuild[22867:15809276] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:59:27.359 xcodebuild[22867:15809276] [MT] IDETestOperationsObserverDebug: 25.567 elapsed -- Testing started completed.
+2026-11-04 14:59:27.359 xcodebuild[22867:15809276] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-04 14:59:27.359 xcodebuild[22867:15809276] [MT] IDETestOperationsObserverDebug: 25.567 sec, +25.567 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/as-told-batch2-undo-substitutions.xcresult
+
+Failing tests:
+	TableCellEditingFlowTests.aCellEditIsOneUndoStep()
+	-[TableCellEditingFlowTests aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:)]
+	-[TableCellEditingFlowTests aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:)]
+	-[TableCellEditingFlowTests aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:)]
+	TableCellCommitLifecycleTests.returnFollowedByResignationCommitsOnce()
+	TableCellCommitLifecycleTests.aCellEditEndedByFocusLossIsStillOneUndoStep()
+	EditorPresentationUITests.testACellEditCommitsUndoesAndRedoesThroughNativeControls()
+
+** TEST FAILED **
+
+Testing started

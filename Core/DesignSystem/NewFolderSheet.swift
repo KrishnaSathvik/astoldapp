@@ -1,11 +1,16 @@
 import SwiftUI
 
-/// Names a new folder. Full screen, in the same black-and-white ground as the library,
-/// with the sage folder mark and the slate confirm used in the header.
+/// Names a new folder, under the shared `DSSheetHeader` (slate confirm).
+///
+/// B4: a native sheet on iPhone (owner-approved for short folder tasks), not a full-screen cover. It
+/// opens at the medium detent and can be pulled to large; at accessibility text sizes it opens large,
+/// so the field never sits behind the keyboard. Once a name is typed, a swipe can't throw it away —
+/// Cancel is the deliberate way out. Validation, focus and `onCreate` are unchanged.
 struct NewFolderSheet: View {
     var onCreate: (String) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var name = ""
     @FocusState private var focused: Bool
 
@@ -15,47 +20,25 @@ struct NewFolderSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: DSSpacing.s6) {
-                Button("Cancel", action: { dismiss() })
-                    .font(.body)
-                    .foregroundStyle(Color.ds.textPrimary)
-                    .accessibilityLabel("Cancel")
+            DSSheetHeader(
+                title: "New Folder",
+                onCancel: { dismiss() },
+                confirm: .init(accessibilityLabel: "Create folder", identifier: "new-folder-create",
+                               isEnabled: !trimmed.isEmpty, action: create)
+            )
+            .padding(.top, DSSpacing.s2)
+            .padding(.bottom, DSSpacing.s6)
 
-                Spacer(minLength: DSSpacing.s4)
-
-                Text("New Folder")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(Color.ds.textPrimary)
-
-                Spacer(minLength: DSSpacing.s4)
-
-                Button(action: create) {
-                    Image(systemName: "checkmark")
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(trimmed.isEmpty ? Color.ds.textTertiary : Color.ds.iconCompose)
-                        .frame(width: 36, height: 36)
-                }
-                .buttonStyle(.plain)
-                .disabled(trimmed.isEmpty)
-                .accessibilityLabel("Create folder")
-                .accessibilityIdentifier("new-folder-create")
-            }
-            .padding(.horizontal, DSSpacing.s6)
-            .padding(.top, DSSpacing.s3)
-            .padding(.bottom, DSSpacing.s8)
-
-            Text("Name")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(Color.ds.iconCalendar)
-                .textCase(.uppercase)
-                .tracking(1.2)
+            DSSectionHeader("Name", spacing: .none)
                 .padding(.horizontal, DSSpacing.s6)
                 .padding(.bottom, DSSpacing.s3)
 
             HStack(spacing: DSSpacing.s3) {
-                Image(systemName: "folder.fill")
+                // Neutral (B4): a folder glyph in a field is decoration, not a control, so it takes no
+                // accent (RULES.md §4). It was Calendar sage.
+                Image(systemName: "folder")
                     .font(.title3)
-                    .foregroundStyle(Color.ds.iconCalendar)
+                    .foregroundStyle(Color.ds.textSecondary)
                     .accessibilityHidden(true)
                 TextField("Name", text: $name)
                     .font(.ds.editorBody)
@@ -81,6 +64,11 @@ struct NewFolderSheet: View {
         .background(Color.ds.groupedCanvas.ignoresSafeArea())
         #if os(macOS)
         .frame(minWidth: 380, minHeight: 220)
+        #else
+        .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.medium, .large])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(Color.ds.groupedCanvas)
+        .interactiveDismissDisabled(!trimmed.isEmpty)
         #endif
         .onAppear { focused = true }
     }

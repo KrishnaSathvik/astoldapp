@@ -1,0 +1,121 @@
+Attributes: Application, 0x105c5c930, pid: 79417, label: 'As Told'
+Element subtree:
+ →Application, 0x105c5c930, pid: 79417, label: 'As Told'
+    Window (Main), 0x105c5dfd0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x105c5d150, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x105c5cd30, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x105c5d570, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x105c5d990, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x105c5c2f0, {{0.0, 0.0}, {440.0, 956.0}}
+                NavigationBar, 0x105c5bed0, {{0.0, 62.0}, {440.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                  Other, 0x105c2bc80, {{24.0, 66.0}, {36.0, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                    Other, 0x105c4ad80, {{24.0, 66.0}, {36.0, 36.0}}
+                      Button, 0x105c4b1a0, {{32.0, 66.0}, {20.3, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                  Other, 0x105c26570, {{136.7, 76.0}, {166.3, 16.0}}
+                    Other, 0x105c5e3f0, {{136.7, 76.0}, {166.3, 16.0}}
+                      StaticText, 0x10531ca80, {{136.7, 76.3}, {166.3, 15.7}}, label: 'Last edited November 4, 2026 at 09:41'
+                  Other, 0x105307080, {{380.0, 66.0}, {36.0, 36.0}}, identifier: 'Share', label: 'Share note'
+                    Other, 0x10532fff0, {{380.0, 66.0}, {36.0, 36.0}}
+                      Button, 0x105318960, {{383.7, 66.0}, {28.7, 36.0}}, identifier: 'Share', label: 'Share note'
+                Other, 0x10531afe0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10530c7e0, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x105317b00, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x10531ded0, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x10531fc10, {{20.0, 132.0}, {400.0, 395.0}}
+                          Other, 0x105326090, {{20.0, -585.3}, {400.0, 28.0}}
+                            TextField, 0x105328270, {{20.0, -585.3}, {400.0, 28.0}}, identifier: 'Title', placeholderValue: 'Title', value: Alaska planning
+                          TextView, 0x105330a60, {{20.0, 132.0}, {400.0, 395.0}}, value: Line 1 of a long n..., Keyboard Focused
+                            Other, 0x105329790, {{20.0, -585.3}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                              Other, 0x105323870, {{20.0, -585.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                Other, 0x1053428e0, {{12.8, -598.8}, {16.5, 16.5}}
+                                Other, 0x1053420a0, {{20.0, -585.3}, {2.0, 0.0}}
+                              Other, 0x105340e80, {{20.0, -585.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                Other, 0x1053424c0, {{12.8, -598.8}, {16.5, 16.5}}
+                                Other, 0x10534a9a0, {{20.0, -585.3}, {2.0, 0.0}}
+                        Button, 0x10534a780, {{95.7, 547.0}, {44.0, 44.0}}, label: 'Style'
+                          Button, 0x10534aac0, {{95.7, 547.0}, {44.0, 44.0}}
+                            Image, 0x10534abe0, {{95.7, 547.0}, {44.0, 44.0}}, identifier: 'textformat', label: 'Text Formatting'
+                        Button, 0x10534ad00, {{143.7, 547.0}, {44.0, 44.0}}, identifier: 'list.bullet', label: 'Bulleted List'
+                        Button, 0x10534ae20, {{191.7, 547.0}, {44.0, 44.0}}, identifier: 'list.number', label: 'Numbered List'
+                        Button, 0x10534af40, {{239.7, 547.0}, {44.0, 44.0}}, identifier: 'checklist', label: 'Checklist'
+                        Button, 0x10534b060, {{300.0, 547.0}, {44.0, 44.0}}, identifier: 'mic.fill', label: 'Start recording'
+                Other, 0x10534b180, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10534b2a0, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x10534b3c0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10534b4e0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10534b600, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10534b720, {{0.0, 611.0}, {440.0, 345.0}}
+          Other, 0x10534b840, {{0.0, 611.0}, {440.0, 345.0}}, identifier: 'inputView'
+    Window, 0x10534b960, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10534ba80, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10534bba0, {{0.0, 611.0}, {440.0, 345.0}}
+          Other, 0x10534bcc0, {{0.0, 611.0}, {440.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x10534bde0, {{0.0, 611.0}, {440.0, 44.0}}
+              Other, 0x10534bf00, {{0.0, 611.0}, {440.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x10534c020, {{0.0, 11.0}, {440.0, 1244.0}}
+                  ScrollView, 0x10534c140, {{0.0, 611.0}, {440.0, 44.0}}
+                Other, 0x10534c260, {{0.0, 611.0}, {440.0, 44.0}}
+                  Other, 0x10534c380, {{0.0, 611.0}, {440.0, 44.0}}, label: 'Typing Predictions'
+                    Other, 0x10534c4a0, {{0.0, 611.0}, {440.0, 44.0}}
+                      Other, 0x10534c5c0, {{0.0, 611.0}, {440.0, 44.0}}
+                        Other, 0x10534c6e0, {{0.0, 611.0}, {146.7, 44.0}}, label: '“loc”'
+                        Other, 0x10534c800, {{146.7, 611.0}, {146.7, 44.0}}, label: 'local'
+                        Other, 0x10534c920, {{293.3, 611.0}, {146.7, 44.0}}, label: 'location'
+          Other, 0x10534ca40, {{0.0, 611.0}, {440.0, 345.0}}
+            Other, 0x10534cb60, {{0.0, 611.0}, {440.0, 345.0}}
+              Other, 0x10534cc80, {{0.0, 611.0}, {440.0, 345.0}}
+          Other, 0x10534cda0, {{0.0, 655.0}, {440.0, 243.0}}
+            Keyboard, 0x10534cec0, {{0.0, 655.0}, {440.0, 243.0}}
+              Other, 0x10534cfe0, {{0.0, 655.0}, {440.0, 243.0}}
+                Other, 0x10534d100, {{0.0, 655.0}, {440.0, 243.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x10534d220, {{0.0, 655.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x10534d340, {{4.7, 662.0}, {43.0, 56.0}}, label: 'q'
+                  Key, 0x10534d460, {{47.7, 662.0}, {43.3, 56.0}}, label: 'w'
+                  Key, 0x10534d580, {{91.0, 662.0}, {43.3, 56.0}}, label: 'e'
+                  Key, 0x10534d6a0, {{134.3, 662.0}, {43.3, 56.0}}, label: 'r'
+                  Key, 0x10534d7c0, {{177.7, 662.0}, {43.3, 56.0}}, label: 't'
+                  Key, 0x10534d8e0, {{221.0, 662.0}, {43.3, 56.0}}, label: 'y'
+                  Key, 0x10534da00, {{264.3, 662.0}, {43.3, 56.0}}, label: 'u'
+                  Key, 0x10534db20, {{307.7, 662.0}, {43.3, 56.0}}, label: 'i'
+                  Key, 0x10534dc40, {{351.0, 662.0}, {43.3, 56.0}}, label: 'o'
+                  Key, 0x10534dd60, {{394.3, 662.0}, {43.3, 56.0}}, label: 'p'
+                  Key, 0x10534de80, {{0.0, 655.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x10534dfa0, {{0.0, 655.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x10534e0c0, {{26.0, 718.0}, {43.3, 56.0}}, label: 'a'
+                  Key, 0x10534e1e0, {{69.3, 718.0}, {43.3, 56.0}}, label: 's'
+                  Key, 0x10534e300, {{112.7, 718.0}, {43.3, 56.0}}, label: 'd'
+                  Key, 0x10534e420, {{156.0, 718.0}, {43.3, 56.0}}, label: 'f'
+                  Key, 0x10534e540, {{199.3, 718.0}, {43.3, 56.0}}, label: 'g'
+                  Key, 0x10534e660, {{242.7, 718.0}, {43.3, 56.0}}, label: 'h'
+                  Key, 0x10534e780, {{286.0, 718.0}, {43.3, 56.0}}, label: 'j'
+                  Key, 0x10534e8a0, {{329.3, 718.0}, {43.3, 56.0}}, label: 'k'
+                  Key, 0x10534e9c0, {{372.7, 718.0}, {43.3, 56.0}}, label: 'l'
+                  Key, 0x10534eae0, {{0.0, 655.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Button, 0x10534ec00, {{4.7, 774.0}, {56.0, 56.0}}, identifier: 'shift', label: 'shift'
+                  Key, 0x10534ed20, {{0.0, 655.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x10534ee40, {{69.3, 774.0}, {43.3, 56.0}}, label: 'z'
+                  Key, 0x10534ef60, {{112.7, 774.0}, {43.3, 56.0}}, label: 'x'
+                  Key, 0x10534f1d0, {{156.0, 774.0}, {43.3, 56.0}}, label: 'c'
+                  Key, 0x10534f2f0, {{199.3, 774.0}, {43.3, 56.0}}, label: 'v'
+                  Key, 0x10534f410, {{242.7, 774.0}, {43.3, 56.0}}, label: 'b'
+                  Key, 0x10534f530, {{286.0, 774.0}, {43.3, 56.0}}, label: 'n'
+                  Key, 0x10534f650, {{329.3, 774.0}, {43.3, 56.0}}, label: 'm'
+                  Key, 0x10534f770, {{0.0, 655.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x10534f890, {{381.3, 774.0}, {56.3, 56.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x10534f9b0, {{4.7, 830.0}, {108.0, 56.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x10534fad0, {{112.7, 830.0}, {216.7, 56.0}}, identifier: 'space', label: ' '
+                  Button, 0x10534fbf0, {{329.3, 830.0}, {108.3, 56.0}}, identifier: 'Return', label: 'return'
+          Other, 0x10534ff10, {{0.0, 655.0}, {440.0, 301.0}}
+            Button, 0x105350030, {{2.5, 887.7}, {80.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x105350150, {{2.5, 887.7}, {0.0, 0.0}}
+            Button, 0x105350270, {{357.4, 887.4}, {80.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x105350390, {{357.4, 887.4}, {0.0, 0.0}}
+            Button, 0x1053504b0, {{357.4, 887.4}, {80.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1053505d0, {{357.4, 887.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x105c5c930, pid: 79417, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x1053513b0, pid: 79417, label: 'As Told'
+  }

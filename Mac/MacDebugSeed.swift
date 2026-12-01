@@ -1,4 +1,5 @@
 #if DEBUG
+import AppKit
 import Foundation
 import SwiftData
 
@@ -59,6 +60,14 @@ enum MacDebugSeed {
 
         if seedLibrary {
             seedPopulatedLibrary(in: context)
+            // `-seedLongTitle` (B6 screenshots, ephemeral store only): one more standalone note whose
+            // title is longer than the reading column, to show how the title field wraps.
+            if args.contains("-seedLongTitle") && args.contains("-inMemoryStore") {
+                context.insert(Note(title: longTitle,
+                                    body: "The road climbs for an hour after the last town. Nobody else was out.",
+                                    createdAt: AppClock.now.addingTimeInterval(-60),
+                                    updatedAt: AppClock.now.addingTimeInterval(-60)))
+            }
             try? context.save()
             return nil
         }
@@ -200,6 +209,51 @@ enum MacDebugSeed {
         }
     }
 
+    /// The `-seedLongTitle` note's title.
+    static let longTitle = "Notes from the long winter drive through the park, written at the overlook before the light went"
+
+    /// A `-windowSize` screenshot run that restored no window (the zero-window start noted in Batch 4)
+    /// performs File ▸ New Note, which — with no window to act on — only opens the main window.
+    @MainActor
+    static func ensureScreenshotWindow() {
+        guard UserDefaults.standard.string(forKey: "windowSize") != nil,
+              ProcessInfo.processInfo.arguments.contains("-inMemoryStore") else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(1500))
+            guard !NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeMain }),
+                  let menu = NSApp.mainMenu else { return }
+            for top in menu.items {
+                guard let sub = top.submenu,
+                      let index = sub.items.firstIndex(where: { $0.title == "New Note" }) else { continue }
+                sub.performActionForItem(at: index)
+                return
+            }
+        }
+    }
+
+    /// `-windowSize <w>x<h>` (B6 screenshots): the first window's frame size in points, so a capture
+    /// can be taken at the compact and expanded sizes without UI automation. DEBUG only.
+    @MainActor
+    static func applyWindowSize() {
+        guard let raw = UserDefaults.standard.string(forKey: "windowSize") else { return }
+        let parts = raw.split(separator: "x").compactMap { Double($0) }
+        guard parts.count == 2 else { return }
+        Task { @MainActor in
+            for _ in 0..<20 {
+                if let window = NSApp.windows.first(where: { $0.isVisible && $0.canBecomeMain }) {
+                    var frame = window.frame
+                    frame.origin.y += frame.height - parts[1]
+                    frame.size = CGSize(width: parts[0], height: parts[1])
+                    window.setFrame(frame, display: true)
+                    NSApp.activate()
+                    window.makeKeyAndOrderFront(nil)
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(100))
+            }
+        }
+    }
+
     /// A believable library: four folders, notes in three of them, and a few standalone notes.
     private static func seedPopulatedLibrary(in context: ModelContext) {
         let cal = Calendar.current
@@ -257,7 +311,7 @@ enum MacDebugSeed {
              "Thinking about a winter trip — instead of staying the whole week in Anchorage we could rent a car and drive down toward Seward for a couple of nights.",
              at(3, 21, 12), learning),
             ("Quarterly planning",
-             "Three things that matter this quarter: ship the Mac app, keep the iPhone app steady, and write the release notes as we go.",
+             "Three things that matter this quarter: finish the client proposal, visit the shop on Thursday, and leave Friday afternoon clear.",
              at(0, 11, 20), work),
             ("Call with the printer",
              "They can do the run in two weeks if the files are in by Friday. Ask about the paper weight again.",

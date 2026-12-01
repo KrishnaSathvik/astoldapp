@@ -1,0 +1,222 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=FA3CCD82-0E9F-4AD0-B497-FAB4B49495AE" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/16b31ed8-d14f-4a07-898f-3f0fc8ae624b/scratchpad/dd-ui -parallel-testing-enabled NO "-only-testing:YourlyUITests/VoiceTerminationRecoveryUITests"
+
+2026-11-24 12:45:15.128 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:45:30.254229-0600 YourlyUITests-Runner[69765:12372236] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-24 12:45:33.179.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-24 12:45:33.179.
+Test Suite 'VoiceTerminationRecoveryUITests' started at 2026-11-24 12:45:33.180.
+Test Case '-[YourlyUITests.VoiceTerminationRecoveryUITests testARecordingKilledMidCaptureIsOfferedBackAndBecomesANoteOnlyWhenAsked]' started.
+    t =     0.00s Start Test at 2026-11-24 12:45:33.180
+    t =     0.39s Set Up
+    t =     0.39s Open com.astold.app
+    t =     0.39s     Launch com.astold.app
+2026-11-24 12:45:34.009 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:45:34.009 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:45:34.119 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.08s         Setting up automation session
+    t =     3.07s         Wait for com.astold.app to idle
+    t =     5.04s Waiting 15.0s for "New voice note" Button to exist
+    t =     6.12s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =     6.12s         Checking existence of `"New voice note" Button`
+    t =     6.25s Tap "New voice note" Button
+    t =     6.25s     Wait for com.astold.app to idle
+    t =     6.26s     Find the "New voice note" Button
+    t =     6.27s     Check for interrupting elements affecting "New voice note" Button
+    t =     6.31s     Synthesize event
+    t =     6.71s     Wait for com.astold.app to idle
+    t =     6.97s Waiting 10.0s for "Done" Button to exist
+    t =     8.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =     8.05s         Checking existence of `"Done" Button`
+    t =    11.08s Terminate com.astold.app:69904
+2026-11-24 12:45:44.293 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:45:44.294 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    12.10s Open com.astold.app
+    t =    12.10s     Launch com.astold.app
+2026-11-24 12:45:45.285 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:45:45.285 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:45:45.300 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    12.33s         Setting up automation session
+    t =    13.14s         Wait for com.astold.app to idle
+    t =    14.73s Waiting 15.0s for "We saved a recording from when As Told last closed." StaticText to exist
+    t =    15.80s     Checking `Expect predicate `existsNoRetry == 1` for object "We saved a recording from when As Told last closed." StaticText`
+    t =    15.80s         Checking existence of `"We saved a recording from when As Told last closed." StaticText`
+    t =    15.87s Checking existence of `"Delete Recording" Button`
+    t =    15.88s Get number of matches for: Elements matching predicate '"Transcribe" IN identifiers'
+    t =    15.90s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "library-note-"'
+    t =    15.92s Tap "Transcribe" Button
+    t =    15.92s     Wait for com.astold.app to idle
+    t =    15.92s     Find the "Transcribe" Button
+    t =    15.94s     Check for interrupting elements affecting "Transcribe" Button
+    t =    15.96s     Synthesize event
+    t =    16.24s     Wait for com.astold.app to idle
+    t =    17.11s Waiting 15.0s for TextView (First Match) to exist
+    t =    18.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    18.18s         Checking existence of `TextView (First Match)`
+    t =    18.22s Tear Down
+Test Case '-[YourlyUITests.VoiceTerminationRecoveryUITests testARecordingKilledMidCaptureIsOfferedBackAndBecomesANoteOnlyWhenAsked]' passed (18.577 seconds).
+Test Case '-[YourlyUITests.VoiceTerminationRecoveryUITests testDeletingTheRecoveredRecordingMeansItIsNeverOfferedAgain]' started.
+    t =     0.00s Start Test at 2026-11-24 12:45:51.759
+    t =     0.05s Set Up
+    t =     0.05s Open com.astold.app
+    t =     0.05s     Launch com.astold.app
+    t =     0.06s         Terminate com.astold.app:70111
+2026-11-24 12:45:51.847 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:45:51.847 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:45:52.859 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:45:52.859 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:45:52.866 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.32s         Setting up automation session
+    t =     2.10s         Wait for com.astold.app to idle
+    t =     3.47s Waiting 15.0s for "New voice note" Button to exist
+    t =     4.54s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =     4.54s         Checking existence of `"New voice note" Button`
+    t =     4.65s Tap "New voice note" Button
+    t =     4.65s     Wait for com.astold.app to idle
+    t =     4.65s     Find the "New voice note" Button
+    t =     4.67s     Check for interrupting elements affecting "New voice note" Button
+    t =     4.68s     Synthesize event
+    t =     4.98s     Wait for com.astold.app to idle
+    t =     5.08s Waiting 10.0s for "Done" Button to exist
+    t =     6.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =     6.16s         Checking existence of `"Done" Button`
+    t =     9.21s Terminate com.astold.app:70246
+2026-11-24 12:46:00.993 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:00.994 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    10.32s Open com.astold.app
+    t =    10.32s     Launch com.astold.app
+2026-11-24 12:46:02.079 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:46:02.079 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:46:02.090 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    10.54s         Setting up automation session
+    t =    11.30s         Wait for com.astold.app to idle
+    t =    12.72s Waiting 15.0s for "Delete Recording" Button to exist
+    t =    13.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete Recording" Button`
+    t =    13.80s         Checking existence of `"Delete Recording" Button`
+    t =    13.89s Tap "Delete Recording" Button
+    t =    13.89s     Wait for com.astold.app to idle
+    t =    13.89s     Find the "Delete Recording" Button
+    t =    13.91s     Check for interrupting elements affecting "Delete Recording" Button
+    t =    13.93s     Synthesize event
+    t =    14.22s     Wait for com.astold.app to idle
+    t =    14.56s Waiting 10.0s for "New voice note" Button to exist
+    t =    15.62s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =    15.62s         Checking existence of `"New voice note" Button`
+    t =    15.65s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "library-note-"'
+    t =    15.67s Terminate com.astold.app:70402
+2026-11-24 12:46:07.443 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:07.443 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    16.77s Open com.astold.app
+    t =    16.77s     Launch com.astold.app
+2026-11-24 12:46:08.534 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:46:08.534 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:46:08.545 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    16.99s         Setting up automation session
+    t =    17.76s         Wait for com.astold.app to idle
+    t =    19.11s Waiting 15.0s for "New voice note" Button to exist
+    t =    20.18s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =    20.18s         Checking existence of `"New voice note" Button`
+    t =    20.26s Waiting 3.0s for "We saved a recording from when As Told last closed." StaticText to exist
+    t =    21.33s     Checking `Expect predicate `existsNoRetry == 1` for object "We saved a recording from when As Told last closed." StaticText`
+    t =    21.33s         Checking existence of `"We saved a recording from when As Told last closed." StaticText`
+    t =    21.37s         Capturing element debug description
+    t =    22.34s     Checking `Expect predicate `existsNoRetry == 1` for object "We saved a recording from when As Told last closed." StaticText`
+    t =    22.34s         Checking existence of `"We saved a recording from when As Told last closed." StaticText`
+    t =    22.36s         Capturing element debug description
+    t =    23.27s     Checking `Expect predicate `existsNoRetry == 1` for object "We saved a recording from when As Told last closed." StaticText`
+    t =    23.27s         Checking existence of `"We saved a recording from when As Told last closed." StaticText`
+    t =    23.28s         Capturing element debug description
+    t =    23.29s     Checking existence of `"We saved a recording from when As Told last closed." StaticText`
+    t =    23.30s Collecting debug information to assist test failure triage
+    t =    23.30s     Requesting snapshot of accessibility hierarchy for app with pid 70515
+    t =    23.33s Tear Down
+Test Case '-[YourlyUITests.VoiceTerminationRecoveryUITests testDeletingTheRecoveredRecordingMeansItIsNeverOfferedAgain]' passed (23.564 seconds).
+Test Case '-[YourlyUITests.VoiceTerminationRecoveryUITests testDismissingTheOfferKeepsTheRecording]' started.
+    t =     0.00s Start Test at 2026-11-24 12:46:15.323
+    t =     0.02s Set Up
+    t =     0.02s Open com.astold.app
+    t =     0.02s     Launch com.astold.app
+    t =     0.02s         Terminate com.astold.app:70515
+2026-11-24 12:46:15.356 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:15.356 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:16.431 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:46:16.431 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:46:16.441 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.32s         Setting up automation session
+    t =     2.06s         Wait for com.astold.app to idle
+    t =     3.42s Waiting 15.0s for "New voice note" Button to exist
+    t =     4.46s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =     4.46s         Checking existence of `"New voice note" Button`
+    t =     4.52s Tap "New voice note" Button
+    t =     4.52s     Wait for com.astold.app to idle
+    t =     4.52s     Find the "New voice note" Button
+    t =     4.54s     Check for interrupting elements affecting "New voice note" Button
+    t =     4.56s     Synthesize event
+    t =     4.85s     Wait for com.astold.app to idle
+    t =     4.90s Waiting 10.0s for "Done" Button to exist
+    t =     5.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =     5.98s         Checking existence of `"Done" Button`
+    t =     9.02s Terminate com.astold.app:70641
+2026-11-24 12:46:24.370 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:24.370 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    10.03s Open com.astold.app
+    t =    10.03s     Launch com.astold.app
+2026-11-24 12:46:25.355 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:46:25.355 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:46:25.370 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    10.25s         Setting up automation session
+    t =    11.01s         Wait for com.astold.app to idle
+    t =    12.44s Waiting 15.0s for "We saved a recording from when As Told last closed." StaticText to exist
+    t =    13.51s     Checking `Expect predicate `existsNoRetry == 1` for object "We saved a recording from when As Told last closed." StaticText`
+    t =    13.51s         Checking existence of `"We saved a recording from when As Told last closed." StaticText`
+    t =    13.60s Swipe down Target Application 'com.astold.app'
+    t =    13.60s     Wait for com.astold.app to idle
+    t =    13.60s     Find the Target Application 'com.astold.app'
+    t =    13.62s     Check for interrupting elements affecting "As Told" Application
+    t =    13.63s     Synthesize event
+    t =    14.02s     Wait for com.astold.app to idle
+    t =    14.03s Waiting 10.0s for "New voice note" Button to exist
+    t =    15.11s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =    15.11s         Checking existence of `"New voice note" Button`
+    t =    15.15s Terminate com.astold.app:70799
+2026-11-24 12:46:30.487 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:30.487 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    16.23s Open com.astold.app
+    t =    16.23s     Launch com.astold.app
+2026-11-24 12:46:31.559 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 12:46:31.559 xcodebuild[69266:12369002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 12:46:31.566 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    16.45s         Setting up automation session
+    t =    17.18s         Wait for com.astold.app to idle
+    t =    18.58s Waiting 15.0s for "We saved a recording from when As Told last closed." StaticText to exist
+    t =    19.63s     Checking `Expect predicate `existsNoRetry == 1` for object "We saved a recording from when As Told last closed." StaticText`
+    t =    19.63s         Checking existence of `"We saved a recording from when As Told last closed." StaticText`
+    t =    19.70s Tap "Delete Recording" Button
+    t =    19.70s     Wait for com.astold.app to idle
+    t =    19.70s     Find the "Delete Recording" Button
+    t =    19.72s     Check for interrupting elements affecting "Delete Recording" Button
+    t =    19.74s     Synthesize event
+    t =    20.03s     Wait for com.astold.app to idle
+    t =    20.38s Tear Down
+Test Case '-[YourlyUITests.VoiceTerminationRecoveryUITests testDismissingTheOfferKeepsTheRecording]' passed (20.735 seconds).
+Test Suite 'VoiceTerminationRecoveryUITests' passed at 2026-11-24 12:46:36.059.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 62.876 (62.879) seconds
+Test Suite 'YourlyUITests.xctest' passed at 2026-11-24 12:46:36.061.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 62.876 (62.882) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 12:46:36.063.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 62.876 (62.884) seconds
+2026-11-24 12:46:36.114 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:36.115 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:36.145 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:36.145 xcodebuild[69266:12369002] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 12:46:36.442 xcodebuild[69266:12369002] [MT] IDETestOperationsObserverDebug: 84.536 elapsed -- Testing started completed.
+2026-11-24 12:46:36.442 xcodebuild[69266:12369002] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-24 12:46:36.442 xcodebuild[69266:12369002] [MT] IDETestOperationsObserverDebug: 84.536 sec, +84.536 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/16b31ed8-d14f-4a07-898f-3f0fc8ae624b/scratchpad/dd-ui/Logs/Test/Test-Yourly-2026.11.24_12-45-11--0600.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -202,15 +202,18 @@ final class VoiceCaptureModel {
     /// only thing left to do to the file is send it or delete it.
     convenience init(recovering recording: RetainedVoiceRecording,
                      service: TranscriptionService,
+                     consent: TranscriptionConsentStoring? = nil,
                      allowance: VoiceAllowanceStoring? = nil,
                      now: @escaping @Sendable () -> Date = Date.init,
                      retention: RetainedRecordingStoring = UserDefaultsRetainedRecording(),
                      onTranscript: @escaping (String) -> Void) {
         self.init(recorder: RecoveredRecordingFile(),
                   service: service,
-                  // The recording was already sent once, which cannot have happened before the
-                  // disclosure was accepted. Asking again would be asking a second time.
-                  consent: AlwaysGrantedTranscriptionConsent(),
+                  // A recording kept after a failed send was already sent once, which cannot have
+                  // happened before the disclosure was accepted; asking again would be asking twice.
+                  // A recording the app was *closed* during may never have been sent, and may predate
+                  // the disclosure, so it gets the real question (A1, `RULES.md` §2).
+                  consent: consent ?? (recording.origin == .interrupted ? nil : AlwaysGrantedTranscriptionConsent()),
                   allowance: allowance,
                   now: now,
                   retention: retention,
@@ -498,6 +501,10 @@ final class VoiceCaptureModel {
         finishing = nil
         abandonTranscription()
         recorder.cancel()
+        // The recorder deletes the file it opened. A capture that has moved on to its encoded upload
+        // holds a different file, and Cancel means that one too — a leftover would be offered back at
+        // the next launch as a recording nobody cancelled.
+        if let url = audio?.url { recorder.cleanup(url) }
         forgetIfRemembered(audio?.url)
         audio = nil
         recorded = RecordedDuration()
@@ -514,6 +521,11 @@ final class VoiceCaptureModel {
     /// connection is the normal reason a retry is needed, and the second attempt is the one most
     /// likely to work (`docs/10-voice-v2.md` §13).
     func retry() {
+        // One request at a time. A second tap while the first is still on its way would be a second
+        // upload of the same words (A1).
+        // `work` is the live attempt; leaving mid-upload abandons it (and clears this) while
+        // deliberately leaving the phase as it was, so the phase alone cannot answer the question.
+        guard phase != .finishing, !(phase == .transcribing && work != nil) else { return }
         guard let recording = retainedRecording else {
             // Nothing retained: the failure was one the same audio cannot get past, and its
             // recording was deleted when it happened.
@@ -526,6 +538,8 @@ final class VoiceCaptureModel {
             deleteRecording()
             return
         }
+        // A recording recovered after the app closed may never have been through the disclosure.
+        guard consent.hasConsented else { phase = .needsConsent; return }
         transcribe(recording.url)
     }
 
@@ -619,8 +633,18 @@ final class VoiceCaptureModel {
         let generation = attempt
         phase = .transcribing
         work = Task { [service, onTranscript, origin] in
+            // The file this attempt is about. It changes once: from the crash-tolerant capture to the
+            // encoded upload, the moment the upload exists.
+            var current = url
             do {
-                let result = try await service.transcribe(audioURL: url, requestID: UUID())
+                if RecordingEncoder.needsEncoding(url) {
+                    let encoded = try await RecordingEncoder.encode(url)
+                    guard adoptEncoded(encoded, replacing: url) else { return }
+                    current = encoded
+                    // Encoding takes time. An attempt abandoned meanwhile is not sent at all.
+                    guard isCurrentAttempt(generation) else { return }
+                }
+                let result = try await service.transcribe(audioURL: current, requestID: UUID())
                 guard isCurrentAttempt(generation) else { return }
                 VoiceDiagnostics.transcriptReceived(origin: origin, characters: result.text.count)
                 onTranscript(result.text)          // editor owns insertion
@@ -643,12 +667,37 @@ final class VoiceCaptureModel {
                     // what stops the one after it from being lost too.
                     allowance.markUnavailable(until: resetsAt)
                 }
-                settle(e, for: url)
+                settle(e, for: current)
             } catch {
                 guard isCurrentAttempt(generation) else { return }
-                settle(.serviceUnavailable, for: url)
+                // Includes an encode that failed: the capture is untouched, and kept for Retry.
+                settle(.serviceUnavailable, for: current)
             }
         }
+    }
+
+    /// Make the encoded upload the file this capture holds, then delete the capture it came from.
+    ///
+    /// The order is the safety: the new file is held — and remembered, if the old one was — before the
+    /// old one is deleted, so a termination between the two steps leaves two copies, never none. Returns
+    /// `false`, deleting the encoded file, when the capture no longer holds the recording at all
+    /// (cancelled or discarded while it was encoding).
+    private func adoptEncoded(_ encoded: URL, replacing capture: URL) -> Bool {
+        switch audio {
+        case .held(let held) where held == capture:
+            audio = .held(encoded)
+        case .retained(let kept) where kept.url == capture:
+            let moved = RetainedVoiceRecording(url: encoded, retainedAt: kept.retainedAt, origin: kept.origin)
+            audio = .retained(moved)
+            if retention.remembered?.url.lastPathComponent == capture.lastPathComponent {
+                retention.remember(moved)
+            }
+        default:
+            try? FileManager.default.removeItem(at: encoded)
+            return false
+        }
+        recorder.cleanup(capture)
+        return true
     }
 
     /// Whether a result belongs to the attempt this capture is still waiting on.

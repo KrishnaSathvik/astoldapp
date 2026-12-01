@@ -61,15 +61,15 @@ struct MacSidebarView: View {
                 // Interactive headings are rows: native section headers flatten their buttons
                 // into static text in the accessibility tree.
                 Section {
-                    MacSidebarSectionHeader(title: "Folders", tint: MacTint.folder) {
-                        MacAddButton(symbol: "folder.badge.plus", tint: MacTint.folder,
+                    MacSidebarSectionHeader(title: "Folders") {
+                        MacAddButton(symbol: "folder.badge.plus", tint: MacTint.compose,
                                      help: "New Folder (⇧⌘N)", identifier: "mac-new-folder",
                                      action: onNewFolder)
                     }
                     .selectionDisabled()
 
                     if visibleProjects.isEmpty {
-                        MacSidebarStartRow(symbol: "folder.badge.plus", tint: MacTint.folder,
+                        MacSidebarStartRow(symbol: "folder.badge.plus", tint: MacTint.compose,
                                            title: "New Folder", identifier: "mac-no-folders") {
                             onNewFolder()
                         }
@@ -81,7 +81,7 @@ struct MacSidebarView: View {
                 }
 
                 Section {
-                    MacSidebarSectionHeader(title: "Notes", tint: MacTint.note) {
+                    MacSidebarSectionHeader(title: "Notes") {
                         // These notes live outside folders. A voice note started here does too.
                         HStack(spacing: 4) {
                             MacAddButton(symbol: "mic", tint: MacTint.voice,
@@ -91,7 +91,7 @@ struct MacSidebarView: View {
                                          identifier: "mac-new-voice-note",
                                          action: onNewVoiceNote)
                                 .disabled(!MacTranscriptionConfig.isVoiceAvailable)
-                            MacAddButton(symbol: "square.and.pencil", tint: MacTint.note,
+                            MacAddButton(symbol: "square.and.pencil", tint: MacTint.compose,
                                          help: "New Note, not in a folder", identifier: "mac-new-standalone-note") {
                                 onNewNote(nil)
                             }
@@ -103,14 +103,16 @@ struct MacSidebarView: View {
                     .selectionDisabled()
 
                     if standalone.isEmpty {
-                        MacSidebarStartRow(symbol: "square.and.pencil", tint: MacTint.note,
+                        MacSidebarStartRow(symbol: "square.and.pencil", tint: MacTint.compose,
                                            title: "New Note", identifier: "mac-no-notes") {
                             onNewNote(nil)
                         }
                         .selectionDisabled()
                     }
                     ForEach(standalone, id: \.id) { note in
-                        MacSidebarNoteRow(note: note)
+                        let selected = navigation.sidebarSelection.contains(.note(note.id))
+                        MacSidebarNoteRow(note: note, isSelected: selected)
+                            .listRowBackground(MacSelectionPlate(isSelected: selected))
                             .tag(MacSidebarItem.note(note.id))
                             .draggable(MacNoteReference(id: note.id))
                             .accessibilityIdentifier("mac-note-\(note.id.uuidString)")
@@ -119,6 +121,7 @@ struct MacSidebarView: View {
             }
             .listStyle(.sidebar)
             .scrollContentBackground(.hidden)
+            .background(MacSourceListChrome())
             .background(Color.ds.canvas)
             .contextMenu(forSelectionType: MacSidebarItem.self) { items in
                 menu(for: items)
@@ -149,7 +152,7 @@ struct MacSidebarView: View {
             .padding(.bottom, DSSpacing.s3)
             .background(Color.ds.canvas)
             .overlay(alignment: .top) {
-                Rectangle().fill(Color.ds.separator.opacity(0.6)).frame(height: 1)
+                Rectangle().fill(Color.ds.separator).frame(height: DSLayout.hairline)
             }
         }
         .onChange(of: navigation.isSearchPresented, initial: true) { _, presented in
@@ -186,10 +189,11 @@ struct MacSidebarView: View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(Color.ds.textTertiary)
+                .foregroundStyle(Color.ds.textSecondary)
+                .accessibilityHidden(true)
             TextField("Search", text: $navigation.searchQuery)
                 .textFieldStyle(.plain)
-                .font(.system(size: 13))
+                .font(.body)
                 .focused($searchFocused)
                 .accessibilityIdentifier("mac-sidebar-search")
                 .onKeyPress(.escape) {
@@ -203,15 +207,23 @@ struct MacSidebarView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 12))
-                        .foregroundStyle(Color.ds.textTertiary)
+                        .foregroundStyle(Color.ds.textSecondary)
                 }
                 .buttonStyle(.plain)
+                .help("Clear Search")
                 .accessibilityLabel("Clear Search")
             }
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, DSSpacing.s2)
         .frame(height: 28)
-        .background(Color.ds.selection.opacity(0.55), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+        .background(Color.ds.selection.opacity(0.55), in: RoundedRectangle(cornerRadius: DSRadius.control, style: .continuous))
+        // The plain field draws no system ring, so the plate carries the keyboard focus (B6).
+        .overlay {
+            if searchFocused {
+                RoundedRectangle(cornerRadius: DSRadius.control, style: .continuous)
+                    .strokeBorder(Color.ds.accent, lineWidth: DSInteraction.focusRingWidth)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Search")
     }
@@ -219,13 +231,17 @@ struct MacSidebarView: View {
     // MARK: - Rows
 
     private func folderRow(_ project: Project) -> some View {
-        Label {
+        let selected = navigation.sidebarSelection.contains(.folder(project.id))
+        let ink = selected ? Color.ds.onAccent : Color.ds.textPrimary
+        return Label {
             Text(project.displayName)
+                .foregroundStyle(ink)
                 .lineLimit(1)
                 .truncationMode(.tail)
         } icon: {
-            Image(systemName: "folder.fill")
-                .foregroundStyle(MacTint.folder)
+            // Neutral until selected: a folder row is content, not one of the four functions.
+            Image(systemName: "folder")
+                .foregroundStyle(selected ? Color.ds.onAccent : MacTint.folder)
         }
         .badge(count(in: project))
         .tag(MacSidebarItem.folder(project.id))
@@ -234,13 +250,19 @@ struct MacSidebarView: View {
         } isTargeted: { targeted in
             dropTarget = targeted ? project.id : (dropTarget == project.id ? nil : dropTarget)
         }
-        .listRowBackground(
-            dropTarget == project.id
-                ? RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.ds.selection)
-                    .padding(.horizontal, 10)
-                : nil
-        )
+        .listRowBackground(folderRowPlate(selected: selected, dropping: dropTarget == project.id))
         .accessibilityIdentifier("mac-folder-\(project.id.uuidString)")
+    }
+
+    @ViewBuilder
+    private func folderRowPlate(selected: Bool, dropping: Bool) -> some View {
+        if dropping {
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                .fill(Color.ds.selection)
+                .padding(.horizontal, DSSpacing.s2)
+        } else {
+            MacSelectionPlate(isSelected: selected)
+        }
     }
 
     // MARK: - Context menu
@@ -351,29 +373,24 @@ struct MacSidebarView: View {
 
 // MARK: - Pieces
 
-/// FOLDERS / NOTES, in the section's own colour — the iPhone library's labels — with its “+”.
+/// Folders / Notes — the shared `DSSectionHeader` (neutral, sentence case, as on iPhone) — with the
+/// section's “+” controls. Only those controls carry a function accent.
 private struct MacSidebarSectionHeader<Accessory: View>: View {
     let title: String
-    let tint: Color
     @ViewBuilder var accessory: () -> Accessory
 
     var body: some View {
         HStack(spacing: DSSpacing.s2) {
-            Text(title)
-                .font(.system(size: 11, weight: .bold))
-                .tracking(0.9)
-                .textCase(.uppercase)
-                .foregroundStyle(tint)
+            DSSectionHeader(title, spacing: .sidebar)
             Spacer(minLength: 0)
             accessory()
         }
         .accessibilityElement(children: .contain)
-        .padding(.top, DSSpacing.s2)
-        .padding(.bottom, 2)
     }
 }
 
-/// What an empty section offers instead of a grey sentence: the way to start one.
+/// What an empty section offers instead of a grey sentence: the way to start one. The glyph keeps
+/// its Compose accent; the words are neutral ink (B6 — an accent never colours text).
 private struct MacSidebarStartRow: View {
     let symbol: String
     let tint: Color
@@ -381,26 +398,23 @@ private struct MacSidebarStartRow: View {
     let identifier: String
     var action: () -> Void
 
-    @State private var hovering = false
-
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: DSSpacing.s2) {
                 Image(systemName: symbol)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(tint)
                     .frame(width: 20)
+                    .accessibilityHidden(true)
                 Text(title)
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(tint)
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(Color.ds.textPrimary)
                 Spacer(minLength: 0)
             }
-            .padding(.vertical, 4)
-            .opacity(hovering ? 1 : 0.85)
-            .contentShape(Rectangle())
+            .padding(.vertical, DSSpacing.s1)
+            .padding(.horizontal, DSSpacing.s1)
         }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
+        .buttonStyle(MacPlateButtonStyle(tint: Color.ds.textPrimary))
         .accessibilityIdentifier(identifier)
     }
 }
@@ -408,30 +422,38 @@ private struct MacSidebarStartRow: View {
 /// A standalone note in the sidebar: its title, and one quiet line of what it says.
 private struct MacSidebarNoteRow: View {
     let note: Note
+    var isSelected = false
 
     var body: some View {
         let summary = MacNoteSummary(note)
+        let ink = isSelected ? Color.ds.onAccent : Color.ds.textPrimary
         Label {
             VStack(alignment: .leading, spacing: 1) {
                 Text(summary.title)
+                    .foregroundStyle(ink)
                     .lineLimit(1)
                 if let excerpt = summary.excerpt {
                     Text(excerpt)
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
+                        .font(.ds.preview)
+                        .foregroundStyle(isSelected ? Color.ds.onAccent.opacity(0.72) : Color.ds.textSecondary)
                         .lineLimit(1)
                 }
             }
             .padding(.vertical, 2)
         } icon: {
-            Image(systemName: "doc.text.fill")
-                .foregroundStyle(MacTint.note)
+            // Neutral until selected: a note row is content, not one of the four functions.
+            Image(systemName: "doc.text")
+                .foregroundStyle(isSelected ? Color.ds.onAccent : MacTint.note)
         }
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
 /// Calendar and Settings, kept at the foot of the sidebar however long the library grows.
+///
+/// B6: no tile. The glyph alone carries the function accent (sage Calendar, terracotta Settings);
+/// selection is the neutral `selection` plate plus semibold text, the same as a selected list row.
 private struct MacSidebarPinnedRow: View {
     let title: String
     let symbol: String
@@ -441,25 +463,30 @@ private struct MacSidebarPinnedRow: View {
     var action: () -> Void
 
     @State private var hovering = false
+    @Environment(\.isFocused) private var isFocused
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: DSRadius.control, style: .continuous)
         Button(action: action) {
-            HStack(spacing: 8) {
-                MacIconTile(symbol: symbol, tint: tint, size: 22, filled: isSelected)
+            HStack(spacing: DSSpacing.s2) {
+                Image(systemName: symbol)
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(tint)
+                    .frame(width: 22)
+                    .accessibilityHidden(true)
                 Text(title)
-                    .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
+                    .font(.body.weight(isSelected ? .semibold : .regular))
                     .foregroundStyle(Color.ds.textPrimary)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 6)
             .frame(height: 32)
-            .background(
-                isSelected ? Color.ds.selection : (hovering ? Color.ds.selection.opacity(0.45) : Color.clear),
-                in: RoundedRectangle(cornerRadius: 6, style: .continuous)
-            )
-            .contentShape(Rectangle())
+            .background(isSelected ? Color.ds.selection : (hovering ? Color.ds.selection.opacity(0.5) : Color.clear),
+                        in: shape)
+            .overlay { if isFocused { shape.strokeBorder(Color.ds.accent, lineWidth: DSInteraction.focusRingWidth) } }
+            .contentShape(shape)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(MacRowPressStyle())
         .onHover { hovering = $0 }
         .accessibilityLabel(title)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

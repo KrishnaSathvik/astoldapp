@@ -19,6 +19,7 @@ struct CalendarPage: View {
     var dateSource = CalendarDateSource()
     @Environment(EditorSaveRegistry.self) private var editorSaves: EditorSaveRegistry?
     @Environment(\.modelContext) private var context
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @State private var visibleMonth = AppClock.now
     @State private var selectedDay = Calendar.current.startOfDay(for: AppClock.now)
@@ -123,21 +124,50 @@ struct CalendarPage: View {
         .padding(.vertical, -8)
     }
 
+    /// The month and its arrows. **Side by side, as always, until the text reaches an accessibility
+    /// size; then stacked** (B5, AT-016). At the largest sizes the title shared a line with two arrows
+    /// and broke mid-word ("No-vember"); stacked, the month name has the full width of the page and the
+    /// arrows keep their 44-point targets on a line of their own. Below the accessibility sizes the
+    /// header is exactly what it was — on a 375-point phone the month still wraps beside the arrows
+    /// at a word boundary. Same title, same order, same controls.
     private var monthHeader: some View {
-        HStack {
-            Text(monthTitle)
-                .font(.ds.homeTitle)
-                .foregroundStyle(Color.ds.textPrimary)
-            Spacer()
-            monthArrow("Previous month", "chevron.left", by: -1)
-            monthArrow("Next month", "chevron.right", by: 1)
-                // The right chevron stays on the page margin; only its target reaches past it.
-                .padding(.trailing, -16)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: DSSpacing.s2) {
+                    monthTitleText
+                        .fixedSize(horizontal: false, vertical: true)
+                    monthArrows
+                        // The left chevron's glyph sits on the page margin; its target reaches past it.
+                        .padding(.leading, -12)
+                }
+            } else {
+                HStack {
+                    monthTitleText
+                    Spacer()
+                    monthArrows
+                }
+            }
         }
         // Sage, like every other control on this page — the arrows move the calendar, so they wear
         // the calendar's colour rather than the app's general accent.
         .foregroundStyle(Color.ds.calendarAccent)
         .padding(.horizontal, DSSpacing.screenH)
+    }
+
+    private var monthTitleText: some View {
+        Text(monthTitle)
+            .font(.ds.homeTitle)
+            .foregroundStyle(Color.ds.textPrimary)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var monthArrows: some View {
+        HStack {
+            monthArrow("Previous month", "chevron.left", by: -1)
+            monthArrow("Next month", "chevron.right", by: 1)
+                // The right chevron stays on the page margin; only its target reaches past it.
+                .padding(.trailing, -16)
+        }
     }
 
     /// Stepping months moves the selection with it, so the list below always belongs to the month on
@@ -227,8 +257,10 @@ private struct CalendarDayNotes: View {
                 // A plain stack, not a list: this page has one scrolling surface and it is above us.
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(section.notes.enumerated()), id: \.element.id) { idx, note in
+                        // The shared row press (B5): the background tints, the words keep full ink —
+                        // the same feedback a row gives on Home, in the Library and in Search.
                         Button { onSelect(note) } label: { NoteRow(note: note) }
-                            .buttonStyle(.plain)
+                            .buttonStyle(DSRowPressStyle())
 
                         if idx < section.notes.count - 1 {
                             Rectangle()

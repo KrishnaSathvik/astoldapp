@@ -21,6 +21,8 @@ struct MacRootView: View {
     @State private var quickVoice: MacQuickVoiceRequest?
     /// The one recording that outlived its capture, offered back once at launch.
     @State private var recovered: RetainedVoiceRecording?
+    /// Writing an earlier process could not save, offered one at a time (AT-006).
+    @State private var unsavedWriting: [FailedSaveDraft] = []
     /// Soft delete + a short Undo. After that the note stays in Recently Deleted for 30 days.
     @State private var deletion = NoteDeletion()
     @State private var folderMutations = FolderMutations()
@@ -51,7 +53,7 @@ struct MacRootView: View {
                     onNewVoiceNote: { startQuickVoice(in: nil) },
                     onDeleteNotes: delete
                 )
-                .frame(width: 270)
+                .frame(width: DSLayout.macSidebarWidth)
                 Divider()
             }
 
@@ -129,6 +131,28 @@ struct MacRootView: View {
                                            recovered = nil
                                        },
                                        onClose: { recovered = nil })
+        }
+        // Behind the lock, and after the voice offer: one decision at a time.
+        .alert("Some writing wasn't saved",
+               isPresented: Binding(get: { !lock.contentIsProtected && recovered == nil && unsavedWriting.first != nil },
+                                    set: { _ in }),
+               presenting: unsavedWriting.first) { draft in
+            Button("Recover as New Note") {
+                if let note = FailedSaveRecovery.recover(draft, in: FileFailedSaveDrafts.forContext(context), context: context) {
+                    unsavedWriting.removeFirst()
+                    navigation.openNote(note.id, projectID: note.projectID)
+                } else {
+                    unsavedWriting.removeAll()
+                }
+            }
+            Button("Discard", role: .destructive) {
+                FailedSaveRecovery.discard(draft, in: FileFailedSaveDrafts.forContext(context))
+                unsavedWriting.removeFirst()
+            }
+            Button("Not Now", role: .cancel) { unsavedWriting.removeAll() }
+        } message: { draft in
+            let label = FailedSaveRecovery.label(for: draft)
+            Text("As Told couldn't save changes to \(label.isEmpty ? "a note" : "“\(label)”") before it closed. They're still on this Mac. Recovering them makes a new note and leaves the saved one as it is.")
         }
         .alert("New Folder", isPresented: $isCreatingFolder) {
             TextField("Name", text: $newFolderName)
@@ -221,22 +245,38 @@ struct MacRootView: View {
             navigation.openNote(id, projectID: note?.projectID)
         }
         MacDebugSeed.applyNavigation(to: navigation, in: context)
+        if target == nil { MacDebugSeed.applyWindowSize() }
         #endif
+        // Before any editor opens, so nothing this launch writes can be mistaken for a leftover.
+        unsavedWriting = FailedSaveRecovery.pending(in: FileFailedSaveDrafts.forContext(context), context: context)
         openLatestNoteIfNeeded()
         let store = SwiftDataNoteStore(context: context)
         try? store.purgeDeleted()
         if editorSaves?.hasSessions != true { try? store.purgeEmptyDrafts() }
         sweepAndRecoverVoice()
+        #if DEBUG
+        // After the launch purges, which would otherwise remove the new, still-empty draft.
+        if MacTestStore.typeThenQuit != nil {
+            Task {
+                for _ in 0..<40 {
+                    try? await Task.sleep(for: .milliseconds(250))
+                    if case .note = navigation.destination { NSLog("A3PROBE dest is note"); return }
+                    NSLog("A3PROBE createNote")
+                    createNote(in: nil)
+                }
+            }
+        }
+        #endif
         await lock.didBecomeActive()
     }
 
-    /// Delete audio a crash or quit left behind — except the one recording a failed capture kept and the
-    /// user can still retry, inside its 24 hours — then offer that one back (`RULES.md` §3,
-    /// `docs/10-voice-v2.md` §13). The sweep runs in every build; the offer only where voice exists.
+    /// Keep what a crash or quit left behind that still holds audio, sweep the rest, then offer one
+    /// recording back (`RULES.md` §3, `InterruptedRecordingRecovery`). Recovery and the sweep run in every
+    /// build; the offer only where voice exists, so nothing is ever sent from a build without voice.
     private func sweepAndRecoverVoice() {
-        let recoverable = MacVoiceFactory.retention().recoverable()
-        AVAudioRecorderService.purgeAbandonedRecordings(keeping: recoverable.map { [$0] } ?? [])
-        if MacTranscriptionConfig.isVoiceAvailable, let recoverable { recovered = recoverable }
+        let store = MacVoiceFactory.retention()
+        LaunchVoiceRecovery.runOnce(store: store)
+        if MacTranscriptionConfig.isVoiceAvailable, let recoverable = store.recoverable() { recovered = recoverable }
         #if DEBUG
         if MacDebugVoice.autoStart == "quick" { startQuickVoice(in: navigation.activeFolderID) }
         #endif

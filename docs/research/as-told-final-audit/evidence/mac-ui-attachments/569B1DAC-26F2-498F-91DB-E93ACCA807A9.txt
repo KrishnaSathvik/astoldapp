@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"mac-open-settings" IN identifiers'
+      ↪︎Find: First Match

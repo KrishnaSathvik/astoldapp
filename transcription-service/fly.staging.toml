@@ -3,8 +3,8 @@
 # touch production. Teardown is `fly apps destroy as-told-relay-staging` (docs/m4.2-release-prep.md §4).
 #
 # Phase 1 (hardening RC): MAC_VOICE_ENABLED=false, no OPENAI_API_KEY (fake provider, $0).
-# Phase 2 (Mac beta relay): flip MAC_VOICE_ENABLED, set the secrets in docs/m4.2-release-prep.md §3a,
-# and uncomment the [[files]] block below.
+# The In-App Purchase key is mounted, but Mac voice stays off until MAC_APP_IDENTITIES comes
+# from a verified Apple-signed Mac AppTransaction. Do not flip MAC_VOICE_ENABLED before that.
 app = "as-told-relay-staging"
 primary_region = "ord"
 
@@ -38,15 +38,15 @@ primary_region = "ord"
   CLIENT_IP_SOURCE = "fly"
   TRUSTED_PROXY_CIDRS = "172.16.0.0/16"
   MAC_ONLINE_CERT_CHECKS = "true"
-  # Phase 2 only, alongside the APPLE_IAP_* secrets:
-  # APPLE_IAP_KEY_PATH = "/run/secrets/apple-iap.p8"
-  # APPLE_IAP_BUNDLE_ID = "com.astold.app"
+  # The In-App Purchase key is mounted for the beta relay. Mac voice stays off until
+  # MAC_APP_IDENTITIES is set from a verified Apple-signed Mac AppTransaction.
+  APPLE_IAP_KEY_PATH = "/run/secrets/apple-iap.p8"
+  APPLE_IAP_BUNDLE_ID = "com.astold.app"
 
-# Phase 2 only. Fly writes the base64-decoded secret APPLE_IAP_KEY_P8_B64 to this path; the key never
-# enters the image, the repo, or an env var the app logs.
-# [[files]]
-#   guest_path = "/run/secrets/apple-iap.p8"
-#   secret_name = "APPLE_IAP_KEY_P8_B64"
+# Fly decodes this base64 secret onto the guest path. The .p8 never enters the image or the repo.
+[[files]]
+  guest_path = "/run/secrets/apple-iap.p8"
+  secret_name = "APPLE_IAP_KEY_P8_B64"
 
 [[mounts]]
   source = "attest_data"

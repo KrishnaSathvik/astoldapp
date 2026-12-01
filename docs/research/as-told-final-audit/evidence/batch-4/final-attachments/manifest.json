@@ -1,0 +1,614 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "C2B713DA-1DB9-454D-BFC8-59E02587E23B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-11-last-note-1180_0_22FD9C6C-4AE2-4BEE-9786-4A79F32242FD.png",
+        "timestamp" : 1793860085.912
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "F569DA09-C8C1-4241-93E0-DC5471547C81.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-11-empty-day-1180_0_21B2764C-605E-4B5C-B524-3B59C2A6ECCB.png",
+        "timestamp" : 1793860080.423
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "AFA2B42E-2DDD-4EFF-929D-A4F0AF9C8B12.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-11-grid-1180_0_1915A4AA-E3F4-4775-9A16-A13599AE5F66.png",
+        "timestamp" : 1793860079.492
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "C318CBAA-BC94-46EB-8C6D-BD0D47156D4B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-11-last-note-640_0_FCA62C82-2E79-4D23-B424-1D7F50C839BA.png",
+        "timestamp" : 1793860064.398
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "5FD67D34-071A-44A8-A913-062BFB281D6B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-11-empty-day-640_0_0BD838B0-C10E-4002-98C6-8FF4E701AB84.png",
+        "timestamp" : 1793860060.937
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "413C393C-4521-4C26-B563-022320C8BB1E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-11-grid-640_0_1D3BE969-2B0D-466C-B404-B3B1652795FB.png",
+        "timestamp" : 1793860059.747
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "56EB7F1F-71E0-4ABB-9B40-168A299CAFD1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-11-last-note-1180_0_49B6D5DD-CB5D-4E99-B53C-F7B2261D6C57.png",
+        "timestamp" : 1793860028.17
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "0D5E9765-9AA3-40D6-9BD1-315F28D2F328.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-11-empty-day-1180_0_592CB229-7235-49D3-8F48-A26EFD944063.png",
+        "timestamp" : 1793860023.643
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "3DB62989-E161-4CA8-8A53-CCE1BDEC5E4F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-11-grid-1180_0_3F4521C7-E01C-41D4-945A-27A36ED1A8F0.png",
+        "timestamp" : 1793860022.705
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "1C820C65-2E2F-4350-92CF-89169F6811E6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-11-last-note-640_0_236EBB92-D2F0-4691-B81D-BED8E460432F.png",
+        "timestamp" : 1793860007.22
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "0BB9EAD4-5AF8-4E44-804F-DAB941BE3445.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-11-empty-day-640_0_CACB28FD-97E0-4CD0-BD3F-2417E0403B5B.png",
+        "timestamp" : 1793860004.11
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "07F553ED-4EA8-4905-AC11-167FE93C813C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-11-grid-640_0_7E88470F-1CF7-42CF-9B22-00C19719A9D8.png",
+        "timestamp" : 1793860002.853
+      }
+    ],
+    "testIdentifier" : "MacCompactLayoutUITests/testFiveWeekCalendar()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testFiveWeekCalendar"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "F7E0B918-EEED-43B4-8DAE-1BBA998B4F63.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-calendar-1180_0_DDF279DD-ACCB-41DF-AFAA-FD9E3B1FDD48.png",
+        "timestamp" : 1793860126.27
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "ED7761FE-DD1E-46F2-B2E9-2B35F408F5F7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-calendar-640_0_0A1E36DC-DDAE-4163-A0FA-3C421BD878C4.png",
+        "timestamp" : 1793860123.93
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "1B447AC4-BB98-4759-9BCF-BB57C5E87D80.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-folder-1180_0_81C6D0AE-6725-4D8D-954B-4BE90EF76ACD.png",
+        "timestamp" : 1793860117.613
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "CE2445A4-AC43-486E-9ADE-53C3C4551741.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-folder-640_0_FECBA18C-F23D-4C95-8548-957BE427230A.png",
+        "timestamp" : 1793860115.483
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "FB52C2EF-79B3-4CB3-918A-7220D1C45B61.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-calendar-1180_0_96D4AEF3-FCFE-4A95-AD5C-4ED69BD403C8.png",
+        "timestamp" : 1793860109.437
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "DB9BB395-A909-4249-A7C8-2C3AB1EDDF6F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-calendar-640_0_BE2D234B-F55E-4DD2-969A-F53A64AF0664.png",
+        "timestamp" : 1793860107.118
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "7C26AB68-D2C2-423C-A43B-3A11F504F510.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-folder-1180_0_498829D1-1C7E-41CF-A2EC-78FF4475F991.png",
+        "timestamp" : 1793860100.861
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "39B550D2-686B-40D4-A6AA-FFC6C5E174FE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-folder-640_0_8CAB9DDA-B64C-4524-A143-969218C84A79.png",
+        "timestamp" : 1793860098.607
+      }
+    ],
+    "testIdentifier" : "MacCompactLayoutUITests/testFolderAndCalendarWindowEvidence()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testFolderAndCalendarWindowEvidence"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "6B286ACB-8049-4DEC-9639-D82DA538DA87.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-02-last-note-1180_0_754F7200-B715-4328-A539-780359EDB448.png",
+        "timestamp" : 1793860231.952
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "3BA83496-8505-42C3-9EE8-6C3DFDB7A62F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-02-empty-day-1180_0_482D0344-984D-47BF-A820-E69F01A3CA24.png",
+        "timestamp" : 1793860227.29
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "88A71066-B832-4F58-BF10-91C175F85547.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-02-grid-1180_0_EC9E560B-B4E8-4EA2-9BAC-76E4F1939655.png",
+        "timestamp" : 1793860226.371
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "BFEA2C29-64E7-4469-A67C-7F3253813C71.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-02-last-note-640_0_1926B8B6-86B6-418B-9750-2BE4CFB898C4.png",
+        "timestamp" : 1793860211.158
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "A0C79BBE-B574-4B49-957B-CDC2AE18B214.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-02-empty-day-640_0_09356035-3E5E-4972-B441-A0EB45F626BD.png",
+        "timestamp" : 1793860208.679
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "0F1DB84A-DF71-4499-88BC-CCA8913CD585.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-02-grid-640_0_DBCC8752-4C4D-4785-82E9-1AE3B8F0F6FF.png",
+        "timestamp" : 1793860207.426
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "80E55A19-EEB0-4B9C-8610-746694D1D5A5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-02-last-note-1180_0_92FBDC9F-8ADF-4F80-BBCF-96F4D1D4F739.png",
+        "timestamp" : 1793860177.537
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "FA16092F-C632-4D15-B204-2B3E1DFE9225.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-02-empty-day-1180_0_47079A63-EEFC-4AFD-94A6-E121B0BBFFA0.png",
+        "timestamp" : 1793860172.536
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "3983B6AB-6046-4EFE-AC6E-295586442D52.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-02-grid-1180_0_92211BE8-A505-4C49-921E-1B42C384AC08.png",
+        "timestamp" : 1793860171.607
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "87B9349C-8F51-4023-8EA4-483621922659.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-02-last-note-640_0_696DB6B4-F473-4B5D-BBA5-C37333BF18CD.png",
+        "timestamp" : 1793860156.955
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "9EB7DAA4-FDED-47C8-A2C7-8D81FAB10907.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-02-empty-day-640_0_F4A2F7FE-758B-48C5-9392-E235AF3E5958.png",
+        "timestamp" : 1793860153.967
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "1BB85FB3-0FD6-4EEA-8CD0-DE06B3853B2A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-02-grid-640_0_34C4FA81-48DE-4578-96CF-5D4CB0B37879.png",
+        "timestamp" : 1793860152.749
+      }
+    ],
+    "testIdentifier" : "MacCompactLayoutUITests/testFourWeekCalendar()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testFourWeekCalendar"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "CE4DEF84-30C9-4C40-AC19-D24E1E5FEFDD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-09-last-note-1180_0_1ED8A568-C20A-499A-BFB2-6DE00D0420A6.png",
+        "timestamp" : 1793860372.717
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "E6B74D29-F83F-454B-8072-3D77DB217576.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-09-empty-day-1180_0_F164A297-01CA-4614-BAAF-5964933F78B1.png",
+        "timestamp" : 1793860367.82
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "FB4F45B8-A7D0-4B20-B2B8-A26888B31A94.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-09-grid-1180_0_77E3A620-DCA2-4C1E-BC45-5094FBF75EDF.png",
+        "timestamp" : 1793860366.878
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "CB289EE9-97F9-4A83-B15F-72AC13EB9851.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-09-last-note-640_0_31CAE9A8-8A8F-4E7A-9B33-1816EB008DCC.png",
+        "timestamp" : 1793860351.266
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "EC21E2C1-4ADF-4E12-9CE3-9EC83BBFACEC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-09-empty-day-640_0_FD59E5DF-59CD-441D-B893-4FF31A335DEC.png",
+        "timestamp" : 1793860347.971
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "26ED3173-D03C-4C3B-AEBF-9EC954D0509F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2026-09-grid-640_0_98CE2420-FE23-424A-B81B-223AF2C07486.png",
+        "timestamp" : 1793860346.62
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "47FC276B-8ECC-4A7D-8A3B-C376CE886422.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-09-last-note-1180_0_2ABF433E-6050-41B5-BA0B-44237284EA1B.png",
+        "timestamp" : 1793860315.311
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "B9FCA148-AF4C-421C-974D-CA8D2131120D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-09-empty-day-1180_0_6702FFD2-8BFB-4E94-BCDC-7C89CFA7BA5E.png",
+        "timestamp" : 1793860310.349
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "AEF8D192-EFE9-44D7-A39F-D8366F929675.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-09-grid-1180_0_D1D5A7ED-BB09-4353-AD8D-B291CB1C8195.png",
+        "timestamp" : 1793860309.403
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "8D565D03-BAA2-434F-B7ED-CA8014892DD8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-09-last-note-640_0_3A850DDC-03D7-4CB8-A145-9061E30525C2.png",
+        "timestamp" : 1793860294.027
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "A1F2903B-00CE-43B8-874F-21AB91CE3FA2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-09-empty-day-640_0_E3A28A44-6A0A-447C-9DFC-52F0A368BB93.png",
+        "timestamp" : 1793860265.527
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "7B3BE4D4-3F8A-4F77-8DE9-A8C8ED71D330.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2026-09-grid-640_0_C83697E3-A477-4FF3-BEFB-EEA77B9F7BEA.png",
+        "timestamp" : 1793860264.331
+      }
+    ],
+    "testIdentifier" : "MacCompactLayoutUITests/testLongMonthCalendar()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testLongMonthCalendar"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "187A7A22-F8C0-4FAB-AB6D-AC65B4C1BB28.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-sidebar-last-row-1180_0_E85C9F4D-B20C-44A8-90FE-71314E14668F.png",
+        "timestamp" : 1793860439.27
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "434C1508-C9FA-4150-AE1C-8B359720DC2F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-long-folder-1180_0_733D2A57-395A-42F0-884D-D5F30BF9993C.png",
+        "timestamp" : 1793860437.991
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "6E552F1C-F034-4C91-B06E-DD269E02FE3C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-sidebar-last-row-640_0_96CF4E7B-D3A3-40D5-AFF9-3ED287E4348C.png",
+        "timestamp" : 1793860429.131
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "092DE728-95B9-4922-8DCE-E9245742D3B8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-long-folder-640_0_EC2CB38B-959A-4198-91F7-5B1F8D040A7E.png",
+        "timestamp" : 1793860427.79
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "13A4757B-3C15-47C9-A7CB-6F763D1874A6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-sidebar-last-row-1180_0_8FE2F1EC-05EC-492C-8D29-A64E636357F8.png",
+        "timestamp" : 1793860405.797
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "08047EF1-CBF6-4634-BF7F-473445624DC2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-long-folder-1180_0_F75C735E-3F32-4AFC-8082-B143F916E5DE.png",
+        "timestamp" : 1793860404.757
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "44B03B26-4BBD-4E28-80EF-FDF1209EDB0B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-sidebar-last-row-640_0_F9B82B4D-166A-4BB1-8180-44CD31F19A0B.png",
+        "timestamp" : 1793860395.674
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "E194E43D-183A-45AD-BEE0-2CC0A01A9EA0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-long-folder-640_0_960E96E2-1815-4A40-92B2-6CD0C1068C4B.png",
+        "timestamp" : 1793860394.294
+      }
+    ],
+    "testIdentifier" : "MacCompactLayoutUITests/testSidebarBoundaryAndLongFolder()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testSidebarBoundaryAndLongFolder"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "CB1465CA-9CC4-45EC-B2E9-B138415DD99B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2027-05-last-note-1180_0_B18098DD-37E5-4E6E-B1F3-7C460E10A5F9.png",
+        "timestamp" : 1793860553.312
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "7F25F4B5-E22C-48BB-99F5-F76440C14B98.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2027-05-empty-day-1180_0_B0D0E5E8-078D-4F89-9389-41D157CA2BB3.png",
+        "timestamp" : 1793860550.297
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "E81BBE8F-95A1-420D-ACD2-A3DD18385885.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2027-05-grid-1180_0_181BA244-907F-4D12-95CC-59691AA3BB19.png",
+        "timestamp" : 1793860549.404
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "28170D36-4DC6-4E31-9781-F593D0784EAE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2027-05-last-note-640_0_D649B458-6360-4008-9EE6-00427E48933B.png",
+        "timestamp" : 1793860534.204
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "D5761BE7-650E-41AF-9087-F41F9079217A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2027-05-empty-day-640_0_7E3C8BC2-05EE-44E1-BB61-50487C181F9D.png",
+        "timestamp" : 1793860530.916
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "A71BA509-D33A-4691-9C29-6B2AB8238114.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "dark-2027-05-grid-640_0_3D2790AD-569F-45DF-AF19-2878DFABB3FF.png",
+        "timestamp" : 1793860529.039
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "202C92A5-3F16-4E60-A513-A58A0F50AD36.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2027-05-last-note-1180_0_FC06BF72-E4B8-4CE8-BF2F-1587AAF577C1.png",
+        "timestamp" : 1793860497.226
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "DF427FEE-02BA-4B41-82D9-B6F1E11E88E0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2027-05-empty-day-1180_0_77A467A4-9BA9-41A7-AA3D-138810357A5E.png",
+        "timestamp" : 1793860494.392
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "AD5D825C-F6C8-4953-B1E2-8884768CB1A1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2027-05-grid-1180_0_98CB0523-30CA-4A2E-908E-7B6E8C9E3200.png",
+        "timestamp" : 1793860493.419
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "C088870B-3D61-4942-85EC-A8AA6380DB29.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2027-05-last-note-640_0_CF575EA8-F6B5-4477-865A-7FAD97965A2A.png",
+        "timestamp" : 1793860477.944
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "644EF3B7-E33C-4372-88B8-B3A00FB5CD9F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2027-05-empty-day-640_0_A9DFA2F6-40ED-4ED3-BAF5-000CD767DAD9.png",
+        "timestamp" : 1793860474.254
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00006030-001A10893C28001C",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "91FC8567-02A5-48EC-84E6-2544BDE57C6F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "light-2027-05-grid-640_0_675EF25B-FC5B-40BA-B913-B6B6F4B926FC.png",
+        "timestamp" : 1793860472.341
+      }
+    ],
+    "testIdentifier" : "MacCompactLayoutUITests/testSixWeekCalendar()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/AsToldMacUITests/MacCompactLayoutUITests/testSixWeekCalendar"
+  }
+]

@@ -48,7 +48,7 @@ struct MacShareButton: NSViewRepresentable {
     func updateNSView(_ button: NSButton, context: Context) {
         context.coordinator.payload = payload
         button.isEnabled = enabled
-        button.contentTintColor = NSColor(enabled ? Color.ds.textPrimary : Color.ds.textTertiary)
+        button.contentTintColor = NSColor(enabled ? Color.ds.textPrimary : Color.ds.controlDisabled)
     }
 
     @MainActor

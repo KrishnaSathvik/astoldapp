@@ -137,7 +137,7 @@ private struct SectionHeader: View {
             if let date {
                 Text(date)
                     .font(.ds.dateLabel)
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .foregroundStyle(Color.ds.textSecondary)
             }
             Text(title)
                 .font(.ds.groupTitle)

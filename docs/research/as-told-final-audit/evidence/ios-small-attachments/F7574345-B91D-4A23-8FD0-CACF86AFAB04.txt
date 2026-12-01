@@ -1,0 +1,66 @@
+Attributes: Application, 0x106872c80, pid: 70240, label: 'As Told'
+Element subtree:
+ →Application, 0x106872c80, pid: 70240, label: 'As Told'
+    Window (Main), 0x106873d40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x106874100, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x106874220, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x106873e60, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x106873f80, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x106874340, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x106874460, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Settings'
+                  Button, 0x106874580, {{16.0, 20.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                  StaticText, 0x1068746a0, {{154.0, 31.5}, {66.5, 21.0}}, label: 'Settings'
+                Other, 0x1068747c0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1068748e0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x106874a00, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x106874b20, {{0.0, 0.0}, {375.0, 667.0}}
+                        ScrollView, 0x106874c40, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x106874d60, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x106874e80, {{0.0, 0.0}, {375.0, 128.8}}
+                          Other, 0x106874fa0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1068750c0, {{0.0, 74.0}, {375.0, 912.0}}
+                            TextField, 0x1068751e0, {{20.0, 178.0}, {335.0, 24.0}}, label: 'Display name, optional', placeholderValue: 'Your name'
+                            StaticText, 0x106875300, {{20.5, 214.0}, {334.0, 14.5}}, label: 'Stored on this device. As Told does not require an account.'
+                            StaticText, 0x106875420, {{20.0, 284.5}, {146.5, 26.0}}, label: 'Appearance'
+                              Image, 0x106875540, {{20.0, 284.5}, {26.0, 26.0}}, identifier: 'circle.lefthalf.filled', label: 'circle.lefthalf.filled'
+                              StaticText, 0x106875660, {{54.0, 288.5}, {112.5, 18.0}}, label: 'Appearance'
+                            Button, 0x106875780, {{20.0, 326.5}, {335.0, 36.0}}, label: 'Theme, Light'
+                              StaticText, 0x1068758a0, {{20.0, 334.2}, {53.0, 20.5}}, label: 'Theme'
+                              StaticText, 0x1068759c0, {{302.5, 335.5}, {34.5, 18.0}}, label: 'Light'
+                              Image, 0x106875ae0, {{347.5, 339.0}, {6.5, 11.5}}, identifier: 'chevron.right', label: 'Forward'
+                            StaticText, 0x106875c00, {{20.0, 410.5}, {79.5, 26.0}}, label: 'Lock'
+                              Image, 0x106875d20, {{20.0, 410.5}, {26.0, 26.0}}, identifier: 'lock.fill', label: 'Lock'
+                              StaticText, 0x106875e40, {{54.0, 414.5}, {45.5, 18.0}}, label: 'Lock'
+                            StaticText, 0x106875f60, {{20.0, 460.2}, {144.0, 20.5}}, label: 'Lock with Touch ID'
+                            Switch, 0x106876080, {{294.0, 456.5}, {61.0, 28.0}}, value: 0
+                              Switch, 0x1068761a0, {{294.0, 456.5}, {63.0, 28.0}}, value: 0
+                            StaticText, 0x1068762c0, {{20.0, 536.5}, {98.0, 26.0}}, label: 'iCloud'
+                              Image, 0x1068763e0, {{20.0, 536.5}, {26.0, 26.0}}, identifier: 'icloud.fill', label: 'Icloud'
+                              StaticText, 0x106876500, {{54.0, 540.5}, {64.0, 18.0}}, label: 'iCloud'
+                            StaticText, 0x106876620, {{20.0, 582.5}, {91.0, 20.5}}, label: 'iCloud Sync'
+                            Switch, 0x106876740, {{294.0, 598.5}, {61.0, 28.0}}, label: 'iCloud Sync', value: 0
+                              Switch, 0x106876860, {{294.0, 598.5}, {63.0, 28.0}}, value: 0
+                            StaticText, 0x106876980, {{20.0, 678.5}, {92.5, 26.0}}, label: 'About'
+                              Image, 0x106876aa0, {{20.0, 678.5}, {26.0, 26.0}}, identifier: 'info.circle.fill', label: 'Info'
+                              StaticText, 0x106876bc0, {{54.0, 682.5}, {58.5, 18.0}}, label: 'About'
+                            Button, 0x106876ce0, {{20.0, 720.5}, {335.0, 36.0}}, label: 'What is As Told'
+                              StaticText, 0x106876e00, {{20.0, 728.2}, {117.5, 20.5}}, label: 'What is As Told'
+                              Image, 0x106876f20, {{347.5, 733.0}, {6.5, 11.5}}, identifier: 'chevron.right', label: 'Forward'
+                            Button, 0x106877040, {{20.0, 773.0}, {335.0, 36.0}}, label: 'Privacy'
+                              StaticText, 0x106877160, {{20.0, 780.8}, {55.5, 20.5}}, label: 'Privacy'
+                              Image, 0x106877280, {{347.5, 785.5}, {6.5, 11.5}}, identifier: 'chevron.right', label: 'Forward'
+                            Button, 0x1068773a0, {{20.0, 825.5}, {335.0, 36.0}}, label: 'Rate As Told'
+                              StaticText, 0x1068774c0, {{20.0, 833.2}, {95.0, 20.5}}, label: 'Rate As Told'
+                              Image, 0x1068775e0, {{347.5, 838.0}, {6.5, 11.5}}, identifier: 'chevron.right', label: 'Forward'
+                            StaticText, 0x106877700, {{20.0, 878.0}, {335.0, 36.0}}, label: 'Version 1.2.0'
+                              StaticText, 0x106877820, {{20.0, 885.8}, {57.0, 20.5}}, label: 'Version'
+                              StaticText, 0x106877940, {{323.0, 887.0}, {32.0, 18.0}}, label: '1.2.0'
+                Other, 0x106877a60, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x106877b80, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x106872c80, pid: 70240, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x103814070, pid: 70240, label: 'As Told'
+  }

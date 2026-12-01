@@ -17,7 +17,6 @@ export default function TermsPage() {
       eyebrow="Terms"
       title="The short arrangement."
       lede="As Told is a personal note-taking app. These are the terms it is offered under."
-      updated="August 2026"
     >
       <Prose>
         <h2>Your notes are yours</h2>
@@ -34,9 +33,9 @@ export default function TermsPage() {
 
         <h2>Backups are yours to keep</h2>
         <p>
-          Because your notes are stored on your device and are not synced to a server, keeping
-          your own device backups is the way to protect against data loss. Deleting the app
-          deletes its notes with it.
+          Notes are stored on your device. iCloud sync is off until you turn it on in Settings, and
+          turning it off keeps every note on the device. Deleting the app deletes the copy stored
+          on that device. Keep your own device backups for anything you cannot afford to lose.
         </p>
 
         <h2>Voice transcription</h2>
@@ -51,7 +50,7 @@ export default function TermsPage() {
 
         <h2>Changes</h2>
         <p>
-          If these terms change, this page and the date at the top are updated. There is no
+          If these terms change, this page is updated. There is no
           separate agreement held anywhere else, and nothing you accepted in the app supersedes
           what is written here — this page is the whole of it.
         </p>

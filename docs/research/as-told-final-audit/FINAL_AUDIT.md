@@ -10,6 +10,26 @@ Both Debug applications compile, and both unsigned Release compilations succeed.
 
 This is a consolidated audit with explicit coverage gaps, not certification of every requested combination. Mac desktop capture returned an unrelated foreground window; that image and the result bundle containing it were removed. The initial Mac desktop captures were stopped. After the user made the desktop available, a one-image preflight correctly showed As Told and an isolated follow-up captured current Mac screens (section 3). The original unrelated capture remains excluded. Native accessibility trees and test assertions do not substitute for rendered inspection. Physical-device, VoiceOver, real iCloud and production-transcription checks remain unverified.
 
+## Phase B7 final design verification — 2026-11-24
+
+**The design milestone (B1–B7) is accepted within its verified scope; the verdict above is unchanged: NOT READY.** [B7 report](../as-told-design-audit/PHASE_B7_FINAL_VERIFICATION.md).
+
+- **Milestone runs:** full iOS unit suite **1,616/1,616** pass. Full Mac unit suite **436/436** pass; this is the first complete Mac unit run on this tree, after the Phase A runner hang. Unsigned Release builds for the iOS Simulator and macOS both succeed.
+- **Targeted iOS UI regression (SE simulator), 90 tests:** 86 pass and 4 fail.
+  - One B4 AX5 key-reach test had a fixture defect on the 667-pt screen. After the fixture fix it passes.
+  - One paste test passes in isolation.
+  - One plain-text paste test is intermittent (1 of 3) with no cause established.
+  - AT-017 still fails.
+- **Fixed in B7:**
+  - iPhone list markers crowding or overlapping their words at AX5: the gutter is now measured, and stays 28 pt at the default size.
+  - The last `textTertiary` readers, including the Mac body's table pipes and empty code-block fences: now `textSecondary`, at least 4.5:1 in Light, Dark and Increase Contrast.
+  - The Mac title caret jumping to the end after a normalized mid-title paste. This was confirmed in the real field first.
+  - `EmptyDraftHomeUITests`: a stale fixture (the seed now files "Alaska" in a folder); 2/2 pass.
+- **Verified:** Mac title Return-to-body, through the real field in hosted tests.
+- **Still not verified:**
+  - **Mac UI automation:** pending because no isolated macOS user or VM exists. XCUITest was not run on the owner's desktop.
+  - **All real-device checks:** pending. No physical-device result is claimed.
+
 ## Batch 5 completed focused verification — 2026-11-05
 
 **AT-005 is now a reproduced local defect with a reactive month-query repair.** [Batch 5 report](BATCH_5.md) records stale iOS counts and stale Mac counts/rows before the repair, then passing local/fake-sync create/delete/restore journeys on both platforms. Targeted results: Mac 5/5 calendar methods plus a 1/1 visible-second-window repeat; iOS 16/16 calendar/date methods plus 1/1 native editor/Back journey. Native date signals and deterministic timezone/DST/leap/year checks pass. No full suites or layout screenshot matrix were rerun. The initial Mac native attempt was blocked by local UI-automation authentication. After user-confirmed approval, the single month/Today/Back test passed normally (1/1, exit 0) using existing build products. AT-005 is resolved within this focused local scope; startup/restoration and physical/real-cloud gates remain separate. Later batches remain unstarted.
@@ -175,6 +195,8 @@ Severity follows the requested definition: P0 requires demonstrated content loss
 
 ### AT-006 — P1 — Pending text has no failed-save restart recovery
 
+**Phase A status: fixed — 2026-11-11.** A failed save writes a local, backup-excluded, unsynced recovery draft; the next launch offers Recover as New Note / Discard / Not Now. Kill-and-relaunch UI proof on iPhone Simulator. See [PHASE_A_CORRECTNESS.md](PHASE_A_CORRECTNESS.md) §A2.
+
 **Classification:** static risk / explicit existing product limitation, not demonstrated crash loss. **Release impact:** a failed save can leave typed/transcribed words only in process memory; do not claim restart durability.
 
 **Repro protocol:** fake successful transcription, fail destination save, verify Retry state, then terminate and reopen an isolated store. Expected under a stronger recovery promise: words remain recoverable. Current implementation only retains `EditorSaveRegistry`/`TranscriptDelivery` state in memory; successful-transcription audio cleanup remains intact. Current tests prove successful Retry/disk reopen, not failed-save crash survival.
@@ -249,6 +271,8 @@ Severity follows the requested definition: P0 requires demonstrated content loss
 
 ### AT-015 — P1 — Calendar overflows into its day panel at minimum size
 
+**Phase A recheck (2026-11-12): layout code unchanged since the Batch 4 verification; a rendered recheck is blocked until the owner authorizes Mac UI automation.**
+
 **Batch 4 status: resolved in focused Mac coverage — 2026-11-05.** Measured headers, minimum grid height and compact whole-page scrolling prevent overlap. Six methods passed normally, followed by four strengthened calendar repeats (each command exit 0). Inspected 4/5/6-week grids and empty/eleven-note states remain usable at both sizes and appearances; native final-note opening and Back preserve the selected day. See [BATCH_4.md](BATCH_4.md) and [visual review](evidence/batch-4/VISUAL_REVIEW.md).
 
 **Classification:** reproduced layout failure in both appearances. **Preconditions/repro:** November 2026 seeded calendar at 640×452. Expected: complete month grid and usable selected-day region with distinct boundaries. Actual: the separator crosses the final calendar week (29/30), and the selected-day note region is reduced to a clipped first-row sliver. [Light](evidence/screenshots/mac-light-calendar-640.png), [dark](evidence/screenshots/mac-dark-calendar-640.png); [typical-width/height comparison](evidence/screenshots/mac-light-calendar-1180.png). This is rendered geometry evidence, not a claim that calendar membership data is lost.
@@ -257,6 +281,8 @@ Severity follows the requested definition: P0 requires demonstrated content loss
 
 ### AT-016 — P2 — iPhone Calendar breaks at the largest accessibility text size
 
+**B5/B7 status: resolved in simulator coverage — 2026-11-24.** B5 stacks the month header at accessibility sizes, so the month name is no longer hyphenated. It grows day cells to 44 pt with numbers capped at 28 pt, and adds the Large Content Viewer ([PHASE_B5](../as-told-design-audit/PHASE_B5_CALENDAR_EDITOR_ACCESSIBILITY.md)). In B7, `CalendarEditorAccessibilityTests`, `B5SurfacesUITests` and `NavigationUITests` pass again inside the full and targeted runs. **VoiceOver and the Large Content Viewer on a device are still pending.**
+
 **Recorded 2026-11-11 (found during Batch 6; pre-existing, not caused by it). Status: open — accessibility defect, assigned to the design pass. Not cosmetic polish.**
 
 **Classification:** reproduced accessibility layout failure. **Precondition/repro:** iPhone Calendar at Accessibility XXXL text, 375 and 440 points. **Expected:** the month name and every day number stay readable. **Actual:** the month title hyphenates ("No-vember") and day numbers collapse to "…", so the month cannot be read or navigated by date. [SE 375](evidence/batch-6/screenshots/se-375-calendar-ax-xxxl.png), [Pro Max 440](evidence/batch-6/screenshots/max-440-calendar-ax-xxxl.png). The month arrows themselves meet 44 × 44 (AT-011). **Files:** `Features/Calendar/CalendarPage.swift`, `Features/Calendar/MonthGrid.swift`. **Smallest fix:** an accessibility-size layout for the header and grid that keeps the month name whole and the day numbers legible (for example a stacked header and a scaled or alternative grid), decided in the design pass. **Regression:** every Dynamic Type size including AX5 on 375 and 440 points, VoiceOver day labels, selection and month navigation. **Confidence:** high, repeated on two device sizes.
@@ -264,6 +290,10 @@ Severity follows the requested definition: P0 requires demonstrated content loss
 ### AT-017 — P1 — Undoing a multi-line conversion does not take one step
 
 **Recorded 2026-11-11. Status: open — correctness defect, independently reproduced on the committed baseline.**
+
+**B7 status: still open — 2026-11-24.** On the SE simulator the UI test passed 1 of 5 runs, and every failure was at the undo-restore step, never at the conversion. That is consistent with Phase A's key-routing diagnosis. A hardware-⌘A variant could not select text in the simulator, so it was removed and the original test was left unchanged. Not fixed and not waived; it needs a real-device hardware-keyboard, shake and three-finger undo check ([PHASE_B7](../as-told-design-audit/PHASE_B7_FINAL_VERIFICATION.md) §4.4).
+
+**Phase A status: narrowed — 2026-11-12.** The conversion is exactly one undo step (hosted typed-lines test and undo-manager probe). The UI test's first hardware ⌘Z after an edit-menu Select All never reaches the undo manager; with no edit menu one ⌘Z undoes. UIKit key delivery, not the undo stack; real-device keyboard/shake check still needed. See [PHASE_A_CORRECTNESS.md](PHASE_A_CORRECTNESS.md) §A4.
 
 **Classification:** reproduced UI-test failure, present before Batch 6. `StructuredEditorUITests.testUndoingAMultiLineConversionTakesOneStep` fails 2/2 on commit `87a91a5` and 2/2 on the Batch 6 tree, with the same failure. No earlier batch report recorded it. **Expected:** one Undo restores the lines exactly as they were before a multi-line structure conversion. **Actual:** the test's single-step Undo assertion fails. **Evidence:** `evidence/batch-6/undo-before-{1,2}.log` and `undo-after-{1,2}.log` (kept locally and in the encrypted backup; raw logs are not committed). **Files:** iOS structured-text conversion and its undo grouping in `Features/Editor/` (not yet traced). **Smallest action:** trace whether the conversion registers several undo actions or the test drives input differently from a user, then fix the demonstrated cause; do not change the test to pass. **Regression:** byte-exact restore after one Undo and Redo, single and multi-line, list and checklist conversions, both platforms' parity tests. **Dependencies:** the verbatim and undo contract in `RULES.md`. **Confidence:** high that the failure reproduces; root cause unknown.
 

@@ -79,8 +79,12 @@ applies them; that is expected, not a problem to fix.
 | Debug / device-attached | `App/Yourly.Debug.entitlements` | `false` | `appattestdevelop` |
 | TestFlight / App Store | `App/Yourly.Release.entitlements` | `true` | `appattest` |
 
-`fly.toml` currently ships `false`, so verification runs against a Debug build first. Flip it before
-the TestFlight build, or attestation fails with an AAGUID error.
+`false` does **not** reject a production-signed iPhone. The verifier accepts the production AAGUID in
+both modes, and accepts the development AAGUID only while the flag is `false`
+(`acceptsAppAttestAAGUID`). `fly.toml` is set to `true` so the next approved deploy stops accepting
+development-signed installs on the paid relay. Until that deploy, the running machine stays on
+whatever `printenv APP_ATTEST_PRODUCTION` reports. A Debug install pointed at the production relay
+will fail attestation after the flip; that is the point of the flag.
 
 Point the app at the relay (already done — verify rather than re-do):
 
@@ -201,9 +205,8 @@ For a TestFlight/Release build, rebuild with the Release entitlement and set
   both still per-process. This is what makes more than one machine safe; until then the single
   machine + volume is a deliberate infrastructure constraint, not an oversight.
 - **Raise `RATE_LIMIT_MAX`** once real usage is understood.
-- **Phase 11 language benchmark** — release-blocking per `RULES.md` §8. It does not block TestFlight:
-  ship the current `gpt-4o-transcribe` arm to testers while the corpus is collected, and pick the
-  production arm before App Store release.
+- **Phase 11 language benchmark** — quality measurement for later. It does not hold the
+  `gpt-transcribe` default switched on 2026-11-26.
 
 ---
 
@@ -217,11 +220,10 @@ fly apps destroy as-told-relay   # tear down entirely
 
 ## Transcription model and prompt
 
-`TRANSCRIBE_MODEL` (default `gpt-4o-transcribe`) and `TRANSCRIBE_PROMPT_VARIANT` (default
+`TRANSCRIBE_MODEL` (default `gpt-transcribe`) and `TRANSCRIBE_PROMPT_VARIANT` (default
 `punctuated`) are plain non-secret env vars — set them in `fly.toml` under `[env]`, not with
 `fly secrets`.
 
-Change them **only** from a benchmark result (`docs/benchmark/README.md`), never because a model is
-newer or generically recommended. `compareArms` ranks candidates by content WER → punctuation error
-rate → latency among arms that clear the release gate; record `comparison.failing` reasons with the
-decision.
+The default moved from `gpt-4o-transcribe` on 2026-11-26 because that model shuts down 2027-02-26.
+The running service keeps its previous model until the next deploy. A later `compareArms` run can
+still compare the two; it does not hold this default. Do not set `gpt-live-transcribe`.

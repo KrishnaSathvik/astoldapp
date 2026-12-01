@@ -18,7 +18,7 @@ struct MacTableReaderView: View {
                     .foregroundStyle(Color.ds.textPrimary)
                 Text("\(table.records.count) rows · \(table.width) columns")
                     .font(.ds.caption)
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .foregroundStyle(Color.ds.textSecondary)
                 Spacer()
                 Button("Done", action: onClose)
                     .keyboardShortcut(.defaultAction)

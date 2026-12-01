@@ -45,7 +45,7 @@ struct MacFolderView: View {
                                 Button { navigation.openNoteInActiveFolder(note.id) } label: {
                                     MacNoteListRow(note: note, isHighlighted: note.id == lastOpened)
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(MacRowPressStyle())
                                 .id(note.id)
                                 .draggable(MacNoteReference(id: note.id))
                                 .contextMenu { menu(for: note) }
@@ -70,7 +70,7 @@ struct MacFolderView: View {
     }
 
     private func header(count: Int) -> some View {
-        MacPageHeader(symbol: "folder.fill", tint: MacTint.folder, title: project.displayName,
+        MacPageHeader(title: project.displayName,
                       subtitle: count == 0 ? "Empty folder" : (count == 1 ? "1 note" : "\(count) notes"),
                       subtitleIdentifier: "mac-folder-count") {
             // Starts the note in this folder — the same as ⌘N while the folder is open. The empty
@@ -88,20 +88,25 @@ struct MacFolderView: View {
 
     private var emptyState: some View {
         VStack(spacing: DSSpacing.s3) {
-            MacIconTile(symbol: "square.and.pencil", tint: MacTint.note, size: 52)
+            Image(systemName: "square.and.pencil")
+                .font(.system(size: 28, weight: .regular))
+                .foregroundStyle(MacRowGlyph.ink)
+                .accessibilityHidden(true)
                 .padding(.bottom, DSSpacing.s1)
             Text("No notes in \(project.displayName) yet")
-                .font(.system(size: 15, weight: .semibold))
+                .font(.ds.groupTitle)
                 .foregroundStyle(Color.ds.textPrimary)
             Text("Notes you start here stay in this folder. You can also drag notes in from the sidebar.")
-                .font(.system(size: 13))
+                .font(.body)
                 .foregroundStyle(Color.ds.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 340)
             Button { onNewNote(project.id) } label: {
                 Label("New Note", systemImage: "square.and.pencil")
             }
-            .buttonStyle(MacTintedButtonStyle(tint: MacTint.note))
+            .buttonStyle(DSPrimaryButtonStyle())
+            .accessibilityIdentifier("mac-folder-empty-new-note")
             .padding(.top, DSSpacing.s2)
         }
         .frame(maxWidth: .infinity)

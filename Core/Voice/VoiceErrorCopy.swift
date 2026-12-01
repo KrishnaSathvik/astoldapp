@@ -65,6 +65,27 @@ enum VoiceErrorCopy {
     /// the failure, so the sentence has to explain its own existence before it asks for a decision.
     static let recoveryTitle = "We saved a recording that couldn't be transcribed."
 
+    /// The same sentence for a recording the app was closed in the middle of — it was not a failed
+    /// transcription, so it must not say so (A1, 2026-11-11).
+    static let interruptedRecoveryTitle = "We saved a recording from when As Told last closed."
+
+    static func recoveryTitle(for origin: RetainedVoiceRecording.Origin) -> String {
+        origin == .interrupted ? interruptedRecoveryTitle : recoveryTitle
+    }
+
+    /// The control that sends a recovered recording. "Retry" only where something was tried.
+    static func recoverySendLabel(for origin: RetainedVoiceRecording.Origin) -> String {
+        origin == .interrupted ? transcribeCapturedLabel : retryLabel
+    }
+
+    /// Leaving the disclosure on the recovery surface without deciding. Not "Cancel": the recording is
+    /// kept, and offered again next launch.
+    static let notNowLabel = "Not Now"
+
+    /// The disclosure, in one place, so the capsule, the Mac panel and the recovery surfaces say the
+    /// same thing.
+    static let consentMessage = "To turn your recording into text, As Told sends it to OpenAI. Nothing else from your notes is sent."
+
     /// The one thing a recovered recording may have to warn about, said **before** the retry rather
     /// than discovered after it.
     ///
@@ -74,7 +95,7 @@ enum VoiceErrorCopy {
     /// told so while they can still decide. Quick Voice always makes a new note, so saying it there
     /// would be noise.
     static func recoveryNotice(for origin: RetainedVoiceRecording.Origin) -> String? {
-        origin == .note ? "This recording will be saved as a new note." : nil
+        origin == .quickVoice ? nil : "This recording will be saved as a new note."
     }
 
     /// What VoiceOver is told when a capture fails, or `nil` when it is told nothing.

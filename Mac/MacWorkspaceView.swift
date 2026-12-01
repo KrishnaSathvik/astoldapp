@@ -97,15 +97,16 @@ private struct MacEmptyWorkspace: View {
                         FeatherMark(size: 34)
                         Text("Write it. Say it. Keep it.")
                             .font(.system(size: 22, weight: .bold))
+                            .accessibilityAddTraits(.isHeader)
                             .foregroundStyle(Color.ds.textPrimary)
                         Text("Write a note, record a thought, or create a folder.")
-                            .font(.system(size: 13))
+                            .font(.body)
                             .foregroundStyle(Color.ds.textSecondary)
                             .multilineTextAlignment(.center)
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 170, maximum: 220), spacing: DSSpacing.s3)],
                               spacing: DSSpacing.s3) {
-                        MacActionCard(symbol: "square.and.pencil", tint: MacTint.note,
+                        MacActionCard(symbol: "square.and.pencil", tint: MacTint.compose,
                                       title: "New Note", detail: "Type a thought. It saves as you write.",
                                       shortcut: "⌘N", identifier: "mac-start-note", action: onNewNote)
                         if MacTranscriptionConfig.isVoiceAvailable {
@@ -113,7 +114,7 @@ private struct MacEmptyWorkspace: View {
                                           title: "New Voice Note", detail: "Say it. Your words become a note.",
                                           shortcut: "⇧⌘R", identifier: "mac-start-voice", action: onNewVoiceNote)
                         }
-                        MacActionCard(symbol: "folder.badge.plus", tint: MacTint.folder,
+                        MacActionCard(symbol: "folder.badge.plus", tint: MacTint.compose,
                                       title: "New Folder", detail: "Keep related notes together.",
                                       shortcut: "⇧⌘N", identifier: "mac-start-folder", action: onNewFolder)
                     }
@@ -218,7 +219,7 @@ private struct MacCalendarLayout: View {
     }
 
     private var separator: some View {
-        Rectangle().fill(Color.ds.separator.opacity(0.6))
+        Rectangle().fill(Color.ds.separator)
     }
 
     private func monthColumn(gridHeight: CGFloat) -> some View {
@@ -240,8 +241,7 @@ private struct MacCalendarLayout: View {
     }
 
     private var monthHeader: some View {
-        MacPageHeader(symbol: "calendar", tint: MacTint.calendar,
-                      title: navigation.calendarMonth.formatted(.dateTime.month(.wide).year()),
+        MacPageHeader(title: navigation.calendarMonth.formatted(.dateTime.month(.wide).year()),
                       subtitle: monthSummary) {
             HStack(spacing: DSSpacing.s1) {
                 Button { step(-1) } label: {
@@ -277,7 +277,7 @@ private struct MacCalendarLayout: View {
         VStack(alignment: .leading, spacing: DSSpacing.s3) {
             HStack(alignment: .firstTextBaseline) {
                 Text(navigation.calendarDay.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.ds.groupTitle)
                     .foregroundStyle(Color.ds.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                     .fixedSize(horizontal: false, vertical: true)
@@ -285,14 +285,14 @@ private struct MacCalendarLayout: View {
                 if !dayNotes.isEmpty {
                     Text(dayNotes.count == 1 ? "1 note" : "\(dayNotes.count) notes")
                         .font(.system(size: 12))
-                        .foregroundStyle(Color.ds.textTertiary)
+                        .foregroundStyle(Color.ds.textSecondary)
                         .fixedSize()
                 }
             }
             .padding(.top, topPadding)
             if dayNotes.isEmpty {
                 Text("No notes on this day.")
-                    .font(.system(size: 13))
+                    .font(.body)
                     .foregroundStyle(Color.ds.textSecondary)
                 if scrolls { Spacer(minLength: 0) }
             } else if scrolls {
@@ -311,7 +311,7 @@ private struct MacCalendarLayout: View {
                 Button { navigation.openNoteFromCalendar(note.id) } label: {
                     MacNoteListRow(note: note, folderName: folderName(of: note))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(MacRowPressStyle())
                 .accessibilityIdentifier("mac-calendar-note-\(note.id.uuidString)")
             }
         }
@@ -358,37 +358,43 @@ struct MacSearchPane: View {
 
     var body: some View {
         let results = results
+        let query = navigation.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        // The same page column, margins and title as a folder, the calendar and Settings (B6), so
+        // moving between them doesn't shift the left edge.
         VStack(alignment: .leading, spacing: 0) {
-            Text(results.isEmpty ? "No Results" : (results.count == 1 ? "1 Result" : "\(results.count) Results"))
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(Color.ds.textSecondary)
-                .padding(.leading, DSSpacing.s4)
-                .padding(.top, DSSpacing.s6)
-                .padding(.bottom, DSSpacing.s3)
-                .frame(maxWidth: 736, alignment: .leading)
+            MacPageHeader(title: "Search",
+                          subtitle: results.isEmpty ? "No Results" : (results.count == 1 ? "1 Result" : "\(results.count) Results"),
+                          subtitleIdentifier: "mac-search-count")
+                .padding(.horizontal, MacPage.horizontalPadding)
+                .padding(.top, MacPage.topPadding)
+                .padding(.bottom, MacPage.headerSpacing - DSSpacing.s2)
+                .frame(maxWidth: MacPage.maxWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
-                .accessibilityIdentifier("mac-search-count")
 
             if results.isEmpty {
-                Text("No notes contain “\(navigation.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines))”.")
-                    .font(.system(size: 13))
+                Text("No notes contain “\(query)”.")
+                    .font(.body)
                     .foregroundStyle(Color.ds.textSecondary)
-                    .padding(.leading, DSSpacing.s4)
-                    .frame(maxWidth: 736, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, MacPage.horizontalPadding)
+                    .frame(maxWidth: MacPage.maxWidth, alignment: .leading)
                     .frame(maxWidth: .infinity)
                 Spacer(minLength: 0)
             } else {
-                // A real list: arrow keys move through results, Return opens one.
+                // A real list: arrow keys move through results, Return opens one. The system
+                // highlight is blue, so it is turned off and the selected row uses the accent plate.
                 List(results, id: \.id, selection: $selection) { note in
-                    MacNoteListRow(note: note, folderName: folderName(of: note), isHighlighted: false)
+                    MacNoteListRow(note: note, folderName: folderName(of: note),
+                                   isHighlighted: false, isSelected: selection == note.id)
                         .padding(.horizontal, -DSSpacing.s1)
                         .tag(note.id)
                         .listRowSeparator(.hidden)
-                        .listRowBackground(Color.clear)
+                        .listRowBackground(MacSelectionPlate(isSelected: selection == note.id))
                         .accessibilityIdentifier("mac-search-result-\(note.id.uuidString)")
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
+                .background(MacSourceListChrome())
                 .contextMenu(forSelectionType: UUID.self) { _ in } primaryAction: { ids in
                     if let id = ids.first { open(id) }
                 }
@@ -403,7 +409,10 @@ struct MacSearchPane: View {
                     open(selection)
                     return .handled
                 }
-                .frame(maxWidth: 736)
+                // The list's own inset (~8 pt each side) is taken back from the page gutter, so a
+                // result's title shares the header's left edge.
+                .padding(.horizontal, MacPage.horizontalPadding - DSSpacing.s4)
+                .frame(maxWidth: MacPage.maxWidth)
                 .frame(maxWidth: .infinity)
                 .absentBehindLock(lock?.contentIsProtected == true)
             }

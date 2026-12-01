@@ -227,7 +227,10 @@ describe('Mac configuration rails', () => {
     ['no pepper', { MAC_ID_PEPPER: undefined }, /MAC_ID_PEPPER/],
     ['a short pepper', { MAC_ID_PEPPER: 'short' }, /MAC_ID_PEPPER/],
     ['no identities', { MAC_APP_IDENTITIES: '' }, /MAC_APP_IDENTITIES/],
-    ['Sandbox on the production relay', { MAC_APP_IDENTITIES: 'Sandbox:com.astold.app:1234567890' }, /RELAY_ROLE=beta/],
+    ['Sandbox-only on the production relay', { MAC_APP_IDENTITIES: 'Sandbox:com.astold.app:1234567890' }, /at least one Production identity/],
+    ['an unpaired Sandbox app id on the production relay', { MAC_APP_IDENTITIES: 'Production:com.astold.app:1234567890,Sandbox:com.astold.app:999' }, /must mirror a Production identity/],
+    ['an unpaired Sandbox bundle on the production relay', { MAC_APP_IDENTITIES: 'Production:com.astold.app:1234567890,Sandbox:com.other.app:1234567890' }, /must mirror a Production identity/],
+    ['an identity for another bundle than the In-App Purchase key', { MAC_APP_IDENTITIES: 'Production:com.other.app:1234567890' }, /APPLE_IAP_BUNDLE_ID/],
     ['an Xcode identity', { MAC_APP_IDENTITIES: 'Xcode:com.astold.app:1' }, /Production or Sandbox/],
     ['no In-App Purchase key', { APPLE_IAP_KEY_PATH: undefined, APPLE_IAP_KEY_ID: undefined, APPLE_IAP_ISSUER_ID: undefined, APPLE_IAP_BUNDLE_ID: undefined }, /In-App Purchase key/],
     ['a partial In-App Purchase key', { APPLE_IAP_ISSUER_ID: undefined }, /set together/],
@@ -239,7 +242,16 @@ describe('Mac configuration rails', () => {
     expect(() => loadConfig(env)).toThrow(message);
   });
 
-  it('Sandbox is accepted only on a beta relay', () => {
+  it('the production relay accepts Sandbox only as the App Review mirror of its Production identity', () => {
+    expect(() =>
+      loadConfig({
+        ...base,
+        MAC_APP_IDENTITIES: 'Production:com.astold.app:1234567890,Sandbox:com.astold.app:1234567890',
+      }),
+    ).not.toThrow();
+  });
+
+  it('Sandbox-only is accepted on a beta relay', () => {
     expect(() =>
       loadConfig({ ...base, RELAY_ROLE: 'beta', MAC_APP_IDENTITIES: 'Sandbox:com.astold.app:1234567890' }),
     ).not.toThrow();

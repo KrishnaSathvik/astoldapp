@@ -1,0 +1,79 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme AsToldMac -destination platform=macOS -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-mac "-only-testing:AsToldMacTests/MacB7StandardsTests" "-only-testing:AsToldMacTests/MacB7TitleInteractionTests" "-only-testing:AsToldMacTests/MacB6StandardsTests"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00006030-001A10893C28001C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00006030-001A10893C28001C, name:My Mac }
+2026-11-24 18:38:49.375182-0600 AsToldMac[44638:13631873] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /Users/krishnasathvikmantripragada/Library/Containers/com.astold.app/Data/tmp/com.astold.app.savedState
+Test Suite 'Selected tests' started at 2026-11-24 18:38:50.487.
+Test Suite 'AsToldMacTests.xctest' started at 2026-11-24 18:38:50.488.
+Test Suite 'AsToldMacTests.xctest' passed at 2026-11-24 18:38:50.488.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-24 18:38:50.488.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MacB6StandardsTests started.
+◇ Test returnAtTheEndOfTheTitleInsertsNothingAndMovesToTheBody() started.
+✔ Test returnAtTheEndOfTheTitleInsertsNothingAndMovesToTheBody() passed after 0.001 seconds.
+◇ Test returnInTheMiddleOfTheTitleInsertsNothing() started.
+✔ Test returnInTheMiddleOfTheTitleInsertsNothing() passed after 0.001 seconds.
+◇ Test aPastedLineBreakBecomesOneSpace() started.
+✔ Test aPastedLineBreakBecomesOneSpace() passed after 0.001 seconds.
+◇ Test aStoredLineBreakIsNotRewrittenByTypingElsewhere() started.
+✔ Test aStoredLineBreakIsNotRewrittenByTypingElsewhere() passed after 0.001 seconds.
+◇ Test ordinaryTypingIsUntouched() started.
+✔ Test ordinaryTypingIsUntouched() passed after 0.001 seconds.
+◇ Test replacingASelectionWithABreakIsNotAReturn() started.
+✔ Test replacingASelectionWithABreakIsNotAReturn() passed after 0.001 seconds.
+◇ Test libraryRowGlyphsAreNeutralSecondaryInk() started.
+✔ Test libraryRowGlyphsAreNeutralSecondaryInk() passed after 0.001 seconds.
+◇ Test theSelectedToolbarPlateStandsOutFromThePage(_:) started.
+◇ Test case passing 1 argument scheme → .light to theSelectedToolbarPlateStandsOutFromThePage(_:) started.
+​◇ Test case passing 1 argument scheme → .dark to theSelectedToolbarPlateStandsOutFromThePage(_:) started.
+​✔ Test theSelectedToolbarPlateStandsOutFromThePage(_:) with 2 test cases passed after 0.063 seconds.
+✔ Suite MacB6StandardsTests passed after 0.080 seconds.
+◇ Suite MacB7StandardsTests started.
+◇ Test aNormalizedPasteReportsTheCaretAfterThePastedWords() started.
+✔ Test aNormalizedPasteReportsTheCaretAfterThePastedWords() passed after 0.001 seconds.
+◇ Test visibleSourceMarkersUseSecondaryInk() started.
+✔ Test visibleSourceMarkersUseSecondaryInk() passed after 0.001 seconds.
+◇ Test tablePipesTakeTheSourceMarkerInkAndWordsKeepThePrimary() started.
+✔ Test tablePipesTakeTheSourceMarkerInkAndWordsKeepThePrimary() passed after 0.005 seconds.
+◇ Test sourceMarkerInkIsReadableOnThePage(_:) started.
+◇ Test case passing 1 argument name → NSAppearanceName(rawValue: "NSAppearanceNameAqua") to sourceMarkerInkIsReadableOnThePage(_:) started.
+​◇ Test case passing 1 argument name → NSAppearanceName(rawValue: "NSAppearanceNameDarkAqua") to sourceMarkerInkIsReadableOnThePage(_:) started.
+​◇ Test case passing 1 argument name → NSAppearanceName(rawValue: "NSAppearanceNameAccessibilityAqua") to sourceMarkerInkIsReadableOnThePage(_:) started.
+​◇ Test case passing 1 argument name → NSAppearanceName(rawValue: "NSAppearanceNameAccessibilityDarkAqua") to sourceMarkerInkIsReadableOnThePage(_:) started.
+​✔ Test sourceMarkerInkIsReadableOnThePage(_:) with 4 test cases passed after 0.001 seconds.
+✔ Suite MacB7StandardsTests passed after 0.006 seconds.
+◇ Suite MacB7TitleInteractionTests started.
+◇ Test returnInTheTitleMovesToTheBodyAndInsertsNothing(caret:) started.
+◇ Test case passing 1 argument caret → 17 to returnInTheTitleMovesToTheBodyAndInsertsNothing(caret:) started.
+2026-11-24 18:38:50.648992-0600 AsToldMac[44638:13631873] A3PROBE editor appear hook=false empty=false
+2026-11-24 18:38:50.908855-0600 AsToldMac[44638:13631916] [Common] Unable to obtain a task name port right for pid 400: (os/kern) failure (0x5)
+​◇ Test case passing 1 argument caret → 5 to returnInTheTitleMovesToTheBodyAndInsertsNothing(caret:) started.
+2026-11-24 18:38:51.374649-0600 AsToldMac[44638:13631873] A3PROBE editor appear hook=false empty=false
+​✔ Test returnInTheTitleMovesToTheBodyAndInsertsNothing(caret:) with 2 test cases passed after 1.394 seconds.
+◇ Test aPastedLineBreakAtTheEndBecomesOneSpaceAndTheCaretFollowsThePaste() started.
+2026-11-24 18:38:52.000476-0600 AsToldMac[44638:13631873] A3PROBE editor appear hook=false empty=false
+✔ Test aPastedLineBreakAtTheEndBecomesOneSpaceAndTheCaretFollowsThePaste() passed after 0.659 seconds.
+◇ Test aPastedLineBreakInTheMiddleLeavesTheCaretAfterThePaste() started.
+2026-11-24 18:38:52.673933-0600 AsToldMac[44638:13631873] A3PROBE editor appear hook=false empty=false
+✔ Test aPastedLineBreakInTheMiddleLeavesTheCaretAfterThePaste() passed after 0.667 seconds.
+◇ Test ordinaryTypingInTheMiddleKeepsTheCaret() started.
+2026-11-24 18:38:53.353219-0600 AsToldMac[44638:13631873] A3PROBE editor appear hook=false empty=false
+✔ Test ordinaryTypingInTheMiddleKeepsTheCaret() passed after 0.677 seconds.
+✔ Suite MacB7TitleInteractionTests passed after 3.399 seconds.
+✔ Test run with 16 tests in 3 suites passed after 3.486 seconds.
+2026-11-24 18:39:07.208 xcodebuild[44604:13631728] [MT] IDETestOperationsObserverDebug: 19.242 elapsed -- Testing started completed.
+2026-11-24 18:39:07.208 xcodebuild[44604:13631728] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-24 18:39:07.208 xcodebuild[44604:13631728] [MT] IDETestOperationsObserverDebug: 19.242 sec, +19.242 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-mac/Logs/Test/Test-AsToldMac-2026.11.24_18-38-47--0600.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -17,7 +17,7 @@ import { mkdirSync } from 'node:fs';
 
 const BASE = process.argv[2] ?? 'http://localhost:3000';
 const OUT = process.argv[3] ?? '.shot-audit';
-const ROUTES = ['/', '/voice', '/languages'];
+const ROUTES = ['/', '/features', '/iphone', '/mac', '/languages'];
 
 mkdirSync(OUT, { recursive: true });
 

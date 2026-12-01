@@ -1,0 +1,20 @@
+Attributes: Application, 0x103758ce0, pid: 70260, label: 'As Told'
+Element subtree:
+ →Application, 0x103758ce0, pid: 70260, label: 'As Told'
+    Window (Main), 0x103752920, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x10375bfa0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x10375b760, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x10375bb80, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x103752500, {{0.0, 0.0}, {375.0, 667.0}}
+              Image, 0x10375b340, {{163.0, 172.5}, {49.0, 76.0}}, label: 'FeatherMark'
+              StaticText, 0x103742e40, {{130.8, 264.5}, {113.5, 41.0}}, label: 'As Told'
+              StaticText, 0x10375e180, {{85.0, 329.5}, {205.0, 24.0}}, label: 'Write it. Say it. Keep it.'
+              StaticText, 0x10375e2a0, {{83.5, 365.5}, {208.0, 39.0}}, label: 'A quiet place for anything you want to put into words.'
+              Button, 0x10375e3c0, {{24.0, 589.0}, {327.0, 54.0}}, label: 'Continue'
+Path to element:
+ →Application, 0x103758ce0, pid: 70260, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x106963240, pid: 70260, label: 'As Told'
+  }

@@ -23,27 +23,63 @@ enum DSInteraction {
 /// Shared empty-state copy for folders. The stored model is still a project.
 struct ProjectsEmptyState: View {
     var body: some View {
+        // Secondary ink: a state, not content — it must not read like a note's title (B3).
         Text("No folders yet")
             .font(.ds.noteBody)
-            .foregroundStyle(Color.ds.textPrimary)
+            .foregroundStyle(Color.ds.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel("No folders yet")
     }
 }
 
-/// Section label used by both Mac sidebar and iPhone library.
-struct LibrarySectionHeader: View {
+/// The one section label (B2.1): iPhone library, Move and New Folder covers, the iCloud sheet,
+/// Settings, and the Mac sidebar. Sentence case in `Font.ds.sectionLabel` (iOS 15 / Mac 11, follows
+/// Dynamic Type), neutral `textPrimary`, never an accent, exposed to VoiceOver as a heading.
+///
+/// It draws only the label. Callers that need an accessory (the library's More menu, the Mac
+/// sidebar's “+” buttons) put it beside the header in their own `HStack`, so the label never owns a
+/// control and stays a plain heading in the accessibility tree.
+struct DSSectionHeader: View {
+    enum Spacing {
+        /// `sectionTop` above, `sectionLabelBottom` below — a label above a group of rows.
+        case list
+        /// The Mac sidebar's tighter rhythm (8 above, 2 below) inside a source list.
+        case sidebar
+        /// No outer padding — the caller's stack already spaces it (Settings).
+        case none
+    }
+
     let title: String
-    var tint: Color = Color.ds.textPrimary
+    var spacing: Spacing = .list
+
+    init(_ title: String, spacing: Spacing = .list) {
+        self.title = title
+        self.spacing = spacing
+    }
 
     var body: some View {
         Text(title)
-            .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(tint)
-            .textCase(.uppercase)
-            .tracking(1.2)
-            .padding(.top, DSSpacing.s4)
-            .padding(.bottom, DSSpacing.s2)
+            .font(.ds.sectionLabel)
+            .foregroundStyle(Color.ds.textPrimary)
+            .accessibilityAddTraits(.isHeader)
+            .padding(.top, top)
+            .padding(.bottom, bottom)
+    }
+
+    private var top: CGFloat {
+        switch spacing {
+        case .list: DSSpacing.sectionTop
+        case .sidebar: DSSpacing.s2
+        case .none: 0
+        }
+    }
+
+    private var bottom: CGFloat {
+        switch spacing {
+        case .list: DSSpacing.sectionLabelBottom
+        case .sidebar: 2
+        case .none: 0
+        }
     }
 }
 

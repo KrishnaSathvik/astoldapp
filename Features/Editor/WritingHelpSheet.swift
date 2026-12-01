@@ -126,10 +126,8 @@ struct WritingHelpSheet: View {
     @ViewBuilder
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.s3) {
-            Text(title.uppercased())
-                .font(.ds.dateLabel)
-                .foregroundStyle(Color.ds.textTertiary)
-                .accessibilityAddTraits(.isHeader)
+            // The shared section label (B3): it was tracked-free capitals in the legacy tertiary grey.
+            DSSectionHeader(title, spacing: .none)
             VStack(alignment: .leading, spacing: DSSpacing.s3) { content() }
         }
     }

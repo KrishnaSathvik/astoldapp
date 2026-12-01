@@ -8,10 +8,55 @@
     <key>NSPrivacyTrackingDomains</key>
     <array/>
 
-    <!-- No data is collected: notes stay on device, there is no account/analytics,
-         and voice audio is sent only to transcribe and is deleted right after. -->
+    <!-- Data that leaves the device and is still accessible after the request.
+         Notes in the private iCloud database are not listed: only the owner's iCloud
+         account can read them. The on-device 24-hour recording is not listed either. -->
     <key>NSPrivacyCollectedDataTypes</key>
-    <array/>
+    <array>
+        <dict>
+            <!-- A recording the person chooses to transcribe is sent to the relay and on to
+                 OpenAI. The relay drops the audio when the request ends and does not send
+                 the App Attest key with it. Not linked to an account. -->
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeAudioData</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+            </array>
+        </dict>
+        <dict>
+            <!-- The relay keeps the attested key and a one-way hash of that install so it
+                 can recognize a genuine copy and apply the monthly voice allowance. -->
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeDeviceID</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <true/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+            </array>
+        </dict>
+        <dict>
+            <!-- With that hash, the relay stores the UTC month and the seconds of successful
+                 transcription. It does not store what was said. -->
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeProductInteraction</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <true/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+            </array>
+        </dict>
+    </array>
 
     <!-- Required-reason APIs actually used by the app. -->
     <key>NSPrivacyAccessedAPITypes</key>
@@ -23,6 +68,17 @@
             <key>NSPrivacyAccessedAPITypeReasons</key>
             <array>
                 <string>CA92.1</string>
+            </array>
+        </dict>
+        <dict>
+            <!-- InterruptedRecordingRecovery reads contentModificationDate of recordings
+                 inside the app container to choose which file to keep. The date is not
+                 shown and is not sent off the device. C617.1: app-container metadata. -->
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>C617.1</string>
             </array>
         </dict>
     </array>

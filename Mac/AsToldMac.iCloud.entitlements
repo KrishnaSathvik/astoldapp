@@ -2,21 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- App Sandbox is required for Mac App Store distribution. -->
-	<key>com.apple.security.app-sandbox</key>
-	<true/>
-	<!-- Voice: the microphone, under the sandbox. -->
-	<key>com.apple.security.device.audio-input</key>
-	<true/>
-	<!-- Voice (M4.2): outbound HTTPS to the transcription relay only. Release builds still keep voice
-	     disabled until the secure Mac path is validated (Mac/MacTranscriptionConfig.swift). -->
-	<key>com.apple.security.network.client</key>
-	<true/>
-	<key>com.apple.security.files.user-selected.read-write</key>
-	<true/>
-	<!-- Optional iCloud sync (M5, docs/m5.0-icloud-sync-design.md): the private database of one
-	     container, used only after the person turns sync on. Development push environment: the
-	     production value is a deferred Release gate (docs/11-unified-mac-ios.md §4). -->
+	<key>com.apple.developer.aps-environment</key>
+	<string>development</string>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
 		<string>iCloud.com.astold.app</string>
@@ -25,7 +12,13 @@
 	<array>
 		<string>CloudKit</string>
 	</array>
-	<key>com.apple.developer.aps-environment</key>
-	<string>development</string>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
 </dict>
 </plist>

@@ -10,10 +10,12 @@ struct ProfileView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: DSSpacing.s8) {
+            VStack(alignment: .leading, spacing: 0) {
                 VStack(spacing: DSSpacing.s3) {
                     ProfileAvatar(name: name, size: 72)
-                    TextField("Your name", text: $name)
+                    // An explicit prompt in `textSecondary` (B4): the system placeholder grey is ~2.5:1.
+                    TextField("Your name", text: $name,
+                              prompt: Text("Your name").foregroundStyle(Color.ds.textSecondary))
                         .font(.ds.groupTitle)
                         .foregroundStyle(Color.ds.textPrimary)
                         .multilineTextAlignment(.center)
@@ -22,11 +24,10 @@ struct ProfileView: View {
                         .accessibilityLabel("Display name, optional")
                     Text("Stored on this device. As Told does not require an account.")
                         .font(.ds.caption)
-                        .foregroundStyle(Color.ds.textTertiary)
+                        .foregroundStyle(Color.ds.textSecondary)
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.bottom, DSSpacing.s2)
 
                 section(.appearance) {
                     NavigationLink { ThemeView() } label: {
@@ -39,12 +40,14 @@ struct ProfileView: View {
                             }
                         }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSRowPressStyle())
                 }
 
                 section(.lock) {
-                    ProfileRow(title: AppLockCopy.title) {
-                        Toggle("", isOn: Binding(
+                    // A real label (B4): VoiceOver reads "App Lock, switch", and the whole row is the
+                    // control. The binding is unchanged — turning it on still goes through `enable()`
+                    // or code setup, and off through `disable()`.
+                    Toggle(isOn: Binding(
                             get: { lock.enabled },
                             set: { on in
                                 if on {
@@ -57,9 +60,16 @@ struct ProfileView: View {
                                     lock.disable()
                                 }
                             }
-                        ))
-                        .labelsHidden()
+                    )) {
+                        // The 44-pt height is on the label, inside the control, so the switch's own
+                        // accessibility frame — the thing a finger and VoiceOver hit — is the full row.
+                        Text(AppLockCopy.title)
+                            .font(.ds.editorBody)
+                            .foregroundStyle(Color.ds.textPrimary)
+                            .frame(minHeight: DSLayout.touchTarget)
                     }
+                    .tint(Color.ds.accent)
+                    .accessibilityIdentifier("settings-app-lock")
                 }
 
                 section(.iCloud) {
@@ -71,21 +81,21 @@ struct ProfileView: View {
                     NavigationLink { AboutView() } label: {
                         ProfileRow(title: "What is As Told") { Chevron() }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSRowPressStyle())
                     Separator()
                     NavigationLink { PrivacyView() } label: {
                         ProfileRow(title: "Privacy") { Chevron() }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSRowPressStyle())
                     Separator()
                     // A link to the listing's review sheet, not `requestReview()`. SwiftUI's
                     // review action is a *system* prompt: Apple rate-limits it and may show
                     // nothing at all, which makes a row someone deliberately tapped look broken.
                     // The write-review deep link always opens something.
                     Link(destination: AppLinks.writeReview) {
-                        ProfileRow(title: "Rate As Told") { Chevron() }
+                        ProfileRow(title: "Rate As Told") { Chevron(external: true) }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSRowPressStyle())
                     .accessibilityHint("Opens the App Store to write a review")
                     Separator()
                     ProfileRow(title: "Version") {
@@ -116,12 +126,15 @@ struct ProfileView: View {
 
     // MARK: Section helpers
 
+    /// One rhythm for every section (B4): 32 pt above the label, 8 below it, then rows that touch
+    /// their hairlines — the row's own 44-pt height is the spacing. It was 48 above and a further 8
+    /// around every hairline, so rows in a section floated apart and sections drifted.
     @ViewBuilder private func section<Content: View>(_ kind: SettingsSectionKind, @ViewBuilder _ content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: DSSpacing.s2) {
-            // The same tile-and-capitals label the Mac's Settings uses (`SettingsSectionHeader`).
+        VStack(alignment: .leading, spacing: 0) {
+            // The same label the Mac's Settings uses (`SettingsSectionHeader`).
             SettingsSectionHeader(kind: kind)
-                .padding(.top, DSSpacing.s4)
-                .padding(.bottom, DSSpacing.s2)
+                .padding(.top, DSSpacing.s8)
+                .padding(.bottom, DSSpacing.sectionLabelBottom)
             content()
         }
     }
@@ -131,32 +144,10 @@ struct ProfileView: View {
     }
 }
 
-/// A chromeless profile row: leading title (optional icon) + trailing accessory.
-private struct ProfileRow<Trailing: View>: View {
-    let title: String
-    var systemImage: String? = nil
-    @ViewBuilder var trailing: () -> Trailing
+/// The shared Settings row (Core/DesignSystem/SettingsSection.swift). Nothing here used the old
+/// leading-icon option.
+private typealias ProfileRow = SettingsRow
 
-    var body: some View {
-        HStack(spacing: DSSpacing.s3) {
-            if let systemImage {
-                Image(systemName: systemImage).foregroundStyle(Color.ds.accent)
-            }
-            Text(title)
-                .font(.ds.editorBody)
-                .foregroundStyle(Color.ds.textPrimary)
-            Spacer()
-            trailing()
-        }
-        .frame(minHeight: 36)
-        .contentShape(Rectangle())
-    }
-}
-
-private struct Chevron: View {
-    var body: some View {
-        Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.ds.textTertiary)
-    }
-}
+private typealias Chevron = SettingsChevron
 
 private typealias Separator = SettingsSeparator

@@ -4,6 +4,9 @@ import { createHash, generateKeyPairSync, sign as nodeSign } from 'node:crypto';
 import { encode as cborEncode } from 'cbor-x';
 import {
   AppAttestError,
+  DEVELOPMENT_AAGUID,
+  PRODUCTION_AAGUID,
+  acceptsAppAttestAAGUID,
   parseAuthenticatorData,
   sha256,
   verifyAssertion,
@@ -49,6 +52,28 @@ describe('appAttestCrypto helpers', () => {
     const p = parseAuthenticatorData(ad, true);
     expect(p.aaguid!.equals(aaguid)).toBe(true);
     expect(p.credentialId!.equals(credId)).toBe(true);
+  });
+});
+
+describe('App Attest AAGUID policy', () => {
+  const other = Buffer.alloc(16, 7);
+
+  it('with production mode off, accepts a production iPhone and a development install', () => {
+    expect(acceptsAppAttestAAGUID(PRODUCTION_AAGUID, false)).toBe(true);
+    expect(acceptsAppAttestAAGUID(DEVELOPMENT_AAGUID, false)).toBe(true);
+    expect(acceptsAppAttestAAGUID(other, false)).toBe(false);
+  });
+
+  it('with production mode on, accepts only the App Store AAGUID', () => {
+    expect(acceptsAppAttestAAGUID(PRODUCTION_AAGUID, true)).toBe(true);
+    expect(acceptsAppAttestAAGUID(DEVELOPMENT_AAGUID, true)).toBe(false);
+    expect(acceptsAppAttestAAGUID(other, true)).toBe(false);
+  });
+
+  it('uses the 16-byte AAGUIDs Apple actually sends', () => {
+    expect(DEVELOPMENT_AAGUID).toEqual(Buffer.from('appattestdevelop'));
+    expect(PRODUCTION_AAGUID.subarray(0, 9)).toEqual(Buffer.from('appattest'));
+    expect(PRODUCTION_AAGUID.length).toBe(16);
   });
 });
 

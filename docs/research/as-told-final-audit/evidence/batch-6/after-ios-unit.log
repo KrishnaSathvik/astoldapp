@@ -1,0 +1,11 @@
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+✔ Suite ChecklistAccessibilityTests passed after 1.945 seconds.
+✔ Suite CodeInPlaceEditingTests passed after 0.306 seconds.
+✔ Suite EditorModelTests passed after 0.062 seconds.
+✔ Suite LinkCaretHardeningTests passed after 0.030 seconds.
+✔ Suite ShareLatestEditTests passed after 0.151 seconds.
+✔ Suite StructuredCaretTests passed after 0.051 seconds.
+✔ Suite StructuredEditorUndoTests passed after 0.930 seconds.
+✔ Test run with 74 tests in 7 suites passed after 3.479 seconds.
+** TEST EXECUTE SUCCEEDED **

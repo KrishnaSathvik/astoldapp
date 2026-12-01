@@ -82,7 +82,7 @@ final class WritingHelpUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Style"].waitForExistence(timeout: 8),
                       "the Style control should start out available")
 
-        tap(app.textFields["Title"], "Title field")
+        tap(app.textViews["Title"], "Title field")
         XCTAssertTrue(app.buttons["Style"].waitForNonExistence(timeout: 8),
                       "styling a title is meaningless — the control must not be offered")
         XCTAssertTrue(app.keyboards.element.exists,

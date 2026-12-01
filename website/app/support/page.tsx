@@ -211,8 +211,8 @@ const VOICE: readonly FaqItem[] = [
         paragraph&rdquo;, &ldquo;End list&rdquo; — shapes what you say next. Ordinary speech that
         merely mentions one of those words (&ldquo;my checklist is getting too long&rdquo;) is left
         alone — a missed command is recoverable, a phantom one rewrites your note.{' '}
-        <Link className="textlink" href="/voice">
-          See how voice works →
+        <Link className="textlink" href="/features#voice">
+          See features →
         </Link>
       </p>
     ),
@@ -380,8 +380,9 @@ const PRIVACY: readonly FaqItem[] = [
     q: 'Where are my notes stored?',
     a: (
       <p>
-        Locally, in the app&rsquo;s own storage on your iPhone. Search and the calendar run against
-        your own device, which is why they work without a connection.
+        On the device, in the app&rsquo;s own storage — on your iPhone and, if you use it, on your
+        Mac. Search, folders and the calendar run against that library, which is why they work
+        without a connection.
       </p>
     ),
   },
@@ -389,10 +390,10 @@ const PRIVACY: readonly FaqItem[] = [
     q: 'Is there cloud sync or a backup?',
     a: (
       <p>
-        Not in this version. There is no cloud copy of your notes and no device-to-device sync.
-        Deleting As Told deletes its local notes; offloading the app instead, from iPhone Storage
-        in Settings, keeps them. A device backup or transfer may restore them later, depending on
-        your Apple backup settings.
+        Only if you turn it on. iCloud sync is off until you choose it in Settings. It uses the
+        Apple Account already signed in to iCloud on that device — As Told never asks you to create
+        an account or type a password. Turning sync off keeps every note on the device. Deleting
+        the app deletes the copy stored on that device.
       </p>
     ),
   },
@@ -400,9 +401,9 @@ const PRIVACY: readonly FaqItem[] = [
     q: 'How does the Face ID lock work?',
     a: (
       <p>
-        Go to Profile → Settings and turn on <strong>Lock with Face ID</strong>. It is off unless
-        you turn it on. When it&rsquo;s on, your notes are covered before iOS takes its app-switcher
-        snapshot and revealed only after you authenticate; your device passcode works as a fallback.
+        On iPhone, open Profile. On Mac, open Settings at the bottom of the sidebar. Turn the lock
+        on — Face ID or Touch ID on iPhone, the Mac&rsquo;s own authentication on a Mac. It is off
+        unless you turn it on. When it is on, your notes stay covered until you authenticate.
       </p>
     ),
   },
@@ -410,43 +411,49 @@ const PRIVACY: readonly FaqItem[] = [
     q: 'How do I switch between Light and Dark?',
     a: (
       <p>
-        Go to Profile → Settings → <strong>Theme</strong> and choose Light, Dark, or Use device
-        settings. &ldquo;Use device settings&rdquo; follows your iPhone automatically.
+        Open Settings and choose Light, Dark, or Use device settings. On iPhone, Settings is inside
+        Profile. On Mac, Settings is at the bottom of the sidebar. &ldquo;Use device settings&rdquo;
+        follows the device.
       </p>
     ),
   },
 ];
 
-/* Home stopped being the whole archive on 2026-08-31 — it shows the recent
-   periods and the rest is one tap away — and that is exactly the kind of change
-   that reads as "my notes are gone" to someone who did not read release notes. */
 const FINDING: readonly FaqItem[] = [
   {
-    q: 'Why does Home only show recent notes?',
+    q: 'How do folders work?',
     a: (
       <>
         <p>
-          Home is the recent library: <strong>Today</strong>, then the{' '}
-          <strong>Previous 7 Days</strong>. Each group shows its first few notes, with{' '}
-          <strong>Show all</strong> underneath when there are more. Nothing is deleted or hidden
-          for good — anything older is one tap away under <strong>Browse older notes</strong> at
-          the bottom of Home, which opens the complete timeline.
+          A folder is a place for notes that belong together. On iPhone, tap the new-folder button
+          in the library header. On Mac, it sits beside <strong>Folders</strong> in the sidebar.
+          Open a folder to see only its notes, and start a new note there when you want it filed
+          from the first word.
         </p>
         <p>
-          That link appears only when something is actually older than a week. If you don&rsquo;t
-          see it, Home is already showing everything you have.
+          Notes that are not in a folder stay under <strong>Notes</strong>. Folders are flat —
+          a folder does not contain another folder — and there are no tags.
         </p>
       </>
+    ),
+  },
+  {
+    q: 'How do I find an older note?',
+    a: (
+      <p>
+        Three ways, and they are the same on iPhone and Mac. Open the folder, if you filed it.
+        Search, if you remember a word. Or open the calendar, if you remember the day. Nothing is
+        hidden because it is old.
+      </p>
     ),
   },
   {
     q: 'How does the calendar work?',
     a: (
       <p>
-        Tap the calendar in Home&rsquo;s header. A dot under a day means you wrote something that
-        day, and a busier day shows up to three. Tap a day and its notes are listed right under the
-        month; it opens on today. Use it when you remember <em>when</em> you wrote something, and
-        search when you remember a word from it.
+        On iPhone it is in the library header. On Mac it is at the bottom of the sidebar, in sage.
+        A dot under a day means you wrote something that day, and a busier day shows up to three.
+        Tap a day and its notes are listed under the month. It opens on today.
       </p>
     ),
   },
@@ -457,10 +464,9 @@ const RECOVERY: readonly FaqItem[] = [
     q: 'I deleted a note by accident. Can I get it back?',
     a: (
       <p>
-        Right after you swipe to delete, an <strong>Undo</strong> appears for a few seconds — tap it
-        and the note comes back exactly as it was. Once that window closes the note is gone, and
-        because there is no cloud copy there is nowhere else to recover it from. If it matters, it
-        is worth having a device backup.
+        Right after you delete a note, an <strong>Undo</strong> appears for a few seconds. After
+        that it stays in <strong>Recently Deleted</strong> for 30 days — in Profile on iPhone, and
+        in Settings on Mac — where you can restore it. After 30 days it is removed.
       </p>
     ),
   },

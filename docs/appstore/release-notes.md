@@ -14,6 +14,38 @@ Rules that apply to every entry:
 
 ---
 
+## 1.3.0 (build 4)
+
+`MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `project.yml`, bumped 2026-11-26. 1.2.0 is the live
+iPhone release, so this is the next upload. Prepared 2026-11-28. Do not paste either text until the
+release blockers in the final report are cleared. Do not mention Mac voice. Do not mention iCloud
+sync until the Production schema for `iCloud.com.astold.app` is deployed and a production-signed
+iPhone and Mac have synced a test note.
+
+**What's New — iPhone** (plain text):
+
+```text
+Notes can live in a folder.
+
+A folder holds the notes you put in it. Everything else stays in Notes. There is nothing nested under a folder, and opening a note works the same way it always has.
+
+Write it, or say it. The words stay yours.
+```
+
+**What's New — Mac, first Mac version** (plain text; no voice, no iCloud):
+
+```text
+As Told on the Mac.
+
+Folders sit down the side and the note sits beside them. The calendar shows the month. Search is in the sidebar.
+
+A note is still just the words you wrote.
+```
+
+**Do not submit yet.** The iPhone distribution package is 1.3.0 (4), signed for App Store distribution, with production App Attest and the production CloudKit environment. The Mac package is 1.3.0 (4), sandboxed, with `MacVoiceRelayURL` empty, so speaking stays off. Export compliance is already `ITSAppUsesNonExemptEncryption = false` in both builds. Privacy manifests in both packages declare UserDefaults (CA92.1), file timestamps (C617.1), and collected audio, device ID, and product interaction, with tracking off.
+
+## 1.2.0 (build 3)
+
 ## 1.2.0 (build 3)
 
 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` live in `project.yml`; the `.xcodeproj` is generated

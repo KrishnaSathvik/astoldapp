@@ -1,16 +1,20 @@
 import type { ReactNode } from 'react';
 import { AppStoreButton } from './AppStoreButton';
+import { MacShot } from './MacShot';
 import { PhoneShot } from './PhoneShot';
 import styles from './Hero.module.css';
+
+type Shot = { src: string; alt: string };
 
 type Props = {
   eyebrow?: string;
   title: ReactNode;
   lede: ReactNode;
-  shot: { src: string; alt: string };
+  shot: Shot;
+  mac: Shot;
 };
 
-export function Hero({ eyebrow, title, lede, shot }: Props) {
+export function Hero({ eyebrow, title, lede, shot, mac }: Props) {
   return (
     <section className={styles.hero}>
       <div className={`wrap ${styles.grid}`}>
@@ -22,27 +26,29 @@ export function Hero({ eyebrow, title, lede, shot }: Props) {
             <AppStoreButton />
           </div>
           <ul className={styles.proof} aria-label="As Told at a glance">
+            <li>iPhone and Mac</li>
             <li>No account</li>
-            {/* This read "English · తెలుగు · हिन्दी" until 2026-08-28, which put a
-                supported-languages list in the first 400px of the site and made
-                As Told read as a three-language app. The capability is the
-                claim; the tested groups are a footnote further down
-                (`RULES.md` §7, "Language claims"). */}
-            <li>Multilingual voice</li>
-            <li>Face ID optional</li>
+            <li>On your devices</li>
           </ul>
         </div>
 
-        <div className={styles.visual}>
-          <PhoneShot src={shot.src} alt={shot.alt} size="xl" priority />
+        <div className={styles.stage}>
+          <figure className={styles.device}>
+            <MacShot src={mac.src} alt={mac.alt} size="lg" priority />
+            <figcaption>Mac</figcaption>
+          </figure>
+          <figure className={styles.device}>
+            <PhoneShot src={shot.src} alt={shot.alt} size="md" priority />
+            <figcaption>iPhone</figcaption>
+          </figure>
         </div>
       </div>
 
-      <div className={`wrap ${styles.verbs}`}>
-        <span>Write it.</span>
-        <span>Say it.</span>
-        <span>Keep it.</span>
-      </div>
+      <nav className={`wrap ${styles.verbs}`} aria-label="On this page">
+        <a href="#write">Write it.</a>
+        <a href="#say">Say it.</a>
+        <a href="#find">Find it.</a>
+      </nav>
     </section>
   );
 }

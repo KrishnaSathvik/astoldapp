@@ -27,7 +27,36 @@ struct MonthGrid: View {
     var calendar: Calendar = .current
     var now: Date = AppClock.now
     var onSelect: (Date) -> Void
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: DSSpacing.s2), count: 7)
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Seven columns at every text size. At accessibility sizes the gutter between them closes from 8
+    /// to 2 points, which is what lets the day circle reach a full 44 on a 375-point phone (AT-016).
+    private var columnSpacing: CGFloat {
+        !fillsSpace && dynamicTypeSize.isAccessibilitySize ? Metrics.accessibleColumnGap : DSSpacing.s2
+    }
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: columnSpacing), count: 7)
+    }
+
+    /// iPhone sizes (B5, AT-016). A day number used to be `.body` inside a fixed 36-point circle, so
+    /// at the largest text sizes it no longer fitted and collapsed to "…".
+    enum Metrics {
+        /// The circle at the default text size.
+        static let dayCircle: CGFloat = 36
+        /// The circle grows with the text up to the touch target, then stops: seven 44-point circles
+        /// are what a 375-point screen can hold in one row.
+        static let dayCircleMax: CGFloat = DSLayout.touchTarget
+        /// Day numbers follow Dynamic Type to 28 points — the body size at the first accessibility
+        /// step, 1.65 × the default — and stop there so two digits always fit the circle. Larger is
+        /// on offer from the Large Content Viewer (press and hold a day).
+        static let dayTextCap: CGFloat = 28
+        /// Weekday initials stop at the same size as the day numbers.
+        static let weekdayTextCap: CGFloat = 28
+        static let accessibleColumnGap: CGFloat = 2
+    }
+
+    /// The compact grid's circle: `dayCircle`, scaled with body text, never past `dayCircleMax`.
+    @ScaledMetric(relativeTo: .body) private var scaledDayCircle: CGFloat = Metrics.dayCircle
 
     /// Tallest a week may get in fill mode.
     static let maxRowHeight: CGFloat = 84
@@ -57,9 +86,9 @@ struct MonthGrid: View {
     private var weekdayHeader: some View {
         LazyVGrid(columns: columns, spacing: DSSpacing.s2) {
             ForEach(Array(MonthMath.weekdayInitials(calendar: calendar).enumerated()), id: \.offset) { _, s in
-                Text(s)
-                    .font(.ds.caption)
-                    .foregroundStyle(Color.ds.textTertiary)
+                weekdayInitial(s)
+                    // Secondary, not the legacy tertiary (2.5:1): the initials are how a column is read.
+                    .foregroundStyle(Color.ds.textSecondary)
             }
         }
     }
@@ -95,10 +124,11 @@ struct MonthGrid: View {
         }
     }
 
-    /// iPhone: 36. Mac: whatever the smaller side of a cell allows, between 28 and 52, leaving room
-    /// for the density dots under it.
+    /// iPhone: 36 at the default text size, growing with it to 44. Mac: whatever the smaller side of a
+    /// cell allows, between 28 and 52, leaving room for the density dots under it.
     private var daySize: CGFloat {
-        guard fillsSpace, rowsSize != .zero else { return 36 }
+        guard fillsSpace else { return min(max(scaledDayCircle, Metrics.dayCircle), Metrics.dayCircleMax) }
+        guard rowsSize != .zero else { return 36 }
         let cellWidth = rowsSize.width / 7
         let cellHeight = rowsSize.height / CGFloat(max(weeks.count, 1))
         return min(52, max(28, min(cellWidth - 12, cellHeight - 16)))
@@ -118,8 +148,7 @@ struct MonthGrid: View {
 
         Button { onSelect(date) } label: {
             VStack(spacing: 3) {
-                Text("\(calendar.component(.day, from: date))")
-                    .font(daySize == 36 ? .body : .system(size: (daySize * 0.4).rounded()))
+                dayNumber(date)
                     .foregroundStyle(isSelected ? Color.ds.onAccent : Color.ds.textPrimary)
                     .frame(width: daySize, height: daySize)
                     .background {
@@ -148,6 +177,34 @@ struct MonthGrid: View {
         // helped by hearing an approximation of them.
         .accessibilityValue(Self.spokenValue(noteCount: count, isToday: isToday))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        // Day numbers stop growing at `dayTextCap`; holding a day shows it at the reader's own size.
+        .accessibilityShowsLargeContentViewer {
+            Text("\(calendar.component(.day, from: date))")
+        }
+    }
+
+    /// iPhone: caption text that scales to `weekdayTextCap`. Mac: the caption role, unchanged.
+    @ViewBuilder private func weekdayInitial(_ s: String) -> some View {
+        if fillsSpace {
+            Text(s).font(.ds.caption)
+        } else {
+            Text(s)
+                .dsScaledFont(size: 12, relativeTo: .caption, maxSize: Metrics.weekdayTextCap)
+                .lineLimit(1)
+        }
+    }
+
+    /// iPhone: body text that scales to `dayTextCap` and never truncates — the circle is sized from the
+    /// same text size. Mac: unchanged, 40 % of the circle.
+    @ViewBuilder private func dayNumber(_ date: Date) -> some View {
+        let text = Text("\(calendar.component(.day, from: date))")
+        if fillsSpace {
+            text.font(daySize == 36 ? .body : .system(size: (daySize * 0.4).rounded()))
+        } else {
+            text
+                .dsScaledFont(size: 17, relativeTo: .body, maxSize: Metrics.dayTextCap)
+                .lineLimit(1)
+        }
     }
 
     /// What a day cell says. Density is a visual shorthand; speech gets the real number.

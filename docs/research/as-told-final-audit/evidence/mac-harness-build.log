@@ -1,0 +1,7 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project /private/tmp/as-told-audit-harness/Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac
+
+2026-11-04 11:47:19.664 xcodebuild[66771:15327319] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-04 11:47:20.101 xcodebuild[66771:15327319] Writing error result bundle to /var/folders/sd/6jxxrdkn6tn4tcqlh5g85yvh0000gn/T/ResultBundle_2026-04-11_11-47-0020.xcresult
+xcodebuild: error: Scheme AsToldMacUI is not currently configured for the build-for-testing action.
+

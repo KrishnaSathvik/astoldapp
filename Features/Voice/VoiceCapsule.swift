@@ -21,6 +21,7 @@ struct VoiceCapsule: View {
     var accessibilityIdentifier: String
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var levels: [Float] = Array(repeating: 0.08, count: 16)
     @State private var ticker: Timer?
 
@@ -41,6 +42,7 @@ struct VoiceCapsule: View {
                     primaryHint: "Transcribes what was recorded before it stopped",
                     primaryAction: { model.transcribeCaptured() },
                     secondary: VoiceErrorCopy.deleteRecordingLabel,
+                    secondaryRole: .destructive,
                     secondaryHint: "Deletes this recording from this \(platformName)",
                     secondaryAction: { model.deleteRecording(); onClose() }
                 )
@@ -70,17 +72,32 @@ struct VoiceCapsule: View {
                 .frame(width: 8, height: 8)
                 .accessibilityHidden(true)
 
+            // The monospaced `timer` convention, following Dynamic Type up to what the 56-pt capsule
+            // holds (B4; it was a fixed 15 pt). Dimmed while paused, so a stopped clock looks stopped.
             Text(timeString)
-                .font(.system(size: 15, weight: .medium, design: .monospaced))
-                .foregroundStyle(.white)
+                .dsScaledFont(size: 15, relativeTo: .body, maxSize: Metrics.timerCap,
+                              weight: .medium, design: .monospaced)
+                .foregroundStyle(.white.opacity(paused ? Metrics.pausedInk : 1))
                 .monospacedDigit()
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .accessibilityHidden(true)
 
-            WaveformView(levels: paused ? levels.map { _ in Float(0.08) } : levels, tint: .white)
-                .frame(height: 22)
-                .accessibilityHidden(true)
+            // Paused says so in words where the waveform was (B4). A flat waveform and a dimmer dot
+            // were the only difference before — two faint signals, neither of them a word.
+            if paused {
+                Text("Paused")
+                    .dsScaledFont(size: 15, relativeTo: .body, maxSize: Metrics.timerCap, weight: .medium)
+                    .foregroundStyle(.white.opacity(Metrics.pausedInk))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityHidden(true)
+            } else {
+                WaveformView(levels: levels, tint: .white)
+                    .frame(height: 22)
+                    .accessibilityHidden(true)
+            }
 
             Button {
                 if paused { model.resume() } else { model.pause() }
@@ -155,8 +172,10 @@ struct VoiceCapsule: View {
                 .controlSize(.small)
                 .tint(.white)
             Text(model.phase == .finishing ? "Finishing…" : "Transcribing…")
-                .font(.system(size: 15, weight: .medium))
+                .dsScaledFont(size: 15, relativeTo: .body, maxSize: Metrics.timerCap, weight: .medium)
                 .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .frame(width: Metrics.width, height: Metrics.height)
         .modifier(CapsuleChrome(colorScheme: colorScheme))
@@ -168,15 +187,9 @@ struct VoiceCapsule: View {
 
     private var consent: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Voice transcription")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-            Text("To turn your recording into text, As Told sends it to OpenAI. Nothing else from your notes is sent.")
-                .font(.system(size: 13))
-                .foregroundStyle(.white.opacity(0.82))
-                .fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Spacer(minLength: 0)
+            panelTitle("Voice transcription")
+            panelMessage("To turn your recording into text, As Told sends it to OpenAI. Nothing else from your notes is sent.")
+            actions {
                 capsuleButton("Cancel", prominent: false) {
                     model.discard()
                     onClose()
@@ -187,7 +200,7 @@ struct VoiceCapsule: View {
             }
         }
         .padding(16)
-        .frame(width: Metrics.expandedWidth, alignment: .leading)
+        .frame(width: expandedWidth, alignment: .leading)
         .modifier(CapsuleChrome(colorScheme: colorScheme))
         .accessibilityElement(children: .contain)
     }
@@ -196,25 +209,15 @@ struct VoiceCapsule: View {
         let retained = model.retainedRecording != nil
         return VStack(alignment: .leading, spacing: 12) {
             if let title = VoiceErrorCopy.title(for: error) {
-                Text(title)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
+                panelTitle(title)
             }
-            Text(VoiceErrorCopy.message(for: error))
-                .font(.system(size: 13))
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
+            panelMessage(VoiceErrorCopy.message(for: error), primaryInk: true)
             if retained {
-                Text(VoiceErrorCopy.retainedNotice)
-                    .font(.system(size: 13))
-                    .foregroundStyle(.white.opacity(0.82))
-                    .fixedSize(horizontal: false, vertical: true)
+                panelMessage(VoiceErrorCopy.retainedNotice)
             }
-            HStack {
-                Spacer(minLength: 0)
+            actions {
                 if retained {
-                    capsuleButton(VoiceErrorCopy.deleteRecordingLabel, prominent: false) {
+                    capsuleButton(VoiceErrorCopy.deleteRecordingLabel, prominent: false, role: .destructive) {
                         model.deleteRecording()
                         onClose()
                     }
@@ -239,7 +242,7 @@ struct VoiceCapsule: View {
             }
         }
         .padding(16)
-        .frame(width: Metrics.expandedWidth, alignment: .leading)
+        .frame(width: expandedWidth, alignment: .leading)
         .modifier(CapsuleChrome(colorScheme: colorScheme))
         .accessibilityElement(children: .contain)
     }
@@ -266,37 +269,83 @@ struct VoiceCapsule: View {
         primaryHint: String,
         primaryAction: @escaping () -> Void,
         secondary: String,
+        secondaryRole: ButtonRole? = nil,
         secondaryHint: String,
         secondaryAction: @escaping () -> Void
     ) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(message)
-                .font(.system(size: 13))
-                .foregroundStyle(.white.opacity(0.82))
-                .fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Spacer(minLength: 0)
-                capsuleButton(secondary, prominent: false, action: secondaryAction)
+            panelTitle(title)
+            panelMessage(message)
+            actions {
+                capsuleButton(secondary, prominent: false, role: secondaryRole, action: secondaryAction)
                     .accessibilityHint(secondaryHint)
                 capsuleButton(primary, prominent: true, action: primaryAction)
                     .accessibilityHint(primaryHint)
             }
         }
         .padding(16)
-        .frame(width: Metrics.expandedWidth, alignment: .leading)
+        .frame(width: expandedWidth, alignment: .leading)
         .modifier(CapsuleChrome(colorScheme: colorScheme))
         .accessibilityElement(children: .contain)
     }
 
-    private func capsuleButton(_ title: String, prominent: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+    // MARK: Panel pieces (B4)
+    //
+    // One definition each for the expanded panels' title, message and action row. Type follows Dynamic
+    // Type through `dsScaledFont` — the same design sizes as before (15 / 13 / 14) at the default size
+    // and on Mac, where there is no Dynamic Type — capped where a 300-pt panel still reads. They were
+    // fixed `.system(size:)` faces, which RULES.md §4 no longer allows, and never grew.
+
+    private func panelTitle(_ text: String) -> some View {
+        Text(text)
+            .dsScaledFont(size: 15, relativeTo: .headline, maxSize: Metrics.panelTitleCap, weight: .semibold)
+            .foregroundStyle(.white)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func panelMessage(_ text: String, primaryInk: Bool = false) -> some View {
+        Text(text)
+            .dsScaledFont(size: 13, relativeTo: .subheadline, maxSize: Metrics.panelTextCap)
+            .foregroundStyle(.white.opacity(primaryInk ? 1 : 0.82))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Trailing side by side while both fit; stacked, primary last, when large text would squeeze them.
+    private func actions<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        let buttons = content()
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                buttons
+            }
+            VStack(alignment: .trailing, spacing: 0) {
+                buttons
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+    }
+
+    private var expandedWidth: CGFloat {
+        #if os(iOS)
+        // Wider at accessibility sizes so a line holds more than a word or two; still inside an
+        // iPhone SE's 375 pt with the page's own margins.
+        dynamicTypeSize.isAccessibilitySize ? Metrics.expandedWidthLarge : Metrics.expandedWidth
+        #else
+        Metrics.expandedWidth
+        #endif
+    }
+
+    /// `role` is semantic only: a destructive capsule action keeps white ink, because the capsule is
+    /// always near-black and the `destructive` token is under 3:1 on it in Light.
+    private func capsuleButton(_ title: String, prominent: Bool, role: ButtonRole? = nil,
+                               action: @escaping () -> Void) -> some View {
+        Button(role: role, action: action) {
             Text(title)
-                .font(.system(size: 14, weight: prominent ? .semibold : .regular))
+                .dsScaledFont(size: 14, relativeTo: .subheadline, maxSize: Metrics.panelTextCap,
+                              weight: prominent ? .semibold : .regular)
                 .foregroundStyle(prominent ? Color(white: 0.12) : .white)
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, 12)
                 .frame(minHeight: 36)
                 .background {
@@ -335,6 +384,14 @@ struct VoiceCapsule: View {
         static let width: CGFloat = 320
         static let height: CGFloat = 56
         static let expandedWidth: CGFloat = 300
+        static let expandedWidthLarge: CGFloat = 340
+        /// Type caps (B4): the timer stays on one line in the 56-pt capsule; panel text keeps a few
+        /// words to a line in the panel's width.
+        static let timerCap: CGFloat = 20
+        static let panelTitleCap: CGFloat = 28
+        static let panelTextCap: CGFloat = 26
+        /// Paused timer and label: still 9:1 on the capsule, visibly quieter than a running clock.
+        static let pausedInk: Double = 0.72
         // Invisible touch area only: the drawn controls keep their size and place. Each 44-point
         // target gives back 12 points, so it still takes the 32 it always did in the row. The extra
         // reaches only into the 10-point gaps: Pause's 4 and Done's 6 fill the gap between them

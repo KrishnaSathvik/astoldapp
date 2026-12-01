@@ -255,7 +255,7 @@ The interaction feels right using a fake service.
 - `/v1/transcriptions`
 - size/type validation
 - duration validation (measured from the container, before the paid call)
-- OpenAI `gpt-4o-transcribe` (`gpt-transcribe` is a benchmark candidate, not the shipping model)
+- OpenAI `gpt-transcribe` (switched 2026-11-26; `gpt-4o-transcribe` shuts down 2027-02-26)
 - content-safe logging
 - timeouts
 - typed error response

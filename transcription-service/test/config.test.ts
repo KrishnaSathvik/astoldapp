@@ -4,6 +4,18 @@ import { loadConfig } from '../src/config.js';
 /** Minimal env; each test adds only what it is about. */
 const base = { PORT: '8787' } as NodeJS.ProcessEnv;
 
+describe('loadConfig transcription model', () => {
+  it('defaults to gpt-transcribe', () => {
+    expect(loadConfig(base).TRANSCRIBE_MODEL).toBe('gpt-transcribe');
+  });
+
+  it('still accepts an explicit model override', () => {
+    expect(loadConfig({ ...base, TRANSCRIBE_MODEL: 'gpt-4o-transcribe' }).TRANSCRIBE_MODEL).toBe(
+      'gpt-4o-transcribe',
+    );
+  });
+});
+
 describe('loadConfig App Attest rails', () => {
   it('leaves development unprotected without ceremony', () => {
     expect(loadConfig({ ...base }).APP_ATTEST_REQUIRED).toBe(false);

@@ -1,0 +1,6 @@
+Synthetic seeded UI only. Extracted from the baseline navigation failure attachment.
+The folder did open; mac-folder-view is absent while mac-workspace and its note button are present.
+
+StaticText, 0x9751db480, {{64.0, 163.5}, {238.0, 17.0}}, identifier: 'mac-folder-740A205A-E46F-47EE-AC21-EFF051CDF385', label: 'Learning', value: 3 <AX element pid: 96975, token: z3oBAAAAAABvY29jUwAAAAAAAAA=>
+ScrollView, 0x97549d7c0, {{318.0, 92.0}, {1068.0, 760.0}}, identifier: 'mac-workspace', Disabled <AX element pid: 96975, token: z3oBAAAAAABvY29jYwAAAAAAAAA=>
+Button, 0x97549de00, {{440.0, 196.0}, {824.0, 74.0}}, identifier: 'mac-folder-note-3F4174EA-24C1-444E-8FA5-13648B5FE13D', label: 'Yellowstone notes. Why winter feels different

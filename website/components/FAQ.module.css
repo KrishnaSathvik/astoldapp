@@ -66,7 +66,7 @@
   font-weight: 620;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--heading);
 }
 
 /* The marker syntax, quoted inside an answer. Monospace at the browser default

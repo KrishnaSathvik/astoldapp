@@ -1,0 +1,9 @@
+touch-targets 440pt: 44.0x44.0 44.0x44.0 44.0x44.0
+touch-targets 440pt: 44.0x44.0 44.0x44.0 44.0x44.0
+Test Case '-[YourlyUITests.NavigationUITests testVoiceCapsuleTouchTargetsWhileRecordingAndPaused]' passed (16.774 seconds).
+touch-targets 440pt: 135.33333333333331x44.0 60.333333333333314x44.0
+Test Case '-[YourlyUITests.NavigationUITests testVoiceFailureActionsTouchTargets]' passed (10.517 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 27.290 (27.292) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 27.290 (27.293) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 27.290 (27.295) seconds
+** TEST EXECUTE SUCCEEDED **

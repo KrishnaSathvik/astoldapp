@@ -32,7 +32,7 @@ struct MacWritingToolbar: View {
             if inCode {
                 Text("Code")
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .foregroundStyle(Color.ds.textSecondary)
                     .padding(.horizontal, DSSpacing.s2)
                     .frame(height: Self.height)
                     .accessibilityLabel("Caret is in a code block")
@@ -43,7 +43,8 @@ struct MacWritingToolbar: View {
                             .font(.system(size: 14, weight: .semibold))
                         Image(systemName: "chevron.down")
                             .font(.system(size: 8, weight: .bold))
-                            .foregroundStyle(Color.ds.textTertiary)
+                            // Relative to the label's ink, so it stays legible on the selected plate.
+                            .foregroundStyle(.secondary)
                     }
                     .padding(.horizontal, 7)
                 }
@@ -57,6 +58,7 @@ struct MacWritingToolbar: View {
                 .help("Text Style")
                 .accessibilityLabel("Text style")
                 .accessibilityValue(current.map(MacTextStyleChooser.label(for:)) ?? "Body")
+                .accessibilityAddTraits(current == .heading || current == .subheading ? .isSelected : [])
                 .accessibilityIdentifier("mac-style-button")
 
                 ForEach(Self.listShortcuts, id: \.0) { style, symbol in
@@ -82,7 +84,9 @@ struct MacWritingToolbar: View {
             Button(action: onVoice) {
                 Image(systemName: isRecording ? "waveform" : "mic.fill")
                     .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(voiceEnabled ? MacTint.voice : Color.ds.textTertiary)
+                    // Violet names the function; on the recording plate it takes the plate's ink.
+                    .foregroundStyle(!voiceEnabled ? Color.ds.controlDisabled
+                                     : (isRecording ? Color.ds.onAccent : MacTint.voice))
                     .frame(width: 28)
             }
             .buttonStyle(MacToolbarButtonStyle(isOn: isRecording))
@@ -101,7 +105,9 @@ struct MacWritingToolbar: View {
     }
 }
 
-/// A small square-ish control: quiet until hovered, filled when it is the current style.
+/// A small square-ish control: quiet until hovered; when it is the current style, an `accent` plate
+/// with an `onAccent`, semibold glyph — the iPhone toolbar's selected state (B5), so both platforms
+/// read the same. The former `selection` plate measured ~1.1:1 against the page.
 struct MacToolbarButtonStyle: ButtonStyle {
     var isOn: Bool = false
 
@@ -114,22 +120,28 @@ struct MacToolbarButtonStyle: ButtonStyle {
         let isOn: Bool
         @State private var hovering = false
         @Environment(\.isEnabled) private var isEnabled
+        @Environment(\.isFocused) private var isFocused
 
         var body: some View {
+            let shape = RoundedRectangle(cornerRadius: DSRadius.control, style: .continuous)
             configuration.label
-                .foregroundStyle(isEnabled ? Color.ds.textPrimary : Color.ds.textTertiary)
+                .foregroundStyle(ink)
+                .fontWeight(isOn ? .semibold : nil)
                 .frame(minWidth: 28, minHeight: MacWritingToolbar.height)
-                .background(
-                    fill,
-                    in: RoundedRectangle(cornerRadius: 6, style: .continuous)
-                )
-                .contentShape(Rectangle())
+                .background(fill, in: shape)
+                .overlay { if isFocused { shape.strokeBorder(Color.ds.accent, lineWidth: DSInteraction.focusRingWidth) } }
+                .contentShape(shape)
                 .onHover { hovering = $0 && isEnabled }
         }
 
+        private var ink: Color {
+            if isOn { return Color.ds.onAccent }
+            return isEnabled ? Color.ds.textPrimary : Color.ds.controlDisabled
+        }
+
         private var fill: Color {
+            if isOn { return Color.ds.accent.opacity(configuration.isPressed ? 0.85 : 1) }
             if configuration.isPressed { return Color.ds.selection }
-            if isOn { return Color.ds.selection.opacity(0.9) }
             return hovering ? Color.ds.selection.opacity(0.55) : .clear
         }
     }
@@ -205,8 +217,8 @@ private struct MacTextStyleRow: View {
                     .lineLimit(1)
                 Spacer(minLength: DSSpacing.s3)
                 Text(shortcut)
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .font(.ds.preview)
+                    .foregroundStyle(Color.ds.textSecondary)
             }
             .padding(.horizontal, DSSpacing.s2)
             .padding(.vertical, 7)

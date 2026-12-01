@@ -43,7 +43,7 @@ struct LibraryNotesList: View {
             // Labels are rows, not section headers. A header pins while the list scrolls and
             // draws over the row beneath it — "Folders" was sitting on "No folders yet".
             Section {
-                sectionLabel("Folders", tint: Color.ds.iconCalendar, showsLibraryActions: true)
+                sectionLabel("Folders", showsLibraryActions: true)
                 if visibleProjects.isEmpty {
                     ProjectsEmptyState()
                         .listRowBackground(Color.clear)
@@ -56,11 +56,11 @@ struct LibraryNotesList: View {
             }
 
             Section {
-                sectionLabel("Notes", tint: Color.ds.iconCompose)
+                sectionLabel("Notes")
                 if standalone.isEmpty {
                     Text("No standalone notes")
                         .font(.ds.noteBody)
-                        .foregroundStyle(Color.ds.textPrimary)
+                        .foregroundStyle(Color.ds.textSecondary)
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                         .accessibilityIdentifier("library-empty-notes")
@@ -114,14 +114,21 @@ struct LibraryNotesList: View {
         } message: {
             Text("Notes inside stay in your library as standalone notes.")
         }
-        .fullScreenCover(item: $moveNote) { note in
+        .sheet(item: $moveNote) { note in
             MoveToProjectSheet(note: note)
         }
+        #if DEBUG
+        .task {
+            guard DebugLaunch.openLibrarySelection else { return }
+            editingLibrary = true
+            if let first = standalone.first { selectedNoteIDs = [first.id] }
+        }
+        #endif
     }
 
-    private func sectionLabel(_ title: String, tint: Color, showsLibraryActions: Bool = false) -> some View {
+    private func sectionLabel(_ title: String, showsLibraryActions: Bool = false) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            LibrarySectionHeader(title: title, tint: tint)
+            DSSectionHeader(title)
             Spacer(minLength: DSSpacing.s2)
             if showsLibraryActions, !visibleNotes.isEmpty || !visibleProjects.isEmpty {
                 libraryActions
@@ -137,10 +144,7 @@ struct LibraryNotesList: View {
     private var libraryActions: some View {
         if selectingNotes || editingLibrary {
             Button("Done") { endSelection() }
-                .font(.ds.preview.weight(.medium))
-                .foregroundStyle(Color.ds.textPrimary)
-                .frame(minWidth: 44, minHeight: 44)
-                .buttonStyle(.plain)
+                .buttonStyle(DSTextButtonStyle())
                 .accessibilityIdentifier("library-select-done")
         } else {
             Menu {
@@ -191,11 +195,14 @@ struct LibraryNotesList: View {
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .accessibilityHidden(true)
             }
         }
-        .buttonStyle(.plain)
-        .listRowBackground(Color.clear)
+        .buttonStyle(DSRowPressStyle())
+        .accessibilityAddTraits(editingLibrary && selectedFolderIDs.contains(project.id) ? .isSelected : [])
+        .listRowBackground(rowBackground(selected: editingLibrary && selectedFolderIDs.contains(project.id)))
+        .listRowInsets(Self.rowInsets)
         .contextMenu {
             Button("New Note") {
                 activeProjectID = project.id
@@ -241,17 +248,16 @@ struct LibraryNotesList: View {
                     selectedNoteIDs = allSelected ? [] : Set(visibleNotes.map(\.id))
                 }
             }
-            .font(.ds.preview.weight(.medium))
-            .foregroundStyle(Color.ds.textPrimary)
+            .buttonStyle(DSTextButtonStyle())
             Spacer()
             Button("Delete", role: .destructive) {
                 deleteSelection()
             }
-            .font(.ds.preview.weight(.medium))
+            .buttonStyle(DSTextButtonStyle())
             .disabled(nothingChosen)
         }
+        // The text buttons carry their own 44-pt height, which the old 12-pt padding approximated.
         .padding(.horizontal, DSSpacing.s5)
-        .padding(.vertical, DSSpacing.s3)
         .background(Color.ds.surface)
         .accessibilityIdentifier("library-selection-bar")
     }
@@ -280,14 +286,10 @@ struct LibraryNotesList: View {
             }
         }
         .accessibilityAddTraits((selectingNotes || editingLibrary) && selectedNoteIDs.contains(note.id) ? .isSelected : [])
-        .buttonStyle(.plain)
-        .listRowBackground(Color.clear)
-        .listRowInsets(EdgeInsets(
-            top: DSSpacing.s1,
-            leading: DSSpacing.s4,
-            bottom: DSSpacing.s1,
-            trailing: DSSpacing.s4
-        ))
+        .buttonStyle(DSRowPressStyle())
+        .listRowBackground(rowBackground(
+            selected: (selectingNotes || editingLibrary) && selectedNoteIDs.contains(note.id)))
+        .listRowInsets(Self.rowInsets)
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) { onDelete(note) } label: {
                 Label("Delete", systemImage: "trash")
@@ -307,6 +309,18 @@ struct LibraryNotesList: View {
             Button("Delete", role: .destructive) { onDelete(note) }
         }
         .accessibilityIdentifier("library-note-\(note.id.uuidString)")
+    }
+
+    /// One leading edge for the whole library (B3): section labels, folder rows, and note rows all
+    /// start at the page margin, so their text — and the hairlines under them — line up. Note rows
+    /// used to sit 4 pt left of everything else.
+    static let rowInsets = EdgeInsets(top: DSSpacing.s1, leading: DSSpacing.screenH,
+                                      bottom: DSSpacing.s1, trailing: DSSpacing.screenH)
+
+    /// Selected rows carry the neutral `selection` fill as well as the filled circle, so the state
+    /// reads at a glance and never by the glyph alone. Unselected rows stay flat.
+    private func rowBackground(selected: Bool) -> Color {
+        selected ? Color.ds.selection : Color.clear
     }
 
     private func endSelection() {

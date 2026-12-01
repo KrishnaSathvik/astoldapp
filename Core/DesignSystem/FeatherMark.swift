@@ -1,22 +1,20 @@
 import SwiftUI
 
-/// The As Told feather — the same mark as the app icon, so the brand reads identically on the icon,
+/// The As Told mark — the same artwork as the app icon, so the brand reads identically on the icon,
 /// the Welcome/About/Lock screens, and the marketing site (docs/03-design-system.md §0, RULES.md §4).
 ///
-/// Shipped as a **template** image: the artwork lives in the asset's alpha channel (the feather's
-/// chalky texture and its pale rachis line are opacity, not colour), so a single asset tints to
-/// `Color.ds.accent` and inverts correctly in Dark Mode instead of going dark-on-dark.
+/// Shown in its original colours: a black tile and cream blades. It is not a template, so Dark Mode
+/// does not recolour it.
 struct FeatherMark: View {
-    /// Height of the mark. Width follows the artwork's natural aspect (~0.65).
+    /// Height of the mark. The artwork is square.
     var size: CGFloat = 48
 
     var body: some View {
         Image("FeatherMark")
-            .renderingMode(.template)
+            .renderingMode(.original)
             .resizable()
             .scaledToFit()
-            .frame(height: size)
-            .foregroundStyle(Color.ds.accent)
+            .frame(width: size, height: size)
             .accessibilityHidden(true)
     }
 }

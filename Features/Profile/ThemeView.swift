@@ -13,8 +13,9 @@ struct ThemeView: View {
                         Button { themeStore.theme = option } label: {
                             row(option, selected: themeStore.theme == option)
                         }
-                        .buttonStyle(.plain)
-                        if index < AppTheme.allCases.count - 1 { Separator() }
+                        .buttonStyle(DSRowPressStyle())
+                        .accessibilityAddTraits(themeStore.theme == option ? .isSelected : [])
+                        if index < AppTheme.allCases.count - 1 { SettingsSeparator() }
                     }
                 }
 
@@ -42,17 +43,16 @@ struct ThemeView: View {
                 }
             }
             Spacer()
+            // Selection is graphite `accent` (RULES.md §4); the empty ring is `textSecondary`, not the
+            // legacy tertiary grey, so an unselected option is still visibly a choice. The state is
+            // spoken by the `.isSelected` trait, so the glyph is hidden from VoiceOver.
             Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                 .font(.title3)
-                .foregroundStyle(selected ? Color.ds.accent : Color.ds.textTertiary)
+                .foregroundStyle(selected ? Color.ds.accent : Color.ds.textSecondary)
+                .accessibilityHidden(true)
         }
-        .frame(minHeight: 44)
+        .padding(.vertical, DSSpacing.s1)
+        .frame(minHeight: DSLayout.touchTarget)
         .contentShape(Rectangle())
-    }
-
-    private struct Separator: View {
-        var body: some View {
-            Rectangle().fill(Color.ds.textTertiary.opacity(0.12)).frame(height: 0.5)
-        }
     }
 }

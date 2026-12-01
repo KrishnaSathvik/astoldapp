@@ -23,6 +23,9 @@ enum DebugLaunch {
     static var openSampleEditor: Bool { args.contains("-openSampleEditor") }
     /// Seeds a single note exercising every structure type — for verifying live-styled rendering.
     static var seedStructuredDemo: Bool { args.contains("-seedStructuredDemo") }
+    /// Seeds one note of lists whose markers differ in width — single and double-digit numbers, a ring,
+    /// a bullet — with items long enough to wrap. For the B7 accessibility-size gutter check.
+    static var seedListGutterDemo: Bool { args.contains("-seedListGutterDemo") }
     /// Seeds a note holding a pasted table — for verifying how a table reads on the page.
     static var seedTableDemo: Bool { args.contains("-seedTableDemo") }
     /// Seeds a note holding a pasted code block between two paragraphs, plus a table — for verifying
@@ -119,6 +122,12 @@ enum DebugLaunch {
     static var openSeededNote: Bool { args.contains("-openSeededNote") }
     static var openCalendar: Bool { args.contains("-openCalendar") }
     static var openSettings: Bool { args.contains("-openSettings") }
+    /// Opens Home's New Folder cover on launch — for screenshots of the sheet header, which sits
+    /// behind a tap on Home.
+    static var openNewFolder: Bool { args.contains("-openNewFolder") }
+    /// Starts Home's library in selection mode with its first standalone note chosen — for
+    /// screenshots of the selected state, which otherwise needs More → Select and a tap.
+    static var openLibrarySelection: Bool { args.contains("-openLibrarySelection") }
     static var autoStartVoice: Bool { args.contains("-autoStartVoice") }
     /// Opens Home's Quick Voice capture on launch, already recording — the marketing capture of the
     /// microphone entry point, which no other flag can reach because it lives behind a tap on Home.
@@ -163,6 +172,13 @@ enum DebugLaunch {
     /// A transcription slow enough to leave the note *during* it — the one state a UI test cannot
     /// otherwise catch, because a fast fake is over before a tap can land.
     static var voiceFakeSlow: Bool { args.contains("-voiceFakeSlow") }
+    /// The stand-in transcription reports that it sends audio off the device, so the real one-time
+    /// disclosure (`TranscriptionConsent`) stands in front of it. Pass `-voiceTranscriptionConsent NO`
+    /// alongside it to start from "never asked" — B4 screenshot hook; the consent store is the real one.
+    static var voiceFakeConsent: Bool { args.contains("-voiceFakeConsent") }
+    /// A transcription that hears no words — the no-speech recovery state, which a simulator's silent
+    /// stand-in recording otherwise never reaches (B4 screenshot hook).
+    static var voiceFakeNoSpeech: Bool { args.contains("-voiceFakeNoSpeech") }
     static var openAbout: Bool { args.contains("-openAbout") }
     static var openPrivacy: Bool { args.contains("-openPrivacy") }
     static var openTheme: Bool { args.contains("-openTheme") }
@@ -353,6 +369,10 @@ enum DebugLaunch {
             // would greet the *next* test with a recovery sheet over Home. Reset means reset.
             UserDefaultsRetainedRecording().forget()
             AVAudioRecorderService.purgeAbandonedRecordings()
+            FileFailedSaveDrafts.shared.removeAll()
+            // A failing editor save is only a real failure if nothing else can quietly save the same
+            // change. SwiftData's autosave would; a full disk would stop it too.
+            if args.contains("-failEditorSavesForTests") { context.autosaveEnabled = false }
         }
         if seedMinimalTable {
             if (try? context.fetchCount(FetchDescriptor<Note>())) == 0 {
@@ -1181,6 +1201,25 @@ enum DebugLaunch {
             return
         }
 
+        if seedListGutterDemo {
+            let existing = (try? context.fetchCount(FetchDescriptor<Note>())) ?? 0
+            if existing == 0 {
+                let numbered = (1...12).map { n in
+                    n == 10 ? "10. Drive the long way round through the park" : "\(n). Stop \(n)"
+                }.joined(separator: "\n")
+                let body = """
+                - [ ] Book the ferry before the price goes up again
+                - [x] Pack
+                - warm layers for the evening
+
+                \(numbered)
+                """
+                context.insert(Note(title: "Lists", body: body,
+                                    createdAt: demoNoteDate, updatedAt: demoNoteDate))
+                try? context.save()
+            }
+            return
+        }
         if seedStructuredDemo {
             let existing = (try? context.fetchCount(FetchDescriptor<Note>())) ?? 0
             if existing == 0 {
@@ -1291,7 +1330,8 @@ enum DebugVoice {
     static var isEnabled: Bool {
         DebugLaunch.voiceFakeFailure || DebugLaunch.voiceFakeRetrySucceeds
             || DebugLaunch.voiceFakeSuccess || DebugLaunch.voiceFakeSlow
-            || DebugLaunch.voiceDemoLevels
+            || DebugLaunch.voiceDemoLevels || DebugLaunch.voiceFakeConsent
+            || DebugLaunch.voiceFakeNoSpeech
     }
 
     static func recorder() -> AudioRecording? { isEnabled ? DebugRecorder() : nil }
@@ -1299,7 +1339,9 @@ enum DebugVoice {
     static func service() -> TranscriptionService? {
         guard isEnabled else { return nil }
         return DebugTranscription(succeedsOnRetry: DebugLaunch.voiceFakeRetrySucceeds,
-                                  alwaysSucceeds: DebugLaunch.voiceFakeSuccess,
+                                  alwaysSucceeds: DebugLaunch.voiceFakeSuccess || DebugLaunch.voiceFakeConsent,
+                                  hearsNoSpeech: DebugLaunch.voiceFakeNoSpeech,
+                                  sendsAudioOffDevice: DebugLaunch.voiceFakeConsent,
                                   delay: DebugLaunch.voiceFakeSlow ? .seconds(8) : .milliseconds(300))
     }
 
@@ -1386,9 +1428,11 @@ enum DebugVoice {
     private struct DebugTranscription: TranscriptionService {
         let succeedsOnRetry: Bool
         var alwaysSucceeds = false
+        var hearsNoSpeech = false
+        /// Local by default, so the one-time disclosure does not stand between a UI test and the
+        /// failure state. `-voiceFakeConsent` turns it on to reach the disclosure itself.
+        var sendsAudioOffDevice = false
         var delay: Duration = .milliseconds(300)
-        /// Local, so the one-time disclosure does not stand between a UI test and the failure state.
-        var sendsAudioOffDevice: Bool { false }
 
         static let text = "This is what the recording said."
         private static let attempts = Counter()
@@ -1396,6 +1440,7 @@ enum DebugVoice {
         func transcribe(audioURL: URL, requestID: UUID) async throws -> TranscriptionResult {
             try? await Task.sleep(for: delay)
             let attempt = Self.attempts.next()
+            if hearsNoSpeech { throw TranscriptionError.noSpeech }
             guard alwaysSucceeds || (succeedsOnRetry && attempt > 1) else {
                 throw TranscriptionError.offline
             }

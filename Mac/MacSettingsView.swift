@@ -13,7 +13,7 @@ struct MacSettingsPane: View {
     @State private var showingAbout = false
 
     var body: some View {
-        // Laid out like the iPhone's Settings: tiled capitals over chromeless rows and hairlines. Not
+        // Laid out like the iPhone's Settings: sentence-case labels over chromeless rows and hairlines. Not
         // a grouped `Form` — on the Mac that caps its own width and centres inside the page, so it
         // never shares an edge with the header or the other pages.
         ScrollView {
@@ -61,11 +61,11 @@ struct MacSettingsPane: View {
                     Button { showingAbout = true } label: {
                         MacSettingsLinkRow(title: "What is As Told")
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(MacRowPressStyle())
                     Link(destination: Self.privacyPolicy) {
-                        MacSettingsLinkRow(title: "Privacy")
+                        MacSettingsLinkRow(title: "Privacy", external: true)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(MacRowPressStyle())
                     .accessibilityHint("Opens the privacy policy in your browser")
                     MacSettingsValueRow(label: "Version", value: Self.version)
                 }
@@ -89,11 +89,11 @@ struct MacSettingsPane: View {
             VStack(alignment: .leading, spacing: 2) {
                 TextField("Your name", text: $name)
                     .textFieldStyle(.plain)
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.ds.pageTitle)
                     .foregroundStyle(Color.ds.textPrimary)
                     .accessibilityLabel("Display name, optional")
                 Text("Stored on this Mac. As Told does not require an account.")
-                    .font(.system(size: 13))
+                    .font(.body)
                     .foregroundStyle(Color.ds.textSecondary)
             }
         }
@@ -111,14 +111,13 @@ struct MacSettingsPane: View {
 /// A row that goes somewhere: its title, and the iPhone's chevron.
 private struct MacSettingsLinkRow: View {
     let title: String
+    var external = false
 
     var body: some View {
         HStack {
             Text(title)
             Spacer()
-            Image(systemName: "chevron.right")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(Color.ds.textTertiary)
+            SettingsChevron(external: external)
         }
         .contentShape(Rectangle())
     }
@@ -133,9 +132,10 @@ private struct MacAboutSheet: View {
             AppMark()
             Text("Write it. Say it. Keep it.")
                 .font(.system(size: 20, weight: .semibold))
+                .accessibilityAddTraits(.isHeader)
                 .foregroundStyle(Color.ds.textPrimary)
             Text("A quiet place for anything you want to put into words — write it, say it, shape it your way. No account. No noise. Your notes stay on your device.")
-                .font(.system(size: 13))
+                .font(.body)
                 .foregroundStyle(Color.ds.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -185,20 +185,21 @@ private struct MacSettingsSection<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DSSpacing.s2) {
+        // B6 rhythm: the label sits `sectionLabelBottom` (8) above its rows, as on iPhone (B4); the
+        // page's 32-pt section spacing does the separating.
+        VStack(alignment: .leading, spacing: DSSpacing.sectionLabelBottom) {
             SettingsSectionHeader(kind: kind)
-                .padding(.bottom, DSSpacing.s1)
             VStack(alignment: .leading, spacing: 0) {
                 Group(subviews: content) { rows in
                     ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                         if index > 0 { SettingsSeparator() }
                         row
-                            .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
-                            .padding(.vertical, DSSpacing.s2)
+                            .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+                            .padding(.vertical, DSSpacing.s1)
                     }
                 }
             }
-            .font(.system(size: 13))
+            .font(.body)
             .foregroundStyle(Color.ds.textPrimary)
             // Outside a Form a Mac toggle is a checkbox; these are switches, at the size a Form draws.
             .toggleStyle(.switch)

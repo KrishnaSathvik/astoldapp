@@ -11,8 +11,9 @@ import Foundation
 /// - **Beta builds** (TestFlight) offer voice only against the relay baked into Info.plist as
 ///   `MacVoiceRelayURL` — the isolated staging relay. They are release builds: no development identity
 ///   is compiled in, so they need a real Apple-signed `AppTransaction`.
-/// - **Release builds** carry no relay URL, so voice stays off with an honest explanation until a
-///   production Mac relay is approved.
+/// - **Release builds** (App Store) offer voice against the production relay baked into Info.plist as
+///   `MacVoiceRelayURL` (enabled 2026-12-01). They need a real Apple-signed `AppTransaction`:
+///   Production for App Store installs, Sandbox for App Review (RULES.md §3).
 enum MacTranscriptionConfig {
     /// Whether this build offers voice. Gates every Mac voice entry point.
     static var isVoiceAvailable: Bool {
@@ -34,8 +35,8 @@ enum MacTranscriptionConfig {
         return URL(string: raw)
     }
 
-    /// The relay this build was configured with at build time (`MacVoiceRelayURL`, set only by the
-    /// Beta configuration). Not overridable at run time.
+    /// The relay this build was configured with at build time (`MacVoiceRelayURL`, set by the Release
+    /// and Beta configurations). Not overridable at run time.
     static var configuredRelayURL: URL? {
         relayURL(fromInfoValue: Bundle.main.object(forInfoDictionaryKey: "MacVoiceRelayURL"))
     }
@@ -67,8 +68,8 @@ enum MacTranscriptionConfig {
         if let url = debugRelayURL, let auth { return makeRelayService(baseURL: url, auth: auth) }
         return FakeTranscriptionService()
         #else
-        // Beta: the staging relay, Apple-signed transactions only. Release: no relay, voice off until a
-        // production Mac relay is approved.
+        // Beta: the staging relay. Release: the production relay. Apple-signed transactions only; a build
+        // with no configured relay refuses honestly.
         if let url = configuredRelayURL, let auth { return makeRelayService(baseURL: url, auth: auth) }
         return UnavailableTranscriptionService()
         #endif

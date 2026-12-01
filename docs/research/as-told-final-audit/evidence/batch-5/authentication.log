@@ -1,0 +1,5 @@
+Timestamp               Ty Process[PID:TID]
+2026-11-05 10:12:11.712 Df testmanagerd[26754:11ce728] [com.apple.dt.automationmode:Default] Writer daemon requires authentication to enable automation mode.
+2026-11-05 10:12:11.722 Df testmanagerd[26754:11ce728] [com.apple.LocalAuthentication:Client,Interactive,SPI] evaluatePolicy:2 options:{
+    2 = "Enable UI Automation";
+} on LAContext[1:6087:9362] (sync) cid:3

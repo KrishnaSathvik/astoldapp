@@ -21,12 +21,13 @@
 
 .grid {
   display: grid;
-  gap: clamp(40px, 5vw, 64px);
-  align-items: center;
+  gap: clamp(36px, 4vw, 52px);
 }
 
 .copy {
-  max-width: 34rem;
+  max-width: 38rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .lede {
@@ -35,29 +36,46 @@
 
 .cta {
   margin-top: 1.8rem;
-}
-
-.visual {
   display: flex;
   justify-content: center;
 }
 
-@media (min-width: 900px) {
-  .grid {
-    /* The device gets more than half the frame — it is the hero element here,
-       not an illustration parked beside the copy. */
-    grid-template-columns: 0.92fr 1fr;
-    gap: clamp(40px, 4vw, 64px);
-  }
+/* Mac window and iPhone, side by side, sharing a baseline. They do not overlap:
+   a phone laid over the window would hide the sidebar the picture is there to show. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(200px, 0.62fr);
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: end;
+  justify-items: center;
+}
 
-  .visual {
-    justify-content: flex-end;
+.device {
+  width: 100%;
+  margin: 0;
+}
+
+.device figcaption {
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 620;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
   }
 }
 
 .proof {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px 22px;
   margin: 1.7rem 0 0;
   padding: 0;
@@ -96,23 +114,26 @@
 .verbs {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: clamp(24px, 6vw, 72px);
   margin-top: clamp(30px, 3vw, 44px);
   padding-top: clamp(24px, 2.4vw, 32px);
   border-top: 1px solid var(--line);
 }
 
-.verbs span {
+.verbs a {
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 3vw, 2.1rem);
   letter-spacing: -0.02em;
   color: var(--ink);
+  text-decoration: none;
 }
 
-.verbs span:nth-child(2) {
-  color: var(--accent);
-}
-
-.verbs span:nth-child(3) {
+.verbs a:nth-child(2),
+.verbs a:nth-child(3) {
   color: var(--muted);
+}
+
+.verbs a:hover {
+  color: var(--ink);
 }

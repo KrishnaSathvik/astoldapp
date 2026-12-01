@@ -665,6 +665,24 @@ retained recording       >= 24h   → delete
 anything else in temp             → delete
 ```
 
+**Superseded for terminated captures — A1, 2026-11-11** (`RULES.md` §2, §3). "Anything else in temp →
+delete" was the data loss: a crash or force-quit during recording, finalization or upload deleted the
+words. It is now:
+
+```text
+remembered recording            < 24h                 → keep, and offer it back
+left-behind recording, audio ≥ 1s, < 24h since written → keep; offer it if the slot is free,
+                                                          otherwise wait for a later launch
+left-behind file that cannot be read (e.g. locked)      → keep until its 24h end, unoffered
+left-behind file with no usable audio, or < 1s          → delete
+anything                       >= 24h                  → delete
+```
+
+The capture is written as 16-bit PCM `.caf`, which stays readable when the process dies, and encoded to
+the same `.m4a` just before upload (`RecordingEncoder`). A recovered left-behind recording asks for the
+transcription disclosure before it is sent if it was never accepted, and is offered with **Transcribe**
+rather than **Retry**, because nothing was tried.
+
 The upload is inside that rule, not beside it. Leaving the note while the transcription is still in
 flight:
 

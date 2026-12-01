@@ -27,8 +27,8 @@ npm run build && npm start
 ```
 
 With **no `OPENAI_API_KEY`**, it uses a built-in **fake** provider (deterministic Telugu+English
-sample, no network) — ideal for local dev, CI, and wiring the app. Set the key to relay to real
-`gpt-4o-transcribe`.
+sample, no network) — ideal for local dev, CI, and wiring the app. Set the key to relay to the
+model named by `TRANSCRIBE_MODEL` (production default `gpt-transcribe`).
 
 ```bash
 curl -s localhost:8787/health
@@ -116,7 +116,7 @@ Transcribe headers: `x-request-id` (echoed), and when attestation is required
 | `NODE_ENV` | development | `production` **refuses to boot** if attestation is off (see the opt-out below). |
 | `PORT` | 8787 | |
 | `OPENAI_API_KEY` | _(unset)_ | Unset → fake provider. **Never commit.** |
-| `TRANSCRIBE_MODEL` | gpt-4o-transcribe | Chosen by benchmark, never by model recency. |
+| `TRANSCRIBE_MODEL` | gpt-transcribe | Production default since 2026-11-26. `gpt-4o-transcribe` shuts down 2027-02-26. |
 | `TRANSCRIBE_PROMPT_VARIANT` | punctuated | `punctuated` \| `strictVerbatim` \| `terse` — see `src/prompt.ts`. |
 | `MAX_AUDIO_BYTES` | 26214400 | 25 MB → 413 `audio_too_large`. Bounds upload size, **not** billable minutes. |
 | `MAX_DURATION_SECONDS` | 300 | 5 min product limit → 413 `audio_duration_exceeded`. Measured from the container; the cap that actually bounds one request. Mirror any change in `VoiceLimits.maxRecordingSeconds`. |
@@ -131,7 +131,7 @@ Transcribe headers: `x-request-id` (echoed), and when attestation is required
 | ~~`TRUST_PROXY_HOPS`~~ | — | **Removed.** Hop-count trust cannot validate the peer; `loadConfig` refuses to boot if it is set. |
 | `APP_ATTEST_REQUIRED` | false | **Set `true` in production.** |
 | `APP_ATTEST_APP_ID` | _(unset)_ | `TEAMID.bundleId`. Required when attestation is on. |
-| `APP_ATTEST_PRODUCTION` | false | Must match the build's App Attest entitlement. |
+| `APP_ATTEST_PRODUCTION` | false | Code default accepts both AAGUIDs. `fly.toml` sets `true` for the next production deploy, which accepts only the App Store AAGUID. `false` does not reject a production-signed iPhone. |
 | `APP_ATTEST_DB_PATH` | _(unset)_ | Durable key/counter registry. **Required** when attestation is on; put it on a mounted volume. |
 | `APP_ATTEST_ALLOW_UNPROTECTED` | false | Deliberate opt-out for a knowingly-open production relay (staging only). |
 

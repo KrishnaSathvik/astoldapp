@@ -1,0 +1,8 @@
+
+editor-trace ── folder route requested
+editor-trace      0.0 ms  (+   0.0)  tap
+FolderNotesPage: @self, @identity, @208, @224, @360, @376 changed.
+editor-trace     35.6 ms  (+  35.6)  folder destination appeared  ←
+FolderNotesPage: @self changed.
+FolderNotesPage: @self changed.
+com.astold.app: 7116

@@ -30,7 +30,7 @@ struct FolderNotesPage: View {
             if members.isEmpty {
                 Text("No notes in this folder")
                     .font(.ds.noteBody)
-                    .foregroundStyle(Color.ds.textPrimary)
+                    .foregroundStyle(Color.ds.textSecondary)
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
             } else {
@@ -38,8 +38,9 @@ struct FolderNotesPage: View {
                     Button { onSelect(note) } label: {
                         NoteRow(note: note)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSRowPressStyle())
                     .listRowBackground(Color.clear)
+                    .listRowInsets(LibraryNotesList.rowInsets)
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button(role: .destructive) { onDelete(note) } label: {
                             Label("Delete", systemImage: "trash")

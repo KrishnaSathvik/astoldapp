@@ -45,11 +45,11 @@ The architecture must optimize for:
                 v
 ┌───────────────────────────────────────┐
 │        OpenAI Transcription API       │
-│           gpt-4o-transcribe           │
+│           gpt-transcribe              │
 └───────────────────────────────────────┘
 ```
 
-> Production currently uses `gpt-4o-transcribe`. `gpt-transcribe` is a benchmark candidate and must not replace production until the multilingual quality gate passes (`docs/benchmark/README.md`, RULES.md §8).
+> Production uses `gpt-transcribe` (switched 2026-11-26). `gpt-4o-transcribe` shuts down 2027-02-26. The relay maps `{ code }` language entries to the string array the clients already decode. A later corpus comparison does not hold this default.
 
 ---
 

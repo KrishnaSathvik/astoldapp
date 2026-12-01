@@ -26,14 +26,11 @@ A per-screen walkthrough lives in `docs/design-reference/README.md`.
 
 ### Brand mark & wordmark
 
-- **Mark:** the **feather** glyph, used on Splash, Welcome, Lock, and About. It appears in a
-  soft rounded-square app-tile treatment on Splash, and as a bare glyph elsewhere.
-  **It is the same artwork as the app icon and the OG card** — one feather across every surface
-  (`Core/DesignSystem/FeatherMark.swift`, `Resources/Assets.xcassets/FeatherMark.imageset`), derived
-  from `AppIcon.appiconset/icon-1024.png`. It ships as a **template** image: the artwork lives in the
-  alpha channel, so the chalky texture and pale rachis are opacity rather than colour, and a single
-  asset tints to `Color.ds.accent` and inverts correctly in Dark Mode. The mark is sized by **height**
-  (~0.65 as wide); do not re-draw it as a vector path.
+- **Mark:** the **three-blade tile** (black ground, cream blades), used on Splash, Welcome, Lock,
+  and About. **It is the same artwork as the app icon and the website mark** — one tile across every
+  surface (`Core/DesignSystem/FeatherMark.swift`, `Resources/Assets.xcassets/FeatherMark.imageset`,
+  `AppIcon.appiconset/icon-1024.png`, from `logo.png`). It ships in its **original colours**, not as a
+  template, so Dark Mode does not recolour it. The mark is square; do not re-draw it as a vector path.
 - **Wordmark:** the word **As Told** rendered in an **elegant serif** logotype (the reference PNG still
   shows the older "Yourly" wordmark; the locked name is **As Told** — see `README.md` §2).
 - **Important — this does not change the "no custom font in V1" rule.** The serif is a **brand
@@ -410,6 +407,11 @@ surfaces and no way to tell which one a drag would move. A nested notes list is 
 
 - current month/year
 - month step controls (previous / next), in `calendarAccent`
+- **Accessibility sizes (B5, AT-016):** the arrows sit beside the month as before up to the largest
+  non-accessibility size and move to a line of their own below it at accessibility sizes, so the month name has the full width and never
+  hyphenates. The grid keeps seven columns: day numbers scale to 28 pt, the circle from 36 to 44 pt,
+  the column gap closes to 2 pt; holding a day shows it in the Large Content Viewer. Weekday initials
+  are `textSecondary`; day-list rows press with `DSRowPressStyle`.
 
 ### Visit and freshness (Batch 5, 2026-11-05)
 
@@ -427,28 +429,26 @@ local day; its stored createdAt never changes. Window restoration remains a sepa
 
 ### The calendar's own accent
 
-The calendar page uses **one** colour for every piece of interaction state: `calendarAccent`, the
-sage the Calendar glyph in Home's header wears. The page reads as belonging to the icon that opened
-it, and — more usefully — colour here carries **state** rather than decorating.
+The calendar page uses **one** token for every piece of interaction state: `calendarAccent`. Since M2
+(`0ba25e0`) it is **graphite ink** (`#171717` / `#F5F5F5`) — selection is ink, not colour. Sage stays
+on the Calendar *control's glyph* only (accent policy, §5.2). *(Corrected in Phase B1, 2026-11-12: this
+section still described a sage `#457968` the asset no longer had.)*
 
 | State | Treatment |
 |---|---|
 | Ordinary date | plain `textPrimary`, no decoration |
-| Has 1 note | one sage dot beneath |
-| Has 2–3 notes | two sage dots |
-| Has 4+ notes | three sage dots |
-| Today, unselected | thin sage ring (1.5 pt) |
-| Selected | solid sage circle, `onAccent` number |
-| Month arrows | sage |
+| Has 1 note | one graphite dot beneath |
+| Has 2–3 notes | two dots |
+| Has 4+ notes | three dots |
+| Today, unselected | thin graphite ring (1.5 pt) |
+| Selected | solid graphite circle, `onAccent` number |
+| Month arrows | graphite |
 
 Today's ring and the selected fill are different **shapes**, not different colours: one says *you are
 here in time*, the other *you are looking at this*, and both are true on the day you open the screen.
 
-`calendarAccent` is deliberately **not** `iconCalendar` itself, and the difference is measured. The
-glyph's sage (`#4E8A76`) is 4.02:1 against white — fine for a symbol, below the 4.5:1 floor every
-glyph in this app clears (§6) the moment a day *number* sits on top of it. `calendarAccent` is the
-same hue 12 % darker in Light (`#457968`), measured **5.01:1** on screen against `onAccent`; Dark is
-the glyph's own light sage (`#86BCA9`), measured **8.80:1**, because a light accent takes dark text.
+`calendarAccent` is deliberately **not** `iconCalendar`: a day number on the selected fill must clear
+4.5:1 against `onAccent` (graphite: 17.18:1 Light, 16.44:1 Dark). `DesignSystemTokenTests` measures it.
 
 ### Density dots
 
@@ -586,6 +586,12 @@ default scrollbar while every other surface in the app hides one.
 
 Placeholder: `Title`
 
+**Wraps; never shrinks or truncates (B5, 2026-11-24).** The title is a non-scrolling text view at
+the 28-pt `editorTitle` role at every length; the body starts below its last line. It is still one line
+of *text*: Return moves the caret to the body, a pasted or dictated line break becomes a space, and a
+stored title that already contains a line break is displayed and kept as is. While the title is being
+edited the writing toolbar is hidden, and the line being typed is kept above the keyboard.
+
 Do not display the word `optional` unless usability testing proves users are confused.
 
 ### Body
@@ -618,13 +624,24 @@ Style
 - Rows are **title case**, Apple's wording for these ("Bulleted List", not "Bullet list"). The label
   is not the voice command: you still *say* "bullet list" (RULES.md §1). Every surface reads the label
   from `BlockStyle.name`, so the menu and the writing-help sheet cannot disagree.
+- **Selected state on the bar (B5, 2026-11-24).** `Aa` (while a heading style is on) and the active
+  list shortcut draw an `accent` plate with an `onAccent`, semibold glyph — the same inversion as the
+  calendar's selected day — and carry `.isSelected`. The B3 `selection` plate measured ~1.07:1 (Light)
+  and ~1.1:1 (Dark) against the bar, so the state was effectively invisible.
 - Six structures and the help row. Nothing else joins it — inline formatting (bold, italic, colors,
   alignment) is full rich text and stays on the do-not-build list (RULES.md §7).
 
 ### How structure renders (`Core/Editor/StructuredTextRendering.swift`)
 
 Source markers (`# `, `- `, `1. `, `- [ ] `) stay in `body` and are hidden at the glyph layer; the
-visible bullet, number, and checkbox are drawn in a 28pt left gutter.
+visible bullet, number, and checkbox are drawn in a left gutter. **The gutter is 28pt at the default
+text size and grows with the marker** (B7, 2026-11-24; `StructuredTextStyle.listIndent(for:numbers:)`):
+it is the widest marker the note draws — the ring, the bullet, or its widest number ("10.", "100.") —
+plus a clear gap of max(6pt, ¼ of the body size), and never less than 28pt. One value for every list
+line in a note, so a list's words keep one edge from item 9 to item 10. At AX5 on a 375pt phone the
+ring is ~56pt and the gutter ~71pt (~85pt with two-digit numbers). A fixed 28pt let the number touch
+its words and the ring sit on them at the accessibility sizes. iPhone only; the Mac body has no
+Dynamic Type and keeps its fixed 28pt gutter.
 
 **The checkbox is a circle, not a box** (2026-08-31; `StructuredTextStyle.checkboxFrame`). A square
 says *task manager*, and a checklist here is content to tick off, not a task (docs/02-features.md
@@ -638,7 +655,7 @@ Symbol, so the stroke, the diameter, and the gap before the words are ours:
   in the mark, sized to the disc rather than the font so it stays centred at every text size.
 - **Diameter is derived from the line's cap height** (≈18pt at the default body size), so it scales
   with Dynamic Type like the bullet and the number beside it. It ends at least 6pt before the text —
-  sized for the 28pt gutter it shares with them, which does not move for it.
+  the gutter widens for it at the accessibility sizes (above).
 - **A ticked item's words step back to `TextSecondary`** — muted, never faded: 6.3:1 Light / 8.5:1
   Dark, and still the note. No strikethrough, no custom alpha, and the item stays where it is; a
   checklist that reorders itself is a task list.
@@ -647,7 +664,7 @@ Symbol, so the stroke, the diameter, and the gap before the words are ours:
   still shows a box; read it as this circle.
 
 **A checkbox's target is wider and taller than its gutter** (`StructuredTextStyle.checkboxHitWidth`
-and `checkboxHitHeight`, 44pt each, 2026-08-21). The box stays small — a marker is not the sentence —
+and `checkboxHitHeight`, 44pt each, 2026-08-21; the width never narrower than the gutter, B7). The box stays small — a marker is not the sentence —
 but the region that ticks it has to clear the 44pt floor below, and ticking items off is the whole
 point of a checklist. The overhang past the gutter covers roughly the item's first character, and only
 a checklist line claims it.
@@ -806,7 +823,8 @@ After delete:
 
 `Note deleted                    Undo`
 
-Keep feedback small and temporary.
+Keep feedback small and temporary. The banner is `UndoBanner` → `DSFeedbackBanner` (B2): flat
+`surfaceSubtle`, neutral text, a 44-pt Undo, and only a whisper of shadow because it floats.
 
 ---
 
@@ -829,6 +847,16 @@ Version 1.1.0
 
 No appearance setting in V1 because appearance follows system.
 
+**Current presentation (B4, 2026-11-24 — supersedes the sketch above):** sections Appearance, Lock,
+iCloud, About. Each section label is `SettingsSectionHeader` → `DSSectionHeader` alone (sentence case,
+neutral, no tile — the filled accent tiles are gone), 32 pt above it and 8 below. Rows are
+`SettingsRow`: at least 44 pt, touching their `SettingsSeparator` hairlines, value in `textSecondary`,
+`SettingsChevron` in `textSecondary` (hidden from VoiceOver); at accessibility sizes the value moves
+under the label. Navigating rows use `DSRowPressStyle`. Switches are native `Toggle`s with their own
+label (never `Toggle("")` + `labelsHidden`), graphite `accent`. Recently Deleted's Restore and the
+iCloud / conflict-copy actions are `DSTextButtonStyle` (Delete This Copy in the `destructive` role).
+Evidence: `docs/research/as-told-design-audit/PHASE_B4_VOICE_SETTINGS_SHEETS.md`.
+
 ---
 
 ## 4.12 Locked state
@@ -838,6 +866,12 @@ Keep it on the app canvas, with the mark and the name.
 - Face ID or Touch ID: Apple's authentication prompt, with Cancel. If that prompt is canceled, the lock screen stays up and offers Unlock.
 - No Face ID or Touch ID: a six-digit code on this screen. Cancel before a code is saved turns the lock off. Once a code is saved, opening the app asks for it. Do not present the system passcode page.
 - Do not show blurred readable note text behind it.
+- Presentation (B4, 2026-11-24): the code pad picks the largest arrangement that fits — mark and name
+  on a tall phone, the feather alone on a small one, no mark and a scroll view at accessibility sizes —
+  so nothing runs under the status bar or off the bottom. A wrong code or a wait is shown in primary
+  ink behind a neutral `exclamationmark.circle`, with tabular digits, and is announced once to
+  VoiceOver; keys draw `controlDisabled` while a wait disables them. Unlock (device authentication) is
+  `DSPrimaryButtonStyle`. None of this changes how a lock opens.
 
 ---
 
@@ -863,18 +897,40 @@ Use adaptive Asset Catalog colors or dynamic system colors.
 
 ## 5.2 Reference palette
 
-These are visual references, not a reason to ignore accessibility/system behavior.
+**Monochrome + Purposeful Accents** (locked 2026-11-08). Values as of Phase B1 (2026-11-12); the asset
+catalog is the source of truth, `DesignSystemTokenTests` re-measures contrast, and the full table with
+Increase Contrast variants and measurements is in
+`docs/research/as-told-design-audit/PHASE_B1_DESIGN_FOUNDATION.md` §2.
 
-| Token | Light | Dark |
-|---|---|---|
-| `canvas` | `#F8F7F3` | `#101112` |
-| `surfaceElevated` | `#FFFFFF` | `#1A1B1D` |
-| `textPrimary` | `#1C1C1E` | `#F3F2EE` |
-| `textSecondary` | `#68686D` | `#A6A6AB` |
-| `textTertiary` | `#99999F` | `#747479` |
-| `separator` | `rgba(60,60,67,0.12)` | `rgba(84,84,88,0.32)` |
-| `accent` | `#314D63` | `#8AA9BE` |
-| `destructive` | iOS system red | iOS system red |
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `canvas`, `groupedCanvas` | `#FFFFFF` | `#000000` | Writing ground; list ground |
+| `surface` (`SurfaceElevated`) | `#FFFFFF` | `#171717` | Grouped period surface, cards |
+| `surfaceSubtle` | `#F5F5F5` | `#171717` | Banners, wells, pressed rows |
+| `selection` | `#EDEDED` | `#2A2A2A` | Selected row / control fill |
+| `separator`, `border` | `#E6E6E6` | `#303030` | Row hairlines; surface outlines |
+| `textPrimary` | `#000000` | `#FFFFFF` | Content, titles |
+| `textSecondary` | `#6B6B6B` | `#A3A3A3` | **All** readable supporting text |
+| `textTertiary` | `#A3A3A3` | `#707070` | **Legacy** — not for new text (2.52:1 on white) |
+| `controlDisabled` | `#8E8E8E` | `#707070` | Disabled glyphs/labels, with `.disabled` |
+| `destructive` | `#B3261E` | `#FF6B60` | Delete / Remove (system red fails 4.5:1 on white) |
+| `accent` / `onAccent` | `#171717` / `#FAFAFA` | `#F5F5F5` / `#171717` | Graphite ink: toggles, selection, primary button |
+| `link` | `#404040` | `#C4C4C4` | Links |
+| `iconCalendar` (sage) | `#4E8A76` | `#86BCA9` | Calendar glyph only |
+| `iconCompose` (slate) | `#314D63` | `#8AA9BE` | New Note / New Folder glyph only |
+| `iconProfile` (terracotta) | `#BE6E52` | `#D99C84` | Profile / Settings glyph only |
+| `iconVoice` (violet) | `#6B5E93` | `#A99BD1` | Voice glyph only |
+
+**Accent policy:** an accent may colour a control's glyph when the colour identifies that control's
+function. It may not colour text, rows, backgrounds, section labels, or decorative tiles. Code syntax
+colours (`code*`) are a separate concern.
+
+**On the Mac (B6, 2026-11-24):** folder and note rows use the neutral `MacRowGlyph` (`textSecondary`);
+`MacTint` keeps only the four function accents for glyphs (the "+" controls, the toolbar mic, the
+Calendar and Settings glyphs at the sidebar foot, the start cards). Page headers have no tile.
+Hover, press and selection plates are neutral `selection`; a selected writing-toolbar control is the
+B5 `accent` plate; custom controls with keyboard focus draw a 2-pt `accent` ring. See
+`docs/research/as-told-design-audit/PHASE_B6_MACOS.md`.
 
 ### Native semantic preference
 
@@ -900,20 +956,29 @@ Do not introduce a custom font in V1.
 
 ## 6.2 Type roles
 
-Use Dynamic Type-backed semantic styles.
+Use Dynamic Type-backed semantic styles (`Font.ds.*`). One role table serves both platforms; macOS text
+styles have their own sizes (largeTitle 26, title3 15, body 13, subheadline 11).
 
-| Token | Reference | Usage |
-|---|---|---|
-| `homeTitle` | ~34 pt Bold | Today |
-| `screenTitle` | ~28 pt Bold | Settings |
-| `groupTitle` | ~20 pt Semibold | period heading (`Today`, `Previous 7 Days`) |
-| `noteTitle` | ~17–18 pt Semibold | Home row title — a name the writer chose |
-| `noteBody` | ~17–18 pt Regular | Excerpt of an **untitled** Home row — the whole row (§4.3) |
-| `editorTitle` | ~22–24 pt Semibold | Optional note title |
-| `editorBody` | ~17–18 pt Regular | Main writing |
-| `preview` | ~15 pt Regular | Home body excerpt under a title (2 lines, flattened) |
-| `dateLabel` | ~12–13 pt Semibold | top date |
-| `caption` | ~12 pt Regular | low-level metadata |
+| Token | iPhone | Mac | Usage |
+|---|---|---|---|
+| `pageTitle` (`homeTitle`) | 34 Bold | 26 Bold | Today, month, page headers |
+| `groupTitle` | 20 Semibold | 15 Semibold | Period or day heading |
+| `sectionLabel` | 15 Semibold | 11 Semibold | Sentence-case label above rows/settings |
+| `noteTitle` | 17 Semibold | 13 Semibold | Row title — a name the writer chose |
+| `noteBody` | 17 Regular | 13 Regular | Excerpt of an **untitled** row — the whole row (§4.3) |
+| `preview` / `supporting` | 15 Regular | 11 Regular | Excerpt under a title; banner and settings text |
+| `editorTitle` | **28 Semibold** | 26 Bold (title field) | Optional note title — one step above the H1 |
+| `editorBody` | 17 Regular | 13 Regular | Main writing |
+| `dateLabel` | 12 Semibold | 10 Semibold | Top date |
+| `caption` | 12 Regular | 10 Regular | Low-level metadata |
+| `action` | 17 Semibold | 13 Semibold | Primary button label |
+| `textAction` | 15 Semibold | 11 Semibold | Quiet text action (Undo, Retry) |
+| `code` | Monospaced body | Monospaced body | Code blocks |
+| `timer` | Body, tabular digits | Same | Recording timers, changing counts |
+| `wordmark` | Serif largeTitle | Same | Brand wordmark **only** |
+
+Headings inside a note stay `.title2` semibold (H1) and `.headline` (subheading). Capped scaling for
+glyphs and display titles: `dsScaledFont(size:relativeTo:maxSize:)`.
 
 ### Editor line rhythm
 
@@ -964,12 +1029,14 @@ Prefer larger gaps between conceptual note entries over visible container chrome
 Use only where controls/sheets require shape.
 
 ```text
-radius.small  = 8
-radius.medium = 12
-radius.large  = 18
-radius.xl     = 24
-radius.pill   = capsule
+radius.control = 6    (Mac controls)
+radius.small   = 8
+radius.medium  = 12   (banners, wells, cards, primary button)
+radius.large   = 18   (sheets)
+radius.pill    = Capsule()
 ```
+
+`xl` (24) was removed in Phase B1; nothing used it.
 
 Do not wrap every note in `radius.large`.
 
@@ -1196,7 +1263,7 @@ scrolling page until then; see `RULES.md` §4).
 | Element | Placement | Treatment |
 |---|---|---|
 | Back | `.topBarLeading` | chevron + where it goes ("Notes" / "Search" / "Calendar" — `EditorOrigin`), `Accent` |
-| Date | `.principal` | `updatedAt`, reader's locale, long date + short time ("August 24, 2026 at 10:16"), `.footnote`, `TextTertiary`, one line |
+| Date | `.principal` | `updatedAt`, reader's locale, long date + short time ("August 24, 2026 at 10:16"), `Font.ds.caption`, `TextSecondary` (B3, 2026-11-12; was `.footnote` / `TextTertiary` at 2.52:1), one line |
 | Share | `.topBarTrailing` | `square.and.arrow.up`, `Accent`, opens the **system** sheet |
 
 - `.principal` rather than spacers: the date is centred on the **screen**, so it does not drift as
@@ -1284,22 +1351,23 @@ Keep components small.
 
 ```text
 AppMark
-PrimaryButton
-FloatingNewNoteButton
+DSPrimaryButtonStyle   DSTextButtonStyle   DSIconButtonStyle   DSRowPressStyle
+DSSectionHeader        DSSheetHeader       DSFeedbackBanner (UndoBanner, SaveFailureBanner)
+SettingsSectionHeader  SettingsRow         SettingsSeparator
 NoteRow
 DateGroupHeader
-CalendarButton
 EditorDateLabel
 PlainTitleField
 PlainBodyEditor
 VoiceButton
 RecordingControl
 TranscribingIndicator
-UndoBanner
-SettingsRow
 PrivacyCover
 LockView
 ```
+
+The shared styles and components (B2, 2026-11-12) are specified in
+`docs/research/as-told-design-audit/PHASE_B2_COMPONENTS.md`.
 
 Avoid building a large generic component library before screens exist.
 

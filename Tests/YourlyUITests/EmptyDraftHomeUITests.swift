@@ -10,6 +10,11 @@ import XCTest
 final class EmptyDraftHomeUITests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
+    /// A seeded note that is a row on Home itself. Since folders arrived, `-seedSampleNotes` files
+    /// "Alaska trip idea" under Learning, so it is no longer a Home row; this note has no folder.
+    /// A draft left behind would still take a row above it (B7, 2026-11-24).
+    private static let standaloneAnchor = "Random thoughts"
+
     private func launched() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-resetStore", "-seedSampleNotes", "-hasCompletedWelcome", "YES"]
@@ -29,7 +34,7 @@ final class EmptyDraftHomeUITests: XCTestCase {
         XCTAssertTrue(compose.waitForExistence(timeout: 15), "Home did not appear")
 
         let firstRow = app.staticTexts
-            .containing(NSPredicate(format: "label CONTAINS %@", "Alaska")).firstMatch
+            .containing(NSPredicate(format: "label CONTAINS %@", Self.standaloneAnchor)).firstMatch
         XCTAssertTrue(firstRow.waitForExistence(timeout: 10), "seeded note row missing")
         let originalTop = firstRow.frame.origin.y
         let originalBlankRows = blankRowCount(app)
@@ -56,7 +61,7 @@ final class EmptyDraftHomeUITests: XCTestCase {
         let compose = app.buttons["New note"]
         XCTAssertTrue(compose.waitForExistence(timeout: 15), "Home did not appear")
         let firstRow = app.staticTexts
-            .containing(NSPredicate(format: "label CONTAINS %@", "Alaska")).firstMatch
+            .containing(NSPredicate(format: "label CONTAINS %@", Self.standaloneAnchor)).firstMatch
         XCTAssertTrue(firstRow.waitForExistence(timeout: 10), "seeded note row missing")
         let originalTop = firstRow.frame.origin.y
 

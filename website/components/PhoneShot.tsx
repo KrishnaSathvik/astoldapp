@@ -17,7 +17,7 @@ type Props = {
   src: string;
   alt: string;
   /** Rendered width of the device, in px, at the widest breakpoint. */
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'companion';
   priority?: boolean;
 };
 

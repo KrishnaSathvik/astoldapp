@@ -1,0 +1,54 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /private/tmp/as-told-audit-harness/Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580" -derivedDataPath /private/tmp/as-told-final-audit-ios -parallel-testing-enabled NO "-only-testing:YourlyUITests/NavigationUITests/testHomeAccessibilityAudit" -resultBundlePath /private/tmp/as-told-final-audit-home-accessibility.xcresult
+
+Writing result bundle at path:
+	/private/tmp/as-told-final-audit-home-accessibility.xcresult
+
+2026-11-04 12:07:32.617 xcodebuild[81021:15422827] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:08:03.811116-0600 YourlyUITests-Runner[81823:15427675] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-04 12:08:12.787.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-04 12:08:12.791.
+Test Suite 'NavigationUITests' started at 2026-11-04 12:08:12.791.
+Test Case '-[YourlyUITests.NavigationUITests testHomeAccessibilityAudit]' started.
+    t =     0.00s Start Test at 2026-11-04 12:08:12.792
+    t =     0.49s Set Up
+    t =     0.50s Open com.astold.app
+    t =     0.50s     Launch com.astold.app
+2026-11-04 12:08:13.928 xcodebuild[81021:15422827] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:08:13.928 xcodebuild[81021:15422827] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:08:14.056 xcodebuild[81021:15422827] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.61s         Setting up automation session
+    t =     4.13s         Wait for com.astold.app to idle
+    t =     6.43s Waiting 15.0s for "New note" Button to exist
+    t =     7.51s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     7.51s         Checking existence of `"New note" Button`
+    t =     8.00s Find the Any (Descendant with identity binding to AX element pid: 81862, elementOrHash.elementID: 4394717552.19)
+    t =     8.03s Checking existence of `"Calendar" Button`
+    t =     8.04s Find the "Calendar" Button
+<unknown>:0: error: -[YourlyUITests.NavigationUITests testHomeAccessibilityAudit] : Hit area is too small
+    t =     8.10s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testHomeAccessibilityAudit]' failed (8.453 seconds).
+Test Suite 'NavigationUITests' failed at 2026-11-04 12:08:21.245.
+	 Executed 1 test, with 1 failure (0 unexpected) in 8.453 (8.454) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-04 12:08:21.246.
+	 Executed 1 test, with 1 failure (0 unexpected) in 8.453 (8.455) seconds
+Test Suite 'Selected tests' failed at 2026-11-04 12:08:21.247.
+	 Executed 1 test, with 1 failure (0 unexpected) in 8.453 (8.460) seconds
+2026-11-04 12:08:21.327 xcodebuild[81021:15422827] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:08:21.328 xcodebuild[81021:15422827] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:08:21.346 xcodebuild[81021:15422827] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:08:21.346 xcodebuild[81021:15422827] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:08:54.214 xcodebuild[81021:15422827] [MT] IDETestOperationsObserverDebug: 86.604 elapsed -- Testing started completed.
+2026-11-04 12:08:54.214 xcodebuild[81021:15422827] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-04 12:08:54.214 xcodebuild[81021:15422827] [MT] IDETestOperationsObserverDebug: 86.604 sec, +86.604 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/as-told-final-audit-home-accessibility.xcresult
+
+Failing tests:
+	NavigationUITests.testHomeAccessibilityAudit()
+
+** TEST EXECUTE FAILED **
+
+Testing started

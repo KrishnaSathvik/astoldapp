@@ -1,0 +1,14 @@
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+✔ Suite "Mac editor parity (M3.5)" passed after 5.508 seconds.
+✔ Suite MacNotePersistenceTests passed after 0.022 seconds.
+✔ Suite MacEditorTitlePersistenceTests passed after 0.566 seconds.
+✔ Suite MacEditorTitleLifecycleTests passed after 3.130 seconds.
+✔ Suite MacSaveDurabilityTests passed after 0.113 seconds.
+✔ Suite "Mac voice — insertion anchor" passed after 0.001 seconds.
+✔ Suite "Mac voice — delivery into a note" passed after 0.018 seconds.
+✔ Suite "Mac voice — capture to note" passed after 0.009 seconds.
+✔ Suite "Mac voice — Quick Voice notes" passed after 0.006 seconds.
+✔ Suite "Mac voice — real recorder" passed after 2.122 seconds.
+✔ Test run with 51 tests in 10 suites passed after 11.499 seconds.
+** TEST SUCCEEDED **

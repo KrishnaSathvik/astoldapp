@@ -42,31 +42,13 @@ struct WelcomeView: View {
         .padding(.top, DSSpacing.s6)
     }
 
-    /// The one action on the screen. The label is `onAccent`, never a fixed white: the Dark Mode
-    /// accent (`#8AA9BE`) is light enough that white on it lands at 2.5:1 and reads as a *disabled*
-    /// control. `onAccent` takes the same fill to 7.6:1 (RULES.md §4).
+    /// The one action on the screen, in the shared primary style: graphite `accent` fill with an
+    /// `onAccent` label (never a fixed white — RULES.md §4), answering a press with a small scale.
     private var continueButton: some View {
-        Button(action: onContinue) {
-            Text("Continue")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Color.ds.onAccent)
-                .frame(maxWidth: .infinity, minHeight: 54)
-                .background(Color.ds.accent, in: RoundedRectangle(cornerRadius: DSRadius.large))
-                .contentShape(RoundedRectangle(cornerRadius: DSRadius.large))
-        }
-        .buttonStyle(FilledPress())
-        .padding(.horizontal, DSSpacing.s6)
-        .padding(.vertical, DSSpacing.s6)
-    }
-}
-
-/// Answers the tap with a small scale rather than the system's default label fade — on a filled
-/// button that fade is the thing that makes it look switched off.
-private struct FilledPress: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(DSMotion.fast, value: configuration.isPressed)
+        Button("Continue", action: onContinue)
+            .buttonStyle(DSPrimaryButtonStyle(fillsWidth: true))
+            .padding(.horizontal, DSSpacing.s6)
+            .padding(.vertical, DSSpacing.s6)
     }
 }
 

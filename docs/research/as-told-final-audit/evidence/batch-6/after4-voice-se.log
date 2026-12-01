@@ -1,0 +1,19 @@
+touch-targets 375pt: 44.0x44.0 44.0x44.0 44.0x44.0
+touch-targets 375pt: 44.0x44.0 44.0x44.0 44.0x44.0
+Test Case '-[YourlyUITests.NavigationUITests testVoiceCapsuleTouchTargetsWhileRecordingAndPaused]' passed (17.297 seconds).
+touch-targets 375pt: 135.5x44.0 60.5x44.0
+Test Case '-[YourlyUITests.NavigationUITests testVoiceFailureActionsTouchTargets]' passed (10.876 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 28.174 (28.179) seconds
+Test Case '-[YourlyUITests.VoiceRetryUITests testAnInNoteFailureKeepsTheRecordingWithoutTouchingTheNote]' passed (5.197 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testAQuickVoiceFailureKeepsTheRecordingAndSaysSo]' passed (7.657 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testARecordingThatOutlivedItsCaptureIsOfferedBackOnLaunch]' passed (5.068 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testDeleteRecordingReturnsToHomeWithNoNote]' passed (9.097 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testDeletingARecoveredRecordingLeavesHomeEmpty]' passed (6.841 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testLeavingANoteMidFailureKeepsTheRecording]' passed (9.868 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testLeavingANoteMidTranscriptionKeepsTheRecording]' passed (10.798 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testRetryingARecoveredRecordingCreatesANote]' passed (7.873 seconds).
+Test Case '-[YourlyUITests.VoiceRetryUITests testRetryTurnsTheSameRecordingIntoANote]' passed (9.046 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 71.445 (71.453) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 99.619 (99.636) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 99.619 (99.638) seconds
+** TEST EXECUTE SUCCEEDED **

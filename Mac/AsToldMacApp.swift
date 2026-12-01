@@ -11,7 +11,7 @@ struct AsToldMacApp: App {
     private let container: ModelContainer
     /// Optional iCloud sync. Off until the person turns it on (`docs/m5.0-icloud-sync-design.md`).
     @State private var sync: SyncController
-    @State private var editorSaves = EditorSaveRegistry()
+    @State private var editorSaves: EditorSaveRegistry
     /// One theme and one lock for every window: unlocking one window unlocks the app.
     @State private var themeStore = ThemeStore()
     @State private var lock = AppLockModel(
@@ -29,7 +29,13 @@ struct AsToldMacApp: App {
             // its launch purges would otherwise run against the owner's real library.
             let inMemory = ProcessInfo.processInfo.arguments.contains("-inMemoryStore")
                 || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
-            container = try NoteStoreContainer.make(inMemory: inMemory)
+            if let testStore = MacTestStore.url {
+                // A quit/relaunch UI test needs a library that survives the process, and must never
+                // be the owner's: a throwaway file in this app's temporary folder.
+                container = try NoteStoreContainer.make(inMemory: false, url: testStore)
+            } else {
+                container = try NoteStoreContainer.make(inMemory: inMemory)
+            }
             ephemeral = inMemory
             #else
             container = try NoteStoreContainer.make()
@@ -38,6 +44,18 @@ struct AsToldMacApp: App {
             fatalError("Failed to create the note store: \(error)")
         }
         _sync = State(initialValue: SyncController(library: container, isEphemeral: ephemeral))
+        #if DEBUG
+        // As on iPhone: a failing editor save is only a real failure if autosave cannot save it instead.
+        if MacTestStore.url != nil, ProcessInfo.processInfo.arguments.contains("-failEditorSavesForTests") {
+            container.mainContext.autosaveEnabled = false
+        }
+        #endif
+        let saves = EditorSaveRegistry()
+        _editorSaves = State(initialValue: saves)
+        MacTermination.flushOnQuit(saves)
+        #if DEBUG
+        MacDebugSeed.ensureScreenshotWindow()
+        #endif
     }
 
     /// UI tests and screenshot runs must not stop on the owner's lock. They also must not write
@@ -106,3 +124,52 @@ struct AsToldMacApp: App {
             .environment(lock)
     }
 }
+
+/// LA-004: the last thing the app does before it quits is commit every editor's pending words. The window
+/// and scene-phase flushes already cover an ordinary ⌘Q (measured, A3); this also reaches editors whose
+/// windows were already closed with a failed save, and runs whatever order AppKit closes things in.
+@MainActor
+enum MacTermination {
+    private static var observer: NSObjectProtocol?
+
+    static func flushOnQuit(_ saves: EditorSaveRegistry) {
+        observer = NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification,
+                                                          object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { _ = saves.flushAllForTermination() }
+        }
+    }
+}
+
+#if DEBUG
+/// `-inMemoryStore -testStoreName <name>`: an on-disk library for UI tests that quit and relaunch the app,
+/// kept in this app's own temporary folder. Only together with `-inMemoryStore`, so every other
+/// test-run behaviour (no lock, no remembered recordings, no sync) still applies.
+enum MacTestStore {
+    static var name: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard args.contains("-inMemoryStore"), let i = args.firstIndex(of: "-testStoreName"),
+              args.indices.contains(i + 1) else { return nil }
+        let name = args[i + 1]
+        return name.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "-" }) ? name : nil
+    }
+
+    static var directory: URL? {
+        guard let name else { return nil }
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("as-told-ui-stores/\(name)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    static var url: URL? { directory?.appendingPathComponent("library.store") }
+
+    /// `-macDebugTypeThenQuit <text>` (test store only): open a new note, put `text` into the body the way
+    /// a keystroke does — which arms the 400 ms autosave — then quit through `NSApp.terminate`, the path
+    /// ⌘Q takes, before the autosave can fire. Lets the quit path be checked without UI automation.
+    static var typeThenQuit: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard url != nil, let i = args.firstIndex(of: "-macDebugTypeThenQuit"), args.indices.contains(i + 1)
+        else { return nil }
+        return args[i + 1]
+    }
+}
+#endif

@@ -92,7 +92,7 @@ struct NoteRow: View {
             if note.conflictOf != nil {
                 Text("Another version from another device")
                     .font(.ds.caption)
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .foregroundStyle(Color.ds.textSecondary)
                     .lineLimit(1)
             }
         }

@@ -47,7 +47,7 @@ struct BlockGeometryTests {
 
         let page = NotePageView(textView: tv)
         page.header.titleField.text = title
-        page.header.titleField.delegate = co
+        page.header.titleField.delegate = co.titleEditing
         co.page = page
 
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 393, height: 852))

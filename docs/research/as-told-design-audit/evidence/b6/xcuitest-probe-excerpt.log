@@ -1,0 +1,9 @@
+Test Case '-[AsToldMacUITests.B6EvidenceCaptureUITests testSettings]' started.
+B6_FRAME before-light-settings-1180 (40.0, 40.0, 1180.0, 788.0)
+B6_FRAME before-light-settings-640 (40.0, 40.0, 640.0, 452.0)
+B6_FRAME before-light-settings-scrolled-640 (40.0, 40.0, 640.0, 452.0)
+<unknown>:0: error: -[AsToldMacUITests.B6EvidenceCaptureUITests testSettings] : com.google.Chrome crashed
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/AsToldMacUITests/B6EvidenceCaptureUITests.swift:52: error: -[AsToldMacUITests.B6EvidenceCaptureUITests testSettings] : XCTAssertTrue failed - no window
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/AsToldMacUITests/B6EvidenceCaptureUITests.swift:235: error: -[AsToldMacUITests.B6EvidenceCaptureUITests testSettings] : XCTAssertTrue failed
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/AsToldMacUITests/B6EvidenceCaptureUITests.swift:57: error: -[AsToldMacUITests.B6EvidenceCaptureUITests testSettings] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Window`, given input App element pid: 87939
+Test Case '-[AsToldMacUITests.B6EvidenceCaptureUITests testSettings]' failed (100.082 seconds).

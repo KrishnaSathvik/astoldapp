@@ -30,7 +30,29 @@ extension AVAudioRecorder: AudioFileWriter {}
 @MainActor
 final class AVAudioRecorderService: NSObject, AudioRecording {
     /// Prefix for every temporary recording, so an abandoned file is identifiable at launch.
-    static let tempPrefix = "rec-"
+    nonisolated static let tempPrefix = "rec-"
+
+    /// What the microphone writes: 16-bit mono PCM in a `.caf`, at the sample rate the app always
+    /// recorded at. Chosen because it survives the process being killed mid-sentence — an AAC `.m4a`
+    /// does not (`RecordingEncoder`). It is encoded to the usual `.m4a` just before upload.
+    nonisolated static let captureExtension = "caf"
+    static let captureSettings: [String: Any] = [
+        AVFormatIDKey: Int(kAudioFormatLinearPCM),
+        AVNumberOfChannelsKey: 1,
+        AVSampleRateKey: 44_100.0,
+        AVLinearPCMBitDepthKey: 16,
+        AVLinearPCMIsFloatKey: false,
+        AVLinearPCMIsBigEndianKey: false,
+        AVLinearPCMIsNonInterleaved: false,
+    ]
+
+    /// Every extension a temporary recording can have: the capture, and the upload encoded from it.
+    nonisolated static let recordingExtensions: Set<String> = [captureExtension, "m4a"]
+
+    /// Whether a file in the temporary directory is one of As Told's recordings.
+    nonisolated static func isTemporaryRecording(_ url: URL) -> Bool {
+        url.lastPathComponent.hasPrefix(tempPrefix) && recordingExtensions.contains(url.pathExtension.lowercased())
+    }
 
     /// How long `finish()` will wait for the encoder to confirm it has closed the file.
     ///
@@ -88,16 +110,9 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
 
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(Self.tempPrefix)\(UUID().uuidString)")
-            .appendingPathExtension("m4a")
+            .appendingPathExtension(Self.captureExtension)
 
-        let settings: [String: Any] = [
-            AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
-            AVNumberOfChannelsKey: 1,
-            AVSampleRateKey: 44_100.0,
-            AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue,
-        ]
-
-        let recorder = try AVAudioRecorder(url: url, settings: settings)
+        let recorder = try AVAudioRecorder(url: url, settings: Self.captureSettings)
         recorder.isMeteringEnabled = true
         // The recorder now has somewhere to report to. Without this the app could not tell a
         // finished recording from a failed one, and an encoder that died mid-thought went on being
@@ -436,18 +451,15 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
 
     // MARK: - Abandoned temp audio
 
-    /// Deletes recordings left behind by a crash or force-quit. Called once at launch so raw audio
-    /// never lingers on disk beyond the capture it belongs to (RULES.md §3).
+    /// Deletes temporary recordings nobody can still be offered. Called once per launch, after
+    /// `InterruptedRecordingRecovery` has decided which recordings survive (`RULES.md` §3).
     ///
-    /// `keeping` names the recordings a live capture is still offering back through **Retry** — the
-    /// only audio this sweep may spare, and only while it is inside `VoiceLimits.retryLifetime`. Past
-    /// that, a retained recording is deleted exactly like an abandoned one: the 24 hours are a ceiling
-    /// on how long audio may exist, not a promise to keep it (`docs/10-voice-v2.md` §13).
-    ///
-    /// At launch the list is empty, and deliberately so. Nothing in As Told can offer a recording back
-    /// after the process has died — there is no recovered-recordings surface, and inventing one is not
-    /// part of this phase — so every temporary recording found at launch is abandoned by definition.
-    /// That is stricter than the 24-hour ceiling, which is the direction this rule is allowed to err in.
+    /// `keeping` names the recordings that may still be offered back — the one retained after a
+    /// retryable failure, and recordings a terminated process left behind that still hold audio — and
+    /// each is spared only while it is inside `VoiceLimits.retryLifetime`. Past that, it is deleted
+    /// exactly like any other: the 24 hours are a ceiling on how long audio may exist, not a promise to
+    /// keep it (`docs/10-voice-v2.md` §13). With no list, everything goes, which is what a test reset
+    /// asks for.
     static func purgeAbandonedRecordings(in directory: URL = FileManager.default.temporaryDirectory,
                                          now: Date = .now,
                                          keeping retained: [RetainedVoiceRecording] = []) {
@@ -457,7 +469,7 @@ final class AVAudioRecorderService: NSObject, AudioRecording {
         )
         guard let files = try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
         else { return }
-        for file in files where file.lastPathComponent.hasPrefix(tempPrefix) && file.pathExtension == "m4a" {
+        for file in files where isTemporaryRecording(file) {
             guard !spared.contains(file.standardizedFileURL) else { continue }
             try? fm.removeItem(at: file)
         }

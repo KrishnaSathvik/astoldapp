@@ -72,29 +72,32 @@ struct MacNoteListRow: View {
     let note: Note
     var folderName: String? = nil
     var isHighlighted: Bool = false
+    var isSelected: Bool = false
     var showsDate: Bool = true
 
     @State private var hovering = false
 
     var body: some View {
         let summary = MacNoteSummary(note)
+        let titleInk = isSelected ? Color.ds.onAccent : Color.ds.textPrimary
+        let supportingInk = isSelected ? Color.ds.onAccent.opacity(0.72) : Color.ds.textSecondary
         HStack(alignment: .firstTextBaseline, spacing: DSSpacing.s4) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(summary.title)
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Color.ds.textPrimary)
+                    .foregroundStyle(titleInk)
                     .lineLimit(1)
                 if let excerpt = summary.excerpt {
                     Text(excerpt)
                         .font(.system(size: 13))
-                        .foregroundStyle(Color.ds.textSecondary)
+                        .foregroundStyle(supportingInk)
                         .lineLimit(2)
                 }
                 if let folderName {
                     Label(folderName, systemImage: "folder")
                         .labelStyle(MacInlineLabelStyle())
-                        .font(.system(size: 11))
-                        .foregroundStyle(Color.ds.textTertiary)
+                        .font(.ds.preview)
+                        .foregroundStyle(supportingInk)
                         .padding(.top, 1)
                 }
             }
@@ -103,7 +106,7 @@ struct MacNoteListRow: View {
                 Text(MacNoteDates.short(note.updatedAt))
                     .font(.system(size: 12))
                     .monospacedDigit()
-                    .foregroundStyle(Color.ds.textTertiary)
+                    .foregroundStyle(supportingInk)
             }
         }
         .padding(.horizontal, DSSpacing.s3)
@@ -138,6 +141,18 @@ struct MacInlineLabelStyle: LabelStyle {
     }
 }
 
+// MARK: - Row press
+
+/// A clickable note row (folder, calendar day, B6): pressing deepens the row's plate; the text never
+/// dims. The Mac twin of `DSRowPressStyle`, at the Mac's row radius.
+struct MacRowPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(configuration.isPressed ? Color.ds.selection : .clear,
+                        in: RoundedRectangle(cornerRadius: DSRadius.small, style: .continuous))
+    }
+}
+
 // MARK: - Quiet buttons
 
 /// A small, quiet text-and-icon button for workspace headers (New Note in a folder, Today).
@@ -150,19 +165,22 @@ struct MacQuietButtonStyle: ButtonStyle {
         let configuration: ButtonStyleConfiguration
         @State private var hovering = false
         @Environment(\.isEnabled) private var isEnabled
+        @Environment(\.isFocused) private var isFocused
 
         var body: some View {
+            let shape = RoundedRectangle(cornerRadius: DSRadius.control, style: .continuous)
             configuration.label
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(isEnabled ? Color.ds.textPrimary : Color.ds.textTertiary)
+                .font(.body.weight(.medium))
+                .foregroundStyle(isEnabled ? Color.ds.textPrimary : Color.ds.controlDisabled)
                 .padding(.horizontal, DSSpacing.s3)
                 .frame(height: 28)
                 .background(
                     Color.ds.selection.opacity(configuration.isPressed ? 1 : (hovering ? 0.75 : 0.45)),
-                    in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    in: shape
                 )
-                .contentShape(Rectangle())
-                .onHover { hovering = $0 }
+                .overlay { if isFocused { shape.strokeBorder(Color.ds.accent, lineWidth: DSInteraction.focusRingWidth) } }
+                .contentShape(shape)
+                .onHover { hovering = $0 && isEnabled }
         }
     }
 }
@@ -219,10 +237,10 @@ enum MacPage {
     static let headerSpacing: CGFloat = DSSpacing.s6
 }
 
-/// A page's title: its tile, the name, one quiet line under it, and optional controls on the right.
+/// A page's title: the name in `pageTitle`, one quiet line under it, and optional controls on the
+/// right. B6: no tile — the old tinted square repeated the sidebar glyph in an accent colour, which
+/// the accent policy forbids (RULES.md §4); the title carries the page.
 struct MacPageHeader<Trailing: View>: View {
-    let symbol: String
-    let tint: Color
     let title: String
     let subtitle: String
     var subtitleIdentifier: String? = nil
@@ -231,12 +249,11 @@ struct MacPageHeader<Trailing: View>: View {
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .center, spacing: DSSpacing.s4) {
-                MacIconTile(symbol: symbol, tint: tint, size: 44)
                 heading.fixedSize(horizontal: true, vertical: false)
                 Spacer(minLength: DSSpacing.s3)
                 trailing().fixedSize()
             }
-            // Actions get their own row before either the title or a button is compressed.
+            // Actions get their own row before either the title or a button is compressed (AT-013).
             // The fallback wraps long names at the normal font size and grows with the text.
             VStack(alignment: .leading, spacing: DSSpacing.s3) {
                 heading.fixedSize(horizontal: false, vertical: true)
@@ -248,11 +265,11 @@ struct MacPageHeader<Trailing: View>: View {
     private var heading: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-                .font(.system(size: 26, weight: .bold))
+                .font(.ds.pageTitle)
                 .foregroundStyle(Color.ds.textPrimary)
                 .accessibilityAddTraits(.isHeader)
             Text(subtitle)
-                .font(.system(size: 13))
+                .font(.body)
                 .foregroundStyle(Color.ds.textSecondary)
                 .accessibilityIdentifier(subtitleIdentifier ?? "")
         }
@@ -260,8 +277,7 @@ struct MacPageHeader<Trailing: View>: View {
 }
 
 extension MacPageHeader where Trailing == EmptyView {
-    init(symbol: String, tint: Color, title: String, subtitle: String, subtitleIdentifier: String? = nil) {
-        self.init(symbol: symbol, tint: tint, title: title, subtitle: subtitle,
-                  subtitleIdentifier: subtitleIdentifier) { EmptyView() }
+    init(title: String, subtitle: String, subtitleIdentifier: String? = nil) {
+        self.init(title: title, subtitle: subtitle, subtitleIdentifier: subtitleIdentifier) { EmptyView() }
     }
 }

@@ -1,0 +1,1243 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=FA3CCD82-0E9F-4AD0-B497-FAB4B49495AE" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/b6f7702c-5f32-44c4-a3c0-f15a36b19a5a/scratchpad/dd-ios -parallel-testing-enabled NO "-only-testing:YourlyUITests/NavigationUITests/testNewNoteOpensWithTheKeyboard" "-only-testing:YourlyUITests/NavigationUITests/testExistingNoteOpensForReadingWithoutTheKeyboard" "-only-testing:YourlyUITests/NavigationUITests/testSwipeToDeleteRemovesNote" "-only-testing:YourlyUITests/NavigationUITests/testHomeAccessibilityAudit" "-only-testing:YourlyUITests/NavigationUITests/testHomeTouchTargets" "-only-testing:YourlyUITests/NavigationUITests/testHomeTouchTargetsAtTheLargestAccessibilityText" "-only-testing:YourlyUITests/NavigationUITests/testEditorAccessibilityAudit" "-only-testing:YourlyUITests/EditorChromeUITests/testTheEditorHasNoOverflowMenu" "-only-testing:YourlyUITests/EditorChromeUITests/testEditorChromeIsBackAndStyleOnly" "-only-testing:YourlyUITests/LibraryUITests/testLibraryShowsProjectsAndNotesSections" "-only-testing:YourlyUITests/LibraryUITests/testLibraryListsStandaloneNotesWithoutPeriodHeadings" "-only-testing:YourlyUITests/LibraryUITests/testEmptyLibraryNamesBothEmptyStates" "-only-testing:YourlyUITests/EditorPresentationUITests/testTheWritingToolbarNeverCoversTheLineBeingWritten" "-only-testing:YourlyUITests/EditorPresentationUITests/testTheReadingToolbarDoesNotCoverTheEndOfTheNote" "-only-testing:YourlyUITests/EditorPresentationUITests/testATableThatFitsIsReadInFull" "-only-testing:YourlyUITests/EditorPresentationUITests/testAWideTableIsPreviewedAndOpensTheReader" "-only-testing:YourlyUITests/StructuredEditorUITests/testTypingContinuesAndExitsList" "-only-testing:YourlyUITests/StructuredEditorUITests/testStyleMenuConvertsEverySelectedLine" "-only-testing:YourlyUITests/TerminalBlockUITests/testFocusingTheTitleDoesNotOpenAGapBeforeTheCodeCard" "-only-testing:YourlyUITests/FolderNavigationUITests/testMinimalFolderCanBeEnteredRepeatedlyAndANewFolderStartsANote"
+
+2026-11-12 15:02:04.793 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:06:09.195778-0600 YourlyUITests-Runner[63236:45451311] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-12 15:06:24.171.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-12 15:06:24.198.
+Test Suite 'EditorChromeUITests' started at 2026-11-12 15:06:24.200.
+Test Case '-[YourlyUITests.EditorChromeUITests testEditorChromeIsBackAndStyleOnly]' started.
+    t =     0.01s Start Test at 2026-11-12 15:06:24.206
+    t =     5.16s Set Up
+    t =     5.17s Open com.astold.app
+    t =     5.17s     Launch com.astold.app
+2026-11-12 15:06:35.485 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:06:35.491 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:06:36.399 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    25.57s         Setting up automation session
+    t =    29.27s         Wait for com.astold.app to idle
+    t =    36.42s Waiting 15.0s for "New note" Button to exist
+    t =    37.47s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    37.47s         Checking existence of `"New note" Button`
+    t =    38.52s Waiting 8.0s for Button (First Match) to exist
+    t =    39.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    39.56s         Checking existence of `Button (First Match)`
+    t =    39.67s Tap Button (First Match)
+    t =    39.67s     Wait for com.astold.app to idle
+    t =    39.68s     Find the Button (First Match)
+    t =    39.73s     Check for interrupting elements affecting "library-note-A7B02015-F752-460C-BBE5-E4B148B50E17" Button
+    t =    39.83s     Synthesize event
+    t =    40.30s     Wait for com.astold.app to idle
+    t =    40.91s Waiting 8.0s for "Back to notes" Button to exist
+    t =    41.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to notes" Button`
+    t =    41.95s         Checking existence of `"Back to notes" Button`
+    t =    42.13s Tap TextView (First Match)
+    t =    42.14s     Wait for com.astold.app to idle
+    t =    42.14s     Find the TextView (First Match)
+    t =    42.18s     Check for interrupting elements affecting "It's weird how some songs take you back to a place you didn't even realize you missed." TextView
+    t =    42.31s     Synthesize event
+    t =    42.64s     Wait for com.astold.app to idle
+    t =    61.26s Waiting 8.0s for "Style" Button to exist
+    t =    62.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    62.32s         Checking existence of `"Style" Button`
+    t =    62.42s         Capturing element debug description
+    t =    63.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    63.36s         Checking existence of `"Style" Button`
+    t =    63.39s         Capturing element debug description
+    t =    64.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    64.33s         Checking existence of `"Style" Button`
+    t =    64.37s         Capturing element debug description
+    t =    65.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    65.30s         Checking existence of `"Style" Button`
+    t =    65.33s         Capturing element debug description
+    t =    66.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    66.27s         Checking existence of `"Style" Button`
+    t =    66.30s         Capturing element debug description
+    t =    67.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    67.35s         Checking existence of `"Style" Button`
+    t =    67.41s         Capturing element debug description
+    t =    68.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    68.31s         Checking existence of `"Style" Button`
+    t =    68.39s         Capturing element debug description
+    t =    69.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Style" Button`
+    t =    69.27s         Checking existence of `"Style" Button`
+    t =    69.38s         Capturing element debug description
+    t =    69.39s     Checking existence of `"Style" Button`
+    t =    69.43s Collecting debug information to assist test failure triage
+    t =    69.43s     Requesting snapshot of accessibility hierarchy for app with pid 66357
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyUITests/NavigationUITests.swift:434: error: -[YourlyUITests.EditorChromeUITests testEditorChromeIsBackAndStyleOnly] : XCTAssertTrue failed - Style should be available
+    t =    69.88s Tear Down
+Test Case '-[YourlyUITests.EditorChromeUITests testEditorChromeIsBackAndStyleOnly]' failed (72.903 seconds).
+Test Case '-[YourlyUITests.EditorChromeUITests testTheEditorHasNoOverflowMenu]' started.
+    t =     0.02s Start Test at 2026-11-12 15:07:37.184
+    t =     0.21s Set Up
+    t =     0.23s Open com.astold.app
+    t =     0.23s     Launch com.astold.app
+    t =     0.23s         Terminate com.astold.app:66357
+2026-11-12 15:07:37.970 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:07:37.979 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:07:38.429 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:07:38.429 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:07:38.775 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     3.92s         Setting up automation session
+    t =     9.49s         Wait for com.astold.app to idle
+    t =    15.20s Waiting 15.0s for "New note" Button to exist
+    t =    16.24s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    16.25s         Checking existence of `"New note" Button`
+    t =    16.84s Waiting 8.0s for Button (First Match) to exist
+    t =    17.88s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.90s         Checking existence of `Button (First Match)`
+    t =    18.14s Tap Button (First Match)
+    t =    18.14s     Wait for com.astold.app to idle
+    t =    18.15s     Find the Button (First Match)
+    t =    18.24s     Check for interrupting elements affecting "library-note-1B45C9B5-8669-4584-802C-BBD416ABB5C0" Button
+    t =    18.58s     Synthesize event
+    t =    19.21s     Wait for com.astold.app to idle
+    t =    26.95s Waiting 8.0s for "Back to notes" Button to exist
+    t =    28.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to notes" Button`
+    t =    28.05s         Checking existence of `"Back to notes" Button`
+    t =    28.30s Checking existence of `"Share" Button`
+    t =    28.34s Checking existence of `"More actions" Button`
+    t =    28.37s Checking existence of `"Delete Note" Button`
+    t =    28.40s Checking existence of `"Export" Button`
+    t =    28.43s Checking existence of `"Duplicate" Button`
+    t =    28.47s Checking existence of `"Word Count" Button`
+    t =    28.50s Checking existence of `"Pin" Button`
+    t =    28.53s Tear Down
+Test Case '-[YourlyUITests.EditorChromeUITests testTheEditorHasNoOverflowMenu]' passed (29.079 seconds).
+Test Suite 'EditorChromeUITests' failed at 2026-11-12 15:08:06.273.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 101.982 (102.073) seconds
+Test Suite 'EditorPresentationUITests' started at 2026-11-12 15:08:06.281.
+Test Case '-[YourlyUITests.EditorPresentationUITests testATableThatFitsIsReadInFull]' started.
+    t =     0.01s Start Test at 2026-11-12 15:08:06.287
+    t =     0.10s Set Up
+    t =     0.12s Open com.astold.app
+    t =     0.19s     Launch com.astold.app
+    t =     0.19s         Terminate com.astold.app:69809
+2026-11-12 15:08:06.534 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:06.546 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:07.617 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:08:07.617 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:08:07.765 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     4.53s         Setting up automation session
+    t =     8.12s         Wait for com.astold.app to idle
+    t =    10.57s Waiting 15.0s for TextView (First Match) to exist
+    t =    11.60s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    11.60s         Checking existence of `TextView (First Match)`
+    t =    11.82s Waiting 10.0s for "Expense, 9 nights lodging, 2 people, $2,400-$3,600" Other to exist
+    t =    12.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Expense, 9 nights lodging, 2 people, $2,400-$3,600" Other`
+    t =    12.86s         Checking existence of `"Expense, 9 nights lodging, 2 people, $2,400-$3,600" Other`
+    t =    13.11s Tear Down
+Test Case '-[YourlyUITests.EditorPresentationUITests testATableThatFitsIsReadInFull]' passed (13.599 seconds).
+Test Case '-[YourlyUITests.EditorPresentationUITests testAWideTableIsPreviewedAndOpensTheReader]' started.
+    t =     0.00s Start Test at 2026-11-12 15:08:19.886
+    t =     0.10s Set Up
+    t =     0.10s Open com.astold.app
+    t =     0.10s     Launch com.astold.app
+    t =     0.10s         Terminate com.astold.app:71540
+2026-11-12 15:08:20.035 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:20.042 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:21.065 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:08:21.065 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:08:21.325 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     5.09s         Setting up automation session
+    t =     9.21s         Wait for com.astold.app to idle
+    t =    11.91s Waiting 15.0s for TextView (First Match) to exist
+    t =    12.97s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    12.97s         Checking existence of `TextView (First Match)`
+    t =    13.12s Waiting 5.0s for "Table, 3 rows, 7 columns" Button to exist
+    t =    14.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Table, 3 rows, 7 columns" Button`
+    t =    14.15s         Checking existence of `"Table, 3 rows, 7 columns" Button`
+    t =    14.21s Tap "Table, 3 rows, 7 columns" Button
+    t =    14.21s     Wait for com.astold.app to idle
+    t =    14.22s     Find the "Table, 3 rows, 7 columns" Button
+    t =    14.24s     Check for interrupting elements affecting "Table, 3 rows, 7 columns" Button
+    t =    14.35s     Synthesize event
+    t =    14.70s     Wait for com.astold.app to idle
+    t =    15.06s Waiting 5.0s for "Done" Button to exist
+    t =    16.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    16.08s         Checking existence of `"Done" Button`
+    t =    17.26s Tap "Done" Button
+    t =    17.26s     Wait for com.astold.app to idle
+    t =    17.26s     Find the "Done" Button
+    t =    17.40s     Check for interrupting elements affecting "Done" Button
+    t =    17.49s     Synthesize event
+    t =    17.80s     Wait for com.astold.app to idle
+    t =    18.44s Waiting 5.0s for "Table, 3 rows, 7 columns" Button to exist
+    t =    19.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Table, 3 rows, 7 columns" Button`
+    t =    19.48s         Checking existence of `"Table, 3 rows, 7 columns" Button`
+    t =    19.52s Tear Down
+Test Case '-[YourlyUITests.EditorPresentationUITests testAWideTableIsPreviewedAndOpensTheReader]' passed (19.850 seconds).
+Test Case '-[YourlyUITests.EditorPresentationUITests testTheReadingToolbarDoesNotCoverTheEndOfTheNote]' started.
+    t =     0.01s Start Test at 2026-11-12 15:08:39.742
+    t =     0.11s Set Up
+    t =     0.12s Open com.astold.app
+    t =     0.12s     Launch com.astold.app
+    t =     0.12s         Terminate com.astold.app:72374
+2026-11-12 15:08:39.949 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:39.962 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:40.950 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:08:40.951 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:08:41.257 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     3.30s         Setting up automation session
+    t =     9.31s         Wait for com.astold.app to idle
+    t =    14.56s Waiting 15.0s for TextView (First Match) to exist
+    t =    15.60s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    15.61s         Checking existence of `TextView (First Match)`
+    t =    15.79s Waiting 5.0s for "Start recording" Button to exist
+    t =    16.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Start recording" Button`
+    t =    16.82s         Checking existence of `"Start recording" Button`
+    t =    16.94s Find the TextView (First Match)
+    t =    17.05s Find the "Start recording" Button
+    t =    17.09s Tear Down
+Test Case '-[YourlyUITests.EditorPresentationUITests testTheReadingToolbarDoesNotCoverTheEndOfTheNote]' passed (17.396 seconds).
+Test Case '-[YourlyUITests.EditorPresentationUITests testTheWritingToolbarNeverCoversTheLineBeingWritten]' started.
+    t =     0.00s Start Test at 2026-11-12 15:08:57.137
+    t =     0.07s Set Up
+    t =     0.08s Open com.astold.app
+    t =     0.08s     Launch com.astold.app
+    t =     0.08s         Terminate com.astold.app:73530
+2026-11-12 15:08:57.252 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:57.260 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:08:58.488 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:08:58.491 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:08:58.620 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     3.52s         Setting up automation session
+    t =     9.88s         Wait for com.astold.app to idle
+    t =    17.61s Waiting 15.0s for TextView (First Match) to exist
+    t =    18.65s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    18.68s         Checking existence of `TextView (First Match)`
+    t =    20.58s Tap TextView (First Match)
+    t =    20.59s     Wait for com.astold.app to idle
+    t =    21.15s     Find the TextView (First Match)
+    t =    21.35s     Check for interrupting elements affecting TextView
+    t =    21.64s     Synthesize event
+    t =    22.00s     Wait for com.astold.app to idle
+    t =    22.09s Type 'Line 1 of a note l...' into TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    22.13s     Wait for com.astold.app to idle
+    t =    23.14s     Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    24.01s     Check for interrupting elements affecting TextView
+    t =    24.27s     Synthesize event
+    t =    25.46s     Wait for com.astold.app to idle
+    t =    25.47s Type 'Line 2 of a note l...' into TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    25.47s     Wait for com.astold.app to idle
+    t =    25.47s     Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    25.53s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+" TextView
+    t =    25.59s     Synthesize event
+    t =    26.76s     Wait for com.astold.app to idle
+    t =    26.77s Type 'Line 3 of a note l...' into "Line 1 of a note long enough to run well past one screen.
+" TextView
+    t =    26.77s     Wait for com.astold.app to idle
+    t =    26.78s     Find the "Line 1 of a note long enough to run well past one screen.
+" TextView
+    t =    26.86s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+" TextView
+    t =    26.93s     Synthesize event
+    t =    28.11s     Wait for com.astold.app to idle
+    t =    28.12s Type 'Line 4 of a note l...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+" TextView
+    t =    28.12s     Wait for com.astold.app to idle
+    t =    28.12s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+" TextView
+    t =    28.17s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    28.23s     Synthesize event
+    t =    29.40s     Wait for com.astold.app to idle
+    t =    29.40s Type 'Line 5 of a note l...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    29.40s     Wait for com.astold.app to idle
+    t =    29.41s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    29.46s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    29.52s     Synthesize event
+    t =    30.69s     Wait for com.astold.app to idle
+    t =    30.70s Type 'Line 6 of a note l...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    30.70s     Wait for com.astold.app to idle
+    t =    30.70s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    30.84s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    31.02s     Synthesize event
+    t =    32.20s     Wait for com.astold.app to idle
+    t =    32.27s Type 'Line 7 of a note l...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    32.27s     Wait for com.astold.app to idle
+    t =    32.27s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    32.40s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    32.45s     Synthesize event
+    t =    33.62s     Wait for com.astold.app to idle
+    t =    33.63s Type 'Line 8 of a note l...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    33.63s     Wait for com.astold.app to idle
+    t =    33.63s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    34.26s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    34.34s     Synthesize event
+    t =    35.52s     Wait for com.astold.app to idle
+    t =    35.53s Type 'Line 9 of a note l...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    35.53s     Wait for com.astold.app to idle
+    t =    35.53s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    35.60s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    35.66s     Synthesize event
+    t =    36.83s     Wait for com.astold.app to idle
+    t =    36.84s Type 'Line 10 of a note ...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    36.84s     Wait for com.astold.app to idle
+    t =    36.84s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    37.02s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    37.09s     Synthesize event
+    t =    38.28s     Wait for com.astold.app to idle
+    t =    38.29s Type 'Line 11 of a note ...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    38.29s     Wait for com.astold.app to idle
+    t =    38.29s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    38.34s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    38.37s     Synthesize event
+    t =    39.55s     Wait for com.astold.app to idle
+    t =    39.56s Type 'Line 12 of a note ...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    39.56s     Wait for com.astold.app to idle
+    t =    39.56s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    39.64s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    39.69s     Synthesize event
+    t =    40.87s     Wait for com.astold.app to idle
+    t =    40.87s Type 'Line 13 of a note ...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    40.87s     Wait for com.astold.app to idle
+    t =    40.88s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    40.95s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    41.01s     Synthesize event
+    t =    42.19s     Wait for com.astold.app to idle
+    t =    42.19s Type 'Line 14 of a note ...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    42.19s     Wait for com.astold.app to idle
+    t =    42.20s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    42.25s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    42.29s     Synthesize event
+    t =    43.48s     Wait for com.astold.app to idle
+    t =    43.49s Type 'Line 15 of a note ...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    43.49s     Wait for com.astold.app to idle
+    t =    43.49s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    43.56s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    43.66s     Synthesize event
+    t =    44.86s     Wait for com.astold.app to idle
+    t =    44.86s Type 'Line 16 of a note ...' into "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    44.86s     Wait for com.astold.app to idle
+    t =    44.87s     Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    44.94s     Check for interrupting elements affecting "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    45.00s     Synthesize event
+    t =    46.18s     Wait for com.astold.app to idle
+    t =    46.19s Waiting 5.0s for "Start recording" Button to exist
+    t =    47.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Start recording" Button`
+    t =    47.29s         Checking existence of `"Start recording" Button`
+    t =    47.54s Find the "Line 1 of a note long enough to run well past one screen.
+Line 2 of a note long enough to run well past one screen.
+Line 3 of a " TextView
+    t =    47.58s Find the "Start recording" Button
+    t =    47.62s Tear Down
+Test Case '-[YourlyUITests.EditorPresentationUITests testTheWritingToolbarNeverCoversTheLineBeingWritten]' passed (47.954 seconds).
+Test Suite 'EditorPresentationUITests' passed at 2026-11-12 15:09:45.089.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 98.798 (98.808) seconds
+Test Suite 'FolderNavigationUITests' started at 2026-11-12 15:09:45.090.
+Test Case '-[YourlyUITests.FolderNavigationUITests testMinimalFolderCanBeEnteredRepeatedlyAndANewFolderStartsANote]' started.
+    t =     0.00s Start Test at 2026-11-12 15:09:45.092
+    t =     0.06s Set Up
+    t =     0.06s Open com.astold.app
+    t =     0.06s     Launch com.astold.app
+    t =     0.06s         Terminate com.astold.app:74326
+2026-11-12 15:09:45.318 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:09:45.343 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:09:46.205 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:09:46.205 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:09:46.442 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.79s         Setting up automation session
+    t =     6.22s         Wait for com.astold.app to idle
+    t =     9.10s Waiting 10.0s for "Learning" StaticText to exist
+    t =    10.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Learning" StaticText`
+    t =    10.13s         Checking existence of `"Learning" StaticText`
+    t =    10.41s Tap "Learning" StaticText
+    t =    10.41s     Wait for com.astold.app to idle
+    t =    10.41s     Find the "Learning" StaticText
+    t =    10.66s     Check for interrupting elements affecting "Learning" StaticText
+    t =    11.10s     Synthesize event
+    t =    11.43s     Wait for com.astold.app to idle
+    t =    12.31s Waiting 10.0s for "Minimal folder note" StaticText to exist
+    t =    13.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Minimal folder note" StaticText`
+    t =    13.38s         Checking existence of `"Minimal folder note" StaticText`
+    t =    13.50s Tap "Minimal folder note" StaticText
+    t =    13.50s     Wait for com.astold.app to idle
+    t =    13.50s     Find the "Minimal folder note" StaticText
+    t =    13.53s     Check for interrupting elements affecting "Minimal folder note" StaticText
+    t =    13.64s     Synthesize event
+    t =    13.95s     Wait for com.astold.app to idle
+    t =    14.19s Waiting 10.0s for "Back to Learning" Button to exist
+    t =    15.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to Learning" Button`
+    t =    15.21s         Checking existence of `"Back to Learning" Button`
+    t =    15.35s Checking existence of `TextView (First Match)`
+    t =    15.39s Tap "Back to Learning" Button
+    t =    15.39s     Wait for com.astold.app to idle
+    t =    15.39s     Find the "Back to Learning" Button
+    t =    15.41s     Check for interrupting elements affecting "chevron.left" Button
+    t =    15.50s     Synthesize event
+    t =    15.83s     Wait for com.astold.app to idle
+    t =    16.70s Waiting 10.0s for "Minimal folder note" StaticText to exist
+    t =    17.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Minimal folder note" StaticText`
+    t =    17.73s         Checking existence of `"Minimal folder note" StaticText`
+    t =    17.79s Tap Button (First Match)
+    t =    17.79s     Wait for com.astold.app to idle
+    t =    17.80s     Find the Button (First Match)
+    t =    17.81s     Check for interrupting elements affecting "BackButton" Button
+    t =    17.84s     Synthesize event
+    t =    18.13s     Wait for com.astold.app to idle
+    t =    19.00s Waiting 10.0s for "New Folder" Button to exist
+    t =    20.02s     Checking `Expect predicate `existsNoRetry == 1` for object "New Folder" Button`
+    t =    20.02s         Checking existence of `"New Folder" Button`
+    t =    20.09s Waiting 10.0s for "Learning" StaticText to exist
+    t =    21.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Learning" StaticText`
+    t =    21.12s         Checking existence of `"Learning" StaticText`
+    t =    21.18s Tap "Learning" StaticText
+    t =    21.18s     Wait for com.astold.app to idle
+    t =    21.18s     Find the "Learning" StaticText
+    t =    21.20s     Check for interrupting elements affecting "Learning" StaticText
+    t =    21.24s     Synthesize event
+    t =    21.54s     Wait for com.astold.app to idle
+    t =    22.04s Waiting 10.0s for "Minimal folder note" StaticText to exist
+    t =    23.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Minimal folder note" StaticText`
+    t =    23.07s         Checking existence of `"Minimal folder note" StaticText`
+    t =    23.14s Tap "Minimal folder note" StaticText
+    t =    23.14s     Wait for com.astold.app to idle
+    t =    23.14s     Find the "Minimal folder note" StaticText
+    t =    23.16s     Check for interrupting elements affecting "Minimal folder note" StaticText
+    t =    23.19s     Synthesize event
+    t =    23.49s     Wait for com.astold.app to idle
+    t =    24.25s Waiting 10.0s for "Back to Learning" Button to exist
+    t =    25.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to Learning" Button`
+    t =    25.27s         Checking existence of `"Back to Learning" Button`
+    t =    25.32s Checking existence of `TextView (First Match)`
+    t =    25.36s Tap "Back to Learning" Button
+    t =    25.36s     Wait for com.astold.app to idle
+    t =    25.37s     Find the "Back to Learning" Button
+    t =    25.38s     Check for interrupting elements affecting "chevron.left" Button
+    t =    25.44s     Synthesize event
+    t =    25.75s     Wait for com.astold.app to idle
+    t =    26.52s Waiting 10.0s for "Minimal folder note" StaticText to exist
+    t =    27.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Minimal folder note" StaticText`
+    t =    27.58s         Checking existence of `"Minimal folder note" StaticText`
+    t =    27.61s Tap Button (First Match)
+    t =    27.61s     Wait for com.astold.app to idle
+    t =    27.62s     Find the Button (First Match)
+    t =    27.63s     Check for interrupting elements affecting "BackButton" Button
+    t =    27.67s     Synthesize event
+    t =    27.97s     Wait for com.astold.app to idle
+    t =    28.83s Waiting 10.0s for "New Folder" Button to exist
+    t =    29.87s     Checking `Expect predicate `existsNoRetry == 1` for object "New Folder" Button`
+    t =    29.87s         Checking existence of `"New Folder" Button`
+    t =    29.90s Waiting 10.0s for "Learning" StaticText to exist
+    t =    30.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Learning" StaticText`
+    t =    30.92s         Checking existence of `"Learning" StaticText`
+    t =    30.94s Tap "Learning" StaticText
+    t =    30.94s     Wait for com.astold.app to idle
+    t =    30.95s     Find the "Learning" StaticText
+    t =    30.96s     Check for interrupting elements affecting "Learning" StaticText
+    t =    30.99s     Synthesize event
+    t =    31.39s     Wait for com.astold.app to idle
+    t =    31.87s Waiting 10.0s for "Minimal folder note" StaticText to exist
+    t =    32.90s     Checking `Expect predicate `existsNoRetry == 1` for object "Minimal folder note" StaticText`
+    t =    32.91s         Checking existence of `"Minimal folder note" StaticText`
+    t =    32.95s Tap "Minimal folder note" StaticText
+    t =    32.95s     Wait for com.astold.app to idle
+    t =    32.95s     Find the "Minimal folder note" StaticText
+    t =    32.97s     Check for interrupting elements affecting "Minimal folder note" StaticText
+    t =    33.02s     Synthesize event
+    t =    33.32s     Wait for com.astold.app to idle
+    t =    34.15s Waiting 10.0s for "Back to Learning" Button to exist
+    t =    35.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to Learning" Button`
+    t =    35.17s         Checking existence of `"Back to Learning" Button`
+    t =    35.22s Checking existence of `TextView (First Match)`
+    t =    35.25s Tap "Back to Learning" Button
+    t =    35.25s     Wait for com.astold.app to idle
+    t =    35.26s     Find the "Back to Learning" Button
+    t =    35.30s     Check for interrupting elements affecting "chevron.left" Button
+    t =    35.35s     Synthesize event
+    t =    35.65s     Wait for com.astold.app to idle
+    t =    36.41s Waiting 10.0s for "Minimal folder note" StaticText to exist
+    t =    37.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Minimal folder note" StaticText`
+    t =    37.45s         Checking existence of `"Minimal folder note" StaticText`
+    t =    37.50s Tap Button (First Match)
+    t =    37.50s     Wait for com.astold.app to idle
+    t =    37.50s     Find the Button (First Match)
+    t =    37.52s     Check for interrupting elements affecting "BackButton" Button
+    t =    37.54s     Synthesize event
+    t =    37.84s     Wait for com.astold.app to idle
+    t =    38.72s Waiting 10.0s for "New Folder" Button to exist
+    t =    39.74s     Checking `Expect predicate `existsNoRetry == 1` for object "New Folder" Button`
+    t =    39.74s         Checking existence of `"New Folder" Button`
+    t =    39.82s Tap "New Folder" Button
+    t =    39.82s     Wait for com.astold.app to idle
+    t =    39.82s     Find the "New Folder" Button
+    t =    39.84s     Check for interrupting elements affecting "library-new-project" Button
+    t =    39.90s     Synthesize event
+    t =    40.20s     Wait for com.astold.app to idle
+    t =    40.22s Waiting 10.0s for "new-folder-name" TextField to exist
+    t =    41.24s     Checking `Expect predicate `existsNoRetry == 1` for object "new-folder-name" TextField`
+    t =    41.24s         Checking existence of `"new-folder-name" TextField`
+    t =    41.76s Type 'Trips' into "new-folder-name" TextField
+    t =    41.76s     Wait for com.astold.app to idle
+    t =    42.38s     Find the "new-folder-name" TextField
+    t =    42.43s     Check for interrupting elements affecting "new-folder-name" TextField
+    t =    42.46s     Synthesize event
+    t =    42.76s     Wait for com.astold.app to idle
+    t =    42.78s Tap "Create folder" Button
+    t =    42.78s     Wait for com.astold.app to idle
+    t =    42.78s     Find the "Create folder" Button
+    t =    42.86s     Check for interrupting elements affecting "new-folder-create" Button
+    t =    42.92s     Synthesize event
+    t =    43.22s     Wait for com.astold.app to idle
+    t =    43.83s Waiting 10.0s for "Back to Trips" Button to exist
+    t =    44.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to Trips" Button`
+    t =    44.85s         Checking existence of `"Back to Trips" Button`
+    t =    45.02s Checking existence of `TextView (First Match)`
+    t =    45.07s Type 'Synthetic trip note' into TextView (First Match)
+    t =    45.07s     Wait for com.astold.app to idle
+    t =    45.52s     Find the TextView (First Match)
+    t =    45.62s     Check for interrupting elements affecting TextView
+    t =    45.68s     Synthesize event
+    t =    46.24s     Wait for com.astold.app to idle
+    t =    46.29s Tap "Back to Trips" Button
+    t =    46.29s     Wait for com.astold.app to idle
+    t =    46.30s     Find the "Back to Trips" Button
+    t =    46.38s     Check for interrupting elements affecting "chevron.left" Button
+    t =    46.43s     Synthesize event
+    t =    46.75s     Wait for com.astold.app to idle
+    t =    47.68s Waiting 10.0s for "Synthetic trip note" StaticText to exist
+    t =    48.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic trip note" StaticText`
+    t =    48.71s         Checking existence of `"Synthetic trip note" StaticText`
+    t =    48.78s Tear Down
+Test Case '-[YourlyUITests.FolderNavigationUITests testMinimalFolderCanBeEnteredRepeatedlyAndANewFolderStartsANote]' passed (49.305 seconds).
+Test Suite 'FolderNavigationUITests' passed at 2026-11-12 15:10:34.398.
+	 Executed 1 test, with 0 failures (0 unexpected) in 49.305 (49.309) seconds
+Test Suite 'LibraryUITests' started at 2026-11-12 15:10:34.399.
+Test Case '-[YourlyUITests.LibraryUITests testEmptyLibraryNamesBothEmptyStates]' started.
+    t =     0.00s Start Test at 2026-11-12 15:10:34.402
+    t =     0.11s Set Up
+    t =     0.11s Open com.astold.app
+    t =     0.11s     Launch com.astold.app
+    t =     0.11s         Terminate com.astold.app:77341
+2026-11-12 15:10:34.563 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:10:34.569 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:10:35.602 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:10:35.603 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:10:35.787 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.62s         Setting up automation session
+    t =     4.35s         Wait for com.astold.app to idle
+    t =     7.12s Waiting 15.0s for "New note" Button to exist
+    t =     8.14s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     8.15s         Checking existence of `"New note" Button`
+    t =     8.66s Waiting 8.0s for "No folders yet" StaticText to exist
+    t =     9.68s     Checking `Expect predicate `existsNoRetry == 1` for object "No folders yet" StaticText`
+    t =     9.68s         Checking existence of `"No folders yet" StaticText`
+    t =     9.69s Waiting 5.0s for "No standalone notes" StaticText to exist
+    t =    10.73s     Checking `Expect predicate `existsNoRetry == 1` for object "No standalone notes" StaticText`
+    t =    10.73s         Checking existence of `"No standalone notes" StaticText`
+    t =    10.77s Checking existence of `"New note" Button`
+    t =    10.78s Checking existence of `"Browse older notes" Button`
+    t =    10.80s Tear Down
+Test Case '-[YourlyUITests.LibraryUITests testEmptyLibraryNamesBothEmptyStates]' passed (11.395 seconds).
+Test Case '-[YourlyUITests.LibraryUITests testLibraryListsStandaloneNotesWithoutPeriodHeadings]' started.
+    t =     0.01s Start Test at 2026-11-12 15:10:45.811
+    t =     0.20s Set Up
+    t =     0.20s Open com.astold.app
+    t =     0.21s     Launch com.astold.app
+    t =     0.21s         Terminate com.astold.app:80667
+2026-11-12 15:10:46.143 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:10:46.165 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:10:47.195 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:10:47.196 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:10:47.483 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.72s         Setting up automation session
+    t =     4.42s         Wait for com.astold.app to idle
+    t =     6.34s Waiting 15.0s for "New note" Button to exist
+    t =     7.37s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     7.37s         Checking existence of `"New note" Button`
+    t =     7.52s Waiting 8.0s for Button (First Match) to exist
+    t =     8.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.56s         Checking existence of `Button (First Match)`
+    t =     8.61s Checking existence of `"Today" StaticText`
+    t =     8.63s Checking existence of `"Previous 7 Days" StaticText`
+    t =     8.65s Checking existence of `"Browse older notes" Button`
+    t =     8.67s Checking existence of `"Show all 7" Button`
+    t =     8.69s Tear Down
+Test Case '-[YourlyUITests.LibraryUITests testLibraryListsStandaloneNotesWithoutPeriodHeadings]' passed (8.972 seconds).
+Test Case '-[YourlyUITests.LibraryUITests testLibraryShowsProjectsAndNotesSections]' started.
+    t =     0.00s Start Test at 2026-11-12 15:10:54.777
+    t =     0.04s Set Up
+    t =     0.04s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:81489
+2026-11-12 15:10:54.835 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:10:54.836 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:10:55.932 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:10:55.932 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:10:55.994 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.81s         Setting up automation session
+    t =     4.88s         Wait for com.astold.app to idle
+    t =     7.92s Waiting 15.0s for "New note" Button to exist
+    t =     8.95s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     8.95s         Checking existence of `"New note" Button`
+    t =     9.08s Waiting 8.0s for "FOLDERS" StaticText to exist
+    t =    10.10s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    10.10s         Checking existence of `"FOLDERS" StaticText`
+    t =    10.13s         Capturing element debug description
+    t =    11.16s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    11.16s         Checking existence of `"FOLDERS" StaticText`
+    t =    11.19s         Capturing element debug description
+    t =    12.11s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    12.12s         Checking existence of `"FOLDERS" StaticText`
+    t =    12.14s         Capturing element debug description
+    t =    13.17s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    13.17s         Checking existence of `"FOLDERS" StaticText`
+    t =    13.21s         Capturing element debug description
+    t =    14.12s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    14.13s         Checking existence of `"FOLDERS" StaticText`
+    t =    14.18s         Capturing element debug description
+    t =    15.11s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    15.12s         Checking existence of `"FOLDERS" StaticText`
+    t =    15.15s         Capturing element debug description
+    t =    16.08s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    16.08s         Checking existence of `"FOLDERS" StaticText`
+    t =    16.12s         Capturing element debug description
+    t =    17.09s     Checking `Expect predicate `existsNoRetry == 1` for object "FOLDERS" StaticText`
+    t =    17.09s         Checking existence of `"FOLDERS" StaticText`
+    t =    17.12s         Capturing element debug description
+    t =    17.12s     Checking existence of `"FOLDERS" StaticText`
+    t =    17.14s Collecting debug information to assist test failure triage
+    t =    17.14s     Requesting snapshot of accessibility hierarchy for app with pid 82082
+    t =    17.24s Waiting 2.0s for "Folders" StaticText to exist
+    t =    18.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Folders" StaticText`
+    t =    18.27s         Checking existence of `"Folders" StaticText`
+    t =    18.33s Waiting 2.0s for "NOTES" StaticText to exist
+    t =    19.35s     Checking `Expect predicate `existsNoRetry == 1` for object "NOTES" StaticText`
+    t =    19.36s         Checking existence of `"NOTES" StaticText`
+    t =    19.39s         Capturing element debug description
+    t =    20.33s     Checking `Expect predicate `existsNoRetry == 1` for object "NOTES" StaticText`
+    t =    20.33s         Checking existence of `"NOTES" StaticText`
+    t =    20.37s         Capturing element debug description
+    t =    20.37s     Checking existence of `"NOTES" StaticText`
+    t =    20.39s Collecting debug information to assist test failure triage
+    t =    20.39s     Requesting snapshot of accessibility hierarchy for app with pid 82082
+    t =    20.42s Waiting 2.0s for "Notes" StaticText to exist
+    t =    21.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Notes" StaticText`
+    t =    21.44s         Checking existence of `"Notes" StaticText`
+    t =    21.47s Waiting 3.0s for "No folders yet" StaticText to exist
+    t =    22.50s     Checking `Expect predicate `existsNoRetry == 1` for object "No folders yet" StaticText`
+    t =    22.50s         Checking existence of `"No folders yet" StaticText`
+    t =    22.52s         Capturing element debug description
+    t =    23.55s     Checking `Expect predicate `existsNoRetry == 1` for object "No folders yet" StaticText`
+    t =    23.55s         Checking existence of `"No folders yet" StaticText`
+    t =    23.59s         Capturing element debug description
+    t =    24.48s     Checking `Expect predicate `existsNoRetry == 1` for object "No folders yet" StaticText`
+    t =    24.48s         Checking existence of `"No folders yet" StaticText`
+    t =    24.51s         Capturing element debug description
+    t =    24.51s     Checking existence of `"No folders yet" StaticText`
+    t =    24.53s Collecting debug information to assist test failure triage
+    t =    24.54s     Requesting snapshot of accessibility hierarchy for app with pid 82082
+    t =    24.57s Waiting 2.0s for "New Folder" Button to exist
+    t =    25.60s     Checking `Expect predicate `existsNoRetry == 1` for object "New Folder" Button`
+    t =    25.60s         Checking existence of `"New Folder" Button`
+    t =    25.65s Tear Down
+Test Case '-[YourlyUITests.LibraryUITests testLibraryShowsProjectsAndNotesSections]' passed (25.968 seconds).
+Test Suite 'LibraryUITests' passed at 2026-11-12 15:11:20.745.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 46.335 (46.345) seconds
+Test Suite 'NavigationUITests' started at 2026-11-12 15:11:20.747.
+Test Case '-[YourlyUITests.NavigationUITests testEditorAccessibilityAudit]' started.
+    t =     0.00s Start Test at 2026-11-12 15:11:20.750
+    t =     0.07s Set Up
+    t =     0.08s Open com.astold.app
+    t =     0.08s     Launch com.astold.app
+    t =     0.08s         Terminate com.astold.app:82082
+2026-11-12 15:11:20.872 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:11:20.878 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:11:21.938 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:11:21.939 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:11:21.989 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.64s         Setting up automation session
+    t =     3.54s         Wait for com.astold.app to idle
+    t =     5.92s Waiting 15.0s for "New note" Button to exist
+    t =     6.95s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     6.95s         Checking existence of `"New note" Button`
+    t =     7.12s Waiting 8.0s for Button (First Match) to exist
+    t =     8.14s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.15s         Checking existence of `Button (First Match)`
+    t =     8.24s Tap Button (First Match)
+    t =     8.24s     Wait for com.astold.app to idle
+    t =     8.24s     Find the Button (First Match)
+    t =     8.29s     Check for interrupting elements affecting "library-note-85DCBED5-2067-4993-ADE1-13BD3C955798" Button
+    t =     8.38s     Synthesize event
+    t =     8.68s     Wait for com.astold.app to idle
+    t =     8.82s Waiting 8.0s for "Back to notes" Button to exist
+    t =     9.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to notes" Button`
+    t =     9.85s         Checking existence of `"Back to notes" Button`
+    t =    11.95s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testEditorAccessibilityAudit]' passed (12.253 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testExistingNoteOpensForReadingWithoutTheKeyboard]' started.
+    t =     0.00s Start Test at 2026-11-12 15:11:33.003
+    t =     0.05s Set Up
+    t =     0.05s Open com.astold.app
+    t =     0.05s     Launch com.astold.app
+    t =     0.05s         Terminate com.astold.app:83983
+2026-11-12 15:11:33.106 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:11:33.111 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:11:34.123 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:11:34.124 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:11:34.375 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.76s         Setting up automation session
+    t =     4.04s         Wait for com.astold.app to idle
+    t =     6.40s Waiting 15.0s for "New note" Button to exist
+    t =     7.43s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     7.43s         Checking existence of `"New note" Button`
+    t =     7.58s Waiting 8.0s for Button (First Match) to exist
+    t =     8.61s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.62s         Checking existence of `Button (First Match)`
+    t =     8.67s Tap Button (First Match)
+    t =     8.67s     Wait for com.astold.app to idle
+    t =     8.67s     Find the Button (First Match)
+    t =     8.71s     Check for interrupting elements affecting "library-note-0CA2DAF3-3829-4AC9-ADF8-F45CF302D625" Button
+    t =     8.78s     Synthesize event
+    t =     9.07s     Wait for com.astold.app to idle
+    t =     9.18s Waiting 8.0s for "Back to notes" Button to exist
+    t =    10.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to notes" Button`
+    t =    10.22s         Checking existence of `"Back to notes" Button`
+    t =    10.26s Waiting 3.0s for Keyboard (Descendants matching type Keyboard) to exist
+    t =    11.29s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (Descendants matching type Keyboard)`
+    t =    11.29s         Checking existence of `Keyboard (Descendants matching type Keyboard)`
+    t =    11.32s         Capturing element debug description
+    t =    12.35s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (Descendants matching type Keyboard)`
+    t =    12.36s         Checking existence of `Keyboard (Descendants matching type Keyboard)`
+    t =    12.40s         Capturing element debug description
+    t =    13.26s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (Descendants matching type Keyboard)`
+    t =    13.26s         Checking existence of `Keyboard (Descendants matching type Keyboard)`
+    t =    13.30s         Capturing element debug description
+    t =    13.30s     Checking existence of `Keyboard (Descendants matching type Keyboard)`
+    t =    13.31s Collecting debug information to assist test failure triage
+    t =    13.31s     Requesting snapshot of accessibility hierarchy for app with pid 84802
+    t =    13.39s Checking existence of `"Dismiss keyboard" Button`
+    t =    13.41s Checking existence of `"More actions" Button`
+    t =    13.42s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testExistingNoteOpensForReadingWithoutTheKeyboard]' passed (13.761 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testHomeAccessibilityAudit]' started.
+    t =     0.00s Start Test at 2026-11-12 15:11:46.769
+    t =     0.05s Set Up
+    t =     0.06s Open com.astold.app
+    t =     0.06s     Launch com.astold.app
+    t =     0.06s         Terminate com.astold.app:84802
+2026-11-12 15:11:46.893 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:11:46.898 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:11:47.873 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:11:47.873 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:11:48.081 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.71s         Setting up automation session
+    t =     4.30s         Wait for com.astold.app to idle
+    t =     9.65s Waiting 15.0s for "New note" Button to exist
+    t =    10.69s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    10.70s         Checking existence of `"New note" Button`
+    t =    12.03s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testHomeAccessibilityAudit]' passed (12.705 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testHomeTouchTargets]' started.
+    t =     0.00s Start Test at 2026-11-12 15:11:59.475
+    t =     0.11s Set Up
+    t =     0.11s Open com.astold.app
+    t =     0.11s     Launch com.astold.app
+    t =     0.12s         Terminate com.astold.app:85656
+2026-11-12 15:11:59.652 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:11:59.660 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:12:00.674 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:12:00.675 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:12:00.865 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.19s         Setting up automation session
+    t =     5.69s         Wait for com.astold.app to idle
+    t =     9.14s Waiting 15.0s for "New note" Button to exist
+    t =    10.18s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    10.18s         Checking existence of `"New note" Button`
+    t =    10.40s Find the Window (First Match)
+    t =    10.41s Waiting 8.0s for "Profile" Button to exist
+    t =    11.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" Button`
+    t =    11.44s         Checking existence of `"Profile" Button`
+    t =    11.48s Find the "Profile" Button
+    t =    11.51s Waiting 8.0s for "Calendar" Button to exist
+    t =    12.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" Button`
+    t =    12.54s         Checking existence of `"Calendar" Button`
+    t =    12.58s Find the "Calendar" Button
+    t =    12.61s Waiting 8.0s for "New Folder" Button to exist
+    t =    13.63s     Checking `Expect predicate `existsNoRetry == 1` for object "New Folder" Button`
+    t =    13.64s         Checking existence of `"New Folder" Button`
+    t =    13.68s Find the "New Folder" Button
+    t =    13.71s Waiting 8.0s for "New note" Button to exist
+    t =    14.74s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    14.74s         Checking existence of `"New note" Button`
+    t =    14.78s Find the "New note" Button
+    t =    14.81s Waiting 8.0s for "New voice note" Button to exist
+    t =    15.85s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =    15.85s         Checking existence of `"New voice note" Button`
+    t =    15.87s Find the "New voice note" Button
+touch-targets 402pt: 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0
+    t =    15.90s Find the Target Application 'com.astold.app'
+    t =    16.10s Added attachment named 'Screenshot of Target Application 'com.astold.app'.png'
+    t =    16.10s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testHomeTouchTargets]' passed (16.446 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testHomeTouchTargetsAtTheLargestAccessibilityText]' started.
+    t =     0.00s Start Test at 2026-11-12 15:12:15.923
+    t =     0.05s Set Up
+    t =     0.06s Open com.astold.app
+    t =     0.06s     Launch com.astold.app
+    t =     0.06s         Terminate com.astold.app:86329
+2026-11-12 15:12:16.023 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:12:16.028 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:12:17.139 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:12:17.141 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:12:17.290 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.74s         Setting up automation session
+    t =     9.09s         Wait for com.astold.app to idle
+    t =    12.90s Find the Window (First Match)
+    t =    12.98s Waiting 8.0s for "Profile" Button to exist
+    t =    13.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" Button`
+    t =    13.99s         Checking existence of `"Profile" Button`
+    t =    14.12s Find the "Profile" Button
+    t =    14.19s Waiting 8.0s for "Calendar" Button to exist
+    t =    15.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" Button`
+    t =    15.23s         Checking existence of `"Calendar" Button`
+    t =    15.25s Find the "Calendar" Button
+    t =    15.28s Waiting 8.0s for "New Folder" Button to exist
+    t =    16.31s     Checking `Expect predicate `existsNoRetry == 1` for object "New Folder" Button`
+    t =    16.32s         Checking existence of `"New Folder" Button`
+    t =    16.34s Find the "New Folder" Button
+    t =    16.37s Waiting 8.0s for "New note" Button to exist
+    t =    17.41s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =    17.41s         Checking existence of `"New note" Button`
+    t =    17.44s Find the "New note" Button
+    t =    17.47s Waiting 8.0s for "New voice note" Button to exist
+    t =    18.51s     Checking `Expect predicate `existsNoRetry == 1` for object "New voice note" Button`
+    t =    18.51s         Checking existence of `"New voice note" Button`
+    t =    18.56s Find the "New voice note" Button
+touch-targets 402pt: 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0
+    t =    18.60s Find the Target Application 'com.astold.app'
+    t =    18.90s Added attachment named 'Screenshot of Target Application 'com.astold.app'.png'
+    t =    18.91s Waiting 8.0s for "Calendar" Button to exist
+    t =    19.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Calendar" Button`
+    t =    19.94s         Checking existence of `"Calendar" Button`
+    t =    20.02s Tap "Calendar" Button
+    t =    20.02s     Wait for com.astold.app to idle
+    t =    20.04s     Find the "Calendar" Button
+    t =    20.12s     Check for interrupting elements affecting "Calendar" Button
+    t =    20.54s     Synthesize event
+    t =    20.98s     Wait for com.astold.app to idle
+    t =    22.11s Waiting 8.0s for "Next month" Button to exist
+    t =    23.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Next month" Button`
+    t =    23.16s         Checking existence of `"Next month" Button`
+    t =    23.36s Find the Window (First Match)
+    t =    23.37s Waiting 8.0s for "Previous month" Button to exist
+    t =    24.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Previous month" Button`
+    t =    24.40s         Checking existence of `"Previous month" Button`
+    t =    24.45s Find the "Previous month" Button
+    t =    24.50s Waiting 8.0s for "Next month" Button to exist
+    t =    25.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Next month" Button`
+    t =    25.53s         Checking existence of `"Next month" Button`
+    t =    25.58s Find the "Next month" Button
+touch-targets 402pt: 44.00000000000006x44.0 44.0x44.0
+    t =    25.62s Find the Target Application 'com.astold.app'
+    t =    25.80s Added attachment named 'Screenshot of Target Application 'com.astold.app'.png'
+    t =    25.80s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testHomeTouchTargetsAtTheLargestAccessibilityText]' passed (26.767 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testNewNoteOpensWithTheKeyboard]' started.
+    t =     0.02s Start Test at 2026-11-12 15:12:42.720
+    t =     0.22s Set Up
+    t =     0.22s Open com.astold.app
+    t =     0.22s     Launch com.astold.app
+    t =     0.22s         Terminate com.astold.app:87440
+2026-11-12 15:12:43.021 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:12:43.032 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:12:44.165 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:12:44.166 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:12:44.560 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.40s         Setting up automation session
+    t =     4.88s         Wait for com.astold.app to idle
+    t =     7.39s Waiting 15.0s for "New note" Button to exist
+    t =     8.43s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     8.44s         Checking existence of `"New note" Button`
+    t =     8.62s Waiting 8.0s for "New note" Button to exist
+    t =     9.66s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     9.66s         Checking existence of `"New note" Button`
+    t =     9.70s Tap "New note" Button
+    t =     9.70s     Wait for com.astold.app to idle
+    t =     9.70s     Find the "New note" Button
+    t =     9.73s     Check for interrupting elements affecting "New note" Button
+    t =     9.84s     Synthesize event
+    t =    10.14s     Wait for com.astold.app to idle
+    t =    10.44s Waiting 8.0s for Keyboard (Descendants matching type Keyboard) to exist
+    t =    11.48s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (Descendants matching type Keyboard)`
+    t =    11.48s         Checking existence of `Keyboard (Descendants matching type Keyboard)`
+    t =    11.69s         Capturing element debug description
+    t =    12.52s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (Descendants matching type Keyboard)`
+    t =    12.52s         Checking existence of `Keyboard (Descendants matching type Keyboard)`
+    t =    12.56s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testNewNoteOpensWithTheKeyboard]' passed (12.879 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testSwipeToDeleteRemovesNote]' started.
+    t =     0.00s Start Test at 2026-11-12 15:12:55.595
+    t =     0.06s Set Up
+    t =     0.06s Open com.astold.app
+    t =     0.06s     Launch com.astold.app
+    t =     0.06s         Terminate com.astold.app:89217
+2026-11-12 15:12:55.700 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:12:55.709 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:12:56.779 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:12:56.779 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:12:56.895 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.69s         Setting up automation session
+    t =     3.86s         Wait for com.astold.app to idle
+    t =     6.28s Waiting 15.0s for "New note" Button to exist
+    t =     7.31s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     7.31s         Checking existence of `"New note" Button`
+    t =     7.43s Waiting 8.0s for Button (First Match) to exist
+    t =     8.46s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.46s         Checking existence of `Button (First Match)`
+    t =     8.51s Swipe left Button (First Match)
+    t =     8.51s     Wait for com.astold.app to idle
+    t =     8.51s     Find the Button (First Match)
+    t =     8.56s     Check for interrupting elements affecting "library-note-199863F5-AB0C-4B15-889D-A42F89F8DB3E" Button
+    t =     8.65s     Synthesize event
+    t =     9.12s     Wait for com.astold.app to idle
+    t =     9.78s Waiting 8.0s for "Delete" Button to exist
+    t =    10.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
+    t =    10.81s         Checking existence of `"Delete" Button`
+    t =    10.87s Tap "Delete" Button
+    t =    10.87s     Wait for com.astold.app to idle
+    t =    10.87s     Find the "Delete" Button
+    t =    10.89s     Check for interrupting elements affecting "trash" Button
+    t =    10.95s     Synthesize event
+    t =    11.24s     Wait for com.astold.app to idle
+    t =    11.55s Waiting 8.0s for "library-note-199863F5-AB0C-4B15-889D-A42F89F8DB3E" Button to not exist
+    t =    12.58s     Checking `Expect predicate `existsNoRetry == 0` for object "library-note-199863F5-AB0C-4B15-889D-A42F89F8DB3E" Button`
+    t =    12.59s         Checking existence of `"library-note-199863F5-AB0C-4B15-889D-A42F89F8DB3E" Button`
+    t =    12.66s Tear Down
+Test Case '-[YourlyUITests.NavigationUITests testSwipeToDeleteRemovesNote]' passed (13.030 seconds).
+Test Suite 'NavigationUITests' passed at 2026-11-12 15:13:08.625.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 107.840 (107.879) seconds
+Test Suite 'StructuredEditorUITests' started at 2026-11-12 15:13:08.626.
+Test Case '-[YourlyUITests.StructuredEditorUITests testStyleMenuConvertsEverySelectedLine]' started.
+    t =     0.00s Start Test at 2026-11-12 15:13:08.630
+    t =     0.06s Set Up
+    t =     0.06s Open com.astold.app
+    t =     0.06s     Launch com.astold.app
+    t =     0.06s         Terminate com.astold.app:90063
+2026-11-12 15:13:08.753 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:13:08.758 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:13:09.795 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:13:09.796 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:13:09.901 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.07s         Setting up automation session
+    t =     4.03s         Wait for com.astold.app to idle
+    t =     7.64s Waiting 15.0s for TextView (First Match) to exist
+    t =     8.68s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     8.68s         Checking existence of `TextView (First Match)`
+    t =     8.94s Tap TextView (First Match)
+    t =     8.94s     Wait for com.astold.app to idle
+    t =     8.95s     Find the TextView (First Match)
+    t =     9.03s     Check for interrupting elements affecting TextView
+    t =     9.19s     Synthesize event
+    t =     9.55s     Wait for com.astold.app to idle
+    t =     9.60s Type 'Milk
+Eggs
+Bread' into TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =     9.60s     Wait for com.astold.app to idle
+    t =     9.94s     Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    10.07s     Check for interrupting elements affecting TextView
+    t =    10.14s     Synthesize event
+    t =    10.59s     Wait for com.astold.app to idle
+    t =    10.83s Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    10.91s Press "Milk
+Eggs
+Bread" TextView for 1.2 seconds
+    t =    10.91s     Wait for com.astold.app to idle
+    t =    10.92s     Find the "Milk
+Eggs
+Bread" TextView
+    t =    10.99s     Check for interrupting elements affecting "Milk
+Eggs
+Bread" TextView
+    t =    11.04s     Synthesize event
+    t =    12.48s     Wait for com.astold.app to idle
+    t =    13.15s Waiting 5.0s for "Select All" MenuItem to exist
+    t =    14.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Select All" MenuItem`
+    t =    14.19s         Checking existence of `"Select All" MenuItem`
+    t =    14.32s Tap "Select All" MenuItem
+    t =    14.32s     Wait for com.astold.app to idle
+    t =    14.32s     Find the "Select All" MenuItem
+    t =    14.38s     Check for interrupting elements affecting "Select All" MenuItem
+    t =    14.47s     Synthesize event
+    t =    14.78s     Wait for com.astold.app to idle
+    t =    15.72s Waiting 8.0s for "Bulleted List" Button to exist
+    t =    16.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Bulleted List" Button`
+    t =    16.76s         Checking existence of `"Bulleted List" Button`
+    t =    16.84s Tap "Bulleted List" Button
+    t =    16.84s     Wait for com.astold.app to idle
+    t =    16.84s     Find the "Bulleted List" Button
+    t =    16.88s     Check for interrupting elements affecting "list.bullet" Button
+    t =    16.94s     Synthesize event
+    t =    17.25s     Wait for com.astold.app to idle
+    t =    18.70s Checking `Expect predicate `value == "- Milk
+- Eggs
+- Bread"` for object "Milk
+Eggs
+Bread" TextView`
+    t =    18.70s     Find the "Milk
+Eggs
+Bread" TextView
+    t =    18.77s Tear Down
+Test Case '-[YourlyUITests.StructuredEditorUITests testStyleMenuConvertsEverySelectedLine]' passed (19.075 seconds).
+Test Case '-[YourlyUITests.StructuredEditorUITests testTypingContinuesAndExitsList]' started.
+    t =     0.00s Start Test at 2026-11-12 15:13:27.706
+    t =     0.06s Set Up
+    t =     0.06s Open com.astold.app
+    t =     0.06s     Launch com.astold.app
+    t =     0.06s         Terminate com.astold.app:90717
+2026-11-12 15:13:27.808 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:13:27.811 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:13:28.867 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:13:28.867 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:13:29.004 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.10s         Setting up automation session
+    t =     4.56s         Wait for com.astold.app to idle
+    t =     8.10s Waiting 15.0s for TextView (First Match) to exist
+    t =     9.12s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     9.13s         Checking existence of `TextView (First Match)`
+    t =     9.43s Tap TextView (First Match)
+    t =     9.43s     Wait for com.astold.app to idle
+    t =     9.44s     Find the TextView (First Match)
+    t =     9.49s     Check for interrupting elements affecting TextView
+    t =     9.61s     Synthesize event
+    t =     9.92s     Wait for com.astold.app to idle
+    t =     9.92s Type '- Milk
+Eggs
+
+Done' into TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =     9.92s     Wait for com.astold.app to idle
+    t =     9.92s     Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    10.14s     Check for interrupting elements affecting TextView
+    t =    10.20s     Synthesize event
+    t =    10.68s     Wait for com.astold.app to idle
+    t =    12.75s Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    12.91s Tear Down
+Test Case '-[YourlyUITests.StructuredEditorUITests testTypingContinuesAndExitsList]' passed (13.254 seconds).
+Test Suite 'StructuredEditorUITests' passed at 2026-11-12 15:13:40.961.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 32.329 (32.334) seconds
+Test Suite 'TerminalBlockUITests' started at 2026-11-12 15:13:40.963.
+Test Case '-[YourlyUITests.TerminalBlockUITests testFocusingTheTitleDoesNotOpenAGapBeforeTheCodeCard]' started.
+    t =     0.00s Start Test at 2026-11-12 15:13:40.967
+    t =     0.07s Set Up
+    t =     1.43s Open com.astold.app
+    t =     1.43s     Launch com.astold.app
+    t =     1.43s         Terminate com.astold.app:91960
+2026-11-12 15:13:42.438 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:13:42.445 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:13:43.507 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-12 15:13:43.508 xcodebuild[47302:45413662] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-12 15:13:43.715 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     3.53s         Setting up automation session
+    t =     5.84s         Wait for com.astold.app to idle
+    t =     9.44s Waiting 15.0s for TextView (First Match) to exist
+    t =    10.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    10.47s         Checking existence of `TextView (First Match)`
+    t =    10.63s Tap TextView (First Match)
+    t =    10.63s     Wait for com.astold.app to idle
+    t =    10.63s     Find the TextView (First Match)
+    t =    10.68s     Check for interrupting elements affecting TextView
+    t =    10.76s     Synthesize event
+    t =    11.07s     Wait for com.astold.app to idle
+    t =    11.07s Press TextView at {{20.0, 132.0}, {362.0, 323.0}} for 1.2 seconds
+    t =    11.07s     Wait for com.astold.app to idle
+    t =    11.08s     Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    11.42s     Check for interrupting elements affecting TextView
+    t =    11.47s     Synthesize event
+    t =    12.90s     Wait for com.astold.app to idle
+    t =    13.69s Waiting 5.0s for "Paste as Code" MenuItem to exist
+    t =    14.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Paste as Code" MenuItem`
+    t =    14.73s         Checking existence of `"Paste as Code" MenuItem`
+    t =    14.84s Tap "Paste as Code" MenuItem
+    t =    14.84s     Wait for com.astold.app to idle
+    t =    14.85s     Find the "Paste as Code" MenuItem
+    t =    14.90s     Check for interrupting elements affecting "Paste as Code" MenuItem
+    t =    14.96s     Synthesize event
+    t =    15.27s     Wait for com.astold.app to idle
+    t =    75.35s         App event loop idle notification not received, will attempt to continue.
+    t =    83.45s App animations complete notification not received, will attempt to continue.
+    t =    83.46s Waiting 5.0s for "Allow Paste" Button to exist
+    t =    84.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Paste" Button`
+    t =    84.50s         Checking existence of `"Allow Paste" Button`
+    t =    85.23s Ignoring failure to get hierarchy for remote element in process 91354 (Error getting main window kAXErrorServerNotFound)
+    t =    85.23s Ignoring failure to get hierarchy for remote element in process 91354 (Error getting main window kAXErrorServerNotFound)
+    t =    85.24s Tap "Allow Paste" Button
+    t =    85.24s     Wait for com.apple.springboard to idle
+    t =    85.25s     Find the "Allow Paste" Button
+    t =    85.28s Ignoring failure to get hierarchy for remote element in process 91354 (Error getting main window kAXErrorServerNotFound)
+    t =    85.28s Ignoring failure to get hierarchy for remote element in process 91354 (Error getting main window kAXErrorServerNotFound)
+    t =    85.28s     Check for interrupting elements affecting "Allow Paste" Button
+    t =    85.33s Ignoring failure to get hierarchy for remote element in process 91354 (Error getting main window kAXErrorServerNotFound)
+    t =    85.33s Ignoring failure to get hierarchy for remote element in process 91354 (Error getting main window kAXErrorServerNotFound)
+    t =    85.36s     Synthesize event
+    t =    85.75s     Wait for com.apple.springboard to idle
+    t =    87.42s Checking `Expect predicate `value == "```
+SELECT product_name, SUM(quantity) AS total_quantity_sold
+FROM order_items
+JOIN products ON products.id = order_items.product_id
+GROUP BY product_name
+ORDER BY total_quantity_sold DESC
+LIMIT 2;
+```
+"` for object TextView at {{20.0, 132.0}, {362.0, 323.0}}`
+    t =    87.43s     Find the TextView at {{20.0, 132.0}, {362.0, 323.0}}
+    t =    87.81s Type '' into "```
+SELECT product_name, SUM(quantity) AS total_quantity_sold
+FROM order_items
+JOIN products ON products.id = order_items.produc" TextView
+    t =    87.81s     Wait for com.astold.app to idle
+    t =    87.82s     Find the "```
+SELECT product_name, SUM(quantity) AS total_quantity_sold
+FROM order_items
+JOIN products ON products.id = order_items.produc" TextView
+    t =    87.93s     Check for interrupting elements affecting "```
+SELECT product_name, SUM(quantity) AS total_quantity_sold
+FROM order_items
+JOIN products ON products.id = order_items.produc" TextView
+    t =    88.12s     Synthesize event
+    t =    88.45s     Wait for com.astold.app to idle
+    t =    89.78s Checking `Expect predicate `value == "```
+SELECT product_name, SUM(quantity) AS total_quantity_sold
+FROM order_items
+JOIN products ON products.id = order_items.product_id
+GROUP BY product_name
+ORDER BY total_quantity_sold DESC
+LIMIT 2;
+```"` for object "```
+SELECT product_name, SUM(quantity) AS total_quantity_sold
+FROM order_items
+JOIN products ON products.id = order_items.produc" TextView`
+    t =    89.79s     Find the "```
+SELECT product_name, SUM(quantity) AS total_quantity_sold
+FROM order_items
+JOIN products ON products.id = order_items.produc" TextView
+    t =    89.91s Waiting 5.0s for "Copy Code" Button to exist
+    t =    90.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy Code" Button`
+    t =    90.96s         Checking existence of `"Copy Code" Button`
+    t =    91.01s Find the "Copy Code" Button
+    t =    91.05s Find the "Title" TextField
+    t =    91.11s Tap "Title" TextField
+    t =    91.11s     Wait for com.astold.app to idle
+    t =    91.12s     Find the "Title" TextField
+    t =    91.15s     Check for interrupting elements affecting "Title" TextField
+    t =    91.28s     Synthesize event
+    t =    91.59s     Wait for com.astold.app to idle
+    t =    91.93s Find the "Copy Code" Button
+    t =    91.98s Find the "Title" TextField
+    t =    92.05s Find the "Copy Code" Button
+    t =    92.09s Find the "Copy Code" Button
+    t =    92.13s Tap Target Application 'com.astold.app'[0.00, 0.00] -> (204.0, 270.0)
+    t =    92.13s     Wait for com.astold.app to idle
+    t =    92.21s     Find the Target Application 'com.astold.app'
+    t =    92.24s     Check for interrupting elements affecting "As Told" Application
+    t =    92.30s     Synthesize event
+    t =    92.30s         Find the Target Application 'com.astold.app'
+    t =    92.33s         Find the Target Application 'com.astold.app'
+    t =    92.35s         Find the Target Application 'com.astold.app'
+    t =    92.66s     Wait for com.astold.app to idle
+    t =    92.67s Find the "Copy Code" Button
+    t =    92.71s Find the "Title" TextField
+    t =    92.77s Tear Down
+Test Case '-[YourlyUITests.TerminalBlockUITests testFocusingTheTitleDoesNotOpenAGapBeforeTheCodeCard]' passed (93.209 seconds).
+Test Suite 'TerminalBlockUITests' passed at 2026-11-12 15:15:14.177.
+	 Executed 1 test, with 0 failures (0 unexpected) in 93.209 (93.213) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-12 15:15:14.178.
+	 Executed 20 tests, with 1 failure (0 unexpected) in 529.798 (529.980) seconds
+Test Suite 'Selected tests' failed at 2026-11-12 15:15:14.179.
+	 Executed 20 tests, with 1 failure (0 unexpected) in 529.798 (530.008) seconds
+2026-11-12 15:15:14.317 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:15:14.323 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:15:14.371 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:15:14.371 xcodebuild[47302:45413662] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-12 15:16:52.051 xcodebuild[47302:45413662] [MT] IDETestOperationsObserverDebug: 902.035 elapsed -- Testing started completed.
+2026-11-12 15:16:52.052 xcodebuild[47302:45413662] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-12 15:16:52.052 xcodebuild[47302:45413662] [MT] IDETestOperationsObserverDebug: 902.037 sec, +902.037 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/b6f7702c-5f32-44c4-a3c0-f15a36b19a5a/scratchpad/dd-ios/Logs/Test/Test-Yourly-2026.11.12_15-01-49--0600.xcresult
+
+Failing tests:
+	EditorChromeUITests.testEditorChromeIsBackAndStyleOnly()
+
+** TEST EXECUTE FAILED **
+
+Testing started

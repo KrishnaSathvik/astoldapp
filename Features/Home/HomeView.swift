@@ -33,6 +33,9 @@ struct HomeView: View {
     @State private var showingQuickVoice = false
     @State private var capturedNote: Note?
     @State private var recoveredRecording: RetainedVoiceRecording?
+    /// Writing an earlier process could not save, offered one at a time (AT-006).
+    @State private var unsavedWriting: [FailedSaveDraft] = []
+    @State private var hasCheckedUnsavedWriting = false
     /// Captured when Quick Voice starts so async transcription still lands in the right project.
     @State private var quickVoiceProjectID: UUID?
     @State private var activeProjectID: UUID?
@@ -42,6 +45,12 @@ struct HomeView: View {
     @State private var openedFolderName = ""
     @State private var startNoteInFolder = false
     @Environment(AppLockModel.self) private var lock
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var recoveryDetent: PresentationDetent {
+        if dynamicTypeSize.isAccessibilitySize { return .large }
+        return dynamicTypeSize <= .large ? .height(280) : .medium
+    }
 
     private var isSearching: Bool {
         !searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -162,10 +171,11 @@ struct HomeView: View {
             if DebugLaunch.openCalendar { showingCalendar = true }
             if DebugLaunch.openSettings { showingProfile = true }
             if DebugLaunch.openQuickVoice { showingQuickVoice = true }
+            if DebugLaunch.openNewFolder { showNewFolder = true }
         }
         #endif
-        .animation(DSMotion.standard, value: deletion.pending != nil)
-        .fullScreenCover(isPresented: $showNewFolder) {
+        .dsAnimation(DSMotion.standard, value: deletion.pending != nil)
+        .sheet(isPresented: $showNewFolder) {
             NewFolderSheet { name in createFolder(named: name) }
         }
         .sheet(item: $recoveredRecording, onDismiss: openCapturedNote) { recording in
@@ -176,11 +186,52 @@ struct HomeView: View {
                 },
                 onClose: { recoveredRecording = nil }
             )
-            .presentationDetents([.height(260), .large])
+            // B4: a short sheet at ordinary sizes; taller as text grows, and full height at accessibility
+            // sizes, where 260 pt clipped the offer.
+            .presentationDetents([recoveryDetent, .large])
         }
         .task { findRecoveredRecording() }
+        .task { findUnsavedWriting() }
         .onChange(of: editingRoute) { _, route in
             if route == nil { findRecoveredRecording() }
+        }
+        // After the voice offer, never on top of it: one decision on screen at a time.
+        .alert("Some writing wasn't saved",
+               isPresented: Binding(get: { unsavedWriting.first != nil && recoveredRecording == nil },
+                                    set: { _ in }),
+               presenting: unsavedWriting.first) { draft in
+            Button("Recover as New Note") { recoverUnsavedWriting(draft) }
+            Button("Discard", role: .destructive) {
+                FailedSaveRecovery.discard(draft, in: FileFailedSaveDrafts.forContext(context))
+                unsavedWriting.removeFirst()
+            }
+            // Not deciding is not discarding: it is offered again next launch.
+            Button("Not Now", role: .cancel) { unsavedWriting.removeAll() }
+        } message: { draft in
+            Text(Self.unsavedWritingMessage(for: draft))
+        }
+    }
+
+    static func unsavedWritingMessage(for draft: FailedSaveDraft) -> String {
+        let label = FailedSaveRecovery.label(for: draft)
+        let what = label.isEmpty ? "a note" : "“\(label)”"
+        return "As Told couldn't save changes to \(what) before it closed. They're still on this iPhone. Recovering them makes a new note and leaves the saved one as it is."
+    }
+
+    /// Once per launch, before anything is typed: drafts written by this process are its own editors'.
+    private func findUnsavedWriting() {
+        guard !hasCheckedUnsavedWriting else { return }
+        hasCheckedUnsavedWriting = true
+        unsavedWriting = FailedSaveRecovery.pending(in: FileFailedSaveDrafts.forContext(context), context: context)
+    }
+
+    private func recoverUnsavedWriting(_ draft: FailedSaveDraft) {
+        if FailedSaveRecovery.recover(draft, in: FileFailedSaveDrafts.forContext(context), context: context) != nil {
+            unsavedWriting.removeFirst()
+        } else {
+            // Saving the recovered note failed too. The draft stays on disk for the next launch;
+            // asking again now would only fail again.
+            unsavedWriting.removeAll()
         }
     }
 
@@ -189,16 +240,15 @@ struct HomeView: View {
         // Each control is a 44-point target around a smaller glyph. The 8 points taken out of the
         // spacing, and the negative padding below, leave every glyph where it was drawn before.
         HStack(spacing: DSSpacing.s4) {
+            // Profile keeps its soft terracotta plate (B3 decides the avatar); the style supplies the
+            // 44-pt target and press feedback.
             Button { showingProfile = true } label: {
                 Image(systemName: "person.fill")
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(Color.ds.iconProfile)
                     .frame(width: 40, height: 40)
                     .background(Color.ds.iconProfile.opacity(0.14), in: Circle())
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(DSIconButtonStyle(tint: Color.ds.iconProfile))
             .accessibilityLabel("Profile")
             .accessibilityIdentifier("library-profile")
             Spacer(minLength: DSSpacing.s4)
@@ -233,15 +283,12 @@ struct HomeView: View {
         hint: String = "",
         action: @escaping () -> Void
     ) -> some View {
+        // Function accents stay on these four glyphs only (RULES.md §4 accent policy).
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.title3.weight(.medium))
-                .foregroundStyle(tint)
-                .frame(width: 36, height: 36)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
+                .frame(width: DSLayout.headerGlyph, height: DSLayout.headerGlyph)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSIconButtonStyle(tint: tint))
         .accessibilityLabel(label)
         .accessibilityHint(hint)
         .accessibilityIdentifier(identifier ?? label)
@@ -255,7 +302,9 @@ struct HomeView: View {
 
     private func findRecoveredRecording() {
         guard recoveredRecording == nil, !showingQuickVoice else { return }
-        recoveredRecording = UserDefaultsRetainedRecording().recoverable()
+        let store = UserDefaultsRetainedRecording()
+        LaunchVoiceRecovery.runOnce(store: store)
+        recoveredRecording = store.recoverable()
     }
 
     private func open(_ note: Note, from origin: EditorOrigin) {

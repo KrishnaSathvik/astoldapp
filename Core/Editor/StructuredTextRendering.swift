@@ -22,9 +22,48 @@ extension NSAttributedString.Key {
 }
 
 enum StructuredTextStyle {
-    /// Left gutter width for lists; content and drawn markers align to this.
+    /// The **narrowest** left gutter for lists — the gutter at the default text size, where every
+    /// marker already fits. Content and drawn markers align to `listIndent(for:numbers:)`, which never
+    /// returns less than this, so the default-size page is unchanged.
     static let listIndent: CGFloat = 28
     static let lineSpacing: CGFloat = 4
+
+    /// Where a drawn bullet or number starts inside the gutter.
+    static let markerLead: CGFloat = 6
+
+    /// The clear space a drawn marker keeps before the first letter of its words. Grows with the type
+    /// so a 53-point item at AX5 keeps a proportionate gap rather than six points; never under six.
+    static func markerGap(for font: UIFont) -> CGFloat {
+        max(6, (font.pointSize * 0.25).rounded())
+    }
+
+    /// The gutter a list item's words start at, for a line set in `font` (B7, 2026-11-24).
+    ///
+    /// Measured, not fixed. A fixed 28 points held at the default size, but every marker is drawn in
+    /// the line's own Dynamic Type font, so at the accessibility sizes the ring grew to ~56 points and
+    /// "1." to ~45 while the words still started at 28 — the number touched its words and the ring
+    /// sat on top of them. The gutter is now the widest marker this page can draw — the ring, the
+    /// bullet, or the widest number among `numbers` — plus `markerGap`, and never less than
+    /// `listIndent`. One value for every list line of a note, so a list's words stay on one edge when it
+    /// passes from item 9 to item 10. Rendering only: the source string is untouched.
+    static func listIndent(for font: UIFont, numbers: some Sequence<Int> = [Int]()) -> CGFloat {
+        let attributes: [NSAttributedString.Key: Any] = [.font: font]
+        func width(_ marker: String) -> CGFloat {
+            (marker as NSString).size(withAttributes: attributes).width
+        }
+        var widestText = max(width("•"), width("9."))
+        for n in Set(numbers) { widestText = max(widestText, width("\(n).")) }
+        let marker = max(checkboxInset + checkboxDiameter(for: font), markerLead + widestText)
+        return max(listIndent, (marker + markerGap(for: font)).rounded(.up))
+    }
+
+    /// The gutter for every list line of `doc`, at the current text size.
+    static func listIndent(for doc: MarkupDocument) -> CGFloat {
+        listIndent(for: bodyFont(), numbers: doc.lines.compactMap { line -> Int? in
+            if case .numbered(let n) = line.kind { return n }
+            return nil
+        })
+    }
 
     /// How far from the left edge a tap still means "tick this item".
     ///
@@ -88,7 +127,10 @@ enum StructuredTextStyle {
     /// `UIFont` twins of the SwiftUI tokens `.ds.editorTitle` and `.ds.dateLabel`: same text styles,
     /// same weights, same Dynamic Type scaling. They live here because the date and title moved into
     /// UIKit when they became part of the body's scroll (docs/03-design-system.md §12, `NotePageView`).
-    static func editorTitleFont() -> UIFont { scaled(.title2, weight: .semibold) }
+    ///
+    /// `.title1`, one step above `headingFont()`'s `.title2` (B1, 2026-11-12): at the same style and
+    /// weight a note's title and its first heading were indistinguishable. Rendering only.
+    static func editorTitleFont() -> UIFont { scaled(.title1, weight: .semibold) }
     static func dateLabelFont() -> UIFont { scaled(.caption1, weight: .semibold) }
 
     /// Space above a heading. A heading is a section break, and heavier type alone does not read as
@@ -172,17 +214,21 @@ enum StructuredTextStyle {
     ///   secondary token — still the note, still legible, and the reader may want to untick it — never
     ///   to a custom alpha or a strikethrough. Living here rather than in the styler is what keeps the
     ///   caret's typing attributes on a ticked line agreeing with the words already on it.
+    ///
+    /// - Parameter gutter: where a list line's words start — `listIndent(for:)` for the note being
+    ///   styled. Defaults to the minimum gutter, which is what a list at the default text size uses.
     static func attributes(for kind: BlockKind, isFirstLine: Bool,
                            textColor: UIColor,
-                           checkedTextColor: UIColor = .secondaryLabel) -> [NSAttributedString.Key: Any] {
+                           checkedTextColor: UIColor = .secondaryLabel,
+                           gutter: CGFloat = listIndent) -> [NSAttributedString.Key: Any] {
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineSpacing = lineSpacing
         // Never on the first line, which has the page edge above it rather than a paragraph.
         if !isFirstLine { paragraph.paragraphSpacingBefore = spacingBefore(kind) }
         paragraph.paragraphSpacing = spacingAfter(kind)
         if isList(kind) {
-            paragraph.firstLineHeadIndent = listIndent
-            paragraph.headIndent = listIndent
+            paragraph.firstLineHeadIndent = gutter
+            paragraph.headIndent = gutter
         }
         let colour = kind == .checklist(checked: true) ? checkedTextColor : textColor
         return [.font: font(for: kind), .paragraphStyle: paragraph, .foregroundColor: colour]
@@ -219,6 +265,7 @@ enum StructuredTextStyler {
         storage.removeAttribute(.astCodeBlock, range: full)
         storage.removeAttribute(.astLink, range: full)
         storage.removeAttribute(.underlineStyle, range: full)
+        let gutter = StructuredTextStyle.listIndent(for: doc)
 
         for (index, line) in doc.lines.enumerated() {
             // The line's own characters *plus its terminating newline*. A newline belongs to the
@@ -233,7 +280,8 @@ enum StructuredTextStyler {
             storage.addAttributes(
                 StructuredTextStyle.attributes(for: line.kind, isFirstLine: index == 0,
                                                textColor: textColor,
-                                               checkedTextColor: checkedTextColor),
+                                               checkedTextColor: checkedTextColor,
+                                               gutter: gutter),
                 range: styled
             )
 
@@ -770,7 +818,7 @@ final class StructuredLayoutManager: NSLayoutManager, NSLayoutManagerDelegate {
     private func drawText(_ string: String, font: UIFont, color: UIColor, x: CGFloat, baselineY: CGFloat) {
         let attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
         // `draw(at:)` takes the text's top-left, so back off the ascender to land on the baseline.
-        let point = CGPoint(x: x + 6, y: baselineY - font.ascender)
+        let point = CGPoint(x: x + StructuredTextStyle.markerLead, y: baselineY - font.ascender)
         (string as NSString).draw(at: point, withAttributes: attributes)
     }
 

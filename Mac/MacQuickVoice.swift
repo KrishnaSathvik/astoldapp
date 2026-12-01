@@ -77,6 +77,8 @@ struct MacRecoveredRecordingSheet: View {
             if let model {
                 if model.phase == .idle {
                     offer(model).padding(DSSpacing.s6)
+                } else if model.phase == .needsConsent {
+                    consent(model).padding(DSSpacing.s6)
                 } else {
                     // Transcribing, and the same failure / Retry surface any capture shows.
                     MacVoicePanel(model: model, placement: .quickVoice, onClose: onClose)
@@ -98,7 +100,8 @@ struct MacRecoveredRecordingSheet: View {
 
     private func offer(_ model: VoiceCaptureModel) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.s3) {
-            Text("A recording wasn't transcribed")
+            Text(recording.origin == .interrupted ? "A recording was saved when As Told closed"
+                                                   : "A recording wasn't transcribed")
                 .font(.ds.preview)
                 .fontWeight(.semibold)
                 .foregroundStyle(Color.ds.textPrimary)
@@ -111,13 +114,38 @@ struct MacRecoveredRecordingSheet: View {
                 Button(VoiceErrorCopy.deleteRecordingLabel) { model.deleteRecording(); onClose() }
                     .keyboardShortcut(.cancelAction)
                     .accessibilityHint("Deletes this recording from this Mac")
-                Button(VoiceErrorCopy.retryLabel) { model.retry() }
+                Button(VoiceErrorCopy.recoverySendLabel(for: recording.origin)) { model.retry() }
                     .keyboardShortcut(.defaultAction)
                     .accessibilityHint("Sends this recording to be transcribed")
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("mac-recovered-recording")
+    }
+
+    /// The disclosure for a recovered recording that was never sent (A1). Not Now keeps it.
+    private func consent(_ model: VoiceCaptureModel) -> some View {
+        VStack(alignment: .leading, spacing: DSSpacing.s3) {
+            Text("Voice transcription")
+                .font(.ds.preview)
+                .fontWeight(.semibold)
+                .foregroundStyle(Color.ds.textPrimary)
+            Text(VoiceErrorCopy.consentMessage)
+                .font(.ds.preview)
+                .foregroundStyle(Color.ds.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Spacer(minLength: 0)
+                Button(VoiceErrorCopy.notNowLabel) { onClose() }
+                    .keyboardShortcut(.cancelAction)
+                    .accessibilityHint("Keeps this recording without sending it")
+                Button("Continue") { model.grantConsent() }
+                    .keyboardShortcut(.defaultAction)
+                    .accessibilityHint("Sends this recording to be transcribed, and doesn't ask again")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("mac-recovered-consent")
     }
 }
 
@@ -137,7 +165,12 @@ enum MacVoiceFactory {
     /// already applies to notes — so it remembers nothing.
     static func retention() -> RetainedRecordingStoring {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-inMemoryStore") { return NoRetainedRecordingStore() }
+        // A hosted test run is an in-memory run too (`AsToldMacApp` treats it as one for notes), and it
+        // must not remember a recording into the real Debug app's slot.
+        if ProcessInfo.processInfo.arguments.contains("-inMemoryStore")
+            || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+            return NoRetainedRecordingStore()
+        }
         #endif
         return UserDefaultsRetainedRecording()
     }

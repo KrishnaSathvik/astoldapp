@@ -73,7 +73,7 @@ final class TerminalBlockUITests: XCTestCase {
         let (app, field) = try noteEndingInACodeBlock()
 
         // The card's own geometry, read while the block is drawn as one.
-        app.textFields["Title"].tap()
+        app.textViews["Title"].tap()
         let card = app.descendants(matching: .any)["Code block"].firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 5), "the code card is not on the page")
 
@@ -104,11 +104,11 @@ final class TerminalBlockUITests: XCTestCase {
         // `Copy Code` sits in the card's header in both presentations, so it is the one thing on the
         // page whose position can be compared across the flip.
         let copy = app.buttons["Copy Code"]
-        let title = app.textFields["Title"].firstMatch
+        let title = app.textViews["Title"].firstMatch
         XCTAssertTrue(copy.waitForExistence(timeout: 5), "the card header is not on the page")
         let whileEditing = copy.frame.minY - title.frame.minY
 
-        app.textFields["Title"].tap()
+        app.textViews["Title"].tap()
         let whileReading = copy.frame.minY - title.frame.minY
         // Two element frames, each rounded to whole points by the accessibility layer, so a point of
         // disagreement is the rounding rather than the block. The defect was 15pt at its smallest.

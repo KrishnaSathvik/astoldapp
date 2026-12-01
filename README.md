@@ -31,6 +31,10 @@ data-integrity contracts are **not** relaxed.
   optional Open in New Window (2026-10-17; `RULES.md` §0a, `docs/11-unified-mac-ios.md` §3).
   The Mac welcome screen hides the sidebar until a note is started or a folder created; then it
   stays fixed, with the same canvas color as the workspace and no hide/show control (2026-11-04).
+- **Visual direction: Monochrome + Purposeful Accents (locked 2026-11-08; recorded in Phase B1,
+  2026-11-12).** Neutral grounds, rows, and text; graphite selection; four function accents (sage
+  Calendar, slate Compose, terracotta Profile/Settings, violet Voice) on control **glyphs only**;
+  sentence-case section labels; neutral Settings surfaces. `RULES.md` §4 "Design tokens".
 - Optional **user-enabled** private iCloud sync; Local Mode remains the default.
 - Voice remains a primary feature on both devices. Mac relay access (App Attest is unavailable on
   Mac) is account-bound proof of possession over an Apple-signed `AppTransaction`, with bounded
@@ -130,7 +134,8 @@ data-integrity contracts are **not** relaxed.
 - No user-facing pagination or "Load more". A period-level `Show all N` / `Show less` toggle is permitted and is not pagination; All Notes may load older notes invisibly while scrolling (`RULES.md` §1).
 - Search is available from Home using native pull-down/search behavior.
 - Calendar is a secondary navigation tool for jumping to a date. It has **one** vertical scroll, its
-  own sage accent for interaction state (chevrons, selected day, today's ring, density dots), at most
+  own graphite accent for interaction state (chevrons, selected day, today's ring, density dots; sage
+  until M2, corrected in the docs 2026-11-12), at most
   **three** dots per day as a sense of activity rather than a count, and the selected day shows 4
   notes with the same `Show all N` / `Show less` Home uses (2026-08-31; `RULES.md` §1, §4).
 - Note title is optional.
@@ -183,8 +188,9 @@ data-integrity contracts are **not** relaxed.
 - Voice: **preserve the words, format the speech** (refined 2026-08-18). Natural capitalization,
   punctuation, sentence boundaries, and paragraph breaks are allowed; translating, summarizing,
   rewriting, paraphrasing, or grammar-correcting the user's words is not.
-- The transcription model is chosen from measured benchmark performance, not model recency. V1 ships
-  `gpt-4o-transcribe`.
+- The production transcription model is `gpt-transcribe` (switched 2026-11-26). `gpt-4o-transcribe`
+  was deprecated on 2026-08-26 and shuts down 2027-02-26. The switch does not wait on `compareArms`;
+  a later corpus run can still grade quality (`docs/benchmark/README.md`).
 - A new note opens with the keyboard; an existing note opens for reading with the keyboard hidden
   (locked 2026-08-18). No Read/Edit mode toggle.
 - No audio is retained after successful transcription in V1.

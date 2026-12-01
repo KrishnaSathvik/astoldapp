@@ -67,18 +67,16 @@ struct PrivacyView: View {
                     NavigationLink { VoiceTranscriptionView() } label: {
                         LinkRow(title: "Voice Transcription", external: false)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSRowPressStyle())
 
-                    Rectangle()
-                        .fill(Color.ds.textTertiary.opacity(0.12))
-                        .frame(height: 0.5)
+                    SettingsSeparator()
 
                     // Opens in the system browser. An embedded web view would be a second, worse
                     // browser inside a notes app.
                     Link(destination: AppLinks.privacyPolicy) {
                         LinkRow(title: "Privacy Policy", external: true)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSRowPressStyle())
                     .accessibilityHint("Opens the full privacy policy in your browser")
                 }
                 .padding(.top, DSSpacing.s2)
@@ -156,11 +154,9 @@ private struct LinkRow: View {
                 .font(.ds.editorBody)
                 .foregroundStyle(Color.ds.textPrimary)
             Spacer()
-            Image(systemName: external ? "arrow.up.right" : "chevron.right")
-                .font(.footnote)
-                .foregroundStyle(Color.ds.textTertiary)
+            SettingsChevron(external: external)
         }
-        .frame(minHeight: 44)
+        .frame(minHeight: DSLayout.touchTarget)
         .contentShape(Rectangle())
     }
 }

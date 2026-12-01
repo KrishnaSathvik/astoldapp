@@ -1,0 +1,761 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never "-only-testing:YourlyTests/TableCellEditingFlowTests" "-only-testing:YourlyTests/TableCellCommitLifecycleTests" "-only-testing:YourlyTests/StructuredEditorUndoTests" "-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls" -resultBundlePath /private/tmp/as-told-batch2-minimal-cell.xcresult
+
+Writing result bundle at path:
+	/private/tmp/as-told-batch2-minimal-cell.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'YourlyUITests' in project 'Yourly'
+        ➜ Explicit dependency on target 'Yourly' in project 'Yourly'
+    Target 'YourlyTests' in project 'Yourly'
+        ➜ Explicit dependency on target 'Yourly' in project 'Yourly'
+    Target 'Yourly' in project 'Yourly' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/krishnasathvikmantripragada/iOS apps/as told/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b925424bf0c5b2ad404262e3fc026403
+Build description path: /tmp/as-told-batch2-ios/Build/Intermediates.noindex/XCBuildData/b925424bf0c5b2ad404262e3fc026403.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Yourly.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+
+SwiftDriver Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Yourly (in target 'Yourly' from project 'Yourly')
+
+SwiftCompile normal arm64 (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+
+SwiftCompile normal arm64 Compiling\ BodyTextView.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Features/Editor/BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+/Users/krishnasathvikmantripragada/iOS apps/as told/Features/Editor/BodyTextView.swift:222:37: warning: result of call to 'measure' is unused [#NoUsage]
+ 220 |                 page.afterNavigationTransition {
+ 221 |                     if isFocused, isEditable, !tv.isFirstResponder {
+ 222 |                         EditorTrace.measure("body becomeFirstResponder") { tv.becomeFirstResponder() }
+     |                                     `- warning: result of call to 'measure' is unused [#NoUsage]
+ 223 |                         #if DEBUG
+ 224 |                         // Screenshot hook only. Focus lands the caret at the end of the note; the
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Features/Editor/BodyTextView.swift:264:33: warning: result of call to 'measure' is unused [#NoUsage]
+ 262 |             DispatchQueue.main.async {
+ 263 |                 if wantsFocus, !field.isFirstResponder {
+ 264 |                     EditorTrace.measure("title becomeFirstResponder") { field.becomeFirstResponder() }
+     |                                 `- warning: result of call to 'measure' is unused [#NoUsage]
+ 265 |                 }
+ 266 |             }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Features/Editor/BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile BodyTextView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+
+SwiftDriver\ Compilation Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Yourly (in target 'Yourly' from project 'Yourly')
+
+SwiftDriver\ Compilation\ Requirements Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.abi.json (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.abi.json /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftsourceinfo (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib normal (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -filelist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.LinkFileList -install_name @rpath/Yourly.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    construct-stub-executor-link-file-list /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Yourly' from project 'Yourly')
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly normal (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app-Simulated.xcent.der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly
+
+ExtractAppIntentsMetadata (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Yourly --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.astold.app --output /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app --target-triple arm64-apple-ios26.0-simulator --binary-file /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly --dependency-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_dependency_info.dat --stringsdata-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList --metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.DependencyMetadataFileList --static-metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-04 15:05:52.604 appintentsmetadataprocessor[31185:15839757] Starting appintentsmetadataprocessor export
+2026-11-04 15:05:52.610 appintentsmetadataprocessor[31185:15839757] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Info.plist /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/App/Info.plist (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/assetcatalog_generated_info.plist -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Info.plist
+
+SwiftDriver YourlyTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YourlyTests -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Info.plist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/empty-YourlyTests.plist (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/empty-YourlyTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Info.plist
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ YourlyTests (in target 'YourlyTests' from project 'Yourly')
+
+SwiftCompile normal arm64 (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/StructuredEditorUndoTests.swift:26:30: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 24 |         let textView: StructuredTextView
+ 25 |         let coordinator: BodyTextView.Coordinator
+ 26 |         private let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    |                              `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 27 | 
+ 28 |         init(_ initial: String, caret: Int? = nil) {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+SwiftCompile normal arm64 Compiling\ StructuredEditorUndoTests.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/StructuredEditorUndoTests.swift (in target 'YourlyTests' from project 'Yourly')
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/StructuredEditorUndoTests.swift:26:30: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 24 |         let textView: StructuredTextView
+ 25 |         let coordinator: BodyTextView.Coordinator
+ 26 |         private let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    |                              `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 27 | 
+ 28 |         init(_ initial: String, caret: Int? = nil) {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/StructuredEditorUndoTests.swift (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile StructuredEditorUndoTests.swift
+
+SwiftCompile normal arm64 Compiling\ TableCellInteractionTests.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/TableCellInteractionTests.swift (in target 'YourlyTests' from project 'Yourly')
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/TableCellInteractionTests.swift:94:22: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 92 |         tv.textContainer.size = CGSize(width: 390, height: CGFloat.greatestFiniteMagnitude)
+ 93 |         tv.text = source
+ 94 |         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+    |                      `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 95 |         window.addSubview(tv)
+ 96 |         window.makeKeyAndVisible()
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/TableCellInteractionTests.swift:250:22: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+248 |         tv.textContainer.size = CGSize(width: 390, height: CGFloat.greatestFiniteMagnitude)
+249 |         tv.text = source
+250 |         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+    |                      `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+251 |         window.addSubview(tv)
+252 |         window.makeKeyAndVisible()
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/StructuredEditorUndoTests.swift:26:30: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 24 |         let textView: StructuredTextView
+ 25 |         let coordinator: BodyTextView.Coordinator
+ 26 |         private let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    |                              `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 27 | 
+ 28 |         init(_ initial: String, caret: Int? = nil) {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/TableCellInteractionTests.swift (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile TableCellInteractionTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling StructuredEditorUndoTests.swift (in target 'YourlyTests' from project 'Yourly')
+
+SwiftCompile normal arm64 Compiling\ ChecklistAccessibilityTests.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/ChecklistAccessibilityTests.swift (in target 'YourlyTests' from project 'Yourly')
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/StructuredEditorUndoTests.swift:26:30: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 24 |         let textView: StructuredTextView
+ 25 |         let coordinator: BodyTextView.Coordinator
+ 26 |         private let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    |                              `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 27 | 
+ 28 |         init(_ initial: String, caret: Int? = nil) {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/ChecklistAccessibilityTests.swift (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile ChecklistAccessibilityTests.swift
+
+SwiftCompile normal arm64 Compiling\ CodeInPlaceEditingTests.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/CodeInPlaceEditingTests.swift (in target 'YourlyTests' from project 'Yourly')
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/CodeInPlaceEditingTests.swift:125:22: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+123 |         tv.textContainer.size = CGSize(width: 390, height: CGFloat.greatestFiniteMagnitude)
+124 |         tv.text = text
+125 |         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+    |                      `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+126 |         window.addSubview(tv)
+127 |         window.makeKeyAndVisible()
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/StructuredEditorUndoTests.swift:26:30: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 24 |         let textView: StructuredTextView
+ 25 |         let coordinator: BodyTextView.Coordinator
+ 26 |         private let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    |                              `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 27 | 
+ 28 |         init(_ initial: String, caret: Int? = nil) {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/CodeInPlaceEditingTests.swift (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile CodeInPlaceEditingTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling TableCellInteractionTests.swift (in target 'YourlyTests' from project 'Yourly')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ChecklistAccessibilityTests.swift (in target 'YourlyTests' from project 'Yourly')
+
+SwiftDriverJobDiscovery normal arm64 Compiling CodeInPlaceEditingTests.swift (in target 'YourlyTests' from project 'Yourly')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for YourlyTests (in target 'YourlyTests' from project 'Yourly')
+
+SwiftDriver\ Compilation\ Requirements YourlyTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YourlyTests -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation YourlyTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YourlyTests -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftsourceinfo (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.abi.json (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.abi.json /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests normal (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -filelist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly -Xlinker -object_path_lto -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name YourlyTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.astold.tests --output /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests --dependency-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_dependency_info.dat --stringsdata-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList --metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests.DependencyMetadataFileList --static-metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-04 15:05:58.639 appintentsmetadataprocessor[31334:15840250] Starting appintentsmetadataprocessor export
+2026-11-04 15:05:58.640 appintentsmetadataprocessor[31334:15840250] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib
+/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib: replacing existing signature
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app.xcent --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app
+
+Validate /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-validationUtility /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Info.plist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/empty-YourlyUITests.plist (in target 'YourlyUITests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/empty-YourlyUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Info.plist
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest (in target 'YourlyUITests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/YourlyUITests --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-11-04 15:05:58.995 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Suite 'Selected tests' started at 2026-11-04 15:06:02.780.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 15:06:02.781.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 15:06:02.781.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 15:06:02.781.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test togglingAChecklistItemUndoesInOneStep() started.
+2026-11-04 15:06:02.837324-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10514c640; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c329a0>; layer = <UIWindowLayer: 0x60000174c700>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test togglingAChecklistItemUndoesInOneStep() passed after 0.111 seconds.
+◇ Test continuingAListUndoesInOneStep() started.
+2026-11-04 15:06:02.920476-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105104ac0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c4c2d0>; layer = <UIWindowLayer: 0x600001720a00>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test continuingAListUndoesInOneStep() passed after 0.007 seconds.
+◇ Test demotingWithBackspaceUndoesInOneStep() started.
+2026-11-04 15:06:02.926397-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f0dcb0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c0e2b0>; layer = <UIWindowLayer: 0x600001751100>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test demotingWithBackspaceUndoesInOneStep() passed after 0.005 seconds.
+◇ Test undoRestoresTheStructureStylingAndACaretOutsideTheMarker() started.
+2026-11-04 15:06:02.931264-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105104ac0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c4e7c0>; layer = <UIWindowLayer: 0x60000172bb80>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test undoRestoresTheStructureStylingAndACaretOutsideTheMarker() passed after 0.004 seconds.
+◇ Test typingReturnInsideAListIsExactlyOneUndoStep() started.
+2026-11-04 15:06:02.935504-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f0dcb0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c2eb80>; layer = <UIWindowLayer: 0x60000174c600>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test typingReturnInsideAListIsExactlyOneUndoStep() passed after 0.004 seconds.
+◇ Test backspacingAMarkerAwayIsExactlyOneUndoStep() started.
+2026-11-04 15:06:02.939661-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105205060; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c10d80>; layer = <UIWindowLayer: 0x600001754140>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test backspacingAMarkerAwayIsExactlyOneUndoStep() passed after 0.003 seconds.
+◇ Test redoReappliesTheStructuralEdit() started.
+2026-11-04 15:06:02.943487-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105216430; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c50270>; layer = <UIWindowLayer: 0x6000017563c0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test redoReappliesTheStructuralEdit() passed after 0.004 seconds.
+◇ Test aVoiceTranscriptUndoesInOneStep() started.
+2026-11-04 15:06:02.947685-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10500ae40; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c46f10>; layer = <UIWindowLayer: 0x6000017487c0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test aVoiceTranscriptUndoesInOneStep() passed after 0.003 seconds.
+✔ Suite StructuredEditorUndoTests passed after 0.154 seconds.
+◇ Suite TableCellEditingFlowTests started.
+◇ Test theTableIsOnScreenAsAGridBeforeAnythingIsTapped() started.
+✔ Test theTableIsOnScreenAsAGridBeforeAnythingIsTapped() passed after 0.007 seconds.
+◇ Test aCellEditReachesTheNoteAsCanonicalSource() started.
+2026-11-04 15:06:02.964431-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f16e70; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c34480>; layer = <UIWindowLayer: 0x600001710e00>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:02.967781-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f16e70; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c34480>; layer = <UIWindowLayer: 0x600001710e00>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test aCellEditReachesTheNoteAsCanonicalSource() passed after 0.012 seconds.
+◇ Test theGridStaysAGridThroughTheEdit() started.
+2026-11-04 15:06:02.975160-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501d370; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c1f8a0>; layer = <UIWindowLayer: 0x600001748580>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:02.978449-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501d370; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c1f8a0>; layer = <UIWindowLayer: 0x600001748580>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test theGridStaysAGridThroughTheEdit() passed after 0.011 seconds.
+◇ Test returnMovesToTheNextCell() started.
+2026-11-04 15:06:02.986085-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c463a0>; layer = <UIWindowLayer: 0x60000174a940>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:02.986912-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c463a0>; layer = <UIWindowLayer: 0x60000174a940>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:02.987870-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c463a0>; layer = <UIWindowLayer: 0x60000174a940>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test returnMovesToTheNextCell() passed after 0.007 seconds.
+◇ Test editingTheLastCellAndAdvancingLeavesTheTable() started.
+2026-11-04 15:06:02.993804-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x1054133f0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c47000>; layer = <UIWindowLayer: 0x600001746bc0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:02.994778-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x1054133f0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c47000>; layer = <UIWindowLayer: 0x600001746bc0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test editingTheLastCellAndAdvancingLeavesTheTable() passed after 0.007 seconds.
+◇ Test aCellEditIsOneUndoStep() started.
+2026-11-04 15:06:02.998622-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f3a610; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c59620>; layer = <UIWindowLayer: 0x600001759280>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.004333-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f3a610; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c59620>; layer = <UIWindowLayer: 0x600001759280>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.007398-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f3a610; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c59620>; layer = <UIWindowLayer: 0x600001759280>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test aCellEditIsOneUndoStep() passed after 0.014 seconds.
+◇ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+◇ Test case passing 1 argument smartDashes → UITextSmartDashesType(rawValue: 0) to aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+2026-11-04 15:06:03.020447-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c625e0>; layer = <UIWindowLayer: 0x600001762940>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.026948-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c625e0>; layer = <UIWindowLayer: 0x600001762940>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.029741-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c625e0>; layer = <UIWindowLayer: 0x600001762940>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+​◇ Test case passing 1 argument smartDashes → UITextSmartDashesType(rawValue: 2) to aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+2026-11-04 15:06:03.037274-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x103d2eb90; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c5d7a0>; layer = <UIWindowLayer: 0x60000175d0c0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.043171-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x103d2eb90; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c5d7a0>; layer = <UIWindowLayer: 0x60000175d0c0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.045950-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x103d2eb90; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c5d7a0>; layer = <UIWindowLayer: 0x60000175d0c0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+​◇ Test case passing 1 argument smartDashes → UITextSmartDashesType(rawValue: 1) to aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) started.
+2026-11-04 15:06:03.053137-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c5b420>; layer = <UIWindowLayer: 0x60000175b280>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.058579-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c5b420>; layer = <UIWindowLayer: 0x60000175b280>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.061266-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10501b4c0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c5b420>; layer = <UIWindowLayer: 0x60000175b280>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+​✔ Test aCellEditAndItsUndoPreserveCanonicalBytes(smartDashes:) with 3 test cases passed after 0.055 seconds.
+◇ Test theProseAroundTheTableIsNeverTouched() started.
+2026-11-04 15:06:03.072550-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105165770; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c697d0>; layer = <UIWindowLayer: 0x60000176b040>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.075235-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105165770; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c697d0>; layer = <UIWindowLayer: 0x60000176b040>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test theProseAroundTheTableIsNeverTouched() passed after 0.009 seconds.
+◇ Test typingNothingNewCommitsNothing() started.
+2026-11-04 15:06:03.081752-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105411680; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c67d50>; layer = <UIWindowLayer: 0x600001766100>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.082911-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105411680; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c67d50>; layer = <UIWindowLayer: 0x600001766100>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test typingNothingNewCommitsNothing() passed after 0.007 seconds.
+✔ Suite TableCellEditingFlowTests passed after 0.135 seconds.
+◇ Suite TableCellCommitLifecycleTests started.
+◇ Test losingFocusCommitsTheOpenCell() started.
+2026-11-04 15:06:03.090268-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105209740; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c53420>; layer = <UIWindowLayer: 0x600001757540>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test losingFocusCommitsTheOpenCell() passed after 0.009 seconds.
+◇ Test committingTwiceCommitsOnce() started.
+2026-11-04 15:06:03.099075-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105221d20; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c8ea90>; layer = <UIWindowLayer: 0x600001781fc0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.102161-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x105221d20; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c8ea90>; layer = <UIWindowLayer: 0x600001781fc0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test committingTwiceCommitsOnce() passed after 0.010 seconds.
+◇ Test returnFollowedByResignationCommitsOnce() started.
+2026-11-04 15:06:03.106675-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10542d6f0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c88150>; layer = <UIWindowLayer: 0x600001766000>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.113139-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10542d6f0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c88150>; layer = <UIWindowLayer: 0x600001766000>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.117059-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10542d6f0; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c88150>; layer = <UIWindowLayer: 0x600001766000>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test returnFollowedByResignationCommitsOnce() passed after 0.016 seconds.
+◇ Test aCellEditEndedByFocusLossIsStillOneUndoStep() started.
+2026-11-04 15:06:03.123002-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10517cb50; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c9cc90>; layer = <UIWindowLayer: 0x60000177d1c0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.129419-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x10517cb50; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000c9cc90>; layer = <UIWindowLayer: 0x60000177d1c0>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test aCellEditEndedByFocusLossIsStillOneUndoStep() passed after 0.017 seconds.
+◇ Test anUntouchedCellCommitsNothingOnAnyExit() started.
+2026-11-04 15:06:03.144615-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x103d5f6e0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c7fed0>; layer = <UIWindowLayer: 0x600001777680>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.145344-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x103d5f6e0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c7fed0>; layer = <UIWindowLayer: 0x600001777680>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test anUntouchedCellCommitsNothingOnAnyExit() passed after 0.008 seconds.
+◇ Test tearingDownACardCommitsWhatWasOpenInIt() started.
+2026-11-04 15:06:03.152984-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f526a0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c77270>; layer = <UIWindowLayer: 0x600001772e40>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.156665-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f526a0; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000c77270>; layer = <UIWindowLayer: 0x600001772e40>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test tearingDownACardCommitsWhatWasOpenInIt() passed after 0.011 seconds.
+◇ Test theFlushIsHarmlessWhenThereIsNothingToCommit() started.
+2026-11-04 15:06:03.164182-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f68c50; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000caac10>; layer = <UIWindowLayer: 0x600001796040>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+2026-11-04 15:06:03.167426-0600 Yourly[31357:15840512] [View] First responder issue detected: non-key window attempting reload - allowing due to manual keyboard (first responder window is <UIWindow: 0x104f68c50; frame = (0 0; 390 800); gestureRecognizers = <NSArray: 0x600000caac10>; layer = <UIWindowLayer: 0x600001796040>>, key window is <UIWindow: 0x103d11d40; frame = (0 0; 375 667); gestureRecognizers = <NSArray: 0x600000c27db0>; layer = <UIWindowLayer: 0x600001731500>>)
+✔ Test theFlushIsHarmlessWhenThereIsNothingToCommit() passed after 0.010 seconds.
+✔ Suite TableCellCommitLifecycleTests passed after 0.084 seconds.
+✔ Test run with 24 tests in 3 suites passed after 0.374 seconds.
+2026-11-04 15:06:03.184 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 15:06:03.184 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 15:06:03.474 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 15:06:04.033551-0600 YourlyUITests-Runner[31434:15840742] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-04 15:06:04.782.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-04 15:06:04.782.
+Test Suite 'EditorPresentationUITests' started at 2026-11-04 15:06:04.783.
+Test Case '-[YourlyUITests.EditorPresentationUITests testACellEditCommitsUndoesAndRedoesThroughNativeControls]' started.
+    t =     0.00s Start Test at 2026-11-04 15:06:04.783
+    t =     0.07s Set Up
+    t =     0.07s Open com.astold.app
+    t =     0.07s     Launch com.astold.app
+2026-11-04 15:06:05.165 xcodebuild[31006:15839018] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 15:06:05.165 xcodebuild[31006:15839018] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 15:06:05.184 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.61s         Setting up automation session
+    t =     1.39s         Wait for com.astold.app to idle
+    t =     2.89s Waiting 15.0s for TextView (First Match) to exist
+    t =     3.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     3.93s         Checking existence of `TextView (First Match)`
+    t =     4.01s Find the TextView (First Match)
+    t =     4.03s Tap "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView[0.50, 0.80]
+    t =     4.03s     Wait for com.astold.app to idle
+    t =     4.03s     Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     4.05s     Check for interrupting elements affecting "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     4.09s     Synthesize event
+    t =     4.09s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     4.11s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     4.13s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     4.43s     Wait for com.astold.app to idle
+    t =     4.73s Type 'X' into Target Application 'com.astold.app'
+    t =     4.73s     Wait for com.astold.app to idle
+    t =     5.12s     Find the Target Application 'com.astold.app'
+    t =     5.17s     Check for interrupting elements affecting "As Told" Application
+    t =     5.20s     Synthesize event
+    t =     5.21s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =     5.45s     Wait for com.astold.app to idle
+    t =     5.45s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+AfterX" TextView
+    t =     5.50s Type 'z' key with modifiers '⌘' (0x10)
+    t =     5.50s     Wait for com.astold.app to idle
+    t =     5.50s     Find the Target Application 'com.astold.app'
+    t =     5.52s     Check for interrupting elements affecting "As Told" Application
+    t =     5.55s     Synthesize event
+    t =     5.90s     Wait for com.astold.app to idle
+    t =     6.03s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+AfterX" TextView
+    t =     6.09s Waiting 10.0s for "Base, Anchorage, Nights, 3" Other to exist
+    t =     7.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Base, Anchorage, Nights, 3" Other`
+    t =     7.12s         Checking existence of `"Base, Anchorage, Nights, 3" Other`
+    t =     7.16s Tap "Base, Anchorage, Nights, 3" Other
+    t =     7.16s     Wait for com.astold.app to idle
+    t =     7.31s     Find the "Base, Anchorage, Nights, 3" Other
+    t =     7.35s     Check for interrupting elements affecting "Base, Anchorage, Nights, 3" Other
+    t =     7.39s     Synthesize event
+    t =     7.68s     Wait for com.astold.app to idle
+    t =     7.69s Type 'ZZQQ
+' into Target Application 'com.astold.app'
+    t =     7.69s     Wait for com.astold.app to idle
+    t =     7.69s     Find the Target Application 'com.astold.app'
+    t =     7.72s     Check for interrupting elements affecting "As Told" Application
+    t =     7.75s     Synthesize event
+    t =     7.75s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =     8.06s     Wait for com.astold.app to idle
+    t =     8.07s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| Anchorage | 3 |
+| Seward | 2 |
+After" TextView
+    t =     8.13s Find the "Base, Nights" Other
+    t =     8.17s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =     8.21s Tap "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView[0.00, 0.00] -> (30.0, 57.3)
+    t =     8.21s     Wait for com.astold.app to idle
+    t =     8.22s     Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =     8.26s     Check for interrupting elements affecting "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =     8.29s     Synthesize event
+    t =     8.30s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =     8.35s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =     8.40s         Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+    t =     8.72s     Wait for com.astold.app to idle
+    t =     8.73s Requesting snapshot of accessibility hierarchy for app with pid 31475
+    t =     8.82s Requesting snapshot of accessibility hierarchy for app with pid 31475
+    t =     8.86s Requesting snapshot of accessibility hierarchy for app with pid 31475
+    t =     8.90s Find: Descendants matching type TextView
+    t =     8.90s Requesting snapshot of accessibility hierarchy for app with pid 31475
+    t =     8.95s Requesting snapshot of accessibility hierarchy for app with pid 31475
+    t =     9.08s Requesting snapshot of accessibility hierarchy for app with pid 31475
+batch2-native-AX: Attributes: Application, 0x10463dcb0, pid: 31475, label: 'As Told'
+Element subtree:
+ →Application, 0x10463dcb0, pid: 31475, label: 'As Told'
+    Window (Main), 0x10463d450, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x10463fb70, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x10463fc90, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x10463fa20, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x10463e4f0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x10463fdb0, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x10463fed0, {{0.0, 20.0}, {375.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                  Other, 0x10463fff0, {{20.0, 24.0}, {36.0, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                    Other, 0x104640110, {{20.0, 24.0}, {36.0, 36.0}}
+                      Button, 0x104640230, {{28.0, 24.0}, {20.5, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                  Other, 0x104640350, {{104.5, 34.0}, {166.0, 16.0}}
+                    Other, 0x104640470, {{104.5, 34.0}, {166.0, 16.0}}
+                      StaticText, 0x104640590, {{104.5, 34.0}, {166.0, 16.0}}, label: 'Last edited November 4, 2026 at 15:06'
+                  Other, 0x1046406b0, {{319.0, 24.0}, {36.0, 36.0}}, identifier: 'Share', label: 'Share note'
+                    Other, 0x1046407d0, {{319.0, 24.0}, {36.0, 36.0}}
+                      Button, 0x1046408f0, {{323.0, 24.0}, {28.5, 36.0}}, identifier: 'Share', label: 'Share note'
+                Other, 0x104640a10, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x104640b30, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x104640c50, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x104640d70, {{0.0, 0.0}, {375.0, 667.0}}
+                        Other, 0x104640e90, {{20.0, 90.0}, {335.0, 233.0}}
+                          Other, 0x104640fb0, {{20.0, 89.0}, {335.0, 28.0}}
+                            TextField, 0x1046410d0, {{20.0, 89.0}, {335.0, 28.0}}, identifier: 'Title', placeholderValue: 'Title', value: Table undo fixture
+                          TextView, 0x1046411f0, {{20.0, 90.0}, {335.0, 233.0}}, value: Notes
+| Base | Nig..., Keyboard Focused
+                            Other, 0x104641310, {{20.0, 169.3}, {335.0, 42.0}}, label: 'Base, Nights'
+                            Other, 0x104641430, {{20.0, 211.3}, {335.0, 42.0}}, label: 'Base, AnchorageZZQQ, Nights, 3'
+                            Other, 0x104641550, {{20.0, 253.3}, {335.0, 42.0}}, label: 'Base, Seward, Nights, 2'
+                            Other, 0x104641670, {{20.0, 89.0}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                              Other, 0x104641790, {{20.0, 89.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                Other, 0x1046418b0, {{12.8, 75.5}, {16.5, 16.5}}
+                                Other, 0x1046419d0, {{20.0, 89.0}, {2.0, 0.0}}
+                              Other, 0x104641af0, {{20.0, 89.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                Other, 0x104641c10, {{12.8, 75.5}, {16.5, 16.5}}
+                                Other, 0x104641d30, {{20.0, 89.0}, {2.0, 0.0}}
+                        Button, 0x104641e50, {{63.5, 343.0}, {44.0, 44.0}}, label: 'Style'
+                          Button, 0x104641f70, {{63.5, 343.0}, {44.0, 44.0}}
+                            Image, 0x104642090, {{63.5, 343.0}, {44.0, 44.0}}, identifier: 'textformat', label: 'Text Formatting'
+                        Button, 0x1046421b0, {{111.5, 343.0}, {44.0, 44.0}}, identifier: 'list.bullet', label: 'Bulleted List'
+                        Button, 0x1046422d0, {{159.5, 343.0}, {44.0, 44.0}}, identifier: 'list.number', label: 'Numbered List'
+                        Button, 0x1046423f0, {{207.5, 343.0}, {44.0, 44.0}}, identifier: 'checklist', label: 'Checklist'
+                        Button, 0x104642510, {{268.0, 343.0}, {44.0, 44.0}}, identifier: 'mic.fill', label: 'Start recording'
+                Other, 0x104642630, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x104642750, {{0.0, 0.0}, {375.0, 667.0}}
+    Window, 0x104642870, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x104642990, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x104642ab0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x104642bd0, {{0.0, 407.0}, {375.0, 260.0}}
+          Other, 0x104642cf0, {{0.0, 407.0}, {375.0, 260.0}}, identifier: 'inputView'
+    Window, 0x104642e10, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x104642f30, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x104643050, {{0.0, 407.0}, {375.0, 260.0}}
+          Other, 0x104643170, {{0.0, 407.0}, {375.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x104643290, {{0.0, 407.0}, {375.0, 44.0}}
+              Other, 0x1046433b0, {{0.0, 407.0}, {375.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x1046434d0, {{0.0, -193.0}, {375.0, 1244.0}}
+                  ScrollView, 0x1046435f0, {{0.0, 407.0}, {375.0, 44.0}}
+                Other, 0x104643710, {{0.0, 407.0}, {375.0, 44.0}}
+                  Other, 0x104643830, {{0.0, 407.0}, {375.0, 44.0}}, label: 'Typing Predictions'
+                    Other, 0x104643950, {{0.0, 407.0}, {375.0, 44.0}}
+                      Other, 0x104643a70, {{0.0, 407.0}, {375.0, 44.0}}
+                        Other, 0x104643b90, {{0.0, 407.0}, {125.0, 44.0}}, label: '“Notes”'
+                        Other, 0x104643cb0, {{125.0, 407.0}, {125.0, 44.0}}, label: 'Note'
+                        Other, 0x104643dd0, {{250.0, 407.0}, {125.0, 44.0}}, label: 'Noted'
+          Other, 0x104643ef0, {{0.0, 407.0}, {375.0, 260.0}}
+            Other, 0x104644010, {{0.0, 407.0}, {375.0, 260.0}}
+              Other, 0x104644130, {{0.0, 407.0}, {375.0, 260.0}}
+          Other, 0x104644250, {{0.0, 451.0}, {375.0, 216.0}}
+            Keyboard, 0x104644370, {{0.0, 451.0}, {375.0, 216.0}}
+              Other, 0x104644490, {{0.0, 451.0}, {375.0, 216.0}}
+                Other, 0x1046445b0, {{0.0, 451.0}, {375.0, 216.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x1046446d0, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1046447f0, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x104644910, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x104644a30, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x104644b50, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x104644c70, {{0.0, 451.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x104644d90, {{4.5, 458.0}, {37.0, 54.0}}, label: 'q'
+                  Key, 0x104644eb0, {{41.5, 458.0}, {36.5, 54.0}}, label: 'w'
+                  Key, 0x104644fd0, {{78.0, 458.0}, {37.0, 54.0}}, label: 'e'
+                  Key, 0x1046450f0, {{115.0, 458.0}, {36.5, 54.0}}, label: 'r'
+                  Key, 0x104645210, {{151.5, 458.0}, {37.0, 54.0}}, label: 't'
+                  Key, 0x104645330, {{188.5, 458.0}, {37.0, 54.0}}, label: 'y'
+                  Key, 0x104645450, {{225.5, 458.0}, {36.5, 54.0}}, label: 'u'
+                  Key, 0x104645570, {{262.0, 458.0}, {37.0, 54.0}}, label: 'i'
+                  Key, 0x104645690, {{299.0, 458.0}, {36.5, 54.0}}, label: 'o'
+                  Key, 0x1046457b0, {{335.5, 458.0}, {37.0, 54.0}}, label: 'p'
+                  Key, 0x1046458d0, {{23.0, 512.0}, {36.5, 54.0}}, label: 'a'
+                  Key, 0x1046459f0, {{59.5, 512.0}, {37.0, 54.0}}, label: 's'
+                  Key, 0x104645b10, {{96.5, 512.0}, {37.0, 54.0}}, label: 'd'
+                  Key, 0x104645c30, {{133.5, 512.0}, {36.5, 54.0}}, label: 'f'
+                  Key, 0x104645d50, {{170.0, 512.0}, {37.0, 54.0}}, label: 'g'
+                  Key, 0x104645e70, {{207.0, 512.0}, {36.5, 54.0}}, label: 'h'
+                  Key, 0x104645f90, {{243.5, 512.0}, {37.0, 54.0}}, label: 'j'
+                  Key, 0x1046460b0, {{280.5, 512.0}, {37.0, 54.0}}, label: 'k'
+                  Key, 0x1046461d0, {{317.5, 512.0}, {36.5, 54.0}}, label: 'l'
+                  Button, 0x1046462f0, {{4.5, 566.0}, {48.0, 54.0}}, identifier: 'shift', label: 'shift'
+                  Key, 0x104646410, {{59.5, 566.0}, {37.0, 54.0}}, label: 'z'
+                  Key, 0x104646680, {{96.5, 566.0}, {37.0, 54.0}}, label: 'x'
+                  Key, 0x1046467a0, {{133.5, 566.0}, {36.5, 54.0}}, label: 'c'
+                  Key, 0x1046468c0, {{170.0, 566.0}, {37.0, 54.0}}, label: 'v'
+                  Key, 0x1046469e0, {{207.0, 566.0}, {36.5, 54.0}}, label: 'b'
+                  Key, 0x104646b00, {{243.5, 566.0}, {37.0, 54.0}}, label: 'n'
+                  Key, 0x104646c20, {{280.5, 566.0}, {37.0, 54.0}}, label: 'm'
+                  Key, 0x104646d40, {{324.5, 566.0}, {48.0, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x104646e60, {{4.5, 620.0}, {46.0, 54.0}}, identifier: 'more', label: 'numbers'
+                  Button, 0x104646f80, {{50.5, 620.0}, {46.0, 54.0}}, identifier: 'emoji', label: 'Emoji'
+                  Button, 0x1046470a0, {{96.5, 620.0}, {37.0, 54.0}}, identifier: 'dictation', label: 'Dictate'
+                  Key, 0x1046471c0, {{133.5, 620.0}, {147.0, 54.0}}, identifier: 'space', label: ' '
+                  Button, 0x1046472e0, {{280.5, 620.0}, {92.0, 54.0}}, identifier: 'Return', label: 'return'
+Path to element:
+ →Application, 0x10463dcb0, pid: 31475, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x104447d40, pid: 31475, label: 'As Told'
+  }
+
+    t =     9.12s Find the Target Application 'com.astold.app'
+    t =     9.19s Added attachment named 'Screenshot of Target Application 'com.astold.app'.png'
+    t =     9.19s Type 'z' key with modifiers '⌘' (0x10)
+    t =     9.19s     Wait for com.astold.app to idle
+    t =     9.20s     Find the Target Application 'com.astold.app'
+    t =     9.22s     Check for interrupting elements affecting "As Told" Application
+    t =     9.25s     Synthesize event
+    t =     9.60s     Wait for com.astold.app to idle
+    t =     9.85s Find the "Notes
+| Base | Nights |
+| --- | --- |
+| AnchorageZZQQ | 3 |
+| Seward | 2 |
+After" TextView
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyUITests/TablePresentationUITests.swift:263: error: -[YourlyUITests.EditorPresentationUITests testACellEditCommitsUndoesAndRedoesThroughNativeControls] : XCTAssertEqual failed: ("Optional("Notes\n| Base | Nights |\n| — | — |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter")") is not equal to ("Optional("Notes\n| Base | Nights |\n| --- | --- |\n| Anchorage | 3 |\n| Seward | 2 |\nAfter")")
+    t =     9.94s Tear Down
+Test Case '-[YourlyUITests.EditorPresentationUITests testACellEditCommitsUndoesAndRedoesThroughNativeControls]' failed (10.209 seconds).
+Test Suite 'EditorPresentationUITests' failed at 2026-11-04 15:06:14.993.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.209 (10.210) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-04 15:06:14.994.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.209 (10.212) seconds
+Test Suite 'Selected tests' failed at 2026-11-04 15:06:14.995.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.209 (10.213) seconds
+2026-11-04 15:06:15.042 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 15:06:15.042 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 15:06:15.065 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 15:06:15.066 xcodebuild[31006:15839018] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 15:06:15.352 xcodebuild[31006:15839018] [MT] IDETestOperationsObserverDebug: 16.493 elapsed -- Testing started completed.
+2026-11-04 15:06:15.352 xcodebuild[31006:15839018] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-04 15:06:15.352 xcodebuild[31006:15839018] [MT] IDETestOperationsObserverDebug: 16.493 sec, +16.493 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/as-told-batch2-minimal-cell.xcresult
+
+Failing tests:
+	EditorPresentationUITests.testACellEditCommitsUndoesAndRedoesThroughNativeControls()
+
+** TEST FAILED **
+
+Testing started

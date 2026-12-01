@@ -1,0 +1,46 @@
+.window {
+  width: 100%;
+  max-width: var(--window-w, 720px);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow-device);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  overflow: hidden;
+}
+
+.pair {
+  --window-w: 560px;
+}
+
+.md {
+  --window-w: 640px;
+}
+
+.lg {
+  --window-w: 820px;
+}
+
+.xl {
+  --window-w: 1080px;
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.figure {
+  width: min(100%, var(--window-w, 560px));
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-top: 0.85rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}

@@ -30,6 +30,11 @@ struct RetainedVoiceRecording: Equatable, Sendable, Identifiable {
     enum Origin: String, Equatable, Sendable {
         case quickVoice
         case note
+        /// Left behind when the app was terminated mid-recording, mid-finalization or mid-upload, and
+        /// found at the next launch (`InterruptedRecordingRecovery`). Which surface made it is not
+        /// known, and does not matter: like every recovered recording, it becomes a new note. It may
+        /// predate the transcription disclosure, so recovering it asks for that first.
+        case interrupted
     }
 
     /// The finished audio, still in the temporary location the recorder created it in.

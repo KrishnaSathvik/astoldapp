@@ -1,0 +1,166 @@
+Attributes: Application, 0x105c19610, pid: 79225, label: 'As Told'
+Element subtree:
+ →Application, 0x105c19610, pid: 79225, label: 'As Told'
+    Window (Main), 0x105c18180, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x105c19990, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x105c184e0, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x105b38020, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x105b39740, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x105b4a350, {{0.0, 0.0}, {440.0, 956.0}}
+                NavigationBar, 0x105b45fd0, {{0.0, 62.0}, {440.0, 54.0}}, identifier: 'Calendar'
+                  Button, 0x105b500b0, {{20.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                  StaticText, 0x105b501d0, {{184.0, 73.7}, {71.7, 20.7}}, label: 'Calendar'
+                Other, 0x105b502f0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x105b50410, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x105b50530, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x105b50650, {{0.0, 0.0}, {440.0, 956.0}}
+                        ScrollView, 0x105b50770, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x105b50890, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x105b509b0, {{0.0, 0.0}, {440.0, 170.8}}
+                          Other, 0x105b50ad0, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x105b50bf0, {{0.0, 116.0}, {440.0, 699.7}}
+                            StaticText, 0x105b50d10, {{20.0, 132.0}, {257.3, 40.7}}, label: 'November 2026'
+                            Button, 0x105b50e30, {{374.7, 144.0}, {12.7, 16.7}}, identifier: 'chevron.left', label: 'Previous month'
+                            Button, 0x105b50f50, {{407.3, 144.0}, {12.7, 16.7}}, identifier: 'chevron.right', label: 'Next month'
+                            Other, 0x105b51070, {{41.3, 192.7}, {357.4, 14.3}}
+                              StaticText, 0x105b51190, {{41.3, 192.7}, {7.7, 14.3}}, label: 'S'
+                              StaticText, 0x105b512b0, {{98.1, 192.7}, {10.7, 14.3}}, label: 'M'
+                              StaticText, 0x105b513d0, {{157.9, 192.7}, {7.7, 14.3}}, label: 'T'
+                              StaticText, 0x105b514f0, {{214.2, 192.7}, {11.7, 14.3}}, label: 'W'
+                              StaticText, 0x105b51610, {{274.5, 192.7}, {7.7, 14.3}}, label: 'T'
+                              StaticText, 0x105b51730, {{333.1, 192.7}, {7.0, 14.3}}, label: 'F'
+                              StaticText, 0x105b51850, {{391.0, 192.7}, {7.7, 14.3}}, label: 'S'
+                            Other, 0x105b51970, {{20.0, 219.7}, {400.0, 252.0}}
+                              Button, 0x105b51a90, {{20.0, 219.7}, {50.3, 44.0}}, identifier: 'day-2026-11-01', label: 'November 1, 2026', value: No notes
+                                StaticText, 0x105b51bb0, {{20.0, 219.7}, {50.3, 44.0}}, label: '1'
+                                Other, 0x105b51cd0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b51df0, {{78.3, 219.7}, {50.3, 44.0}}, identifier: 'day-2026-11-02', label: 'November 2, 2026', value: 4 notes
+                                StaticText, 0x105b51f10, {{78.3, 219.7}, {50.3, 44.0}}, label: '2'
+                                Other, 0x105b52030, {{94.3, 259.0}, {18.3, 4.3}}
+                              Button, 0x105b52150, {{136.7, 219.7}, {50.3, 44.0}}, identifier: 'day-2026-11-03', label: 'November 3, 2026', value: 1 note
+                                StaticText, 0x105b52270, {{136.7, 219.7}, {50.3, 44.0}}, label: '3'
+                                Other, 0x105b52390, {{159.5, 259.0}, {4.3, 4.3}}
+                              Button, 0x105b524b0, {{195.0, 219.7}, {50.0, 44.0}}, identifier: 'day-2026-11-04', label: 'November 4, 2026', value: Today, 3 notes, Selected
+                                StaticText, 0x105b525d0, {{195.0, 219.7}, {50.0, 44.0}}, label: '4'
+                                Other, 0x105b526f0, {{214.3, 259.0}, {11.3, 4.3}}
+                              Button, 0x105b52810, {{253.0, 219.7}, {50.3, 44.0}}, identifier: 'day-2026-11-05', label: 'November 5, 2026', value: No notes
+                                StaticText, 0x105b52930, {{253.0, 219.7}, {50.3, 44.0}}, label: '5'
+                                Other, 0x105b52a50, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b52b70, {{311.3, 219.7}, {50.3, 44.0}}, identifier: 'day-2026-11-06', label: 'November 6, 2026', value: No notes
+                                StaticText, 0x105b52c90, {{311.3, 219.7}, {50.3, 44.0}}, label: '6'
+                                Other, 0x105b52db0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b52ed0, {{369.7, 219.7}, {50.3, 44.0}}, identifier: 'day-2026-11-07', label: 'November 7, 2026', value: No notes
+                                StaticText, 0x105b52ff0, {{369.7, 219.7}, {50.3, 44.0}}, label: '7'
+                                Other, 0x105b53110, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b53230, {{20.0, 271.7}, {50.3, 44.0}}, identifier: 'day-2026-11-08', label: 'November 8, 2026', value: No notes
+                                StaticText, 0x105b53350, {{20.0, 271.7}, {50.3, 44.0}}, label: '8'
+                                Other, 0x105b53470, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b53590, {{78.3, 271.7}, {50.3, 44.0}}, identifier: 'day-2026-11-09', label: 'November 9, 2026', value: No notes
+                                StaticText, 0x105b536b0, {{78.3, 271.7}, {50.3, 44.0}}, label: '9'
+                                Other, 0x105b537d0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b538f0, {{136.7, 271.7}, {50.3, 44.0}}, identifier: 'day-2026-11-10', label: 'November 10, 2026', value: No notes
+                                StaticText, 0x105b53a10, {{136.7, 271.7}, {50.3, 44.0}}, label: '10'
+                                Other, 0x105b53b30, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b53c50, {{195.0, 271.7}, {50.0, 44.0}}, identifier: 'day-2026-11-11', label: 'November 11, 2026', value: No notes
+                                StaticText, 0x105b53d70, {{195.0, 271.7}, {50.0, 44.0}}, label: '11'
+                                Other, 0x105b53e90, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b53fb0, {{253.0, 271.7}, {50.3, 44.0}}, identifier: 'day-2026-11-12', label: 'November 12, 2026', value: No notes
+                                StaticText, 0x105b540d0, {{253.0, 271.7}, {50.3, 44.0}}, label: '12'
+                                Other, 0x105b541f0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b54310, {{311.3, 271.7}, {50.3, 44.0}}, identifier: 'day-2026-11-13', label: 'November 13, 2026', value: No notes
+                                StaticText, 0x105b54430, {{311.3, 271.7}, {50.3, 44.0}}, label: '13'
+                                Other, 0x105b54550, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b54670, {{369.7, 271.7}, {50.3, 44.0}}, identifier: 'day-2026-11-14', label: 'November 14, 2026', value: No notes
+                                StaticText, 0x105b54790, {{369.7, 271.7}, {50.3, 44.0}}, label: '14'
+                                Other, 0x105b548b0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b549d0, {{20.0, 323.7}, {50.3, 44.0}}, identifier: 'day-2026-11-15', label: 'November 15, 2026', value: No notes
+                                StaticText, 0x105b54af0, {{20.0, 323.7}, {50.3, 44.0}}, label: '15'
+                                Other, 0x105b54c10, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b54d30, {{78.3, 323.7}, {50.3, 44.0}}, identifier: 'day-2026-11-16', label: 'November 16, 2026', value: No notes
+                                StaticText, 0x105b54e50, {{78.3, 323.7}, {50.3, 44.0}}, label: '16'
+                                Other, 0x105b54f70, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b55090, {{136.7, 323.7}, {50.3, 44.0}}, identifier: 'day-2026-11-17', label: 'November 17, 2026', value: No notes
+                                StaticText, 0x105b551b0, {{136.7, 323.7}, {50.3, 44.0}}, label: '17'
+                                Other, 0x105b552d0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b553f0, {{195.0, 323.7}, {50.0, 44.0}}, identifier: 'day-2026-11-18', label: 'November 18, 2026', value: No notes
+                                StaticText, 0x105b55510, {{195.0, 323.7}, {50.0, 44.0}}, label: '18'
+                                Other, 0x105b55630, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b55750, {{253.0, 323.7}, {50.3, 44.0}}, identifier: 'day-2026-11-19', label: 'November 19, 2026', value: No notes
+                                StaticText, 0x105b55870, {{253.0, 323.7}, {50.3, 44.0}}, label: '19'
+                                Other, 0x105b55990, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b55ab0, {{311.3, 323.7}, {50.3, 44.0}}, identifier: 'day-2026-11-20', label: 'November 20, 2026', value: No notes
+                                StaticText, 0x105b55bd0, {{311.3, 323.7}, {50.3, 44.0}}, label: '20'
+                                Other, 0x105b55cf0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b55e10, {{369.7, 323.7}, {50.3, 44.0}}, identifier: 'day-2026-11-21', label: 'November 21, 2026', value: No notes
+                                StaticText, 0x105b55f30, {{369.7, 323.7}, {50.3, 44.0}}, label: '21'
+                                Other, 0x105b56050, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b56170, {{20.0, 375.7}, {50.3, 44.0}}, identifier: 'day-2026-11-22', label: 'November 22, 2026', value: No notes
+                                StaticText, 0x105b56290, {{20.0, 375.7}, {50.3, 44.0}}, label: '22'
+                                Other, 0x105b563b0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b564d0, {{78.3, 375.7}, {50.3, 44.0}}, identifier: 'day-2026-11-23', label: 'November 23, 2026', value: No notes
+                                StaticText, 0x105b565f0, {{78.3, 375.7}, {50.3, 44.0}}, label: '23'
+                                Other, 0x105b56710, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b56830, {{136.7, 375.7}, {50.3, 44.0}}, identifier: 'day-2026-11-24', label: 'November 24, 2026', value: No notes
+                                StaticText, 0x105b56950, {{136.7, 375.7}, {50.3, 44.0}}, label: '24'
+                                Other, 0x105b56a70, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b56b90, {{195.0, 375.7}, {50.0, 44.0}}, identifier: 'day-2026-11-25', label: 'November 25, 2026', value: No notes
+                                StaticText, 0x105b56cb0, {{195.0, 375.7}, {50.0, 44.0}}, label: '25'
+                                Other, 0x105b56dd0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b56ef0, {{253.0, 375.7}, {50.3, 44.0}}, identifier: 'day-2026-11-26', label: 'November 26, 2026', value: No notes
+                                StaticText, 0x105b57010, {{253.0, 375.7}, {50.3, 44.0}}, label: '26'
+                                Other, 0x105b57130, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b57250, {{311.3, 375.7}, {50.3, 44.0}}, identifier: 'day-2026-11-27', label: 'November 27, 2026', value: No notes
+                                StaticText, 0x105b57370, {{311.3, 375.7}, {50.3, 44.0}}, label: '27'
+                                Other, 0x105b57490, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b57700, {{369.7, 375.7}, {50.3, 44.0}}, identifier: 'day-2026-11-28', label: 'November 28, 2026', value: No notes
+                                StaticText, 0x105b57820, {{369.7, 375.7}, {50.3, 44.0}}, label: '28'
+                                Other, 0x105b57940, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b57a60, {{20.0, 427.7}, {50.3, 44.0}}, identifier: 'day-2026-11-29', label: 'November 29, 2026', value: No notes
+                                StaticText, 0x105b57b80, {{20.0, 427.7}, {50.3, 44.0}}, label: '29'
+                                Other, 0x105b57ca0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Button, 0x105b57dc0, {{78.3, 427.7}, {50.3, 44.0}}, identifier: 'day-2026-11-30', label: 'November 30, 2026', value: No notes
+                                StaticText, 0x105b57ee0, {{78.3, 427.7}, {50.3, 44.0}}, label: '30'
+                                Other, 0x105b58000, {{0.0, 0.0}, {0.0, 0.0}}
+                            StaticText, 0x105b58320, {{20.0, 491.7}, {55.3, 24.0}}, label: 'Today'
+                            Button, 0x105b58440, {{20.0, 523.7}, {400.0, 86.3}}, label: 'Weekend Plan. Coffee near the trail Saturday morning, then the market on the way back.
+
+Sunday stays open unless the weather turns. If it does, the afternoon goes to the book and the next trip.'
+                              StaticText, 0x105b58560, {{20.0, 535.7}, {112.3, 20.3}}, label: 'Weekend Plan'
+                              StaticText, 0x105b58680, {{20.0, 560.0}, {400.0, 38.0}}, label: 'Coffee near the trail Saturday morning, then the market on the way back.  Sunday stays open unless the weather turns. If it does, the afternoon goes to the book and the next trip.'
+                            Button, 0x105b587a0, {{20.0, 610.7}, {400.0, 66.0}}, label: 'I think Saturday should stay pretty simple. Start early, grab coffee near the trail, and hike before it gets too warm.
+
+After that I want to stop at the market and pick up a few things for dinner.
+
+Sunday can stay open. If the weather changes, I'll use the afternoon to finish the book and plan the next trip.'
+                              StaticText, 0x105b58a10, {{20.0, 610.7}, {400.0, 66.0}}, label: 'I think Saturday should stay pretty simple. Start early, grab coffee near the trail, and hike before it gets too warm.  After that I want to stop at the market and pick up a few things for dinner.  Sunday can stay open. If the weather changes, I'll use the afternoon to finish the book and plan the next trip.'
+                            Button, 0x105b58c80, {{20.0, 677.3}, {400.0, 86.3}}, label: 'Japan Trip. Before we book
+
+A few things to settle before we start reserving anything.
+
+Unchecked, Choose travel dates
+Checked, Compare flights
+Unchecked, Reserve hotels
+Unchecked, Book rail passes
+
+Route
+
+1. Tokyo — 4 nights
+2. Kyoto — 3 nights
+3. Osaka — 2 nights
+
+Pack
+
+Bullet, Rain jacket
+Bullet, Camera
+Bullet, Portable charger'
+                              StaticText, 0x105b59050, {{20.0, 689.3}, {83.3, 20.3}}, label: 'Japan Trip'
+                              StaticText, 0x105b59170, {{20.0, 713.7}, {392.0, 38.0}}, label: 'Before we book  A few things to settle before we start reserving anything.  ○ Choose travel dates  ✓ Compare flights  ○ Reserve hotels  ○ Book rail passes  Route  1. Tokyo — 4 nights  2. Kyoto — 3 nights  3. Osaka — 2 nights  Pack  • Rain jacket  • Camera  • Portable charger'
+                Other, 0x105b594d0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x105b595f0, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x105c19610, pid: 79225, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x1053142d0, pid: 79225, label: 'As Told'
+  }

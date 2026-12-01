@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate 'label CONTAINS[c] "Alaska trip idea"'
+      ↪︎Find: First Match

@@ -1,0 +1,7 @@
+AT017 typed=Optional("Milk\nEggs\nBread") focused=true
+AT017 viaMenu=true menuVisible=4 selectAllDone
+AT017 converted=Optional("- Milk\n- Eggs\n- Bread") focused=true menuItemsAfterConvert=0 labels=[]
+AT017 undo1=Optional("- Milk\n- Eggs\n- Bread")
+AT017 undo2=Optional("Milk\nEggs\nBread")
+AT017 undo3=Optional("Milk\nEggs\nBrea")
+AT017 undo4=Optional("Milk\nEggs\nBre")

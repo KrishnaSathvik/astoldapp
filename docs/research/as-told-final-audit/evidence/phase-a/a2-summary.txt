@@ -1,0 +1,4 @@
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-11 23:56:05.396.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 78.474 (78.478) seconds
+Test Suite 'Selected tests' failed at 2026-11-11 23:56:05.397.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 78.474 (78.479) seconds

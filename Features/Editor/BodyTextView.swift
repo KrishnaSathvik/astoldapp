@@ -172,13 +172,12 @@ struct BodyTextView: UIViewRepresentable {
         let page = NotePageView(textView: tv)
         page.placeholderText = bodyPlaceholder
         let field = page.header.titleField
-        field.delegate = context.coordinator
+        // Its own delegate, not the body's: none of the body's structure handling applies to a title.
+        field.delegate = context.coordinator.titleEditing
         field.keyboardAppearance = keyboardAppearance   // same reasoning as the body's, above
         field.text = title.wrappedValue
-        field.isEnabled = isEditable
-        field.addTarget(context.coordinator,
-                        action: #selector(Coordinator.titleChanged(_:)),
-                        for: .editingChanged)
+        field.isEditable = isEditable
+        field.isSelectable = isEditable
         page.refreshPlaceholder()
         context.coordinator.page = page
         return page
@@ -247,7 +246,7 @@ struct BodyTextView: UIViewRepresentable {
 
     /// The title half of `updateUIView`: value, enabled state, keyboard appearance, and the same
     /// two-way focus dance the body does one method up.
-    private func updateTitle(_ field: UITextField, context: Context) {
+    private func updateTitle(_ field: NoteTitleTextView, context: Context) {
         // While the writer is in the field, the field's own text is the truth. Assigning `text` here
         // would not only overwrite what they typed, it would move the caret to the end of whatever
         // replaced it — so a model that echoed back a normalized title turned a space into a jump.
@@ -255,7 +254,10 @@ struct BodyTextView: UIViewRepresentable {
         if !field.isFirstResponder, field.text != title.wrappedValue {
             field.text = title.wrappedValue
         }
-        if field.isEnabled != isEditable { field.isEnabled = isEditable }
+        if field.isEditable != isEditable {
+            field.isEditable = isEditable
+            field.isSelectable = isEditable
+        }
         if field.keyboardAppearance != keyboardAppearance {
             field.keyboardAppearance = keyboardAppearance
             if field.isFirstResponder { field.reloadInputViews() }
@@ -270,12 +272,12 @@ struct BodyTextView: UIViewRepresentable {
             }
         } else if (!wantsFocus || !isEditable), field.isFirstResponder {
             DispatchQueue.main.async {
-                if !wantsFocus || !field.isEnabled, field.isFirstResponder { field.resignFirstResponder() }
+                if !wantsFocus || !field.isEditable, field.isFirstResponder { field.resignFirstResponder() }
             }
         }
     }
 
-    final class Coordinator: NSObject, UITextViewDelegate, UITextFieldDelegate, UIGestureRecognizerDelegate {
+    final class Coordinator: NSObject, UITextViewDelegate, UIGestureRecognizerDelegate {
         var parent: BodyTextView
         /// True only while `makeUIView` gives the new view its first text.
         var isConfiguring = false
@@ -296,6 +298,10 @@ struct BodyTextView: UIViewRepresentable {
         /// Return/Backspace handling that produced it.
         private var isApplyingEdit = false
         init(_ parent: BodyTextView) { self.parent = parent }
+
+        /// The title's delegate. A separate object because the title is a text view too, and every
+        /// `UITextViewDelegate` method on this coordinator is about the body.
+        lazy var titleEditing = TitleEditing(self)
 
         /// The table cards on the page, and where they sit. Reading only — see `TableCardPresenter`.
         let tableCards = TableCardPresenter()
@@ -400,7 +406,9 @@ struct BodyTextView: UIViewRepresentable {
             let codeHeights = codeCards.plan(for: tv, sourceLines: sourceLines)
             StructuredTextStyler.apply(to: tv.textStorage,
                                        textColor: UIColor(Color.ds.textPrimary),
-                                       secondaryColor: UIColor(Color.ds.textTertiary),
+                                       // Visible fences and table pipes are markers, and every
+                                       // marker is `TextSecondary` (docs/03 §4.7, B3).
+                                       secondaryColor: UIColor(Color.ds.textSecondary),
                                        checkedTextColor: UIColor(Color.ds.textSecondary),
                                        linkColor: UIColor(Color.ds.link),
                                        availableWidth: tv.textContainer.size.width
@@ -511,7 +519,10 @@ struct BodyTextView: UIViewRepresentable {
                 for: doc.lines[index].kind,
                 isFirstLine: index == 0,
                 textColor: UIColor(Color.ds.textPrimary),
-                checkedTextColor: UIColor(Color.ds.textSecondary)
+                checkedTextColor: UIColor(Color.ds.textSecondary),
+                // The same gutter the styler gave the note, or the caret on an empty item sits at
+                // a different edge from the words above it.
+                gutter: StructuredTextStyle.listIndent(for: doc)
             )
         }
 
@@ -536,17 +547,25 @@ struct BodyTextView: UIViewRepresentable {
             // the property alone still rewrites hidden table rules during Undo. Refresh the
             // active controller for this programmatic replacement, then restore typing policy.
             let smartDashes = tv.smartDashesType
-            let activeField = firstResponder(in: tv.window ?? tv) as? UITextField
+            let responder = firstResponder(in: tv.window ?? tv)
+            let activeField = responder as? UITextField
+            // The title is a text view since B5; it is handled exactly as the field was.
+            let activeTitle = responder as? NoteTitleTextView
             let fieldSmartDashes = activeField?.smartDashesType
+            let titleSmartDashes = activeTitle?.smartDashesType
             tv.smartDashesType = .no
             activeField?.smartDashesType = .no
+            activeTitle?.smartDashesType = .no
             if tv.isFirstResponder { tv.reloadInputViews() }
             activeField?.reloadInputViews()
+            activeTitle?.reloadInputViews()
             tv.replace(range, withText: edit.string)
             tv.smartDashesType = smartDashes
             if let fieldSmartDashes { activeField?.smartDashesType = fieldSmartDashes }
+            if let titleSmartDashes { activeTitle?.smartDashesType = titleSmartDashes }
             if tv.isFirstResponder { tv.reloadInputViews() }
             activeField?.reloadInputViews()
+            activeTitle?.reloadInputViews()
             isApplyingEdit = false
             undoManager?.enableUndoRegistration()
 
@@ -846,26 +865,7 @@ struct BodyTextView: UIViewRepresentable {
 
         // MARK: Title
 
-        @objc func titleChanged(_ field: UITextField) {
-            let value = field.text ?? ""
-            if parent.title.wrappedValue != value { parent.title.wrappedValue = value }
-        }
-
-        func textFieldDidBeginEditing(_ field: UITextField) {
-            if !parent.titleFocused.wrappedValue { parent.titleFocused.wrappedValue = true }
-        }
-
-        func textFieldDidEndEditing(_ field: UITextField) {
-            if parent.titleFocused.wrappedValue { parent.titleFocused.wrappedValue = false }
-            parent.titleEditingEnded()
-        }
-
-        /// Done on the title hands the caret to the body — the note's title is one line, and the next
-        /// thing the writer wants is the note.
-        func textFieldShouldReturn(_ field: UITextField) -> Bool {
-            page?.textView.becomeFirstResponder()
-            return false
-        }
+        // The title's editing lives in `TitleEditing`, below.
 
         // MARK: Checkbox tapping
 
@@ -909,10 +909,13 @@ struct BodyTextView: UIViewRepresentable {
         func checkboxLine(in tv: UITextView, at point: CGPoint) -> MarkupDocument.Line? {
             let inset = tv.textContainerInset
             let local = CGPoint(x: point.x - inset.left, y: point.y - inset.top)
-            guard local.x <= StructuredTextStyle.checkboxHitWidth else { return nil }
-
             let doc = MarkupDocument(tv.text)
             guard !doc.lines.isEmpty else { return nil }
+            // Never narrower than the gutter the ring is drawn in: at the accessibility sizes the
+            // gutter outgrows 44 points, and a ring the reader can see must be a ring they can tick.
+            let hitWidth = max(StructuredTextStyle.checkboxHitWidth,
+                               StructuredTextStyle.listIndent(for: doc))
+            guard local.x <= hitWidth else { return nil }
             let glyphIndex = tv.layoutManager.glyphIndex(for: local, in: tv.textContainer)
             let charIndex = tv.layoutManager.characterIndexForGlyph(at: glyphIndex)
             let anchor = doc.lineIndex(containingSource: charIndex)
@@ -1345,5 +1348,54 @@ extension UITextView {
               let end = position(from: start, offset: range.length)
         else { return nil }
         return textRange(from: start, to: end)
+    }
+}
+
+
+extension BodyTextView.Coordinator {
+    /// Editing the title (B5). The same contract the one-line field had — the model follows every
+    /// keystroke, focus is two-way, the title is tidied only on the way out, and Return hands the caret
+    /// to the body — on a title that wraps instead of truncating.
+    final class TitleEditing: NSObject, UITextViewDelegate {
+        private unowned let owner: BodyTextView.Coordinator
+        init(_ owner: BodyTextView.Coordinator) { self.owner = owner }
+
+        /// Return goes on to the note; any other line break becomes a space (`NoteTitleRules`). The
+        /// replacement is made through `UITextInput`, so it is one ordinary edit for Undo.
+        func textView(_ tv: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+            if NoteTitleRules.isReturn(text) {
+                owner.page?.textView.becomeFirstResponder()
+                return false
+            }
+            let allowed = NoteTitleRules.insertion(text)
+            guard allowed != text else { return true }
+            if let start = tv.position(from: tv.beginningOfDocument, offset: range.location),
+               let end = tv.position(from: start, offset: range.length),
+               let textRange = tv.textRange(from: start, to: end) {
+                tv.replace(textRange, withText: allowed)
+            }
+            return false
+        }
+
+        func textViewDidChange(_ tv: UITextView) {
+            (tv as? NoteTitleTextView)?.refreshPlaceholder()
+            let value = tv.text ?? ""
+            if owner.parent.title.wrappedValue != value { owner.parent.title.wrappedValue = value }
+            owner.page?.titleDidChange()
+        }
+
+        func textViewDidChangeSelection(_ tv: UITextView) {
+            owner.page?.revealTitleCaret()
+        }
+
+        func textViewDidBeginEditing(_ tv: UITextView) {
+            if !owner.parent.titleFocused.wrappedValue { owner.parent.titleFocused.wrappedValue = true }
+            owner.page?.revealTitleCaret()
+        }
+
+        func textViewDidEndEditing(_ tv: UITextView) {
+            if owner.parent.titleFocused.wrappedValue { owner.parent.titleFocused.wrappedValue = false }
+            owner.parent.titleEditingEnded()
+        }
     }
 }

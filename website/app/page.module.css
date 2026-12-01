@@ -1,167 +1,171 @@
-/* Composition that belongs to the homepage story and nowhere else. */
-
-.afterLink {
-  display: inline-block;
-  margin-top: clamp(22px, 2.4vw, 30px);
+.hero {
+  padding-top: clamp(36px, 5vw, 72px);
+  padding-bottom: clamp(20px, 3vw, 36px);
 }
 
-/* The one line that closes a section, under whatever proved it. It inherits its
-   alignment: inside a centred `SectionIntro` it centres, and on its own under a
-   left-aligned section it stays on the section's left edge rather than drifting
-   into the middle of the page. */
-.coda {
-  margin: clamp(26px, 3vw, 36px) 0 0;
-  max-width: 36rem;
+.heroCopy {
+  max-width: 38rem;
+}
+
+.heroCopy :global(.lede) {
+  margin-top: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+  margin-top: 1.55rem;
+}
+
+.stage {
+  margin-top: clamp(32px, 4.4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  justify-items: center;
+  align-items: center;
+}
+
+/* The window takes the row. The phone stays a companion, not a second full-bleed device. */
+.stage > :first-child {
+  width: 100%;
+  max-width: none;
+}
+
+.stage > :last-child {
+  width: min(100%, 260px);
+}
+
+.ways {
+  margin-top: clamp(28px, 3.6vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 56px);
+}
+
+.way {
+  min-width: 0;
+}
+
+.way h3 {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 2vw, 1.7rem);
+}
+
+.way p {
+  margin-top: 0.45rem;
+  max-width: 28rem;
   color: var(--ink-soft);
   font-size: var(--body-sm);
-  line-height: 1.62;
 }
 
-/* A quiet coda under a claim: the boundary on what was just said. Deliberately
-   not a card — the limit is part of the same paragraph of thought, not a
-   warning box beside it. */
-.aside {
-  margin-top: clamp(20px, 2.2vw, 26px);
-  padding-left: 1rem;
-  border-left: 2px solid color-mix(in srgb, var(--accent) 28%, transparent);
-  color: var(--muted);
-  font-size: var(--body-xs);
-  line-height: 1.62;
-  max-width: 34rem;
+.more {
+  margin-top: clamp(28px, 3.4vw, 40px);
 }
 
-/* --- 3 · Voice ------------------------------------------------------------ */
+.shape {
+  margin-top: clamp(28px, 3.4vw, 40px);
+}
 
-/* Four principles, stacked in the copy column. Three of them replaced a row of
-   five language chips; a chip row is read as a list of what is allowed, and a
-   sentence about behaviour cannot be. */
-.principles {
-  margin: clamp(24px, 2.8vw, 32px) 0 0;
+.find {
   display: grid;
-  gap: 0;
-  border-top: 1px solid var(--line);
-}
-
-.principles > div {
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.principles dt {
-  font-size: var(--body-sm);
-  font-weight: 620;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.principles dd {
-  margin: 0.2rem 0 0;
-  color: var(--muted);
-  font-size: var(--body-xs);
-  line-height: 1.5;
-}
-
-/* --- 4 · Writing ---------------------------------------------------------- */
-
-/* Four labels, two up. The nine-chip vocabulary row this replaced was a
-   feature list pretending to be a picture of the editor. */
-.labels {
-  margin: clamp(24px, 2.8vw, 32px) 0 0;
-  display: grid;
-  gap: clamp(18px, 2.2vw, 26px) clamp(24px, 3vw, 36px);
-}
-
-@media (min-width: 560px) {
-  .labels {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.labels dt {
-  font-size: var(--body-sm);
-  font-weight: 620;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.labels dd {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
-  font-size: var(--body-xs);
-  line-height: 1.5;
-}
-
-/* --- 5 · Paste + code ----------------------------------------------------- */
-
-/* Media-first on a wide screen, which is the one composition the splits above
-   and below don't use. */
-.pasteGrid {
-  display: grid;
-  gap: clamp(32px, 4vw, 60px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
   align-items: center;
 }
 
-@media (min-width: 940px) {
-  .pasteGrid {
-    grid-template-columns: auto 1fr;
-  }
+.find > * {
+  min-width: 0;
 }
 
-.pasteCopy {
-  max-width: var(--measure);
+.findLede {
+  margin-top: 0.9rem;
 }
 
-/* `lede` is a global class here, so it has to be escaped out of the module —
-   an unqualified `.lede` hashes to a local name and silently matches nothing,
-   which is why these headings sat flush against their first paragraph. */
-.pasteCopy :global(.lede) {
-  margin-top: 1.05rem;
-}
-
-/* Paste and code are one argument — *the shape you copied survives* — so code is
-   a second movement inside this section rather than another band down the
-   page. Media on the right, against the paste grid's media on the left. */
-.codeSplit {
+.facts {
   display: grid;
-  gap: clamp(32px, 4vw, 60px);
-  align-items: center;
-  margin-top: clamp(48px, 5vw, 76px);
-  padding-top: clamp(40px, 4.4vw, 64px);
+  gap: 1.15rem;
+  margin-top: 1.35rem;
+}
+
+.facts h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.35rem;
+}
+
+.facts p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: var(--body-sm);
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  margin-top: clamp(28px, 3vw, 36px);
+}
+
+.platform {
+  padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
 
-@media (min-width: 940px) {
-  .codeSplit {
-    grid-template-columns: 1fr auto;
+.platform h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+}
+
+.platform p {
+  margin-top: 0.55rem;
+  max-width: 32rem;
+  color: var(--ink-soft);
+  font-size: var(--body-sm);
+}
+
+.platform :global(.textlink) {
+  display: inline-block;
+  margin-top: 0.9rem;
+}
+
+.sync {
+  margin-top: 1.6rem;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: var(--body-sm);
+}
+
+/* Portrait tablets were falling through the desktop breakpoints and keeping the
+   phone stack: a 336px device on the left of a 768px row. These kick in once
+   two columns can each hold a readable block. */
+@media (min-width: 640px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .platforms {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
-/* The retained-recording state was a drawn two-line card here from 2026-08-29 to
-   2026-09-01 (`.reliability` / `.recovery`). It is a real capture again now, in
-   a `ProductSplit` at `md`, so nothing homepage-specific is left to style. */
-
-/* --- 9 · Share + privacy -------------------------------------------------- */
-
-/* What leaves the phone, and what doesn't — one section, two columns, no
-   device. Share was a full band with a centred paragraph and privacy was
-   another one below it; between them they spent 800px saying that As Told does
-   very little. Side by side they read as the pair they are. */
-.trust {
-  display: grid;
-  gap: clamp(40px, 5vw, 72px);
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .trust {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 740px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 268px);
+    justify-items: stretch;
   }
-}
 
-.trustCopy {
-  max-width: var(--measure);
-}
+  .stage > :last-child {
+    width: 100%;
+  }
 
-.trustCopy :global(.lede) {
-  margin-top: 1.05rem;
+  .find {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
 }

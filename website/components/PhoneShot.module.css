@@ -39,6 +39,12 @@
   --device-w: 510px;
 }
 
+/* Homepage hero, beside a Mac window. Same height, roughly, so the pair reads
+   as one composition. */
+.companion {
+  --device-w: 268px;
+}
+
 .shot {
   width: 100%;
   height: auto;
@@ -92,6 +98,8 @@
   align-items: center;
   gap: 1rem;
   flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
   width: min(100%, var(--device-w, 300px));
 }
 

@@ -13,6 +13,7 @@ final class MacBodyEditorActions {
     fileprivate var commitAndRead: (() -> String?)?
     fileprivate var editingCaret: (() -> Int?)?
     fileprivate var insertVoice: ((String, Int) -> Bool)?
+    fileprivate var focusBody: (() -> Void)?
 
     /// Called whenever the caret or the text moves, so the toolbar can show the style under the caret.
     var onSelectionChange: (() -> Void)?
@@ -35,6 +36,9 @@ final class MacBodyEditorActions {
     /// in the body, and voice then appends to the end (`docs/04-voice-transcription.md` §8).
     func voiceCaret() -> Int? { editingCaret?() }
 
+    /// Moves keyboard focus to the body, keeping its own selection — Return in the title (B6).
+    func focusBodyText() { focusBody?() }
+
     /// Insert a transcript at a UTF-16 offset as **one** undoable edit (`docs/10-voice-v2.md` §15),
     /// leaving the caret after it. Returns `false` when no text view is attached any more, so the
     /// caller can fall back to writing the stored note.
@@ -46,6 +50,11 @@ final class MacBodyEditorActions {
 /// AppKit NSTextView body editor for Mac.
 /// Backing store holds raw source; DocumentAction owns structural edits; styler paints attributes only.
 struct MacBodyTextView: NSViewRepresentable {
+    /// The ink for source the reader still reads while editing — a table's pipes, an empty code
+    /// block's fences. `textSecondary`, as on iPhone (docs/03 §4.7, B3): legacy `textTertiary` measured
+    /// 2.52:1 on the page, under the 4.5:1 readable text needs (B7, 2026-11-24).
+    static let sourceMarkerInk = Color.ds.textSecondary
+
     @Binding var text: String
     var minHeight: CGFloat
     var actions: MacBodyEditorActions? = nil
@@ -174,6 +183,10 @@ struct MacBodyTextView: NSViewRepresentable {
                 guard let tv = self?.textView, tv.window?.firstResponder === tv else { return nil }
                 return tv.selectedRange().location
             }
+            actions.focusBody = { [weak self] in
+                guard let tv = self?.textView, tv.isEditable else { return }
+                tv.window?.makeFirstResponder(tv)
+            }
             actions.insertVoice = { [weak self] transcript, offset in
                 guard let self, let tv = self.textView else { return false }
                 self.tableCards.commitActiveCellEdits()
@@ -218,7 +231,7 @@ struct MacBodyTextView: NSViewRepresentable {
             MacStructuredTextStyler.apply(
                 to: tv.textStorage!,
                 textColor: NSColor(Color.ds.textPrimary),
-                secondaryColor: NSColor(Color.ds.textTertiary),
+                secondaryColor: NSColor(MacBodyTextView.sourceMarkerInk),
                 checkedTextColor: NSColor(Color.ds.textSecondary),
                 linkColor: NSColor(Color.ds.link),
                 codeTokens: MacCodeBlockView.dsPalette.tokens,

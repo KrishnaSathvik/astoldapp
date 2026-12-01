@@ -15,8 +15,8 @@ configs:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "1.3.0"
+    CURRENT_PROJECT_VERSION: "4"
     GENERATE_INFOPLIST_FILE: YES
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     # Apple Developer team (paid Individual membership). Required for the App Attest entitlement —
@@ -26,8 +26,8 @@ settings:
     CODE_SIGN_STYLE: Automatic
     # Optional iCloud sync (M5). ON since 2026-10-12, when the development profiles gained the
     # iCloud.com.astold.app container. Setting both back to "" builds without iCloud entitlements, and
-    # Settings then says sync isn't set up in this build. The Mac file's push environment is
-    # development only; production is a deferred Release gate (docs/11-unified-mac-ios.md §4).
+    # Settings then says sync isn't set up in this build. Release iCloud entitlements on both
+    # platforms use the production push environment. Debug stays on development.
     ICLOUD_SYNC_SUFFIX: ".iCloud"
     ICLOUD_SYNC_CONDITION: "ICLOUD_SYNC"
 targets:
@@ -81,10 +81,13 @@ targets:
         # App Attest environment must match the relay's APP_ATTEST_PRODUCTION flag.
         Debug:
           CODE_SIGN_ENTITLEMENTS: App/Yourly.Debug$(ICLOUD_SYNC_SUFFIX).entitlements
+          CODE_SIGN_IDENTITY: "Apple Development"
         Beta:
           CODE_SIGN_ENTITLEMENTS: App/Yourly.Release$(ICLOUD_SYNC_SUFFIX).entitlements
+          CODE_SIGN_IDENTITY: "Apple Development"
         Release:
           CODE_SIGN_ENTITLEMENTS: App/Yourly.Release$(ICLOUD_SYNC_SUFFIX).entitlements
+          CODE_SIGN_IDENTITY: "Apple Development"
 
   # Native macOS companion — not Catalyst, not "Designed for iPhone".
   # Bundle ID is provisional pending App Store Connect universal-purchase linkage approval
@@ -176,21 +179,29 @@ targets:
         INFOPLIST_KEY_CFBundleName: "As Told"
         INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © As Told"
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record your voice to add a note by speaking."
-        CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
-        # iOS-only single-size App Icon; Mac uses a generated placeholder until a Mac iconset lands.
+        # Release and Beta. Debug overrides this back to the development push environment.
+        CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.Release$(ICLOUD_SYNC_SUFFIX).entitlements
+        # Same AppIcon asset as iPhone. The catalog carries the 1024 tile for iOS and Mac.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
-        # Debug reads a loopback relay from user defaults instead; Release has no approved relay.
+        # Debug reads a loopback relay from user defaults instead; Release and Beta set their own below.
         MAC_VOICE_RELAY_URL: ""
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(ICLOUD_SYNC_CONDITION)"
       configs:
         Debug:
           CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
+          CODE_SIGN_IDENTITY: "Apple Development"
         Beta:
-          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.Release$(ICLOUD_SYNC_SUFFIX).entitlements
+          CODE_SIGN_IDENTITY: "Apple Development"
           # Isolated staging relay (RELAY_ROLE=beta, Sandbox App Store identity only).
           MAC_VOICE_RELAY_URL: "https://as-told-relay-staging.fly.dev"
         Release:
-          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac$(ICLOUD_SYNC_SUFFIX).entitlements
+          CODE_SIGN_ENTITLEMENTS: Mac/AsToldMac.Release$(ICLOUD_SYNC_SUFFIX).entitlements
+          # Production relay (Mac voice enabled 2026-12-01, release v5): Apple-signed AppTransaction,
+          # Production or its App Review Sandbox mirror only (RULES.md §3).
+          MAC_VOICE_RELAY_URL: "https://as-told-relay.fly.dev"
+          CODE_SIGN_IDENTITY: "Apple Development"
 
   YourlyTests:
     type: bundle.unit-test
@@ -239,6 +250,8 @@ targets:
       - path: Tests/YourlyTests/VoicePauseResumeTests.swift
       - path: Tests/YourlyTests/VoiceRecorderLifecycleTests.swift
       - path: Tests/YourlyTests/VoiceRecoveryTests.swift
+      - path: Tests/YourlyTests/InterruptedRecordingRecoveryTests.swift
+      - path: Tests/YourlyTests/FailedSaveDraftTests.swift
       - path: Tests/YourlyTests/VoiceStructureTests.swift
       - path: Tests/YourlyTests/TranscriptInsertionTests.swift
       - path: Tests/YourlyTests/TranscriptionServiceTests.swift

@@ -1,0 +1,37 @@
+Attributes: Application, 0x106952bb0, pid: 70182, label: 'As Told'
+Element subtree:
+ →Application, 0x106952bb0, pid: 70182, label: 'As Told'
+    Window (Main), 0x106952710, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x106955100, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x106955220, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1069537a0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1069503f0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x106955340, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x106955460, {{0.0, 20.0}, {375.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                  Other, 0x106955580, {{20.0, 24.0}, {36.0, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                    Other, 0x1069556a0, {{20.0, 24.0}, {36.0, 36.0}}
+                      Button, 0x1069557c0, {{28.0, 24.0}, {20.5, 36.0}}, identifier: 'chevron.left', label: 'Back to notes'
+                  Other, 0x1069558e0, {{104.0, 34.0}, {166.5, 16.0}}
+                    Other, 0x106955a00, {{104.0, 34.0}, {166.5, 16.0}}
+                      StaticText, 0x106955b20, {{104.0, 34.0}, {166.5, 16.0}}, label: 'Last edited November 4, 2026 at 09:41'
+                  Other, 0x106955c40, {{319.0, 24.0}, {36.0, 36.0}}, identifier: 'Share', label: 'Share note'
+                    Other, 0x106955d60, {{319.0, 24.0}, {36.0, 36.0}}
+                      Button, 0x106955e80, {{323.0, 24.0}, {28.5, 36.0}}, identifier: 'Share', label: 'Share note'
+                Other, 0x106955fa0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1069560c0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x1069561e0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x106956300, {{0.0, 0.0}, {375.0, 667.0}}
+                        Other, 0x106956420, {{20.0, 90.0}, {335.0, 493.0}}
+                          Other, 0x106956540, {{20.0, 90.0}, {335.0, 28.0}}
+                            TextField, 0x106956660, {{20.0, 90.0}, {335.0, 28.0}}, identifier: 'Title', placeholderValue: 'Title', value: Yellowstone notes
+                          TextView, 0x106956780, {{20.0, 90.0}, {335.0, 493.0}}, value: Why winter feels d...
+                        Button, 0x1069569e0, {{165.5, 603.0}, {44.0, 44.0}}, identifier: 'mic.fill', label: 'Start recording'
+                Other, 0x106956b00, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x106956c20, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x106952bb0, pid: 70182, label: 'As Told'
+Query chain:
+ →Find: Target Application 'com.astold.app'
+  Output: {
+    Application, 0x10b1047c0, pid: 70182, label: 'As Told'
+  }

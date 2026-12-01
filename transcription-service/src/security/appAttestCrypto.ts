@@ -24,6 +24,21 @@ oyFraWVIyd/dganmrduC1bmTBGwD
 
 const APP_ATTEST_NONCE_OID = '1.2.840.113635.100.8.2';
 
+/** 16-byte AAGUID Apple puts on a development-signed attestation (`appattestdevelop`). */
+export const DEVELOPMENT_AAGUID = Buffer.from('appattestdevelop');
+/** 16-byte AAGUID Apple puts on a TestFlight or App Store attestation (`appattest` plus zero padding). */
+export const PRODUCTION_AAGUID = Buffer.concat([Buffer.from('appattest'), Buffer.alloc(7)]);
+
+/**
+ * Which attestations this relay will register.
+ * Production mode accepts only the App Store AAGUID. Otherwise both development and production pass,
+ * so a production-signed iPhone is not rejected merely because `APP_ATTEST_PRODUCTION` is false.
+ */
+export function acceptsAppAttestAAGUID(aaguid: Buffer, requireProduction: boolean): boolean {
+  if (requireProduction) return aaguid.equals(PRODUCTION_AAGUID);
+  return aaguid.equals(DEVELOPMENT_AAGUID) || aaguid.equals(PRODUCTION_AAGUID);
+}
+
 export function sha256(...parts: Buffer[]): Buffer {
   const h = createHash('sha256');
   for (const p of parts) h.update(p);
@@ -110,12 +125,9 @@ export async function verifyAttestation(params: {
   }
   if (parsed.signCount !== 0) throw new AppAttestError('initial signCount must be 0');
   const aaguid = parsed.aaguid!;
-  const devAAGUID = Buffer.from('appattestdevelop');
-  const prodAAGUID = Buffer.concat([Buffer.from('appattest'), Buffer.alloc(7)]);
-  const aaguidOK = params.requireProductionAAGUID
-    ? aaguid.equals(prodAAGUID)
-    : aaguid.equals(devAAGUID) || aaguid.equals(prodAAGUID);
-  if (!aaguidOK) throw new AppAttestError('unexpected AAGUID');
+  if (!acceptsAppAttestAAGUID(aaguid, params.requireProductionAAGUID === true)) {
+    throw new AppAttestError('unexpected AAGUID');
+  }
 
   // 4) keyId must equal the attested credentialId.
   const credentialId = parsed.credentialId!;

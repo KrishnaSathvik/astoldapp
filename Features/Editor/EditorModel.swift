@@ -10,9 +10,11 @@ final class EditorModel {
     private var saveTask: Task<Void, Never>?
     init(note: Note, context: ModelContext, store: NoteStore? = nil,
          session: EditorSaveSession? = nil) {
+        // A caller-supplied store is a test seam, and writes no recovery drafts; the real store does.
+        let drafts: FailedSaveDraftStoring = store == nil ? FileFailedSaveDrafts.forContext(context) : NoFailedSaveDrafts()
         let store = store ?? SwiftDataNoteStore(context: context)
         let session = session ?? EditorSaveSession(note: note, write: store.save,
-                                                   removeEmpty: store.discardIfEmpty)
+                                                   removeEmpty: store.discardIfEmpty, drafts: drafts)
         self.note = session.note
         self.saveSession = session
     }

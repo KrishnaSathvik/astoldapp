@@ -6,9 +6,10 @@ const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(8787),
   OPENAI_API_KEY: z.string().optional(),
-  // Kept at gpt-4o-transcribe until a benchmark run on the real corpus says otherwise — never
-  // changed because another model is newer or generically recommended (docs/benchmark/README.md).
-  TRANSCRIBE_MODEL: z.string().default('gpt-4o-transcribe'),
+  // gpt-4o-transcribe was deprecated 2026-08-26 (shutdown 2027-02-26). Production default
+  // moved to gpt-transcribe on 2026-11-26 without waiting on compareArms (RULES.md §2).
+  // A later corpus run can still compare arms; it does not hold this default.
+  TRANSCRIBE_MODEL: z.string().default('gpt-transcribe'),
   // Benchmark arm selector for the transcription instruction; see src/prompt.ts.
   TRANSCRIBE_PROMPT_VARIANT: z.string().default('punctuated'),
   MAX_AUDIO_BYTES: z.coerce.number().int().positive().default(26_214_400),
@@ -191,11 +192,32 @@ function validateMacConfig(c: Config): void {
     if (identities.length === 0) {
       throw new Error('MAC_APP_IDENTITIES must allowlist at least one Production identity in production.');
     }
-    if (c.RELAY_ROLE === 'production' && identities.some((i) => i.environment !== 'Production')) {
-      throw new Error('Sandbox Mac identities are only accepted with RELAY_ROLE=beta.');
+    if (c.RELAY_ROLE === 'production') {
+      // Apple's App Review runs a submitted build in the Sandbox environment, so the production relay
+      // may accept Sandbox — but only as the mirror of a shipping Production identity (same bundle id,
+      // same appAppleId). A Sandbox-only or different-app Sandbox entry belongs on a beta relay.
+      // Every transaction is still Apple-signed and verified (appIdentity.ts); nothing unsigned passes.
+      const production = identities.filter((i) => i.environment === 'Production');
+      if (production.length === 0) {
+        throw new Error('MAC_APP_IDENTITIES must allowlist at least one Production identity in production.');
+      }
+      const unpaired = identities.filter(
+        (i) =>
+          i.environment === 'Sandbox' &&
+          !production.some((p) => p.bundleId === i.bundleId && p.appAppleId === i.appAppleId),
+      );
+      if (unpaired.length > 0) {
+        throw new Error(
+          'On a production relay a Sandbox Mac identity must mirror a Production identity (same bundle id and ' +
+            'appAppleId, for App Review); other Sandbox identities need RELAY_ROLE=beta.',
+        );
+      }
     }
     if (iapSet === 0) {
       throw new Error('Mac voice in production requires the App Store Server API In-App Purchase key (APPLE_IAP_*).');
+    }
+    if (identities.some((i) => i.bundleId !== c.APPLE_IAP_BUNDLE_ID)) {
+      throw new Error('Every MAC_APP_IDENTITIES bundle id must equal APPLE_IAP_BUNDLE_ID in production.');
     }
     if (!c.MAC_ONLINE_CERT_CHECKS) {
       throw new Error('MAC_ONLINE_CERT_CHECKS=false is not allowed in production.');

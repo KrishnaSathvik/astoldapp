@@ -1,0 +1,138 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=FA3CCD82-0E9F-4AD0-B497-FAB4B49495AE" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/16b31ed8-d14f-4a07-898f-3f0fc8ae624b/scratchpad/dd-b5-before -parallel-testing-enabled NO "-only-testing:YourlyUITests/EmptyDraftHomeUITests"
+
+2026-11-24 15:28:02.191 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:28:26.576584-0600 YourlyUITests-Runner[38247:12921151] [Default] Running tests...
+2026-11-24 15:28:26.679421-0600 YourlyUITests-Runner[38247:12921412] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-24 15:28:26.721037-0600 YourlyUITests-Runner[38247:12921405] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-24 15:28:30.542.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-24 15:28:30.543.
+Test Suite 'EmptyDraftHomeUITests' started at 2026-11-24 15:28:30.544.
+Test Case '-[YourlyUITests.EmptyDraftHomeUITests testLeavingAnUntouchedNewNoteLeavesHomeExactlyAsItWas]' started.
+    t =     0.00s Start Test at 2026-11-24 15:28:30.545
+    t =     0.62s Set Up
+    t =     0.62s Open com.astold.app
+    t =     0.63s     Launch com.astold.app
+2026-11-24 15:28:31.735 xcodebuild[37300:12916502] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:28:31.735 xcodebuild[37300:12916502] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:28:31.868 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     4.07s         Setting up automation session
+    t =     5.81s         Wait for com.astold.app to idle
+    t =     8.56s Waiting 15.0s for "New note" Button to exist
+    t =     9.60s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     9.60s         Checking existence of `"New note" Button`
+    t =     9.75s Waiting 10.0s for StaticText (First Match) to exist
+    t =    10.79s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    10.79s         Checking existence of `StaticText (First Match)`
+    t =    10.86s         Capturing element debug description
+    t =    11.80s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    11.80s         Checking existence of `StaticText (First Match)`
+    t =    11.84s         Capturing element debug description
+    t =    12.77s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.77s         Checking existence of `StaticText (First Match)`
+    t =    12.81s         Capturing element debug description
+    t =    13.85s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.85s         Checking existence of `StaticText (First Match)`
+    t =    13.89s         Capturing element debug description
+    t =    14.82s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.82s         Checking existence of `StaticText (First Match)`
+    t =    14.90s         Capturing element debug description
+    t =    15.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.84s         Checking existence of `StaticText (First Match)`
+    t =    15.89s         Capturing element debug description
+    t =    16.82s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.82s         Checking existence of `StaticText (First Match)`
+    t =    16.87s         Capturing element debug description
+    t =    17.81s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    17.81s         Checking existence of `StaticText (First Match)`
+    t =    17.87s         Capturing element debug description
+    t =    18.80s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    18.80s         Checking existence of `StaticText (First Match)`
+    t =    18.87s         Capturing element debug description
+    t =    19.76s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.80s         Checking existence of `StaticText (First Match)`
+    t =    19.91s         Capturing element debug description
+    t =    19.91s     Checking existence of `StaticText (First Match)`
+    t =    19.95s Collecting debug information to assist test failure triage
+    t =    19.95s     Requesting snapshot of accessibility hierarchy for app with pid 38445
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyUITests/EmptyDraftHomeUITests.swift:33: error: -[YourlyUITests.EmptyDraftHomeUITests testLeavingAnUntouchedNewNoteLeavesHomeExactlyAsItWas] : XCTAssertTrue failed - seeded note row missing
+    t =    20.12s Tear Down
+Test Case '-[YourlyUITests.EmptyDraftHomeUITests testLeavingAnUntouchedNewNoteLeavesHomeExactlyAsItWas]' failed (20.736 seconds).
+Test Case '-[YourlyUITests.EmptyDraftHomeUITests testRepeatedNewNoteAndBackDoesNotAccumulateRows]' started.
+    t =     0.00s Start Test at 2026-11-24 15:28:51.281
+    t =     0.07s Set Up
+    t =     0.07s Open com.astold.app
+    t =     0.07s     Launch com.astold.app
+    t =     0.07s         Terminate com.astold.app:38445
+2026-11-24 15:28:51.566 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:28:51.573 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:28:52.435 xcodebuild[37300:12916502] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-24 15:28:52.438 xcodebuild[37300:12916502] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-24 15:28:52.518 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.40s         Setting up automation session
+    t =     2.76s         Wait for com.astold.app to idle
+    t =     4.45s Waiting 15.0s for "New note" Button to exist
+    t =     5.49s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" Button`
+    t =     5.49s         Checking existence of `"New note" Button`
+    t =     5.70s Waiting 10.0s for StaticText (First Match) to exist
+    t =     6.73s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     6.74s         Checking existence of `StaticText (First Match)`
+    t =     6.79s         Capturing element debug description
+    t =     7.72s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     7.72s         Checking existence of `StaticText (First Match)`
+    t =     7.78s         Capturing element debug description
+    t =     8.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     8.71s         Checking existence of `StaticText (First Match)`
+    t =     8.79s         Capturing element debug description
+    t =     9.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =     9.71s         Checking existence of `StaticText (First Match)`
+    t =     9.76s         Capturing element debug description
+    t =    10.80s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    10.80s         Checking existence of `StaticText (First Match)`
+    t =    10.84s         Capturing element debug description
+    t =    11.77s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    11.77s         Checking existence of `StaticText (First Match)`
+    t =    11.84s         Capturing element debug description
+    t =    12.78s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.78s         Checking existence of `StaticText (First Match)`
+    t =    12.83s         Capturing element debug description
+    t =    13.76s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.76s         Checking existence of `StaticText (First Match)`
+    t =    13.82s         Capturing element debug description
+    t =    14.76s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.76s         Checking existence of `StaticText (First Match)`
+    t =    14.81s         Capturing element debug description
+    t =    15.70s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.70s         Checking existence of `StaticText (First Match)`
+    t =    15.74s         Capturing element debug description
+    t =    15.74s     Checking existence of `StaticText (First Match)`
+    t =    15.78s Collecting debug information to assist test failure triage
+    t =    15.78s     Requesting snapshot of accessibility hierarchy for app with pid 38781
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyUITests/EmptyDraftHomeUITests.swift:60: error: -[YourlyUITests.EmptyDraftHomeUITests testRepeatedNewNoteAndBackDoesNotAccumulateRows] : XCTAssertTrue failed - seeded note row missing
+    t =    15.82s Tear Down
+Test Case '-[YourlyUITests.EmptyDraftHomeUITests testRepeatedNewNoteAndBackDoesNotAccumulateRows]' failed (16.041 seconds).
+Test Suite 'EmptyDraftHomeUITests' failed at 2026-11-24 15:29:07.323.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 36.777 (36.779) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-24 15:29:07.323.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 36.777 (36.780) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 15:29:07.323.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 36.777 (36.781) seconds
+2026-11-24 15:29:07.360 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:29:07.360 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:29:07.387 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:29:07.387 xcodebuild[37300:12916502] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-24 15:29:24.901 xcodebuild[37300:12916502] [MT] IDETestOperationsObserverDebug: 86.492 elapsed -- Testing started completed.
+2026-11-24 15:29:24.901 xcodebuild[37300:12916502] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-24 15:29:24.901 xcodebuild[37300:12916502] [MT] IDETestOperationsObserverDebug: 86.492 sec, +86.492 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/16b31ed8-d14f-4a07-898f-3f0fc8ae624b/scratchpad/dd-b5-before/Logs/Test/Test-Yourly-2026.11.24_15-27-58--0600.xcresult
+
+Failing tests:
+	EmptyDraftHomeUITests.testLeavingAnUntouchedNewNoteLeavesHomeExactlyAsItWas()
+	EmptyDraftHomeUITests.testRepeatedNewNoteAndBackDoesNotAccumulateRows()
+
+** TEST EXECUTE FAILED **
+
+Testing started

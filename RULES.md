@@ -317,9 +317,13 @@ Additional voice rules:
   upload later without user intent.
 - Recommended path (V1): record completed audio → send file → transcription model → insert final
   transcript. Do NOT build Realtime unless the product later needs live text.
-- The transcription **model MUST be chosen from measured performance** on the consented corpus
-  (`compareArms` in `Core/Voice/TranscriptionBenchmark.swift`), never because a model is newer or
-  generically recommended. V1 ships `gpt-4o-transcribe` until a benchmark run says otherwise.
+- Production transcription model is **`gpt-transcribe`** (switched 2026-11-26). OpenAI deprecated
+  `gpt-4o-transcribe` on 2026-08-26, with shutdown on 2027-02-26. This switch does **not** wait on
+  `compareArms` or the consented corpus. A later quality run may still use that harness; it does not
+  hold the default. The verbatim prompt is unchanged. The relay maps `gpt-transcribe`'s `{ code }`
+  language list to the string array the apps already decode. Do not send `language`, `languages`, or
+  `keywords` hints until a measured arm shows they help. Do not switch to `gpt-live-transcribe`;
+  As Told transcribes a finished file.
 - A capture interrupted by a call or Siri MUST finish with the audio recorded so far rather than
   discard the user's words. **Leaving the editor mid-recording MUST do the same** — stop the recorder,
   finalize the file, upload, insert. (Corrected 2026-08-27. This bullet read "MUST cancel the capture
@@ -328,7 +332,11 @@ Additional voice rules:
   exit that still did it. `VoiceCaptureModel.finishOnLeave()` owns the corrected behavior. The one
   exception is a first recording whose transcription disclosure has not been accepted — that audio may
   not be sent and may not be kept, so leaving still discards it.)
-- Abandoned temporary recordings (crash / force-quit) MUST be swept at launch.
+- A recording left behind by a crash or force-quit MUST NOT be deleted at launch while it still holds
+  audio (A1, 2026-11-11). It is kept, offered back on the one recovery surface, and sent only when the
+  user taps **Transcribe** — after the transcription disclosure if that was never accepted. It lives at
+  most 24 hours from when it was last written, like any retained recording. Files with no usable audio
+  (unreadable containers, under one second) and anything past 24 hours MUST still be swept at launch.
 
 ### Cursor insertion contract
 
@@ -391,7 +399,10 @@ conditional on a later decision.
 **Navigation is not deletion, and neither is a terminated process** (decided 2026-08-28). A retained
 recording outlives the screen it failed on: leaving the note keeps it, and so does the app being
 closed. On the next launch — and on the next return to Home — a valid retained recording younger than
-24 hours is offered back **once**, on **one** surface, with the same two controls and nothing else:
+24 hours is offered back **once**, on **one** surface, with the same two controls and nothing else.
+A recording the app was terminated during is offered the same way (A1, 2026-11-11), with its own
+sentence and **Transcribe** in place of Retry; if the slot is already taken it waits, inside its own 24
+hours, for a later launch — there is still only ever one offer on screen:
 
 ```text
 We saved a recording that couldn't be transcribed.
@@ -590,7 +601,12 @@ extended to carry note-derived data.
   with:
   - a development identity accepted;
   - `Xcode` or `LocalTesting` identities (Apple's library does not verify their signatures);
-  - Sandbox identities outside a beta relay;
+  - Sandbox identities outside a beta relay, **except** (amended 2026-12-01, owner decision) a
+    Sandbox identity that mirrors an allowlisted Production identity exactly — same bundle id, same
+    Apple app id — so Apple's App Review, which runs submitted builds in Sandbox, can use Mac voice.
+    That Sandbox transaction is still Apple-signed and verified, its status is checked against
+    Apple's Sandbox API, and it is held to the same per-account, enrollment and budget limits;
+  - an identity whose bundle id differs from the In-App Purchase key's bundle id;
   - no pepper;
   - no App Store Server API In-App Purchase key.
 
@@ -634,9 +650,16 @@ extended to carry note-derived data.
 - Lives only in an app-controlled temporary/application-support location, with iOS file protection and
   randomized names. MUST NEVER go to Photos or shared Documents.
 - MUST be deleted on Cancel, on successful transcription, and on Discard; abandoned files MUST be cleaned
-  on launch beyond the allowed retry lifetime. The launch sweep spares exactly one file: the single
-  recording retained after a retryable failure, and only while it is inside `VoiceLimits.retryLifetime`
-  (§2). Everything else in the temporary directory is abandoned by definition and goes.
+  on launch beyond the allowed retry lifetime. The launch sweep spares the recording retained after a
+  retryable failure and recordings a terminated process left behind that still hold at least one second
+  of audio, each only while it is inside `VoiceLimits.retryLifetime` measured from when it was retained
+  or last written (§2; `InterruptedRecordingRecovery`, A1 2026-11-11). A file that cannot be read at
+  launch — for example a protected file while the device is locked — MUST NOT be deleted for that
+  reason; it is kept, unoffered, until its 24 hours end. Everything else goes.
+- The capture is written as 16-bit mono PCM `.caf`, because an AAC `.m4a` is unreadable if the process
+  dies before it is closed. It is encoded to mono AAC `.m4a` immediately before upload, and the `.caf` is
+  deleted only after the `.m4a` exists and measures (`RecordingEncoder`). Both are temporary audio under
+  every rule in this section.
 - The launch sweep MUST run only once per launch, because a later sweep would delete a live recording. A capture
   ending MUST forget only its own retained recording, never another still inside its 24 hours (2026-11-08, LA-001).
 
@@ -658,8 +681,9 @@ Source: `docs/03-design-system.md` (whole file, incl. §0 Visual reference),
 
 ### Brand mark & wordmark
 
-- The brand is a minimal **feather/quill mark** + a **serif wordmark** logotype, used **only** on
-  Splash, Welcome, and Lock screens.
+- The brand is the **three-blade tile** (black ground, cream blades — `logo.png`) + a **serif
+  wordmark** logotype. The tile is the app icon and the mark on Splash, Welcome, and Lock. It is
+  shown in its original colours, not tinted.
 - This is a **logotype asset**, not a UI font. MUST NOT set a serif as a UI text font — all UI text
   stays system San Francisco + Dynamic Type (see §6 tech rules and §4 tokens below). This does not
   weaken the "no custom font in V1" rule.
@@ -700,15 +724,16 @@ Source: `docs/03-design-system.md` (whole file, incl. §0 Visual reference),
 
 ### Calendar
 
-- The calendar page uses **one** accent, `calendarAccent` — the sage its glyph wears in Home's header
-  — for every piece of interaction state: month chevrons, the selected day's fill, today's ring, and
-  the density dots. Colour here carries **state**; it does not decorate. (Added 2026-08-31.)
+- The calendar page uses **one** token, `calendarAccent`, for every piece of interaction state: month
+  chevrons, the selected day's fill, today's ring, and the density dots. Since M2 (`0ba25e0`) it is
+  **graphite ink** (`#171717` / `#F5F5F5`), not sage: selection is ink, not colour. Sage stays on the
+  Calendar **control's glyph** only (accent policy, §4 Design tokens). (Added 2026-08-31; corrected
+  2026-11-12 in Phase B1 — the sage `#457968` text here had outlived the asset.)
 - Today's marker and the selected marker MUST differ in **shape** (ring vs. filled), not only in
   colour: both are true on the day the screen opens, and a reader must be able to see both.
-- `calendarAccent` is **not** `iconCalendar`. The glyph's sage is 4.02:1 against white, which is fine
-  for a symbol and below the 4.5:1 floor the moment a day *number* is drawn on it. Light is the same
-  hue 12 % darker (`#457968`), measured 5.01:1 on screen against `onAccent`; Dark is the glyph's own
-  `#86BCA9`, measured 8.80:1. Any future change to either MUST be re-measured, not eyeballed.
+- `calendarAccent` is **not** `iconCalendar`. A day *number* drawn on the selected fill must clear
+  4.5:1 against `onAccent` (graphite measures 17.18:1 Light / 16.44:1 Dark); sage would not. Any
+  future change MUST be re-measured — `DesignSystemTokenTests` does this from the asset catalog.
 - Row: if a title exists → title (one line, ~17 pt semibold, `textPrimary`) over a **two**-line
   flattened body excerpt (~15 pt regular, `textSecondary`); if not → **no title line**, and the
   excerpt alone at body size (~17 pt regular, `textSecondary`), two lines. Never generate `Untitled`.
@@ -743,7 +768,7 @@ Source: `docs/03-design-system.md` (whole file, incl. §0 Visual reference),
     clipping cannot come back through it. **The title stays in the scroll** for the original reason,
     and always will.
   - **It supersedes "prominent timestamp"** in the forbidden list below, which was written when the
-    only way to show a date was to put it over the writing width. A centred, tertiary, one-line date in
+    only way to show a date was to put it over the writing width. A centred, quiet, one-line date (`caption` in `textSecondary` since B3 — quiet by size, but readable) in
     the navigation bar is the note saying when it was last written to, and it is what every note app on
     the platform does.
   - **The date is drawn exactly once.** It is not in the page and in the bar; a duplicated timestamp
@@ -881,11 +906,29 @@ entered. That is storage, and a reader MUST never see it. Now:
 
 - Debounce active typing (~300–600 ms, reference 400 ms), flush on navigation away, flush on app
   background/inactive, flush after successful voice insertion. Never require user confirmation.
+- **A save that fails MUST NOT leave the words only in memory** (AT-006, 2026-11-11). The failing editor
+  session writes its latest title and body to one local recovery draft (`FailedSaveDraft`) and replaces
+  it on every further failure; its next successful save deletes it. Drafts live only in the app's own
+  Application Support (`Unsaved Writing`), file-protected on iPhone, excluded from iCloud, device and
+  Time Machine backups, outside SwiftData so no sync path can read them, and are never logged. Nothing is
+  written on ordinary typing.
+- At the next launch, a leftover draft whose words already reached its note, or whose recovery already
+  made its note, is removed silently. Every other one is offered once per launch, behind App Lock:
+  **Recover as New Note** (the last saved note is never overwritten; the recovered note is ordinary and
+  unmarked, with the words exactly as typed), **Discard**, or **Not Now** (kept for the next launch).
+  There is no expiry: a draft ends only by recovery, discard, or proven staleness. A session MUST NEVER
+  delete a draft another process left. If even the draft cannot be written, the words survive only in
+  memory, as before.
 
 ### Empty drafts
 
 - On exit, if normalized title is empty AND body is empty/whitespace AND no transcription is pending →
   remove the draft. Do NOT clean user spacing inside a non-empty body.
+- **That removal is only for a draft that never held words** (LA-015, 2026-11-11). A note whose words
+  ever reached disk — an existing note, or a new one that autosaved some text — and is then emptied and
+  left is being *deleted*, not abandoned: it MUST go to Recently Deleted holding the last words it had,
+  so restoring it restores them (§1, 30 days). If that deletion cannot be saved, the note stays as the
+  writer left it and is retried like any failed save.
 - **A temporary scene transition MUST NEVER invalidate a draft an open editor still owns.**
   Backgrounding, resigning active, a permission alert, or any other interruption may *save* the
   current state — including an empty draft — but MUST NOT discard it. Discarding a draft mid-session
@@ -924,28 +967,98 @@ decorative animation that slows capture.
 
 - Colors via semantic tokens (`Color.ds.canvas`, `Color.ds.textPrimary`, …) or adaptive Asset Catalog /
   native system colors. MUST NOT scatter `Color(hex:)` or `gray500` across views.
-- Reference palette (light / dark), **neutralised 2026-08-30**: `canvas` `#FFFFFF`/`#000000`,
-  `groupedCanvas` `#F2F2F7`/`#000000`, `surfaceElevated` `#FFFFFF`/`#1C1C1E`,
-  `separator` `#3C3C43` @29% / `#545458` @65%, `textPrimary` `#1C1C1E`/`#FFFFFF`,
-  `textSecondary` `#5B5B61`/`#ADADB4`, `textTertiary` `#77777D`/`#909097`,
-  `accent` `#314D63`/`#8AA9BE`, `onAccent` `#FFFFFF`/`#101112` (text drawn *on* an accent fill — not a
-  fixed white, because the dark accent is light), `destructive` = iOS system red.
+- **Direction (locked 2026-11-08): Monochrome + Purposeful Accents.** The asset catalog is the
+  source of truth for values; `docs/research/as-told-design-audit/PHASE_B1_DESIGN_FOUNDATION.md` §2
+  records them with measured contrast, and `DesignSystemTokenTests` re-measures them on every run.
+  Palette as of Phase B1 (2026-11-12), light / dark:
+  `canvas` and `groupedCanvas` `#FFFFFF`/`#000000`, `surfaceElevated` `#FFFFFF`/`#171717`,
+  `surfaceSubtle` `#F5F5F5`/`#171717`, `selection` `#EDEDED`/`#2A2A2A`, `separator` and `border`
+  `#E6E6E6`/`#303030`, `textPrimary` `#000000`/`#FFFFFF`, `textSecondary` `#6B6B6B`/`#A3A3A3`,
+  `controlDisabled` `#8E8E8E`/`#707070`, `destructive` `#B3261E`/`#FF6B60`, `accent` (graphite ink)
+  `#171717`/`#F5F5F5`, `onAccent` `#FAFAFA`/`#171717`, `link` `#404040`/`#C4C4C4`.
+  - **Two readable text levels.** `textPrimary` and `textSecondary` MUST clear 4.5:1 on every
+    neutral ground in both themes. `textTertiary` (`#A3A3A3`, 2.52:1 on white) is **legacy**: no new
+    text may use it, and existing uses move to `textSecondary` (readable), `controlDisabled`
+    (disabled, always with `.disabled`), or `separator`/`border` (strokes) as each screen is refined.
+  - **Increase Contrast** variants exist for `textSecondary`, `textTertiary`, `controlDisabled`,
+    `separator`, `border`, and the light `iconCalendar`/`iconProfile`. A new text or boundary role
+    MUST ship one.
+  - `destructive` replaces system red for text and glyphs: system red is below 4.5:1 on white.
   - The **warm** canvas (`#F8F7F3`) and the cream dark `textPrimary` (`#F3F2EE`) are **gone**. No
     brand colour sits on a content surface: the feather mark carries the identity, and a tint behind
     the writing was competing with it.
+- **Accent policy (locked 2026-11-08, recorded B1):** an accent may colour a control's **glyph**
+  when the colour identifies that control's function — sage Calendar, slate Compose (New Note, New
+  Folder), terracotta Profile/Settings, violet Voice. An accent MUST NOT colour text, note or folder
+  rows, backgrounds, section labels, or decorative/Settings tiles. Selection and toggles are graphite
+  `accent`. Code syntax colours are a separate concern and are not accents.
+- **Section labels** are sentence case in `Font.ds.sectionLabel` (subheadline semibold), neutral ink —
+  no tracked capitals, no accent (decided 2026-11-08).
+- **Shared components (B2, 2026-11-12):** each role has exactly one implementation in
+  `Core/DesignSystem`, and new UI MUST use it rather than restyle a `.plain` button:
+  `DSSectionHeader` (every section label, iPhone and Mac), `DSFeedbackBanner` (Undo and save-failure
+  Retry — flat `surfaceSubtle`, no accent, no destructive red), `DSSheetHeader` (Cancel / title /
+  slate confirm), `DSPrimaryButtonStyle` / `DSTextButtonStyle` / `DSIconButtonStyle` /
+  `DSRowPressStyle`, and `SettingsRow`. Every iPhone control and navigating row is at least 44 pt;
+  a disabled primary is an outline (a grey fill leaves its label under 3:1). Standards and call
+  sites: `docs/research/as-told-design-audit/PHASE_B2_COMPONENTS.md`.
+- **Short folder tasks are native sheets (B4, 2026-11-24; approved 2026-11-08):** New Folder and Move to
+  Folder present with `.sheet`, at the medium detent with large available, and large from the start at
+  accessibility text sizes. A typed New Folder name is not lost to a swipe (`interactiveDismissDisabled`
+  once text exists); Cancel is the way out. Destination and field glyphs are neutral. Code setup and the
+  iCloud sync choice stay full-screen covers. iOS 26 draws a medium-detent sheet at ~96 %, so a list row
+  in one is designed at 48 pt to stay at least 46 pt on screen. Evidence:
+  `docs/research/as-told-design-audit/PHASE_B4_VOICE_SETTINGS_SHEETS.md`.
+- **Calendar, editor title and toolbar at accessibility sizes (B5, 2026-11-24; AT-016):**
+  - The iPhone month header keeps the arrows beside the month below the accessibility sizes and puts them
+    on their own line **below** it at accessibility sizes, so a month name never breaks mid-word. The grid stays seven columns: day
+    numbers follow Dynamic Type to 28 pt (the first accessibility step's body size), the day circle grows
+    from 36 to 44 pt, and the column gap closes to 2 pt at accessibility sizes. Holding a day shows it in
+    the Large Content Viewer. A day number MUST NOT truncate at any text size. Weekday initials are
+    `textSecondary`. Day-list rows use `DSRowPressStyle`.
+  - The editor title **wraps** at its full 28-pt role at every length and text size; it never shrinks
+    or truncates. A title still holds no line break: Return moves the caret to the body, and a pasted or
+    dictated line break becomes one space. A stored title that already holds a line break is shown as it
+    is and is not rewritten by being opened. The line being typed in the title stays above the keyboard.
+  - A selected writing-toolbar control is an `accent` plate with an `onAccent`, semibold glyph, plus
+    `.isSelected` (Style included). The former `selection` plate measured ~1.1:1 against the bar.
+  - `DSSheetHeader` actions are designed at 48 pt on iPhone (`DSLayout.sheetHeaderTarget`) so they
+    measure at least 44 pt in a medium-detent sheet. Evidence:
+    `docs/research/as-told-design-audit/PHASE_B5_CALENDAR_EDITOR_ACCESSIBILITY.md`.
   - `canvas` and `groupedCanvas` are two grounds because a page of writing and a grouped list want
     opposite things — nothing between the words and the screen, versus something for the row
     surfaces to be islands against. One token could not be both.
-  - `accent` and the **four** header icon tints (`iconProfile`, `iconCalendar`, `iconCompose`,
-    `iconVoice`) are **unchanged**: they are controls, not content. Neutralising the palette
+  - The **four** function accents (`iconProfile`, `iconCalendar`, `iconCompose`, `iconVoice`) are
+    kept: they are controls, not content (`accent` itself became graphite in M2). Neutralising the palette
     neutralised *content surfaces*; it never meant removing the colour that tells one control from
     another. `iconVoice` (muted lavender, `#6B5E93` / `#A99BD1`) was added 2026-08-31 so Quick Voice
     stops borrowing New Note's slate blue.
-- Typography: system San Francisco + Dynamic Type-backed semantic styles. **No custom font in V1.**
+- **Mac refinement (B6, 2026-11-24):** the Mac follows the same accent policy and type roles while
+  keeping its desktop idiom (two panels, fixed 270-pt sidebar, 30-pt controls — not iPhone's 44).
+  - Folder and note rows (sidebar, workspace lists) use neutral glyphs (`MacRowGlyph`, `textSecondary`);
+    `MacTint` holds only the four function accents and colours glyphs only — never row text, a plate,
+    a tile or a card border. Page headers carry no tile; Calendar and Settings in the sidebar show
+    their function glyph alone, with a neutral `selection` plate when selected.
+  - "New Folder" / "New Note" text is neutral; only its glyph is slate.
+  - The Mac title field wraps (it never truncated) and follows the iPhone title rules: Return
+    inserts nothing and moves to the body; a pasted line break becomes one space; a stored break is
+    shown as it is (`NoteTitleRules.applyEdit`).
+  - The Mac writing toolbar's selected state matches iPhone (B5): `accent` plate, `onAccent`
+    semibold glyph, `.isSelected` on Style.
+  - Custom Mac controls draw a 2-pt `accent` focus ring (`DSInteraction.focusRingWidth`) when they
+    hold keyboard focus; system controls keep the native ring.
+  - Search uses the same page column and `pageTitle` header as Folder, Calendar and Settings.
+  Evidence: `docs/research/as-told-design-audit/PHASE_B6_MACOS.md`.
+- Typography: system San Francisco + Dynamic Type-backed semantic styles (`Font.ds.*`, one role table
+  for iPhone and Mac). **No custom font in V1.** Serif only in `Font.ds.wordmark`; monospace only in
+  `code` and `timer`. The editor's note title is one text style **above** its first heading (iPhone
+  `.title` over `.title2`), so a title never reads as an H1. New fixed `.system(size:)` text is not
+  allowed; a glyph or display title that must cap uses `dsScaledFont(size:maxSize:)`.
   Editor line height ~1.35–1.45×.
 - Spacing: 4-pt foundation (4/8/12/16/20/24/32/40/48/64). Default horizontal margin 20 pt (Home),
-  20–24 pt (Editor).
-- Radius: 8/12/18/24/pill — only where controls/sheets need shape. Do NOT wrap every note in a large
+  20–24 pt (Editor). iPhone controls have a **44-pt** hit area (`DSLayout.touchTarget`) whatever the
+  visible glyph size. The Mac sidebar is a fixed 270 pt (`DSLayout.macSidebarWidth`).
+- Radius: 6 (Mac controls)/8/12/18/capsule — only where controls/sheets need shape. Do NOT wrap every note in a large
   radius; the grouped period surface on Home is one radius around **many** notes, which is the
   distinction that rule was drawing (amended 2026-08-30).
 - Icons: SF Symbols only. No emoji, no Font Awesome, no mixed icon libraries.
@@ -953,7 +1066,8 @@ decorative animation that slows capture.
   sheet/nav controls) — NOT for content. The content plane stays calm and opaque. Never put the whole
   editor or every note on glass.
 - Shadows: default none; if a floating control needs one, extremely subtle and system-like.
-- Motion: prefer SwiftUI transitions/springs over hardcoded web-style timing. Respect Reduce Motion.
+- Motion: `DSMotion.fast`/`standard` only, applied through `dsAnimation(_:value:)` or
+  `DSMotion.resolved(_:reduceMotion:)` so every animation respects Reduce Motion.
 - Haptics: selective (mic start/stop, delete, error). Never on every normal tap.
 
 ### Accessibility (required from first implementation)
@@ -1068,10 +1182,11 @@ Source: `docs/06-tech-stack.md`.
   URLSession, DeviceCheck/App Attest, `@AppStorage`, OSLog, MetricKit, SF Symbols, String Catalogs
   (`.xcstrings`), Swift Testing (+ XCUITest where needed). Recommended min target **iOS 26+** _(V1)_.
 - Backend: Node.js 24 LTS, TypeScript, Fastify, Zod/schema validation, official OpenAI Node SDK,
-  model `gpt-4o-transcribe`, Redis-backed rate limit if needed, App Attest verification, metadata-only
-  logs. `gpt-transcribe` is a benchmark candidate and must not replace production until the
-  multilingual quality gate passes (§8).
-- Audio: AVFoundation, prefer `AVAudioRecorder`, temporary `.m4a` mono AAC, level metering. Do NOT
+  model `gpt-transcribe` (switched 2026-11-26; `gpt-4o-transcribe` shuts down 2027-02-26),
+  Redis-backed rate limit if needed, App Attest verification, metadata-only logs. A later corpus
+  comparison does not hold this default. `gpt-live-transcribe` is out of scope.
+- Audio: AVFoundation, prefer `AVAudioRecorder`, capture to temporary 16-bit PCM `.caf` (crash-tolerant,
+  §3) and upload mono AAC `.m4a` encoded from it, level metering. Do NOT
   downsample so aggressively that recognition quality suffers.
 - Networking: URLSession + Codable. No Alamofire. Timeout, cancellation, correlation/request ID, typed
   error mapping; never leak provider error messages to UI.
@@ -1419,7 +1534,9 @@ Implemented and covered by tests. Behavior locked as described:
   character is typed is a bug, and is pinned by caret-geometry tests rather than by text assertions.
 - **List content is body text.** Bullet, numbered, and checklist lines MUST use exactly the paragraph
   font, line height, and Dynamic Type scaling; only the gutter marker differs, and it scales with the
-  body font it sits beside. Caption/footnote typography MUST NOT be used for list rows or markers.
+  body font it sits beside. On iPhone the **gutter widens with the marker** (28pt minimum; widest
+  marker plus a proportional gap; one value per note), so no marker touches or overlaps its words at
+  any text size, and the checkbox target is never narrower than the gutter (B7, 2026-11-24). Caption/footnote typography MUST NOT be used for list rows or markers.
 - **Structured copy/paste** carries the source markers; **undo/redo** stays native and exact.
 
 #### Shipped in V1 — Milestone B, voice structure commands
@@ -1601,10 +1718,12 @@ Source: `docs/01-product-requirements.md` §15, `docs/07-build-plan.md` (Definit
 - Microphone permission denial/recovery is tested.
 - Transcription error and offline flows are tested (airplane mode, slow net, 500, rate limit, timeout,
   empty result, user cancel, app backgrounds mid-request).
-- Voice benchmarks pass agreed thresholds for: English, Telugu, Hindi, Telugu+English, Hindi+English —
-  on the consented corpus, with the model chosen by `compareArms`, not by assumption.
-- Recording survives interruption (call/Siri), route change (AirPods), and backgrounding; no temp
-  audio survives a force-quit.
+- Voice quality for English, Telugu, Hindi, Telugu+English, and Hindi+English can be measured later
+  on the consented corpus with `compareArms`. That measurement does not gate the 2026-11-26 switch
+  to `gpt-transcribe`.
+- Recording survives interruption (call/Siri), route change (AirPods), and backgrounding. A recording
+  interrupted by a force-quit or crash survives as one recoverable recording, offered once and never
+  sent without a tap; no other temp audio survives a force-quit, and none outlives 24 hours.
 - No transcript/audio content appears in server logs; no embedded OpenAI secret; temp audio deletion verified.
 - Relay runs with `APP_ATTEST_REQUIRED=true` in production. (It ships `false` only for the staged
   first-registration rollout in `transcription-service/DEPLOY.md`; shipping V1 with it false leaves

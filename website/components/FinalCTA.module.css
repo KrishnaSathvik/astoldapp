@@ -1,7 +1,6 @@
 .final {
   padding-block: var(--section);
-  background: var(--bg-deep);
-  border-top: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .inner {
@@ -24,8 +23,3 @@
   color: var(--muted);
 }
 
-.avail {
-  margin-top: 1.2rem;
-  color: var(--faint);
-  font-size: 0.86rem;
-}

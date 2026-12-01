@@ -188,6 +188,38 @@ struct MacRelayAuthTests {
     }
 }
 
+@Suite("Mac app identity record")
+struct MacAppIdentityRecordTests {
+    @Test func recordsOnlyThePublicIdentity() throws {
+        let text = try #require(MacAppIdentityRecord.text(
+            bundleID: "com.astold.app", environment: "Sandbox", appID: 1234567890))
+        #expect(text == "bundleID=com.astold.app\nenvironment=Sandbox\nappID=1234567890\n")
+        #expect(MacAppIdentityRecord.text(bundleID: "com.astold.app", environment: "Sandbox", appID: nil)?
+            .contains("appID=\n") == true)
+    }
+
+    @Test func refusesTransactionMaterial() {
+        let jws = "header.payload.signature"
+        #expect(MacAppIdentityRecord.text(bundleID: "com.astold.app", environment: jws, appID: 1) == nil)
+        #expect(MacAppIdentityRecord.text(bundleID: "com astold", environment: "Sandbox", appID: 1) == nil)
+        #expect(MacAppIdentityRecord.text(bundleID: "com.astold.app", environment: "Sandbox", appID: 0) == nil)
+    }
+
+    @Test func writesTheRedactedFileAndNothingElse() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("astold-identity-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        MacAppIdentityRecord.store(bundleID: "com.astold.app", environment: "Sandbox", appID: 42, directory: directory)
+        MacAppIdentityRecord.store(bundleID: "com.astold.app", environment: "header.payload.signature",
+                                   appID: 42, directory: directory)
+        let url = directory.appendingPathComponent("AsTold").appendingPathComponent(MacAppIdentityRecord.fileName)
+        let written = try String(contentsOf: url, encoding: .utf8)
+        #expect(written == "bundleID=com.astold.app\nenvironment=Sandbox\nappID=42\n")
+        let files = try FileManager.default.subpathsOfDirectory(atPath: directory.path).sorted()
+        #expect(files == ["AsTold", "AsTold/\(MacAppIdentityRecord.fileName)"])
+    }
+}
+
 @Suite("Mac relay auth — Secure Enclave on this Mac")
 struct MacSecureEnclaveTests {
     /// Real hardware: a Secure Enclave key signs, and the signature verifies with the public key the

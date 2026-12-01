@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import { TAGLINE } from '@/lib/site';
-import { AppStoreButton } from './AppStoreButton';
+import { StoreButtons } from './AppStoreButton';
 import styles from './FinalCTA.module.css';
 
 /**
- * One calm ending, once per page. Utility pages (Privacy, Support, Terms) do
- * not use it.
+ * The homepage's closing invitation. The header does not carry a button, and
+ * the shorter platform pages do not repeat this close.
  */
 export function FinalCTA({ title = "Whatever's on your mind." }: { title?: string }) {
   return (
@@ -20,8 +20,7 @@ export function FinalCTA({ title = "Whatever's on your mind." }: { title?: strin
         />
         <h2>{title}</h2>
         <p className={styles.tagline}>{TAGLINE}</p>
-        <AppStoreButton />
-        <p className={styles.avail}>For iPhone.</p>
+        <StoreButtons />
       </div>
     </section>
   );

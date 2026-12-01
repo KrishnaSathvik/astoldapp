@@ -91,8 +91,15 @@ Only content WER (with script preservation and unwanted translation) gates a rel
 
 The scorer, the arm comparison, and the prompt variants are implemented and unit-tested. The A/B
 itself is **not run**: it needs the consented corpus (which does not exist in this repo) and a relay
-run against real API credentials. Until then `TRANSCRIBE_MODEL` stays `gpt-4o-transcribe` and
-`TRANSCRIBE_PROMPT_VARIANT` stays `punctuated`.
+run against real API credentials. That missing run does not hold the model. `TRANSCRIBE_MODEL` is
+`gpt-transcribe` as of 2026-11-26, and `TRANSCRIBE_PROMPT_VARIANT` stays `punctuated`.
+
+**Switch, recorded 2026-11-26.** OpenAI deprecated `gpt-4o-transcribe` on 2026-08-26. The announced
+shutdown is 2027-02-26. Production moved to `gpt-transcribe` (published $0.0045/min) without waiting
+on `compareArms`. `gpt-live-transcribe` ($0.017/min) is not a candidate. When a corpus exists, the
+comparison is `gpt-transcribe / punctuated` against `gpt-4o-transcribe / punctuated` on the same
+clips. The relay already maps `{ code }` language entries onto the string array the apps decode.
+Do not add `languages` or `keywords` request hints in that first arm.
 
 ## Release gate
 

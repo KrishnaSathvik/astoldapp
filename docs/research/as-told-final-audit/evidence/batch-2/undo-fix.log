@@ -1,0 +1,975 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=F39CC887-C232-4476-8F8F-78929281E580" -derivedDataPath /private/tmp/as-told-batch2-ios -parallel-testing-enabled NO -collect-test-diagnostics never "-only-testing:YourlyTests/TableCellEditingFlowTests" "-only-testing:YourlyTests/TableCellCommitLifecycleTests" "-only-testing:YourlyTests/StructuredEditorUndoTests" "-only-testing:YourlyTests/SyncTwoDeviceTests" "-only-testing:YourlyUITests/EditorPresentationUITests/testACellEditCommitsUndoesAndRedoesThroughNativeControls" -resultBundlePath /private/tmp/as-told-batch2-undo-fix.xcresult
+
+Writing result bundle at path:
+	/private/tmp/as-told-batch2-undo-fix.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'YourlyUITests' in project 'Yourly'
+        ➜ Explicit dependency on target 'Yourly' in project 'Yourly'
+    Target 'YourlyTests' in project 'Yourly'
+        ➜ Explicit dependency on target 'Yourly' in project 'Yourly'
+    Target 'Yourly' in project 'Yourly' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/krishnasathvikmantripragada/iOS apps/as told/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 29af4f08cb5bae1cb80bbba03aa89ada
+Build description path: /tmp/as-told-batch2-ios/Build/Intermediates.noindex/XCBuildData/29af4f08cb5bae1cb80bbba03aa89ada.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Yourly.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+
+SwiftDriver Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ BodyTextView.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Features/Editor/BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Features/Editor/BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile BodyTextView.swift
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Features/Editor/BodyTextView.swift:222:37: warning: result of call to 'measure' is unused [#NoUsage]
+ 220 |                 page.afterNavigationTransition {
+ 221 |                     if isFocused, isEditable, !tv.isFirstResponder {
+ 222 |                         EditorTrace.measure("body becomeFirstResponder") { tv.becomeFirstResponder() }
+     |                                     `- warning: result of call to 'measure' is unused [#NoUsage]
+ 223 |                         #if DEBUG
+ 224 |                         // Screenshot hook only. Focus lands the caret at the end of the note; the
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Features/Editor/BodyTextView.swift:264:33: warning: result of call to 'measure' is unused [#NoUsage]
+ 262 |             DispatchQueue.main.async {
+ 263 |                 if wantsFocus, !field.isFirstResponder {
+ 264 |                     EditorTrace.measure("title becomeFirstResponder") { field.becomeFirstResponder() }
+     |                                 `- warning: result of call to 'measure' is unused [#NoUsage]
+ 265 |                 }
+ 266 |             }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Yourly (in target 'Yourly' from project 'Yourly')
+
+SwiftCompile normal arm64 (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling BodyTextView.swift (in target 'Yourly' from project 'Yourly')
+
+SwiftDriver\ Compilation Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Yourly (in target 'Yourly' from project 'Yourly')
+
+SwiftDriver\ Compilation\ Requirements Yourly normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Yourly -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList -DDEBUG -DICLOUD_SYNC -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.abi.json (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.abi.json /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftsourceinfo (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib normal (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -filelist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.LinkFileList -install_name @rpath/Yourly.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    construct-stub-executor-link-file-list /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Yourly' from project 'Yourly')
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly normal (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app-Simulated.xcent.der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly
+
+ExtractAppIntentsMetadata (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Yourly --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.astold.app --output /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app --target-triple arm64-apple-ios26.0-simulator --binary-file /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly --dependency-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly_dependency_info.dat --stringsdata-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftFileList --metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.DependencyMetadataFileList --static-metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Objects-normal/arm64/Yourly.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-04 14:58:04.696 appintentsmetadataprocessor[22084:15806402] Starting appintentsmetadataprocessor export
+2026-11-04 14:58:04.702 appintentsmetadataprocessor[22084:15806402] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Info.plist /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/App/Info.plist (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/assetcatalog_generated_info.plist -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Info.plist
+
+SwiftDriver YourlyTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YourlyTests -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Info.plist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/empty-YourlyTests.plist (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/empty-YourlyTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Info.plist
+
+SwiftCompile normal arm64 Compiling\ TableCellInteractionTests.swift /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/TableCellInteractionTests.swift (in target 'YourlyTests' from project 'Yourly')
+
+SwiftCompile normal arm64 /Users/krishnasathvikmantripragada/iOS\ apps/as\ told/Tests/YourlyTests/TableCellInteractionTests.swift (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-SwiftPerFileCompile TableCellInteractionTests.swift
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/TableCellInteractionTests.swift:94:22: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 92 |         tv.textContainer.size = CGSize(width: 390, height: CGFloat.greatestFiniteMagnitude)
+ 93 |         tv.text = source
+ 94 |         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+    |                      `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+ 95 |         window.addSubview(tv)
+ 96 |         window.makeKeyAndVisible()
+
+/Users/krishnasathvikmantripragada/iOS apps/as told/Tests/YourlyTests/TableCellInteractionTests.swift:296:22: warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+294 |         tv.textContainer.size = CGSize(width: 390, height: CGFloat.greatestFiniteMagnitude)
+295 |         tv.text = source
+296 |         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+    |                      `- warning: 'init(frame:)' was deprecated in iOS 26.0: Use init(windowScene:) instead. [#DeprecatedDeclaration]
+297 |         window.addSubview(tv)
+298 |         window.makeKeyAndVisible()
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+SwiftEmitModule normal arm64 Emitting\ module\ for\ YourlyTests (in target 'YourlyTests' from project 'Yourly')
+
+SwiftCompile normal arm64 (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling TableCellInteractionTests.swift (in target 'YourlyTests' from project 'Yourly')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for YourlyTests (in target 'YourlyTests' from project 'Yourly')
+
+SwiftDriver\ Compilation\ Requirements YourlyTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YourlyTests -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation YourlyTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YourlyTests -Onone @/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/as-told-batch2-ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/as-told-batch2-ios/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/as-told-batch2-ios/ModuleCache.noindex -sdk-module-cache-path /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/as-told-batch2-ios/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-generated-files.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-own-target-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests-project-headers.hmap -Xcc -I/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources/arm64 -Xcc -I/tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests-Swift.h -working-directory /Users/krishnasathvikmantripragada/iOS\ apps/as\ told -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftsourceinfo (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftsourceinfo /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.abi.json (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.abi.json /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Ld /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests normal (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/as-told-batch2-ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -filelist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly -Xlinker -object_path_lto -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name YourlyTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 26.0 --bundle-identifier com.astold.tests --output /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest/YourlyTests --dependency-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests_dependency_info.dat --stringsdata-file /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftFileList --metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests.DependencyMetadataFileList --static-metadata-file-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/YourlyTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyTests.build/Objects-normal/arm64/YourlyTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-04 14:58:10.038 appintentsmetadataprocessor[22183:15806653] Starting appintentsmetadataprocessor export
+2026-11-04 14:58:10.039 appintentsmetadataprocessor[22183:15806653] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest (in target 'YourlyTests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/PlugIns/YourlyTests.xctest
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/Yourly.debug.dylib
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib
+/tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app/__preview.dylib: replacing existing signature
+
+CodeSign /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/Yourly.build/Yourly.app.xcent --timestamp\=none --generate-entitlement-der /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app
+
+Validate /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app (in target 'Yourly' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-validationUtility /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/Yourly.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Info.plist /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/empty-YourlyUITests.plist (in target 'YourlyUITests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-infoPlistUtility /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/empty-YourlyUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Info.plist
+
+CopySwiftLibs /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest (in target 'YourlyUITests' from project 'Yourly')
+    cd /Users/krishnasathvikmantripragada/iOS\ apps/as\ told
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/YourlyUITests --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Frameworks --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/PlugIns --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/SystemExtensions --scan-folder /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/as-told-batch2-ios/Build/Products/Debug-iphonesimulator/YourlyUITests-Runner.app/PlugIns/YourlyUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/as-told-batch2-ios/Build/Intermediates.noindex/Yourly.build/Debug-iphonesimulator/YourlyUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/as-told-batch2-ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-11-04 14:58:10.380 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Suite 'Selected tests' started at 2026-11-04 14:58:13.796.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:13.796.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:13.796.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:13.796.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test togglingAChecklistItemUndoesInOneStep() started.
+⚠︎ Test togglingAChecklistItemUndoesInOneStep() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x600002921dc0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x600002921dc0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x0000000105b96770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   YourlyTests                         0x000000010b8db440 $s11YourlyTests020StructuredEditorUndoB0V37togglingAChecklistItemUndoesInOneStepyyF + 1236
+  	5   YourlyTests                         0x000000010b8dadc0 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_16d88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnopQ14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	6   YourlyTests                         0x000000010b8da921 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_16d88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	7   YourlyTests                         0x000000010b8dbe1d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE82B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_25generatord88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	8   YourlyTests                         0x000000010b8ec481 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE82B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_25generatord88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	9   Testing                             0x0000000106d41181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	10  Testing                             0x0000000106d426d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	11  Testing                             0x0000000106d3984d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	12  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	13  Testing                             0x0000000106d1a8c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	14  Testing                             0x0000000106d394c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	15  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	16  Testing                             0x0000000106d4e789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	17  Testing                             0x0000000106d4a4ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	18  Testing                             0x0000000106d39dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	19  Testing                             0x0000000106d39125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	20  Testing                             0x0000000106d422e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	21  Testing                             0x0000000106d38c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	22  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	23  Testing                             0x0000000106cbda75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	24  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	25  Testing                             0x0000000106d40299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	26  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test togglingAChecklistItemUndoesInOneStep() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:14.202166-0600 Yourly[22213:15806910] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:14.202316-0600 Yourly[22213:15807077] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:14.236415-0600 Yourly[22213:15806910] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002921dc0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000105b96770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x000000010b8db440 $s11YourlyTests020StructuredEditorUndoB0V37togglingAChecklistItemUndoesInOneStepyyF + 1236
+	5   YourlyTests                         0x000000010b8dadc0 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V37togglingA
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002921dc0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000105b96770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x000000010b8db440 $s11YourlyTests020StructuredEditorUndoB0V37togglingAChecklistItemUndoesInOneStepyyF + 1236
+	5   YourlyTests                         0x000000010b8dadc0 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_16d88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmn	6   YourlyTests                         0x000000010b8da921 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_16d88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+	7   YourlyTests                         0x000000010b8dbe1d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE82B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_25generatord88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestV	8   YourlyTests                         0x000000010b8ec481 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE82B0V37togglingAChecklistItemUndoesInOneStep4TestfMp_25generatord88927558d7e0295fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestV	9   Testing                             0x0000000106d41181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	10  Testing                             0x0000000106d426d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	11  Testing                             0x0000000106d3984d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	12  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	13  Testing                             0x0000000106d1a8c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	14  Testing                             0x0000000106d394c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	15  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	16  Testing                             0x0000000106d4e789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	17  Testing                             0x0000000106d4a4ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	18  Testing                             0x0000000106d39dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	19  Testing                             0x0000000106d39125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	20  Testing                             0x0000000106d422e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	21  Testing                             0x0000000106d38c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	22  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	23  Testing                             0x0000000106cbda75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	24  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	25  Testing                             0x0000000106d40299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	26  Testing                             0x0000000106cb71f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:14.240 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:14.240 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:21.468 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-04 14:58:22.599.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:22.600.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:22.600.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:22.600.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test continuingAListUndoesInOneStep() started.
+⚠︎ Test continuingAListUndoesInOneStep() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x60000291eb50 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x60000291eb50 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x0000000101a26770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   YourlyTests                         0x00000001068dd0f0 $s11YourlyTests020StructuredEditorUndoB0V30continuingAListUndoesInOneStepyyF + 1252
+  	5   YourlyTests                         0x00000001068dca64 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE66B0V30continuingAListUndoesInOneStep4TestfMp_16faebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnoP14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	6   YourlyTests                         0x00000001068dc5c5 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE66B0V30continuingAListUndoesInOneStep4TestfMp_16faebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	7   YourlyTests                         0x00000001068dd911 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30continuingAListUndoesInOneStep4TestfMp_25generatorfaebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	8   YourlyTests                         0x00000001068ec541 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30continuingAListUndoesInOneStep4TestfMp_25generatorfaebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	9   Testing                             0x0000000102bd1181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	10  Testing                             0x0000000102bd26d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	11  Testing                             0x0000000102bc984d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	12  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	13  Testing                             0x0000000102baa8c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	14  Testing                             0x0000000102bc94c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	15  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	16  Testing                             0x0000000102bde789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	17  Testing                             0x0000000102bda4ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	18  Testing                             0x0000000102bc9dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	19  Testing                             0x0000000102bc9125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	20  Testing                             0x0000000102bd22e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	21  Testing                             0x0000000102bc8c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	22  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	23  Testing                             0x0000000102b4da75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	24  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	25  Testing                             0x0000000102bd0299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	26  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test continuingAListUndoesInOneStep() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:22.793576-0600 Yourly[22400:15807567] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:22.793781-0600 Yourly[22400:15807629] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:22.803364-0600 Yourly[22400:15807567] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x60000291eb50 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000101a26770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x00000001068dd0f0 $s11YourlyTests020StructuredEditorUndoB0V30continuingAListUndoesInOneStepyyF + 1252
+	5   YourlyTests                         0x00000001068dca64 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE66B0V30continuingAListU
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x60000291eb50 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000101a26770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x00000001068dd0f0 $s11YourlyTests020StructuredEditorUndoB0V30continuingAListUndoesInOneStepyyF + 1252
+	5   YourlyTests                         0x00000001068dca64 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE66B0V30continuingAListUndoesInOneStep4TestfMp_16faebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnoP14_7_	6   YourlyTests                         0x00000001068dc5c5 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE66B0V30continuingAListUndoesInOneStep4TestfMp_16faebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+	7   YourlyTests                         0x00000001068dd911 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30continuingAListUndoesInOneStep4TestfMp_25generatorfaebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZ	8   YourlyTests                         0x00000001068ec541 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30continuingAListUndoesInOneStep4TestfMp_25generatorfaebe711c4a485a8fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZ	9   Testing                             0x0000000102bd1181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	10  Testing                             0x0000000102bd26d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	11  Testing                             0x0000000102bc984d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	12  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	13  Testing                             0x0000000102baa8c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	14  Testing                             0x0000000102bc94c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	15  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	16  Testing                             0x0000000102bde789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	17  Testing                             0x0000000102bda4ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	18  Testing                             0x0000000102bc9dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	19  Testing                             0x0000000102bc9125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	20  Testing                             0x0000000102bd22e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	21  Testing                             0x0000000102bc8c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	22  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	23  Testing                             0x0000000102b4da75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	24  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	25  Testing                             0x0000000102bd0299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	26  Testing                             0x0000000102b471f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:22.806 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:22.806 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:23.474 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-04 14:58:24.465.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:24.465.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:24.465.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:24.465.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test demotingWithBackspaceUndoesInOneStep() started.
+⚠︎ Test demotingWithBackspaceUndoesInOneStep() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x6000029638e0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x6000029638e0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x0000000105e52770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   YourlyTests                         0x000000010b8deb84 $s11YourlyTests020StructuredEditorUndoB0V36demotingWithBackspaceUndoesInOneStepyyF + 1256
+  	5   YourlyTests                         0x000000010b8de4f4 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_17Z5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnopQ14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	6   YourlyTests                         0x000000010b8de055 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_17Z5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	7   YourlyTests                         0x000000010b8df3a5 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE81B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_25generator5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	8   YourlyTests                         0x000000010b8ec601 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE81B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_25generator5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	9   Testing                             0x0000000106ffd181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	10  Testing                             0x0000000106ffe6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	11  Testing                             0x0000000106ff584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	12  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	13  Testing                             0x0000000106fd68c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	14  Testing                             0x0000000106ff54c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	15  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	16  Testing                             0x000000010700a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	17  Testing                             0x00000001070064ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	18  Testing                             0x0000000106ff5dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	19  Testing                             0x0000000106ff5125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	20  Testing                             0x0000000106ffe2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	21  Testing                             0x0000000106ff4c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	22  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	23  Testing                             0x0000000106f79a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	24  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	25  Testing                             0x0000000106ffc299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	26  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test demotingWithBackspaceUndoesInOneStep() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:24.681882-0600 Yourly[22430:15807729] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:24.682116-0600 Yourly[22430:15807757] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:24.691590-0600 Yourly[22430:15807729] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x6000029638e0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000105e52770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x000000010b8deb84 $s11YourlyTests020StructuredEditorUndoB0V36demotingWithBackspaceUndoesInOneStepyyF + 1256
+	5   YourlyTests                         0x000000010b8de4f4 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V36demotingWi
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x6000029638e0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000105e52770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x000000010b8deb84 $s11YourlyTests020StructuredEditorUndoB0V36demotingWithBackspaceUndoesInOneStepyyF + 1256
+	5   YourlyTests                         0x000000010b8de4f4 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_17Z5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmn	6   YourlyTests                         0x000000010b8de055 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE73B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_17Z5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+	7   YourlyTests                         0x000000010b8df3a5 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE81B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_25generator5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVy	8   YourlyTests                         0x000000010b8ec601 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE81B0V36demotingWithBackspaceUndoesInOneStep4TestfMp_25generator5863a79639bf7acffMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVy	9   Testing                             0x0000000106ffd181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	10  Testing                             0x0000000106ffe6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	11  Testing                             0x0000000106ff584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	12  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	13  Testing                             0x0000000106fd68c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	14  Testing                             0x0000000106ff54c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	15  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	16  Testing                             0x000000010700a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	17  Testing                             0x00000001070064ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	18  Testing                             0x0000000106ff5dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	19  Testing                             0x0000000106ff5125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	20  Testing                             0x0000000106ffe2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	21  Testing                             0x0000000106ff4c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	22  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	23  Testing                             0x0000000106f79a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	24  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	25  Testing                             0x0000000106ffc299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	26  Testing                             0x0000000106f731f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:24.695 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:24.695 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:25.152 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-04 14:58:26.178.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:26.178.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:26.179.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:26.179.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test undoRestoresTheStructureStylingAndACaretOutsideTheMarker() started.
+⚠︎ Test undoRestoresTheStructureStylingAndACaretOutsideTheMarker() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x600002922e60 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x600002922e60 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x00000001022c2770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   YourlyTests                         0x00000001070e03d8 $s11YourlyTests020StructuredEditorUndoB0V047undoRestoresTheStructureStylingAndACaretOutsideH6MarkeryyF + 680
+  	5   YourlyTests                         0x00000001070dff88 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE93B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_17Z4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnopqrsT14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	6   YourlyTests                         0x00000001070dfae9 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE93B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_17Z4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	7   YourlyTests                         0x00000001070e0d91 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE101B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_25generator4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	8   YourlyTests                         0x00000001070ec6cd $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE101B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_25generator4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	9   Testing                             0x000000010346d181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	10  Testing                             0x000000010346e6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	11  Testing                             0x000000010346584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	12  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	13  Testing                             0x00000001034468c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	14  Testing                             0x00000001034654c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	15  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	16  Testing                             0x000000010347a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	17  Testing                             0x00000001034764ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	18  Testing                             0x0000000103465dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	19  Testing                             0x0000000103465125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	20  Testing                             0x000000010346e2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	21  Testing                             0x0000000103464c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	22  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	23  Testing                             0x00000001033e9a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	24  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	25  Testing                             0x000000010346c299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	26  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test undoRestoresTheStructureStylingAndACaretOutsideTheMarker() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:26.349424-0600 Yourly[22461:15807787] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:26.349722-0600 Yourly[22461:15807805] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:26.359315-0600 Yourly[22461:15807787] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002922e60 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x00000001022c2770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x00000001070e03d8 $s11YourlyTests020StructuredEditorUndoB0V047undoRestoresTheStructureStylingAndACaretOutsideH6MarkeryyF + 680
+	5   YourlyTests                         0x00000001070dff88 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020c
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002922e60 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x00000001022c2770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x00000001070e03d8 $s11YourlyTests020StructuredEditorUndoB0V047undoRestoresTheStructureStylingAndACaretOutsideH6MarkeryyF + 680
+	5   YourlyTests                         0x00000001070dff88 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE93B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_17Z4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyY	6   YourlyTests                         0x00000001070dfae9 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE93B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_17Z4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyY	7   YourlyTests                         0x00000001070e0d91 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE101B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_25generator4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A841	8   YourlyTests                         0x00000001070ec6cd $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE101B0V047undoRestoresTheStructureStylingAndACaretOutsideH6Marker4TestfMp_25generator4ab418ae628899a5fMu_33_E15E820ABB530D2891ED1828A841	9   Testing                             0x000000010346d181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	10  Testing                             0x000000010346e6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	11  Testing                             0x000000010346584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	12  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	13  Testing                             0x00000001034468c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	14  Testing                             0x00000001034654c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	15  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	16  Testing                             0x000000010347a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	17  Testing                             0x00000001034764ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	18  Testing                             0x0000000103465dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	19  Testing                             0x0000000103465125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	20  Testing                             0x000000010346e2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	21  Testing                             0x0000000103464c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	22  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	23  Testing                             0x00000001033e9a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	24  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	25  Testing                             0x000000010346c299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	26  Testing                             0x00000001033e31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:26.363 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:26.363 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:26.871 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-04 14:58:28.049.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:28.049.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:28.049.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:28.050.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test typingReturnInsideAListIsExactlyOneUndoStep() started.
+⚠︎ Test typingReturnInsideAListIsExactlyOneUndoStep() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x600002907330 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x600002907330 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x0000000104076770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   Yourly.debug.dylib                  0x0000000104078ff0 $s6Yourly12BodyTextViewV11CoordinatorC04textD0_012shouldChangeC2In011replacementC0SbSo06UITextD0C_So8_NSRangeVSStF + 2972
+  	5   YourlyTests                         0x00000001088d9d20 $s11YourlyTests020StructuredEditorUndoB0V7HarnessC4typeyySSF + 228
+  	6   YourlyTests                         0x00000001088e1b68 $s11YourlyTests020StructuredEditorUndoB0V035typingReturnInsideAListIsExactlyOneE4StepyyF + 388
+  	7   YourlyTests                         0x00000001088e183c $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_16fc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnopqrS14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	8   YourlyTests                         0x00000001088e139d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_16fc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	9   YourlyTests                         0x00000001088e270d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE87B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_25generatorfc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	10  YourlyTests                         0x00000001088ec78d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE87B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_25generatorfc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	11  Testing                             0x0000000105221181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	12  Testing                             0x00000001052226d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	13  Testing                             0x000000010521984d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	14  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	15  Testing                             0x00000001051fa8c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	16  Testing                             0x00000001052194c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	17  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	18  Testing                             0x000000010522e789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	19  Testing                             0x000000010522a4ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	20  Testing                             0x0000000105219dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	21  Testing                             0x0000000105219125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	22  Testing                             0x00000001052222e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	23  Testing                             0x0000000105218c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	24  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	25  Testing                             0x000000010519da75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	26  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	27  Testing                             0x0000000105220299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	28  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	29  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test typingReturnInsideAListIsExactlyOneUndoStep() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:28.210148-0600 Yourly[22499:15807854] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:28.210345-0600 Yourly[22499:15807926] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:28.219959-0600 Yourly[22499:15807854] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002907330 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000104076770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   Yourly.debug.dylib                  0x0000000104078ff0 $s6Yourly12BodyTextViewV11CoordinatorC04textD0_012shouldChangeC2In011replacementC0SbSo06UITextD0C_So8_NSRangeVSStF + 2972
+	5   YourlyTests                         0x00000001088d9d20 $s11YourlyTests020StructuredEditorUndoB0V7Har
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002907330 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000104076770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   Yourly.debug.dylib                  0x0000000104078ff0 $s6Yourly12BodyTextViewV11CoordinatorC04textD0_012shouldChangeC2In011replacementC0SbSo06UITextD0C_So8_NSRangeVSStF + 2972
+	5   YourlyTests                         0x00000001088d9d20 $s11YourlyTests020StructuredEditorUndoB0V7HarnessC4typeyySSF + 228
+	6   YourlyTests                         0x00000001088e1b68 $s11YourlyTests020StructuredEditorUndoB0V035typingReturnInsideAListIsExactlyOneE4StepyyF + 388
+	7   YourlyTests                         0x00000001088e183c $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_16fc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehi	8   YourlyTests                         0x00000001088e139d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_16fc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+	9   YourlyTests                         0x00000001088e270d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE87B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_25generatorfc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4	10  YourlyTests                         0x00000001088ec78d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE87B0V035typingReturnInsideAListIsExactlyOneE4Step4TestfMp_25generatorfc15f0d483968ecdfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4	11  Testing                             0x0000000105221181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	12  Testing                             0x00000001052226d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	13  Testing                             0x000000010521984d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	14  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	15  Testing                             0x00000001051fa8c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	16  Testing                             0x00000001052194c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	17  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	18  Testing                             0x000000010522e789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	19  Testing                             0x000000010522a4ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	20  Testing                             0x0000000105219dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	21  Testing                             0x0000000105219125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	22  Testing                             0x00000001052222e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	23  Testing                             0x0000000105218c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	24  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	25  Testing                             0x000000010519da75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	26  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	27  Testing                             0x0000000105220299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	28  Testing                             0x00000001051971f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	29  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:28.228 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:28.228 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:28.875 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-04 14:58:29.868.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:29.869.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:29.869.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:29.869.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test backspacingAMarkerAwayIsExactlyOneUndoStep() started.
+⚠︎ Test backspacingAMarkerAwayIsExactlyOneUndoStep() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x6000029542a0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x6000029542a0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x0000000101a62770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   Yourly.debug.dylib                  0x0000000101a6556c $s6Yourly12BodyTextViewV11CoordinatorC04textD0_012shouldChangeC2In011replacementC0SbSo06UITextD0C_So8_NSRangeVSStF + 4376
+  	5   YourlyTests                         0x00000001060d9ec0 $s11YourlyTests020StructuredEditorUndoB0V7HarnessC9backspaceyyF + 232
+  	6   YourlyTests                         0x00000001060e35cc $s11YourlyTests020StructuredEditorUndoB0V034backspacingAMarkerAwayIsExactlyOneE4StepyyF + 360
+  	7   YourlyTests                         0x00000001060e32bc $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_17Z49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnopqR14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	8   YourlyTests                         0x00000001060e2e1d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_17Z49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	9   YourlyTests                         0x00000001060e4151 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE86B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_25generator49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	10  YourlyTests                         0x00000001060ec84d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE86B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_25generator49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	11  Testing                             0x0000000102c0d181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	12  Testing                             0x0000000102c0e6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	13  Testing                             0x0000000102c0584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	14  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	15  Testing                             0x0000000102be68c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	16  Testing                             0x0000000102c054c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	17  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	18  Testing                             0x0000000102c1a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	19  Testing                             0x0000000102c164ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	20  Testing                             0x0000000102c05dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	21  Testing                             0x0000000102c05125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	22  Testing                             0x0000000102c0e2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	23  Testing                             0x0000000102c04c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	24  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	25  Testing                             0x0000000102b89a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	26  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	27  Testing                             0x0000000102c0c299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	28  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	29  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test backspacingAMarkerAwayIsExactlyOneUndoStep() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:30.037856-0600 Yourly[22527:15807991] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:30.038044-0600 Yourly[22527:15808009] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:30.047311-0600 Yourly[22527:15807991] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x6000029542a0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000101a62770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   Yourly.debug.dylib                  0x0000000101a6556c $s6Yourly12BodyTextViewV11CoordinatorC04textD0_012shouldChangeC2In011replacementC0SbSo06UITextD0C_So8_NSRangeVSStF + 4376
+	5   YourlyTests                         0x00000001060d9ec0 $s11YourlyTests020StructuredEditorUndoB0V7Har
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x6000029542a0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000101a62770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   Yourly.debug.dylib                  0x0000000101a6556c $s6Yourly12BodyTextViewV11CoordinatorC04textD0_012shouldChangeC2In011replacementC0SbSo06UITextD0C_So8_NSRangeVSStF + 4376
+	5   YourlyTests                         0x00000001060d9ec0 $s11YourlyTests020StructuredEditorUndoB0V7HarnessC9backspaceyyF + 232
+	6   YourlyTests                         0x00000001060e35cc $s11YourlyTests020StructuredEditorUndoB0V034backspacingAMarkerAwayIsExactlyOneE4StepyyF + 360
+	7   YourlyTests                         0x00000001060e32bc $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_17Z49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehi	8   YourlyTests                         0x00000001060e2e1d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE78B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_17Z49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+	9   YourlyTests                         0x00000001060e4151 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE86B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_25generator49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4T	10  YourlyTests                         0x00000001060ec84d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE86B0V034backspacingAMarkerAwayIsExactlyOneE4Step4TestfMp_25generator49884525d85d2e4dfMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4T	11  Testing                             0x0000000102c0d181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	12  Testing                             0x0000000102c0e6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	13  Testing                             0x0000000102c0584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	14  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	15  Testing                             0x0000000102be68c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	16  Testing                             0x0000000102c054c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	17  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	18  Testing                             0x0000000102c1a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	19  Testing                             0x0000000102c164ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	20  Testing                             0x0000000102c05dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	21  Testing                             0x0000000102c05125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	22  Testing                             0x0000000102c0e2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	23  Testing                             0x0000000102c04c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	24  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	25  Testing                             0x0000000102b89a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	26  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	27  Testing                             0x0000000102c0c299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	28  Testing                             0x0000000102b831f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	29  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:30.050 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:30.050 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:30.682 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-04 14:58:31.723.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:31.723.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:31.723.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:31.723.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test redoReappliesTheStructuralEdit() started.
+⚠︎ Test redoReappliesTheStructuralEdit() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x600002963db0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x600002963db0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x000000010244e770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   YourlyTests                         0x00000001088e5188 $s11YourlyTests020StructuredEditorUndoB0V30redoReappliesTheStructuralEdityyF + 736
+  	5   YourlyTests                         0x00000001088e4d00 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE67B0V30redoReappliesTheStructuralEdit4TestfMp_17Z698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnO14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	6   YourlyTests                         0x00000001088e4861 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE67B0V30redoReappliesTheStructuralEdit4TestfMp_17Z698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	7   YourlyTests                         0x00000001088e5c25 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30redoReappliesTheStructuralEdit4TestfMp_25generator698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	8   YourlyTests                         0x00000001088ec90d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30redoReappliesTheStructuralEdit4TestfMp_25generator698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	9   Testing                             0x00000001035f9181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	10  Testing                             0x00000001035fa6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	11  Testing                             0x00000001035f184d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	12  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	13  Testing                             0x00000001035d28c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	14  Testing                             0x00000001035f14c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	15  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	16  Testing                             0x0000000103606789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	17  Testing                             0x00000001036024ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	18  Testing                             0x00000001035f1dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	19  Testing                             0x00000001035f1125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	20  Testing                             0x00000001035fa2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	21  Testing                             0x00000001035f0c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	22  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	23  Testing                             0x0000000103575a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	24  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	25  Testing                             0x00000001035f8299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	26  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test redoReappliesTheStructuralEdit() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:31.876811-0600 Yourly[22560:15808119] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:31.876963-0600 Yourly[22560:15808163] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:31.886223-0600 Yourly[22560:15808119] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002963db0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x000000010244e770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x00000001088e5188 $s11YourlyTests020StructuredEditorUndoB0V30redoReappliesTheStructuralEdityyF + 736
+	5   YourlyTests                         0x00000001088e4d00 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE67B0V30redoReappliesTheS
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x600002963db0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x000000010244e770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   YourlyTests                         0x00000001088e5188 $s11YourlyTests020StructuredEditorUndoB0V30redoReappliesTheStructuralEdityyF + 736
+	5   YourlyTests                         0x00000001088e4d00 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE67B0V30redoReappliesTheStructuralEdit4TestfMp_17Z698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnO14_7_	6   YourlyTests                         0x00000001088e4861 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE67B0V30redoReappliesTheStructuralEdit4TestfMp_17Z698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+	7   YourlyTests                         0x00000001088e5c25 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30redoReappliesTheStructuralEdit4TestfMp_25generator698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZ	8   YourlyTests                         0x00000001088ec90d $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE75B0V30redoReappliesTheStructuralEdit4TestfMp_25generator698de46948b37567fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZ	9   Testing                             0x00000001035f9181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	10  Testing                             0x00000001035fa6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	11  Testing                             0x00000001035f184d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	12  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	13  Testing                             0x00000001035d28c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	14  Testing                             0x00000001035f14c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	15  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	16  Testing                             0x0000000103606789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	17  Testing                             0x00000001036024ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	18  Testing                             0x00000001035f1dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	19  Testing                             0x00000001035f1125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	20  Testing                             0x00000001035fa2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	21  Testing                             0x00000001035f0c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	22  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	23  Testing                             0x0000000103575a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	24  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	25  Testing                             0x00000001035f8299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	26  Testing                             0x000000010356f1f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	27  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:31.889 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:31.890 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:32.432 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-11-04 14:58:33.429.
+Test Suite 'YourlyTests.xctest' started at 2026-11-04 14:58:33.429.
+Test Suite 'YourlyTests.xctest' passed at 2026-11-04 14:58:33.430.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 14:58:33.430.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite StructuredEditorUndoTests started.
+◇ Test aVoiceTranscriptUndoesInOneStep() started.
+⚠︎ Test aVoiceTranscriptUndoesInOneStep() recorded a warning: Issue recorded
+↳ enableUndoRegistration: _UITextUndoManager 0x6000029604d0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+   (NSInternalInconsistencyException)
+  failed: caught "NSInternalInconsistencyException", "enableUndoRegistration: _UITextUndoManager 0x6000029604d0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+  "
+  (
+  	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+  	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+  	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+  	3   Yourly.debug.dylib                  0x0000000103da2770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+  	4   Yourly.debug.dylib                  0x0000000103d9e078 $s6Yourly12BodyTextViewV11CoordinatorC19applyExternalChange_5caret2toySS_So8_NSRangeVSo06UITextD0CtF + 452
+  	5   YourlyTests                         0x00000001090e6a88 $s11YourlyTests020StructuredEditorUndoB0V31aVoiceTranscriptUndoesInOneStepyyF + 464
+  	6   YourlyTests                         0x00000001090e6710 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE68B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_17Z20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnopQ14_7__localfMu0_L_yyScA_pSgYiYaYbKFTY3_ + 56
+  	7   YourlyTests                         0x00000001090e6271 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE68B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_17Z20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+  	8   YourlyTests                         0x00000001090e73c1 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE76B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_25generator20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TQ0_ + 1
+  	9   YourlyTests                         0x00000001090ec9cd $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE76B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_25generator20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbFZyyYaYbKScMYccfu_TATQ0_ + 1
+  	10  Testing                             0x0000000104f4d181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_yyYaYbKcfU_AKTf1nnEn_nTf4nndn_nTQ1_ + 1
+  	11  Testing                             0x0000000104f4e6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+  	12  Testing                             0x0000000104f4584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+  	13  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	14  Testing                             0x0000000104f268c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+  	15  Testing                             0x0000000104f454c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+  	16  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	17  Testing                             0x0000000104f5a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+  	18  Testing                             0x0000000104f564ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+  	19  Testing                             0x0000000104f45dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+  	20  Testing                             0x0000000104f45125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+  	21  Testing                             0x0000000104f4e2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+  	22  Testing                             0x0000000104f44c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+  	23  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	24  Testing                             0x0000000104ec9a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+  	25  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	26  Testing                             0x0000000104f4c299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyYaKcfU_Si6offset_AA4TestV4CaseV7elementt_s18EnumeratedSequenceVys18LazyFilterSequenceVys11AnySequenceVyAUGGGTG5TQ0_ + 1
+  	27  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_lFq_yYaKYTXEfU_TQ0_ + 1
+  	28  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+  )
+⚠︎ Test aVoiceTranscriptUndoesInOneStep() recorded a warning: Issue recorded
+↳ Replace XCTest API such as 'XCTAssert' with a Swift Testing equivalent such as '#expect'.
+2026-11-04 14:58:33.649086-0600 Yourly[22586:15808207] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-11-04 14:58:33.649614-0600 Yourly[22586:15808245] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-11-04 14:58:33.662306-0600 Yourly[22586:15808207] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x6000029604d0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000103da2770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   Yourly.debug.dylib                  0x0000000103d9e078 $s6Yourly12BodyTextViewV11CoordinatorC19applyExternalChange_5caret2toySS_So8_NSRangeVSo06UITextD0CtF + 452
+	5   YourlyTests                         0x00000001090e6a88 $s11YourlyTests020StructuredEditorUndoB0V31aVoiceTranscriptU
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'enableUndoRegistration: _UITextUndoManager 0x6000029604d0 is in invalid state, enableUndoRegistration may only be invoked with matching call to disableUndoRegistration
+'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f7348 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   Foundation                          0x0000000181143548 -[NSUndoManager isUndoRegistrationEnabled] + 0
+	3   Yourly.debug.dylib                  0x0000000103da2770 $s6Yourly12BodyTextViewV11CoordinatorC5apply_2to5caretSbAA0C4EditV_So06UITextD0CSo8_NSRangeVSgtF + 1236
+	4   Yourly.debug.dylib                  0x0000000103d9e078 $s6Yourly12BodyTextViewV11CoordinatorC19applyExternalChange_5caret2toySS_So8_NSRangeVSo06UITextD0CtF + 452
+	5   YourlyTests                         0x00000001090e6a88 $s11YourlyTests020StructuredEditorUndoB0V31aVoiceTranscriptUndoesInOneStepyyF + 464
+	6   YourlyTests                         0x00000001090e6710 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE68B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_17Z20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZ0fagcdehijklmnopQ14	7   YourlyTests                         0x00000001090e6271 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE68B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_17Z20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LLyyYaYbKFZTQ1_ + 1
+	8   YourlyTests                         0x00000001090e73c1 $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE76B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_25generator20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbF	9   YourlyTests                         0x00000001090ec9cd $s11YourlyTests020StructuredEditorUndoB0V04$s11a8Tests020cdE76B0V31aVoiceTranscriptUndoesInOneStep4TestfMp_25generator20805e55f23c7017fMu_33_E15E820ABB530D2891ED1828A8410C13LL7Testing4TestVyYaYbF	10  Testing                             0x0000000104f4d181 $s7Testing6RunnerV19_applyScopingTraits33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL3for8testCase_yAA4TestV_AI0P0VSgyyYaYbKctYaKFZ011$s7Testing6b13V27_runSingleqp12Iteration33_fghijkL86DFDFLL_6withinyAA0	11  Testing                             0x0000000104f4e6d1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_yyYaYbKcfU_Tf4dnn_nTQ1_ + 1
+	12  Testing                             0x0000000104f4584d $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_yyYaKXEfU_TQ2_ + 1
+	13  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	14  Testing                             0x0000000104f268c5 $s7Testing5IssueV18withErrorRecording2at13configuration9isolation_s0D0_pSgAA14SourceLocationVSg_AA13ConfigurationVSgScA_pSgYiyyYaKXEtYaFZTf4nnnnd_nTQ1_ + 1
+	15  Testing                             0x0000000104f454c1 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZyyYaXEfU_TQ1_ + 1
+	16  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	17  Testing                             0x0000000104f5a789 $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFqd__yYaKXEfU_AA0B0V4CaseV_ytTg5TQ0_ + 1
+	18  Testing                             0x0000000104f564ed $s7Testing15TestCancellablePAAE24withCancellationHandlingyqd__qd__yYaKXEYaKlFAA0B0V4CaseV_ytTB5TQ1_ + 1
+	19  Testing                             0x0000000104f45dbd $s7Testing4TestV4CaseV11withCurrent_7performxAE_xyYaKXEtYaKlFZyt_Tt2B5TQ1_ + 1
+	20  Testing                             0x0000000104f45125 $s7Testing6RunnerV27_runSingleTestCaseIteration33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6withinyAA0E0V0F0V_AC4PlanV4StepVtYaFZTQ1_ + 1
+	21  Testing                             0x0000000104f4e2e5 $s7Testing6RunnerV12_runTestCase33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within2inyAA0D0V0E0V_AC4PlanV4StepVAC8_ContextAELLVtYaFZTf4nnxn_nTQ2_ + 1
+	22  Testing                             0x0000000104f44c49 $s7Testing6RunnerV13_runTestCases33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL_6within7contextyx_AC4PlanV4StepVAC8_ContextAELLVtYaSTRzAA0D0V4CaseV7ElementRtzlFZySi_AQtYaYbcfU2_TQ1_ + 1
+	23  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	24  Testing                             0x0000000104ec9a75 $sSi7Testing4TestV4CaseVIeghHyn_Si6offset_AE7elementts5Error_pIeghHnzo_TRTQ0_ + 1
+	25  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	26  Testing                             0x0000000104f4c299 $s7Testing6RunnerV8_forEach33_E393D8EDD5AFFA0BF3AEFD347B81DFDFLL2in15namingTasksWith_yq__SS8taskName_SSSg6actiontSgxXEyxYaYbKctYaKs8SendableRz7ElementQy_RszSTR_r0_lFZyScgyyts5Error_pGzYaKXEfU_yyY	27  Testing                             0x0000000104ec31f1 $s7Testing18__checkClosureCall6throws10performing10expression8comments10isRequired14sourceLocations6ResultOyyts5Error_pGx_q_yYaKXEAA12__ExpressionVSayAA7CommentVGyXKSbAA06SourceL0VtYaSQRzsAKRzr0_	28  libswift_Concurrency.dylib          0x0000000256483d85 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-11-04 14:58:33.667 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:33.668 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 14:58:34.492 xcodebuild[21956:15805910] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+** BUILD INTERRUPTED **

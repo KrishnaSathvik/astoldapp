@@ -19,13 +19,6 @@
   margin-top: 1.15rem;
 }
 
-.updated {
-  margin-top: 1.3rem;
-  color: var(--faint);
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-}
-
 /* --- The desktop table of contents -------------------------------------- */
 
 .toc {
@@ -57,7 +50,7 @@
   font-weight: 620;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--heading);
 }
 
 .toc ul {

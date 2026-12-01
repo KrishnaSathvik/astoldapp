@@ -45,13 +45,11 @@ struct AppRootView: View {
         // `onChange(of: scenePhase)` never fires for the scene's *initial* active value, so a cold
         // launch needs its own prompt — otherwise the lock screen would just sit there waiting.
         .task {
-            // Sweep audio left behind by a crash/force-quit during a recording (RULES.md §3) —
-            // **except** the one recording a failed capture kept and the user can still retry, while
-            // it is inside its 24 hours. `recoverable` is what tells the two apart, and it forgets an
-            // expired or missing one on the way past, so the sweep and the memory of it agree
-            // (`docs/10-voice-v2.md` §13).
-            let recoverable = UserDefaultsRetainedRecording().recoverable()
-            AVAudioRecorderService.purgeAbandonedRecordings(keeping: recoverable.map { [$0] } ?? [])
+            // Keep what a terminated process left behind that still holds audio, offer it back on the
+            // one recovery surface, and sweep the rest — once per launch (RULES.md §3,
+            // `InterruptedRecordingRecovery`). Home calls the same function, and whichever runs first
+            // does the work.
+            LaunchVoiceRecovery.runOnce(store: UserDefaultsRetainedRecording())
             await lock.didBecomeActive()
         }
         .onChange(of: lock.enabled) { _, isOn in

@@ -1,0 +1,217 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme Yourly -destination "platform=iOS Simulator,id=15892DC2-A7EA-43A4-872D-5AC3129481F8" -derivedDataPath /private/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-ios -test-iterations 3 "-only-testing:YourlyUITests/StructuredEditorUITests/testPastingPlainTextFromAnotherAppIsInsertedVerbatim"
+
+Running tests repeatedly 3 times.
+
+2026-11-24 19:19:14.322351-0600 YourlyUITests-Runner[87207:13747113] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-24 19:19:15.130.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-24 19:19:15.130.
+Test Suite 'StructuredEditorUITests' started at 2026-11-24 19:19:15.130.
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' started (Iteration 1 of 3).
+    t =     0.00s Start Test at 2026-11-24 19:19:15.131
+    t =     0.04s Set Up
+    t =     0.07s Open com.astold.app
+    t =     0.07s     Launch com.astold.app
+    t =     1.02s         Setting up automation session
+    t =     1.95s         Wait for com.astold.app to idle
+    t =     4.13s Waiting 15.0s for TextView (First Match) to exist
+    t =     5.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     5.20s         Checking existence of `TextView (First Match)`
+    t =     5.33s Tap TextView (First Match)
+    t =     5.33s     Wait for com.astold.app to idle
+    t =     5.34s     Find the TextView (First Match)
+    t =     5.38s     Check for interrupting elements affecting TextView
+    t =     5.44s     Synthesize event
+    t =     5.74s     Wait for com.astold.app to idle
+    t =     5.74s Press TextView at {{20.0, 90.0}, {335.0, 233.0}} for 1.2 seconds
+    t =     5.74s     Wait for com.astold.app to idle
+    t =     5.87s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     5.94s     Check for interrupting elements affecting TextView
+    t =     5.97s     Synthesize event
+    t =     7.40s     Wait for com.astold.app to idle
+    t =     8.21s Waiting 5.0s for "Paste" MenuItem to exist
+    t =     9.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Paste" MenuItem`
+    t =     9.28s         Checking existence of `"Paste" MenuItem`
+    t =     9.33s Tap "Paste" MenuItem
+    t =     9.33s     Wait for com.astold.app to idle
+    t =     9.34s     Find the "Paste" MenuItem
+    t =     9.37s     Check for interrupting elements affecting "Paste" MenuItem
+    t =     9.45s     Synthesize event
+    t =     9.74s     Wait for com.astold.app to idle
+    t =    11.10s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    11.10s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =    11.16s     Capturing element debug description
+    t =    11.35s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    11.41s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    11.45s         Find: Descendants matching type TextView
+    t =    11.45s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    12.04s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    12.04s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    12.09s     Capturing element debug description
+    t =    12.16s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    12.20s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    12.25s         Find: Descendants matching type TextView
+    t =    12.25s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    13.05s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    13.05s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    13.11s     Capturing element debug description
+    t =    13.18s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    13.23s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    13.27s         Find: Descendants matching type TextView
+    t =    13.27s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    14.06s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    14.06s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    14.13s     Capturing element debug description
+    t =    14.20s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    14.25s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    14.29s         Find: Descendants matching type TextView
+    t =    14.29s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    15.03s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    15.03s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    15.10s     Capturing element debug description
+    t =    15.17s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    15.22s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+    t =    15.26s         Find: Descendants matching type TextView
+    t =    15.27s         Requesting snapshot of accessibility hierarchy for app with pid 87253
+<unknown>:0: error: -[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim] : Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: "Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}".
+    t =    15.35s Tear Down
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' failed (15.610 seconds).
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' started (Iteration 2 of 3).
+    t =     0.00s Start Test at 2026-11-24 19:19:30.743
+    t =     0.03s Set Up
+    t =     0.04s Open com.astold.app
+    t =     0.04s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:87253
+    t =     1.32s         Setting up automation session
+    t =     2.18s         Wait for com.astold.app to idle
+    t =     3.70s Waiting 15.0s for TextView (First Match) to exist
+    t =     4.77s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     4.78s         Checking existence of `TextView (First Match)`
+    t =     4.88s Tap TextView (First Match)
+    t =     4.88s     Wait for com.astold.app to idle
+    t =     4.89s     Find the TextView (First Match)
+    t =     4.93s     Check for interrupting elements affecting TextView
+    t =     4.96s     Synthesize event
+    t =     5.26s     Wait for com.astold.app to idle
+    t =     5.31s Press TextView at {{20.0, 90.0}, {335.0, 233.0}} for 1.2 seconds
+    t =     5.31s     Wait for com.astold.app to idle
+    t =     5.70s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     5.76s     Check for interrupting elements affecting TextView
+    t =     5.80s     Synthesize event
+    t =     7.23s     Wait for com.astold.app to idle
+    t =     8.06s Waiting 5.0s for "Paste" MenuItem to exist
+    t =     9.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Paste" MenuItem`
+    t =     9.14s         Checking existence of `"Paste" MenuItem`
+    t =     9.20s Tap "Paste" MenuItem
+    t =     9.20s     Wait for com.astold.app to idle
+    t =     9.21s     Find the "Paste" MenuItem
+    t =     9.24s     Check for interrupting elements affecting "Paste" MenuItem
+    t =     9.28s     Synthesize event
+    t =     9.57s     Wait for com.astold.app to idle
+    t =    10.94s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    10.94s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =    11.01s     Capturing element debug description
+    t =    11.10s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    11.16s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    11.21s         Find: Descendants matching type TextView
+    t =    11.21s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    11.91s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    11.91s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    11.96s     Capturing element debug description
+    t =    12.04s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    12.09s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    12.13s         Find: Descendants matching type TextView
+    t =    12.13s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    12.93s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    12.93s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    12.99s     Capturing element debug description
+    t =    13.06s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    13.10s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    13.14s         Find: Descendants matching type TextView
+    t =    13.14s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    13.94s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    13.94s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    13.98s     Capturing element debug description
+    t =    14.05s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    14.09s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    14.13s         Find: Descendants matching type TextView
+    t =    14.14s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    14.87s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    14.87s     Find the TextView at {{20.0, 90.0}, {335.0, 317.0}}
+    t =    14.94s     Capturing element debug description
+    t =    15.01s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    15.06s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+    t =    15.10s         Find: Descendants matching type TextView
+    t =    15.10s         Requesting snapshot of accessibility hierarchy for app with pid 87534
+<unknown>:0: error: -[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim] : Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: "Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}".
+    t =    15.16s Tear Down
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' failed (15.401 seconds).
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' started (Iteration 3 of 3).
+    t =     0.00s Start Test at 2026-11-24 19:19:46.145
+    t =     0.03s Set Up
+    t =     0.03s Open com.astold.app
+    t =     0.03s     Launch com.astold.app
+    t =     0.04s         Terminate com.astold.app:87534
+    t =     1.36s         Setting up automation session
+    t =     2.14s         Wait for com.astold.app to idle
+    t =     3.67s Waiting 15.0s for TextView (First Match) to exist
+    t =     4.72s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =     4.73s         Checking existence of `TextView (First Match)`
+    t =     4.86s Tap TextView (First Match)
+    t =     4.86s     Wait for com.astold.app to idle
+    t =     4.86s     Find the TextView (First Match)
+    t =     4.91s     Check for interrupting elements affecting TextView
+    t =     4.94s     Synthesize event
+    t =     5.24s     Wait for com.astold.app to idle
+    t =     5.25s Press TextView at {{20.0, 90.0}, {335.0, 233.0}} for 1.2 seconds
+    t =     5.25s     Wait for com.astold.app to idle
+    t =     5.25s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =     5.35s     Check for interrupting elements affecting TextView
+    t =     5.39s     Synthesize event
+    t =     6.82s     Wait for com.astold.app to idle
+    t =     7.53s Waiting 5.0s for "Paste" MenuItem to exist
+    t =     8.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Paste" MenuItem`
+    t =     8.61s         Checking existence of `"Paste" MenuItem`
+    t =     8.67s Tap "Paste" MenuItem
+    t =     8.67s     Wait for com.astold.app to idle
+    t =     8.68s     Find the "Paste" MenuItem
+    t =     8.71s     Check for interrupting elements affecting "Paste" MenuItem
+    t =     8.75s     Synthesize event
+    t =     9.04s     Wait for com.astold.app to idle
+    t =    10.41s Checking `Expect predicate `value == "The Best Angle Right Now
+Instead of asking"` for object TextView at {{20.0, 90.0}, {335.0, 233.0}}`
+    t =    10.41s     Find the TextView at {{20.0, 90.0}, {335.0, 233.0}}
+    t =    10.48s Tear Down
+Test Case '-[YourlyUITests.StructuredEditorUITests testPastingPlainTextFromAnotherAppIsInsertedVerbatim]' passed (10.718 seconds).
+Test Suite 'StructuredEditorUITests' failed at 2026-11-24 19:19:56.862.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 41.728 (41.732) seconds
+Test Suite 'YourlyUITests.xctest' failed at 2026-11-24 19:19:56.864.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 41.728 (41.734) seconds
+Test Suite 'Selected tests' failed at 2026-11-24 19:19:56.865.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 41.728 (41.735) seconds
+2026-11-24 19:20:11.774 xcodebuild[87163:13746835] [MT] IDETestOperationsObserverDebug: 59.004 elapsed -- Testing started completed.
+2026-11-24 19:20:11.774 xcodebuild[87163:13746835] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-24 19:20:11.774 xcodebuild[87163:13746835] [MT] IDETestOperationsObserverDebug: 59.004 sec, +59.004 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/claude-501/-Users-krishnasathvikmantripragada-iOS-apps-as-told/2e4b5813-b40e-43b6-84af-7f8608bb7506/scratchpad/b7/dd-ios/Logs/Test/Test-Yourly-2026.11.24_19-19-12--0600.xcresult
+
+Failing tests:
+	StructuredEditorUITests.testPastingPlainTextFromAnotherAppIsInsertedVerbatim()
+
+** TEST EXECUTE FAILED **
+
+Testing started

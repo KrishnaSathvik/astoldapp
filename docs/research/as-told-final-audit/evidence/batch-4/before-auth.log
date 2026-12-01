@@ -1,0 +1,28 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yourly.xcodeproj -scheme AsToldMacUI -configuration Debug -destination platform=macOS -derivedDataPath /private/tmp/as-told-final-audit-mac -parallel-testing-enabled NO -collect-test-diagnostics never "-only-testing:AsToldMacUITests/MacCompactLayoutUITests/testFolderAndCalendarWindowEvidence" -resultBundlePath /private/tmp/as-told-batch4-before-auth.xcresult
+
+Writing result bundle at path:
+	/private/tmp/as-told-batch4-before-auth.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00006030-001A10893C28001C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00006030-001A10893C28001C, name:My Mac }
+2026-11-04 18:18:22.328376-0600 AsToldMacUITests-Runner[37551:16407043] [Default] Running tests...
+2026-11-04 18:19:22.381123-0600 AsToldMacUITests-Runner[37551:16407043] [Default] Failed to initialize for UI testing: Error Domain=com.apple.dt.XCTest.XCTFuture Code=1000 "Timed out while enabling automation mode." UserInfo={NSLocalizedDescription=Timed out while enabling automation mode.}
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /tmp/as-told-batch4-before-auth.xcresult
+
+2026-11-04 18:19:22.675 xcodebuild[37477:16406769] [MT] IDETestOperationsObserverDebug: 60.986 elapsed -- Testing started completed.
+2026-11-04 18:19:22.675 xcodebuild[37477:16406769] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-04 18:19:22.675 xcodebuild[37477:16406769] [MT] IDETestOperationsObserverDebug: 60.986 sec, +60.986 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/as-told-batch4-before-auth.xcresult
+
+Testing failed:
+	AsToldMacUITests-Runner (37551) encountered an error (The test runner failed to initialize for UI testing. (Underlying Error: Timed out while enabling automation mode.))
+
+** TEST EXECUTE FAILED **
+
+Testing started

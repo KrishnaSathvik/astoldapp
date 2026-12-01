@@ -1,0 +1,999 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "2DAD873F-2586-4321-91CB-9378E50D4C81.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-dark-settings_0_20CDF680-7698-4DC8-8AEB-1EAF5A01E06D.txt",
+        "timestamp" : 1793815126.258
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "D10A7060-419A-4B77-BFDF-99FFB164F230.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-dark-settings_0_9A39EA08-3E21-4210-9C39-A37010D73132.png",
+        "timestamp" : 1793815126.109
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "2B487716-0B88-42C9-BCDC-4B68BF6A84CB.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-dark-calendar_0_0B135A69-FC48-4D6A-B918-2A487495AD89.txt",
+        "timestamp" : 1793815120.301
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "6EE1E878-CE3D-4D44-9695-4F2AEF808968.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-dark-calendar_0_2AF53B9C-5DCA-4454-9571-EA54C413A6EA.png",
+        "timestamp" : 1793815120.023
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "0D34991F-5B75-4C7E-A776-41454EDF5094.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-dark-long-keyboard_0_5CBB8A15-A018-437E-8B99-FA6D128D624F.txt",
+        "timestamp" : 1793815113.744
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "7D27F208-2565-4E09-93A7-FDECB71F72D4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-dark-long-keyboard_0_B2088B47-0700-425F-A7C6-86FDAE2E779E.png",
+        "timestamp" : 1793815113.495
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "BBB54CFE-D51C-4A6B-AB4C-5370D19F23D0.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-dark-editor_0_D89B5113-627C-4581-97B1-316078B040F4.txt",
+        "timestamp" : 1793815107.619
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "37784C45-664B-4C6D-8C42-A5E2BE253590.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-dark-editor_0_BC0369E8-0376-4695-8826-233D196E96DC.png",
+        "timestamp" : 1793815107.503
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "465AF5D7-39C5-4A02-A957-9421A4E24E3B.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-dark-library_0_90005BBB-E68E-4BF5-93EA-F093DFD58E32.txt",
+        "timestamp" : 1793815101.95
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "FBE5734B-BE75-4F6C-B190-AD0351CB11EC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-dark-library_0_F4C1C257-44BE-49C5-8B42-CF62DCB60B7A.png",
+        "timestamp" : 1793815101.766
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "1EA21EC4-992B-48A5-AE5F-61020FDADDD7.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-dark-empty_0_C5C4F714-F7D2-495D-9A27-E8BFAFEF1DF0.txt",
+        "timestamp" : 1793815096.157
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "849270C7-9F54-42EF-9C13-DC19C9C0F780.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-dark-empty_0_9470C2CD-1B68-458C-BBE8-ACA295E445D1.png",
+        "timestamp" : 1793815096.009
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "677A5EB5-5EFB-4698-AA41-EB5EEEE7A74A.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-dark-welcome_0_4CA1A37C-C609-4239-9EA0-DDA94616263C.txt",
+        "timestamp" : 1793815090.456
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "C500B47B-918C-4239-B264-5D418139A374.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-dark-welcome_0_60B5C6D6-066F-4600-8F8B-BB73254AC2CC.png",
+        "timestamp" : 1793815090.405
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "F7574345-B91D-4A23-8FD0-CACF86AFAB04.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-light-settings_0_FD1C7315-418A-464F-8105-39FD5A21CAC8.txt",
+        "timestamp" : 1793815084.997
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "73234B67-620B-42B5-B4E5-185867E60BE2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-light-settings_0_4D352610-1FF0-46D0-A337-38519910E282.png",
+        "timestamp" : 1793815084.809
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "609238ED-DB32-4A07-86AB-3E4B481EAEE9.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-light-calendar_0_2C9C805B-AEDC-4387-AED3-B3681DCC3888.txt",
+        "timestamp" : 1793815078.9
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "BA7D1C60-9033-4BED-8BC2-C2915A40F5F4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-light-calendar_0_DD7C753F-0787-4BC4-8AB5-4340CC936A50.png",
+        "timestamp" : 1793815078.611
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "14A97B64-ECCF-4BA1-B198-A31257C25A93.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-light-long-keyboard_0_0901F570-6F53-4377-ADFC-CCD77A5739B2.txt",
+        "timestamp" : 1793815072.306
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "8AEF4504-9D63-4722-9148-D59A4B974F48.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-light-long-keyboard_0_E935639C-A249-4251-8E95-87B5D59B9672.png",
+        "timestamp" : 1793815072.033
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "AFE938C3-5387-4C40-ACA8-6994B83CECEE.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-light-editor_0_AC524450-A844-48F1-9499-7C15CB6F0493.txt",
+        "timestamp" : 1793815066.033
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "3690128B-4DBF-4835-A809-14B674D9BE82.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-light-editor_0_E7F562B9-1643-4A5B-A90D-6D42974EF69B.png",
+        "timestamp" : 1793815065.888
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "A3F51FA5-0D5A-42A0-9CF6-CA44654746D3.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-light-library_0_B26A4241-AF8A-4D27-A7D2-53BB790133A3.txt",
+        "timestamp" : 1793815060.255
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "DAE1BBD2-AC0B-429F-BBD6-EE92B6A257F2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-light-library_0_8730BC90-ABC6-493B-AF36-EEF8CC7661ED.png",
+        "timestamp" : 1793815060.073
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "5773D2A4-2718-4EFD-9C56-8BFEE9433D31.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-light-empty_0_C5ED7A66-B805-4498-ABB7-F63391F2F709.txt",
+        "timestamp" : 1793815054.186
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "3B1E4738-9A72-402E-91BF-3933FB53D291.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-light-empty_0_9CCAA36A-B544-4D04-9D98-0A73389908E9.png",
+        "timestamp" : 1793815054.046
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "67381DE8-BED6-4118-B96A-1E2FB50AE677.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tree-light-welcome_0_B8C76E7F-483C-49F6-A397-E247BB295DA2.txt",
+        "timestamp" : 1793815048.22
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "B9A57E56-01C7-4DC3-AD04-E1A7C0160BB0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "audit-light-welcome_0_0E5B9D58-B1B2-4F3D-BEA8-66F098E5D9AD.png",
+        "timestamp" : 1793815048.151
+      }
+    ],
+    "testIdentifier" : "AuditScreenshots/testRenderedStates()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/AuditScreenshots/testRenderedStates"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "A7A94C49-2074-414F-8CD4-FC2DA14253AC",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-04 at 11.58.51",
+        "timestamp" : 1793815131.763
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "C0B41851-58E2-4433-B95D-EE9A65EA6D37.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 11.58.47.mp4",
+        "timestamp" : 1793815127.648
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "FF3C8B07-B60B-47A0-AA26-168712DEFC87.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "253DE346-E875-44BD-A139-A53B4D38F98D.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.astold_0_DEBBDFBA-54AB-4983-B5DC-F62D004D7259.app",
+        "timestamp" : 1793815135.935
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "9C16EE55-70A7-44BC-8618-2106232A55B8",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-04 at 11.58.55",
+        "timestamp" : 1793815135.935
+      }
+    ],
+    "testIdentifier" : "CalendarDayNotesUITests/testADayWithNoNotesSaysSoInPlace()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/CalendarDayNotesUITests/testADayWithNoNotesSaysSoInPlace"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "2ABC95C5-9404-439E-8051-82C69118BA37.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.astold_0_FE104CBD-93EF-4C75-91E8-0DD95223FAC2.app",
+        "timestamp" : 1793815227.793
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "E2376EEB-2C61-46DB-BB12-26DD4E15E980",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-04 at 12.00.27",
+        "timestamp" : 1793815227.793
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "2B1A32ED-2ED6-435A-A857-EFE512C3EBC8.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_2ABD0175-3064-4C36-8F99-97A65A882219.txt",
+        "timestamp" : 1793815227.678
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "BA6EC260-3851-41DB-905D-A516B6F7411F.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_F4B881C8-CB2D-49AE-84FD-99A47E4388BE.txt",
+        "timestamp" : 1793815226.743
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "E355A578-51F4-4AFC-B978-FB98841ED371.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_9FEA05D6-4EA9-4CA8-A99F-738C362DC012.txt",
+        "timestamp" : 1793815225.755
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "63F96B3A-8A00-468F-B078-2F9AE5D59FB7.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_2D27606E-8146-4320-95EC-B0196C63BA1E.txt",
+        "timestamp" : 1793815224.727
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "53138CAE-2F63-472F-9E00-44720017B7E0.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_DC906DB1-CDC7-4028-9585-D7783A1455BB.txt",
+        "timestamp" : 1793815223.678
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "DC93F29B-745D-48FB-9E0A-1AA4F724C845.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_B023C156-F1A6-4745-80B1-5E972CEF3D06.txt",
+        "timestamp" : 1793815222.67
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "7C1792C2-DDEA-4139-B9E9-7422ADB797AF.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_F44724BA-050E-4EB0-B480-F600FAFEFC34.txt",
+        "timestamp" : 1793815221.677
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "4E1CB265-1457-47C9-990B-4F8569E0B74C.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_2AACB793-3233-4566-B680-8D4377219B65.txt",
+        "timestamp" : 1793815220.683
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "9EE03802-C791-424F-88CA-E5F3F8E8E1A9.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_4EE4171D-F79B-4602-AB40-791FA207501F.txt",
+        "timestamp" : 1793815219.696
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "A7255EA7-34DF-4C5D-A4AA-09D2ACB39B0E.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `StaticText (First Match)`_0_0B7871EE-83D1-4644-9121-B089E0C85847.txt",
+        "timestamp" : 1793815218.704
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "662C8A20-4218-4F05-BA23-54EE5CC0BC26.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 12.00.12.mp4",
+        "timestamp" : 1793815212.894
+      }
+    ],
+    "testIdentifier" : "NavigationHandoffUITests/testOpeningAnExistingNoteHandsOverCleanly()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/NavigationHandoffUITests/testOpeningAnExistingNoteHandsOverCleanly"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "7758C9D8-3BC9-47FD-B44A-A78AFEE7CF3F.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.astold_0_810D8DF3-23A8-4D0C-8A46-873B8067EB0D.app",
+        "timestamp" : 1793815249.696
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "42E4F82B-9C49-43FF-9F50-F096F524258B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-04 at 12.00.49",
+        "timestamp" : 1793815249.696
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "DB9E678B-684C-4711-A158-1888852A926A.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_ADC7D7A6-6D84-41EF-A929-29AEE566DE4D.txt",
+        "timestamp" : 1793815249.603
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "C9C8BCD2-B926-4CAB-8C0F-74D0D3ADF885.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_A86A24D3-C0F1-485E-B912-C8225FEB29D6.txt",
+        "timestamp" : 1793815248.638
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "FBECD5DC-38DB-4930-8B12-DC622D89041C.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_35A3A094-D217-4FE6-8CF0-B72EFF46A9B7.txt",
+        "timestamp" : 1793815247.63
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "ADF60A37-C89A-4726-91FB-AE6FA479D3ED.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_FC6808A8-B145-46B1-808A-AE4EFEE12EC5.txt",
+        "timestamp" : 1793815246.599
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "EBCCC279-2090-4C64-8B18-0D55C8348BB7.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_00DA3A07-609B-46C5-8398-FDEC3095BB13.txt",
+        "timestamp" : 1793815245.695
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "76431D03-84B8-41FA-A7E4-B00E10C66104.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_11842D5A-6AC9-41A2-A820-6BE52BE1753E.txt",
+        "timestamp" : 1793815244.679
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "2F60712D-83AC-4DC5-A035-54ECBF7633FE.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_078B528A-F5F7-416D-9111-E3F66DF60DC8.txt",
+        "timestamp" : 1793815243.65
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "53418D75-BF90-4689-9E23-00C02D61AC68.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_CC81BDA5-1EB7-424E-B397-DF85C8EAF079.txt",
+        "timestamp" : 1793815242.662
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "356AA0CF-EE63-499A-9EB2-86C5E863D0A6.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 12.00.36.mp4",
+        "timestamp" : 1793815236.673
+      }
+    ],
+    "testIdentifier" : "NavigationUITests/testAnExistingNotesBackButtonIsAlsoTheChevronAlone()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/NavigationUITests/testAnExistingNotesBackButtonIsAlsoTheChevronAlone"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "CFDAA0F1-2678-4C54-ADA2-02F23D17EFC4.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.astold_0_88291CCF-F39C-4DD0-8604-C1AA5AB02346.app",
+        "timestamp" : 1793815284.574
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "F3EE44C1-E6DD-486E-B1F4-E808E8724AB7",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-04 at 12.01.24",
+        "timestamp" : 1793815284.574
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "FB2F5496-86E2-4B0A-84D9-7A301034B3C2.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_08891861-6201-42CB-9364-DB9343C06252.txt",
+        "timestamp" : 1793815284.49
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "AA4DB2D2-C102-4676-A57F-8BD4206507D4.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_BBE00809-D53C-40E2-BDA5-628CD61B69B7.txt",
+        "timestamp" : 1793815283.511
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "5FFCB8CF-E530-4124-A8BD-15BFCFA9CFEF.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_1370F8F6-8E00-407A-8129-D6A4EECD884E.txt",
+        "timestamp" : 1793815282.476
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "0358F830-0FFD-4757-9DA3-0D051288FEBF.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_3EC99106-E82C-4C78-BE9E-ED0BD65CFFFF.txt",
+        "timestamp" : 1793815281.47
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "07E2D134-9334-4F1C-8E0C-490F6D9C26DA.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_392D9714-D0AA-43CD-972F-F566AB18E396.txt",
+        "timestamp" : 1793815280.563
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "162CBF08-CEE3-496C-8E80-2BC4EAEBFA61.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_4A7E034B-77EF-432E-B55E-19F4AB4BE321.txt",
+        "timestamp" : 1793815279.587
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "229689CB-B906-4896-8280-091F12ED25D7.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_9EA2292F-AC11-4C64-8363-1A3DF4C5E1F3.txt",
+        "timestamp" : 1793815278.545
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "71CD8415-E111-4D8B-97DE-831D2C396CA8.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_9FB52B40-B21A-4BE5-995F-0D647E4A668B.txt",
+        "timestamp" : 1793815277.536
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "9F22AC47-4606-4B74-9ADE-FC78FBCB697D.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 12.01.11.mp4",
+        "timestamp" : 1793815271.466
+      }
+    ],
+    "testIdentifier" : "NavigationUITests/testEditorAccessibilityAudit()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/NavigationUITests/testEditorAccessibilityAudit"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "B1E6876D-4D17-4479-902F-F222DC7DE707.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.astold_0_3B9B4526-2A3B-4E84-B5F4-B1C34C519996.app",
+        "timestamp" : 1793815298.699
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "A72EBC91-0B65-4160-9E95-A0C36F73E93C",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-04 at 12.01.38",
+        "timestamp" : 1793815298.699
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "CFE6D354-677B-4236-9AE6-BF91E526BBE1.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_A4558B1A-4113-4740-A693-B1F2B343618E.txt",
+        "timestamp" : 1793815298.621
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "A2C83F18-E0C5-4F9D-84AA-ADE43F0F0ED6.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_CD087278-EC4B-48D1-95DD-A34326623D51.txt",
+        "timestamp" : 1793815297.652
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "23D47C6C-7DF0-4820-A46F-89A2CB70BE1E.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_3C8F2F0B-6547-446F-914C-FE56F821B3B0.txt",
+        "timestamp" : 1793815296.658
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "BA17BA64-AFF8-4653-8C1E-3824582E6D47.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_C2CD5964-20A6-4838-86E4-27D3BA911825.txt",
+        "timestamp" : 1793815295.644
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "19B98EB4-6C7F-4696-941D-7692B7A26CAC.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_0447E8EC-FA97-4F5F-B974-1381B904DDF0.txt",
+        "timestamp" : 1793815294.622
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "AA931196-E81F-4D2C-911D-F21205A769C6.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_67508AB0-ED45-4273-942F-560899C46D8F.txt",
+        "timestamp" : 1793815293.702
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "6559AB0C-F234-4D86-B271-C856E9203FC9.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_E607E538-D0F7-470C-8446-5F8DD387B719.txt",
+        "timestamp" : 1793815292.692
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "4082602F-D1AD-4AA6-A03C-D86957BB16CE.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_6BC7852C-472A-4FCC-9C7D-BBB090F9212D.txt",
+        "timestamp" : 1793815291.673
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "AC707B58-7359-43CE-9579-0188D01FE86D.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 12.01.24.mp4",
+        "timestamp" : 1793815284.902
+      }
+    ],
+    "testIdentifier" : "NavigationUITests/testExistingNoteOpensForReadingWithoutTheKeyboard()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/NavigationUITests/testExistingNoteOpensForReadingWithoutTheKeyboard"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "06E27BCA-F0AD-4AA7-BF95-F2C5E14DDBBD.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 12.01.38.mp4",
+        "timestamp" : 1793815298.997
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "D63971F1-B40B-49BA-9F12-F3C3E3C2C085.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "A6C9B217-A528-402D-ABAA-2FFF680E8010.png",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App Screenshot_0_7F08521B-53CC-4B97-8774-A7FE0DCE3F09.png",
+        "timestamp" : 1793815304.197
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "D0B48817-83A7-448A-B913-0E1E1AE4D01F.png",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Element Screenshot_1_EDCCC97A-881B-4347-BD7E-09707BDB53F6.png",
+        "timestamp" : 1793815304.197
+      }
+    ],
+    "testIdentifier" : "NavigationUITests/testHomeAccessibilityAudit()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/NavigationUITests/testHomeAccessibilityAudit"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "45BE3A07-E2D4-47C2-86F3-D8DB9928F88C.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.astold_0_DF192A64-0089-4814-904C-C570FF85923B.app",
+        "timestamp" : 1793815366.711
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "8F4EEF50-11AC-4D8F-88A4-72D98D0C51C8",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-04 at 12.02.46",
+        "timestamp" : 1793815366.711
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "83C19E65-6193-4965-971C-4329967EF061.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_91EFA930-1D3B-42BA-B849-68DE9131A1F2.txt",
+        "timestamp" : 1793815366.639
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "8161CE1B-8EB7-48D0-9D1D-1785D3FAB623.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_5BF06392-A9AD-48FE-92E5-D12208282ADC.txt",
+        "timestamp" : 1793815365.649
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "B96E5148-60E1-45E9-8CF2-31559671E5C0.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_710FCF16-68ED-40D6-BF25-2ED2C8D0E314.txt",
+        "timestamp" : 1793815364.644
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "B5EE0E39-C35A-41E9-B7D2-1D4EA8B8BBCB.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_5921B2FA-2B1B-46EC-B27A-B4806C3991F4.txt",
+        "timestamp" : 1793815363.732
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "7719FDE2-4BC1-41F5-82C1-7247A51DF889.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_72D3584E-EE2A-4827-AB03-F595E39A5D2D.txt",
+        "timestamp" : 1793815362.713
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "17E095EA-49FC-42E1-B5E7-51D896907A41.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_79BD3C66-1353-441C-828F-E927BB5500D2.txt",
+        "timestamp" : 1793815361.69
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "23247BE4-ADED-4571-A1C9-F3D423C1EE8E.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_6FACB20E-1A64-4651-80D5-B48984405599.txt",
+        "timestamp" : 1793815360.664
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "CB35EFD1-07B0-44F5-9AEF-CC5F4904E0F6.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_DA25A503-AB35-4231-8997-37D6EBCACAF6.txt",
+        "timestamp" : 1793815359.685
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "5CD053A5-914E-4488-BA82-CD6C24C61D3E.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 12.02.33.mp4",
+        "timestamp" : 1793815353.259
+      }
+    ],
+    "testIdentifier" : "NavigationUITests/testSwipeToDeleteRemovesNote()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/NavigationUITests/testSwipeToDeleteRemovesNote"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "0627108B-2C0A-4A4C-A53D-E04AEE250520.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.astold_0_06AC7D0D-F6BA-4192-A863-D66BB6A818EF.app",
+        "timestamp" : 1793815379.83
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "AA411230-B361-498F-889C-3D912570BA88",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-04 at 12.02.59",
+        "timestamp" : 1793815379.83
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "42F1C519-43C2-4ABF-A1B2-C39A4E99A0E1.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_E3BEF928-F4C5-4433-BA8E-F118E53FB583.txt",
+        "timestamp" : 1793815379.756
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "71044128-CAB6-4AD3-BA59-20EEECC11F9D.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_6344B308-2C85-412B-9F58-21E70A12DE0C.txt",
+        "timestamp" : 1793815378.755
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "F668916C-593E-4EB9-8404-FD9CC41963F7.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_32D1873F-5129-4385-B236-1B858C2F812B.txt",
+        "timestamp" : 1793815377.843
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "81208A94-2C9F-4834-8D59-CF0238ED9AF1.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_1DDF705F-7BF8-494B-BE7B-A184EAE33D8F.txt",
+        "timestamp" : 1793815376.814
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "ECA181A9-4065-42F5-B410-6AA897FACD78.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_0412F6FC-9995-4586-89E5-FFAFA85ADC7C.txt",
+        "timestamp" : 1793815375.796
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "92EE7E78-285A-4633-BD53-ED372D960308.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_0341C6D0-A7E0-419D-8447-6B72D554DE96.txt",
+        "timestamp" : 1793815374.767
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "CE1077D6-D7E4-487C-8A6E-9F2179AA2F07.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_ED08E272-8B42-4B2C-A713-6C4D3AF312DB.txt",
+        "timestamp" : 1793815373.86
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "FE834221-8DE6-4134-AACA-AEF5BFA2647B.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `Button (First Match)`_0_9945F7D7-BA70-4CAD-89CB-462A8E209C02.txt",
+        "timestamp" : 1793815372.829
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F39CC887-C232-4476-8F8F-78929281E580",
+        "deviceName" : "AsTold-FinalAudit-SE",
+        "exportedFileName" : "2840C089-894C-40B6-92F5-76497B8A1715.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-04 at 12.02.46.mp4",
+        "timestamp" : 1793815366.976
+      }
+    ],
+    "testIdentifier" : "NavigationUITests/testTappingBodyStartsEditingAndOffersNoDoneButton()",
+    "testIdentifierURL" : "test://com.apple.xcode/Yourly/YourlyUITests/NavigationUITests/testTappingBodyStartsEditingAndOffersNoDoneButton"
+  }
+]

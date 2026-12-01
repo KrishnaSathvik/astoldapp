@@ -1,0 +1,17 @@
+touch-targets 440pt: 44.0x44.0 44.0x44.0
+Test Case '-[YourlyUITests.NavigationUITests testCalendarTouchTargetsAndAudit]' passed (19.548 seconds).
+Test Case '-[YourlyUITests.NavigationUITests testHomeAccessibilityAudit]' passed (6.545 seconds).
+touch-targets 440pt: 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0
+Test Case '-[YourlyUITests.NavigationUITests testHomeTouchTargets]' passed (10.769 seconds).
+touch-targets 440pt: 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0 44.0x44.0
+touch-targets 440pt: 44.0x44.0 44.0x44.0
+Test Case '-[YourlyUITests.NavigationUITests testHomeTouchTargetsAtTheLargestAccessibilityText]' passed (15.159 seconds).
+touch-targets 440pt: 44.0x44.0 44.0x44.0 44.0x44.0
+touch-targets 440pt: 44.0x44.0 44.0x44.0 44.0x44.0
+Test Case '-[YourlyUITests.NavigationUITests testVoiceCapsuleTouchTargetsWhileRecordingAndPaused]' passed (17.306 seconds).
+touch-targets 440pt: 135.33333333333331x44.0 60.333333333333314x44.0
+Test Case '-[YourlyUITests.NavigationUITests testVoiceFailureActionsTouchTargets]' passed (11.321 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 80.649 (80.655) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 80.649 (80.657) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 80.649 (80.661) seconds
+** TEST EXECUTE SUCCEEDED **

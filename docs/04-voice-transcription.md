@@ -93,9 +93,9 @@ not automatic English translation.
 
 ### V1 recommended path
 
-**Record completed audio → send file → `gpt-4o-transcribe` → insert final transcript.**
+**Record completed audio → send file → `gpt-transcribe` → insert final transcript.**
 
-> Production currently uses `gpt-4o-transcribe`. `gpt-transcribe` is a benchmark candidate and must not replace production until the multilingual quality gate passes (`docs/benchmark/README.md`, RULES.md §8).
+> Production uses `gpt-transcribe` (switched 2026-11-26). `gpt-4o-transcribe` shuts down 2027-02-26. The switch does not wait on the corpus benchmark. `gpt-live-transcribe` is not a candidate.
 
 Reason:
 
@@ -695,14 +695,13 @@ content WER is the contract breaking.
 
 ### Choosing the model and prompt
 
-The V1 model is chosen from **measured product performance**, never from a model being newer or
-generically recommended. Build one `BenchmarkArm` per (model × prompt variant) over the *same*
-corpus and run `compareArms`: arms that fail the gate are excluded with their reasons recorded, and
-the rest rank by content WER → punctuation error rate → median latency.
+A later corpus run can still grade model and prompt arms. Build one `BenchmarkArm` per
+(model × prompt variant) over the *same* corpus and run `compareArms`: arms that fail the gate are
+recorded with their reasons, and the rest rank by content WER → punctuation error rate → median
+latency. That run does not choose the current default.
 
-The arms to compare at minimum are the currently shipping `gpt-4o-transcribe` and the current
-recommended alternative available to the project. `gpt-4o-transcribe` stays in production until a
-run on the real corpus says otherwise.
+The arms a later corpus run can compare include the previous model `gpt-4o-transcribe` and the
+shipping model `gpt-transcribe`. That run does not hold the 2026-11-26 default.
 
 ### Release-blocking behavior
 

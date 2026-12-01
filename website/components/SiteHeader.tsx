@@ -5,19 +5,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { PRIMARY_NAV } from '@/lib/site';
-import { AppStoreButton } from './AppStoreButton';
 import styles from './SiteHeader.module.css';
 
 /**
- * The wordmark, one link, and the CTA — one row at every width, on a phone
- * included. There is nothing here to hide behind a hamburger, and nothing that
- * needs a second row.
+ * The wordmark (Home), then Features, iPhone, and Mac.
  *
- * The wordmark is Product; Privacy, Support and Terms are the footer's.
+ * No button here. Get As Told belongs to the page, not the bar. One row until
+ * the links no longer fit, then a Menu. The current page is the only underlined
+ * item.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -25,6 +25,19 @@ export function SiteHeader() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
@@ -34,7 +47,17 @@ export function SiteHeader() {
           As Told
         </Link>
 
-        <nav className={styles.links} aria-label="Primary">
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
+
+        <nav id="site-nav" className={`${styles.links} ${open ? styles.open : ''}`} aria-label="Primary">
           {PRIMARY_NAV.map(({ href, label }) => (
             <Link
               key={href}
@@ -46,10 +69,6 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-
-        <div className={styles.cta}>
-          <AppStoreButton size="compact" />
-        </div>
       </div>
     </header>
   );

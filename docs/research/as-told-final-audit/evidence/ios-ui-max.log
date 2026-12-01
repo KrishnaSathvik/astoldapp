@@ -1,0 +1,331 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /private/tmp/as-told-audit-harness/Yourly.xcodeproj -scheme Yourly -configuration Debug -destination "platform=iOS Simulator,id=227FA254-9C4A-4F1E-A997-1FB44C3F40CC" -derivedDataPath /private/tmp/as-told-final-audit-ios -parallel-testing-enabled NO "-only-testing:YourlyUITests/AuditScreenshots" -resultBundlePath /private/tmp/as-told-final-audit-ios-ui-max.xcresult
+
+Writing result bundle at path:
+	/private/tmp/as-told-final-audit-ios-ui-max.xcresult
+
+2026-11-04 12:04:15.349 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:05:30.467305-0600 YourlyUITests-Runner[77380:15408944] [Default] Running tests...
+2026-11-04 12:05:30.551885-0600 YourlyUITests-Runner[77380:15409074] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-04 12:05:30.593487-0600 YourlyUITests-Runner[77380:15409070] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-04 12:05:39.383.
+Test Suite 'YourlyUITests.xctest' started at 2026-11-04 12:05:39.384.
+Test Suite 'AuditScreenshots' started at 2026-11-04 12:05:39.384.
+Test Case '-[YourlyUITests.AuditScreenshots testRenderedStates]' started.
+    t =     0.00s Start Test at 2026-11-04 12:05:39.385
+    t =     0.77s Set Up
+    t =     0.78s Open com.astold.app
+    t =     0.78s     Launch com.astold.app
+2026-11-04 12:05:41.300 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:05:41.300 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:05:41.516 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     4.04s         Setting up automation session
+    t =     5.34s         Wait for com.astold.app to idle
+    t =     7.22s Waiting 15.0s for Window (First Match) to exist
+    t =     8.29s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =     8.29s         Checking existence of `Window (First Match)`
+    t =     9.33s Find the Window (First Match)
+AUDIT_FRAME light welcome (0.0, 0.0, 440.0, 956.0)
+    t =     9.36s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =     9.37s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =     9.54s Added attachment named 'audit-light-welcome'
+    t =     9.54s Requesting snapshot of accessibility hierarchy for app with pid 77446
+    t =     9.65s Requesting snapshot of accessibility hierarchy for app with pid 77446
+    t =     9.66s Added attachment named 'tree-light-welcome'
+    t =     9.66s Terminate com.astold.app:77446
+2026-11-04 12:05:49.092 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:05:49.093 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    10.69s Open com.astold.app
+    t =    10.69s     Launch com.astold.app
+2026-11-04 12:05:50.077 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:05:50.077 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:05:50.110 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    11.35s         Setting up automation session
+    t =    12.60s         Wait for com.astold.app to idle
+    t =    14.66s Waiting 15.0s for Window (First Match) to exist
+    t =    15.73s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    15.74s         Checking existence of `Window (First Match)`
+    t =    16.76s Find the Window (First Match)
+AUDIT_FRAME light empty (0.0, 0.0, 440.0, 956.0)
+    t =    16.78s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    16.78s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    16.92s Added attachment named 'audit-light-empty'
+    t =    16.92s Requesting snapshot of accessibility hierarchy for app with pid 77469
+    t =    17.08s Requesting snapshot of accessibility hierarchy for app with pid 77469
+    t =    17.10s Added attachment named 'tree-light-empty'
+    t =    17.10s Terminate com.astold.app:77469
+2026-11-04 12:05:56.508 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:05:56.509 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    18.12s Open com.astold.app
+    t =    18.12s     Launch com.astold.app
+2026-11-04 12:05:57.502 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:05:57.502 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:05:57.515 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    18.34s         Setting up automation session
+    t =    19.33s         Wait for com.astold.app to idle
+    t =    20.84s Waiting 15.0s for Window (First Match) to exist
+    t =    21.91s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    21.91s         Checking existence of `Window (First Match)`
+    t =    22.95s Find the Window (First Match)
+AUDIT_FRAME light library (0.0, 0.0, 440.0, 956.0)
+    t =    22.96s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    22.96s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    23.06s Added attachment named 'audit-light-library'
+    t =    23.06s Requesting snapshot of accessibility hierarchy for app with pid 77505
+    t =    23.22s Requesting snapshot of accessibility hierarchy for app with pid 77505
+    t =    23.25s Added attachment named 'tree-light-library'
+    t =    23.25s Terminate com.astold.app:77505
+2026-11-04 12:06:02.653 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:02.653 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    24.27s Open com.astold.app
+    t =    24.27s     Launch com.astold.app
+2026-11-04 12:06:03.660 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:03.660 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:03.674 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    24.50s         Setting up automation session
+    t =    25.42s         Wait for com.astold.app to idle
+    t =    26.91s Waiting 15.0s for Window (First Match) to exist
+    t =    27.98s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    27.99s         Checking existence of `Window (First Match)`
+    t =    29.02s Find the Window (First Match)
+AUDIT_FRAME light editor (0.0, 0.0, 440.0, 956.0)
+    t =    29.02s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    29.03s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    29.13s Added attachment named 'audit-light-editor'
+    t =    29.14s Requesting snapshot of accessibility hierarchy for app with pid 77563
+    t =    29.22s Requesting snapshot of accessibility hierarchy for app with pid 77563
+    t =    29.25s Added attachment named 'tree-light-editor'
+    t =    29.25s Terminate com.astold.app:77563
+2026-11-04 12:06:08.646 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:08.647 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    30.34s Open com.astold.app
+    t =    30.34s     Launch com.astold.app
+2026-11-04 12:06:09.722 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:09.722 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:09.734 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    30.56s         Setting up automation session
+    t =    31.37s         Wait for com.astold.app to idle
+    t =    33.25s Waiting 15.0s for Window (First Match) to exist
+    t =    34.33s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    34.33s         Checking existence of `Window (First Match)`
+    t =    35.36s Find the Window (First Match)
+AUDIT_FRAME light long-keyboard (0.0, 0.0, 440.0, 956.0)
+    t =    35.37s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    35.37s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    35.49s Added attachment named 'audit-light-long-keyboard'
+    t =    35.50s Requesting snapshot of accessibility hierarchy for app with pid 78400
+    t =    35.69s Requesting snapshot of accessibility hierarchy for app with pid 78400
+    t =    35.73s Added attachment named 'tree-light-long-keyboard'
+    t =    35.73s Terminate com.astold.app:78400
+2026-11-04 12:06:15.132 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:15.132 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    36.82s Open com.astold.app
+    t =    36.82s     Launch com.astold.app
+2026-11-04 12:06:16.213 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:16.213 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:16.227 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    37.04s         Setting up automation session
+    t =    37.89s         Wait for com.astold.app to idle
+    t =    40.50s Waiting 15.0s for Window (First Match) to exist
+    t =    41.56s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    41.56s         Checking existence of `Window (First Match)`
+    t =    42.61s Find the Window (First Match)
+AUDIT_FRAME light calendar (0.0, 0.0, 440.0, 956.0)
+    t =    42.63s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    42.63s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    42.79s Added attachment named 'audit-light-calendar'
+    t =    42.80s Requesting snapshot of accessibility hierarchy for app with pid 79225
+    t =    43.03s Requesting snapshot of accessibility hierarchy for app with pid 79225
+    t =    43.09s Added attachment named 'tree-light-calendar'
+    t =    43.09s Terminate com.astold.app:79225
+2026-11-04 12:06:22.483 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:22.483 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    44.18s Open com.astold.app
+    t =    44.18s     Launch com.astold.app
+2026-11-04 12:06:23.599 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:23.601 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:23.646 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    44.65s         Setting up automation session
+    t =    45.70s         Wait for com.astold.app to idle
+    t =    49.07s Waiting 15.0s for Window (First Match) to exist
+    t =    50.13s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    50.14s         Checking existence of `Window (First Match)`
+    t =    51.18s Find the Window (First Match)
+AUDIT_FRAME light settings (0.0, 0.0, 440.0, 956.0)
+    t =    51.20s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    51.21s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    51.34s Added attachment named 'audit-light-settings'
+    t =    51.34s Requesting snapshot of accessibility hierarchy for app with pid 79295
+    t =    51.51s Requesting snapshot of accessibility hierarchy for app with pid 79295
+    t =    51.54s Added attachment named 'tree-light-settings'
+    t =    51.54s Terminate com.astold.app:79295
+2026-11-04 12:06:30.935 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:30.935 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    52.62s Open com.astold.app
+    t =    52.62s     Launch com.astold.app
+2026-11-04 12:06:32.017 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:32.017 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:32.046 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    52.86s         Setting up automation session
+    t =    53.89s         Wait for com.astold.app to idle
+    t =    55.13s Waiting 15.0s for Window (First Match) to exist
+    t =    56.20s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    56.21s         Checking existence of `Window (First Match)`
+    t =    57.26s Find the Window (First Match)
+AUDIT_FRAME dark welcome (0.0, 0.0, 440.0, 956.0)
+    t =    57.30s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    57.30s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    57.51s Added attachment named 'audit-dark-welcome'
+    t =    57.51s Requesting snapshot of accessibility hierarchy for app with pid 79327
+    t =    57.57s Requesting snapshot of accessibility hierarchy for app with pid 79327
+    t =    57.57s Added attachment named 'tree-dark-welcome'
+    t =    57.57s Terminate com.astold.app:79327
+2026-11-04 12:06:36.976 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:36.977 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    58.67s Open com.astold.app
+    t =    58.67s     Launch com.astold.app
+2026-11-04 12:06:38.068 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:38.068 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:38.110 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    58.93s         Setting up automation session
+    t =    60.22s         Wait for com.astold.app to idle
+    t =    61.84s Waiting 15.0s for Window (First Match) to exist
+    t =    62.89s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    62.89s         Checking existence of `Window (First Match)`
+    t =    63.93s Find the Window (First Match)
+AUDIT_FRAME dark empty (0.0, 0.0, 440.0, 956.0)
+    t =    63.95s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    63.96s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    64.10s Added attachment named 'audit-dark-empty'
+    t =    64.10s Requesting snapshot of accessibility hierarchy for app with pid 79338
+    t =    64.24s Requesting snapshot of accessibility hierarchy for app with pid 79338
+    t =    64.26s Added attachment named 'tree-dark-empty'
+    t =    64.26s Terminate com.astold.app:79338
+2026-11-04 12:06:43.654 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:43.655 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    65.34s Open com.astold.app
+    t =    65.34s     Launch com.astold.app
+2026-11-04 12:06:44.732 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:44.732 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:44.748 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    65.57s         Setting up automation session
+    t =    66.65s         Wait for com.astold.app to idle
+    t =    68.28s Waiting 15.0s for Window (First Match) to exist
+    t =    69.34s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    69.34s         Checking existence of `Window (First Match)`
+    t =    70.38s Find the Window (First Match)
+AUDIT_FRAME dark library (0.0, 0.0, 440.0, 956.0)
+    t =    70.40s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    70.40s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    70.51s Added attachment named 'audit-dark-library'
+    t =    70.51s Requesting snapshot of accessibility hierarchy for app with pid 79349
+    t =    70.70s Requesting snapshot of accessibility hierarchy for app with pid 79349
+    t =    70.73s Added attachment named 'tree-dark-library'
+    t =    70.73s Terminate com.astold.app:79349
+2026-11-04 12:06:50.123 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:50.123 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    71.78s Open com.astold.app
+    t =    71.78s     Launch com.astold.app
+2026-11-04 12:06:51.168 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:51.168 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:51.181 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    72.00s         Setting up automation session
+    t =    72.93s         Wait for com.astold.app to idle
+    t =    74.44s Waiting 15.0s for Window (First Match) to exist
+    t =    75.49s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    75.49s         Checking existence of `Window (First Match)`
+    t =    76.53s Find the Window (First Match)
+AUDIT_FRAME dark editor (0.0, 0.0, 440.0, 956.0)
+    t =    76.55s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    76.56s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    76.81s Added attachment named 'audit-dark-editor'
+    t =    76.81s Requesting snapshot of accessibility hierarchy for app with pid 79386
+    t =    76.90s Requesting snapshot of accessibility hierarchy for app with pid 79386
+    t =    76.92s Added attachment named 'tree-dark-editor'
+    t =    76.92s Terminate com.astold.app:79386
+2026-11-04 12:06:56.320 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:06:56.320 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    78.01s Open com.astold.app
+    t =    78.01s     Launch com.astold.app
+2026-11-04 12:06:57.395 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:06:57.395 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:06:57.417 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    78.23s         Setting up automation session
+    t =    79.25s         Wait for com.astold.app to idle
+    t =    81.39s Waiting 15.0s for Window (First Match) to exist
+    t =    82.42s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    82.42s         Checking existence of `Window (First Match)`
+    t =    83.47s Find the Window (First Match)
+AUDIT_FRAME dark long-keyboard (0.0, 0.0, 440.0, 956.0)
+    t =    83.50s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    83.51s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    83.64s Added attachment named 'audit-dark-long-keyboard'
+    t =    83.64s Requesting snapshot of accessibility hierarchy for app with pid 79417
+    t =    83.84s Requesting snapshot of accessibility hierarchy for app with pid 79417
+    t =    83.88s Added attachment named 'tree-dark-long-keyboard'
+    t =    83.88s Terminate com.astold.app:79417
+2026-11-04 12:07:03.283 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:07:03.283 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    84.97s Open com.astold.app
+    t =    84.97s     Launch com.astold.app
+2026-11-04 12:07:04.361 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:07:04.361 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:07:04.429 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    85.25s         Setting up automation session
+    t =    86.17s         Wait for com.astold.app to idle
+    t =    88.22s Waiting 15.0s for Window (First Match) to exist
+    t =    89.27s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    89.27s         Checking existence of `Window (First Match)`
+    t =    90.31s Find the Window (First Match)
+AUDIT_FRAME dark calendar (0.0, 0.0, 440.0, 956.0)
+    t =    90.33s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    90.33s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    90.48s Added attachment named 'audit-dark-calendar'
+    t =    90.48s Requesting snapshot of accessibility hierarchy for app with pid 79440
+    t =    90.71s Requesting snapshot of accessibility hierarchy for app with pid 79440
+    t =    90.76s Added attachment named 'tree-dark-calendar'
+    t =    90.76s Terminate com.astold.app:79440
+2026-11-04 12:07:10.155 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:07:10.155 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    91.85s Open com.astold.app
+    t =    91.85s     Launch com.astold.app
+2026-11-04 12:07:11.239 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-04 12:07:11.239 xcodebuild[76556:15400221] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-11-04 12:07:11.255 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    92.07s         Setting up automation session
+    t =    93.06s         Wait for com.astold.app to idle
+    t =    95.25s Waiting 15.0s for Window (First Match) to exist
+    t =    96.30s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =    96.31s         Checking existence of `Window (First Match)`
+    t =    97.34s Find the Window (First Match)
+AUDIT_FRAME dark settings (0.0, 0.0, 440.0, 956.0)
+    t =    97.35s Checking existence of `Window at {{0.0, 0.0}, {440.0, 956.0}}`
+    t =    97.36s Find the Window at {{0.0, 0.0}, {440.0, 956.0}}
+    t =    97.49s Added attachment named 'audit-dark-settings'
+    t =    97.49s Requesting snapshot of accessibility hierarchy for app with pid 79808
+    t =    97.62s Requesting snapshot of accessibility hierarchy for app with pid 79808
+    t =    97.66s Added attachment named 'tree-dark-settings'
+    t =    97.66s Terminate com.astold.app:79808
+2026-11-04 12:07:17.053 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:07:17.053 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    98.75s Tear Down
+Test Case '-[YourlyUITests.AuditScreenshots testRenderedStates]' passed (99.148 seconds).
+Test Suite 'AuditScreenshots' passed at 2026-11-04 12:07:18.534.
+	 Executed 1 test, with 0 failures (0 unexpected) in 99.148 (99.150) seconds
+Test Suite 'YourlyUITests.xctest' passed at 2026-11-04 12:07:18.535.
+	 Executed 1 test, with 0 failures (0 unexpected) in 99.148 (99.150) seconds
+Test Suite 'Selected tests' passed at 2026-11-04 12:07:18.535.
+	 Executed 1 test, with 0 failures (0 unexpected) in 99.148 (99.152) seconds
+2026-11-04 12:07:18.720 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:07:18.720 xcodebuild[76556:15400221] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-04 12:07:19.033 xcodebuild[76556:15400221] [MT] IDETestOperationsObserverDebug: 187.295 elapsed -- Testing started completed.
+2026-11-04 12:07:19.033 xcodebuild[76556:15400221] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-04 12:07:19.033 xcodebuild[76556:15400221] [MT] IDETestOperationsObserverDebug: 187.295 sec, +187.295 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/as-told-final-audit-ios-ui-max.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

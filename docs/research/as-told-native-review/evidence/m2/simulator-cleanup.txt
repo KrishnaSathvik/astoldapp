@@ -1,0 +1,6 @@
+$ xcrun simctl shutdown D2CD64A2-1DB6-43A6-95D7-C98BCEF5956F
+An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):
+Unable to shutdown device in current state: Shutdown
+exit=149
+$ xcrun simctl delete D2CD64A2-1DB6-43A6-95D7-C98BCEF5956F
+exit=0

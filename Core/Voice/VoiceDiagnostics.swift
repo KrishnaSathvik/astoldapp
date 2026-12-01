@@ -48,6 +48,15 @@ enum VoiceDiagnostics {
         #endif
     }
 
+    /// Launch recovery ran. Counts only: whether something was offered, and how many files were spared.
+    static func launchRecovery(offered: Bool, spared: Int) {
+        #if DEBUG
+        logger.debug("""
+            voice_launch_recovery offered=\(offered, privacy: .public) spared=\(spared, privacy: .public)
+            """)
+        #endif
+    }
+
     #if DEBUG
     private static let logger = Logger(subsystem: "com.astold.app", category: "voice")
 
