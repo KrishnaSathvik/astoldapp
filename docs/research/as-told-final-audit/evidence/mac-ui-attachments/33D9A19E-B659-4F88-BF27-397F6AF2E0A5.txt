@@ -1,4 +1,0 @@
-Query chain:
- →Find: Target Application 'com.astold.app'
-  ↪︎Find: Descendants matching type StaticText
-    ↪︎Find: Elements matching predicate '"No notes in Trips yet." IN identifiers'

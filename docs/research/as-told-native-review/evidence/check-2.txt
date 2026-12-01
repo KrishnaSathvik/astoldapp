@@ -1,5 +1,0 @@
-$ xcodebuild -list -project Yourly.xcodeproj
-exit=69
-2026-10-30 15:43:49.454 xcodebuild[58171:5392234]  DVTFilePathFSEvents: Failed to start fs event stream.
-2026-10-30 15:43:49.689 xcodebuild[58171:5392232] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
-You have not agreed to the Xcode license agreements. Please run 'sudo xcodebuild -license' from within a Terminal window to review and agree to the Xcode and Apple SDKs license.

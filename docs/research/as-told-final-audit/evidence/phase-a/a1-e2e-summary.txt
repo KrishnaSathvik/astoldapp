@@ -1,4 +1,0 @@
-Test Suite 'YourlyUITests.xctest' passed at 2026-11-11 23:37:21.971.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 134.154 (134.166) seconds
-Test Suite 'Selected tests' passed at 2026-11-11 23:37:21.971.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 134.154 (134.167) seconds

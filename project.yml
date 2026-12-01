@@ -7,7 +7,7 @@ options:
   createIntermediateGroups: true
 # Beta is a release-type build (no DEBUG, so no development bypass is compiled in) for TestFlight.
 # It differs from Release only in where Mac voice may connect: the staging relay (M4.2,
-# docs/m4.2-release-prep.md §2). Release stays without a Mac relay until production is approved.
+# the local release-prep notes). Release uses the production relay (Mac voice enabled 2026-12-01).
 configs:
   Debug: debug
   Beta: release

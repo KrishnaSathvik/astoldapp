@@ -1,1 +1,0 @@
-The size of this SwiftUI.AccessibilityNode is too small for user to interact.

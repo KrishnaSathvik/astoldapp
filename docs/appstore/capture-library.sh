@@ -17,7 +17,7 @@ set -u
 
 DEV=${DEV:-9099927E-D0E0-4822-A3A1-89E7AF19B109}   # iPhone 17 Pro Max — 1320 × 2868, captured 1:1
 BUNDLE=com.astold.app
-OUT=${OUT:-/Users/krishnasathvikmantripragada/Yourly/docs/appstore/raw/library}
+OUT=${OUT:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/_local/docs/appstore/raw/library}   # raws stay local (.gitignore)
 # The whole session is seen at 09:41 on August 31, 2026, whatever the Mac's clock says: the status
 # bar is overridden below, and the app's own clock is pinned to agree with it (`AppClock`).
 NOW=${NOW:-2026-08-31T09:41:00}

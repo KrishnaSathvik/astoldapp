@@ -40,3 +40,12 @@ SubscriptionKey_*
 # Python bytecode (docs/appstore/compose.py)
 __pycache__/
 *.pyc
+
+# Local-only project material (audit evidence, internal reports, research, raw captures).
+# Kept on this Mac, never published — the origin repo is public.
+_local/
+# Agent instructions: used locally by coding agents, not part of the public source.
+/CLAUDE.md
+/AGENTS.md
+# Test runs write fresh evidence here; it belongs in _local/, not in git.
+docs/research/**/evidence/

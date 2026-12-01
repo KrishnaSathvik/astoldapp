@@ -58,7 +58,7 @@ primary_region = "ord"   # Chicago. Use `fly platform regions` to pick one neare
   # ---- Mac voice — ENABLED in config 2026-12-01; secrets staged; NOT DEPLOYED until owner approval. --
   # These settings need MAC_ID_PEPPER and APPLE_IAP_KEY_ID / _ISSUER_ID / _KEY_P8_B64 as secrets, or
   # loadConfig refuses to boot — which would take iPhone transcription down too. All four were staged
-  # on 2026-12-01 (pepper production-only; IAP key AGB3SBBJ2L, verified against Apple's API in both
+  # on 2026-12-01 (pepper production-only; the existing In-App Purchase key, verified against Apple's API in both
   # environments). Run `scripts/preflight-mac-production.sh` before every deploy of this file.
   # Sandbox mirrors Production for Apple's App Review (RULES.md §3, amended 2026-12-01). 6804007726 is
   # com.astold.app's App Store Apple ID (Apple lookup API, 2026-12-01; universal purchase).

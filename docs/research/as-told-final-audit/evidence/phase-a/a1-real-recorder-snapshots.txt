@@ -1,2 +1,0 @@
-old AAC mid-recording snapshot: seconds=nil
-real recorder mid-recording snapshot: seconds=Optional(2.2711337868480728)

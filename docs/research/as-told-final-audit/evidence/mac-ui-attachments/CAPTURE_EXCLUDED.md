@@ -1,1 +1,0 @@
-The one audit screenshot was excluded and deleted: the macOS capture returned an unrelated foreground window rather than As Told. No product visual conclusion can be drawn from it. Further Mac desktop captures were cancelled. Accessibility trees are synthetic app trees, not proof of visible pixels.

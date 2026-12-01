@@ -16,7 +16,7 @@
 set -u
 DEV=${DEV:-9099927E-D0E0-4822-A3A1-89E7AF19B109}   # iPhone 17 Pro Max
 BUNDLE=com.astold.app
-OUT=/Users/krishnasathvikmantripragada/Yourly/docs/appstore/raw
+OUT=${OUT:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/_local/docs/appstore/raw}   # raws stay local (.gitignore)
 BASE="-hasCompletedWelcome YES -voiceTranscriptionConsent YES"
 
 shot() {

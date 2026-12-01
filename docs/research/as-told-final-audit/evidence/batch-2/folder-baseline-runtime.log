@@ -1,9 +1,0 @@
-Timestamp               Ty Process[PID:TID]
-2026-11-04 14:42:26.066 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
-2026-11-04 14:42:26.347 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
-2026-11-04 14:42:26.348 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
-2026-11-04 14:42:26.353 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
-2026-11-04 14:42:26.464 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
-2026-11-04 14:42:26.464 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
-2026-11-04 14:42:27.413 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
-2026-11-04 14:42:27.420 Df Yourly[5894:f03967] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0

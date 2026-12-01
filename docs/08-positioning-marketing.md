@@ -472,7 +472,7 @@ Outstanding:
 - [x] Audit alt text — every screenshot carries a descriptive alt; only the brand mark and the CTA
       feather are `alt=""`
 - [ ] Capture a blank-editor shot and a dark-editor shot (see `website/README.md` § Known gaps)
-- [x] **Support contact for App Store Connect** — `krishnasathvikm@gmail.com`. This satisfies the
+- [x] **Support contact for App Store Connect** — the owner's personal address (kept out of this public repo). This satisfies the
       contact App Review requires, and it is deliberately **not** published on the site: it is a
       personal mailbox, and a plain-text address on a crawled page is scraped within days.
       `SUPPORT_EMAIL` in `website/lib/site.ts` therefore stays `null`, and `/support`, `/privacy`

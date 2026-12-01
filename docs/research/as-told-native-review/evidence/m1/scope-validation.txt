@@ -1,8 +1,0 @@
-Expected baseline files changed: 4
-docs/research/as-told-native-review/07-implementation-plan.md
-docs/research/as-told-native-review/08-validation-and-open-questions.md
-Mac/MacNoteEditorView.swift
-Tests/AsToldMacTests/MacNotePersistenceTests.swift
-Other baseline files unchanged.
-Broken local links: 0
-Native compilation/runtime: blocked, not validated by this check.

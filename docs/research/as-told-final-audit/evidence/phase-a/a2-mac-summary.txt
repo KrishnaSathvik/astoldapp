@@ -1,4 +1,0 @@
-	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
-Test Suite 'Selected tests' passed at 2026-11-11 23:59:22.222.
-	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-✔ Test run with 25 tests in 5 suites passed after 3.216 seconds.
