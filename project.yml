@@ -136,6 +136,8 @@ targets:
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
         LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        # Required by Mac App Store upload validation. Notes app → Productivity.
+        LSApplicationCategoryType: public.app-category.productivity
         # The only relay a non-Debug Mac build may send audio to; empty means voice is off
         # (Mac/MacTranscriptionConfig.swift). Set per configuration below.
         MacVoiceRelayURL: "$(MAC_VOICE_RELAY_URL)"
