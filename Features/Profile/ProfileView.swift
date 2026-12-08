@@ -74,7 +74,6 @@ struct ProfileView: View {
 
                 section(.iCloud) {
                     ICloudSyncSettings()
-                    RecentlyDeletedNotes()
                 }
 
                 section(.about) {

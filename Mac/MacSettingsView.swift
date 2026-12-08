@@ -54,7 +54,6 @@ struct MacSettingsPane: View {
 
                 MacSettingsSection(kind: .iCloud) {
                     ICloudSyncSettings()
-                    RecentlyDeletedNotes()
                 }
 
                 MacSettingsSection(kind: .about) {

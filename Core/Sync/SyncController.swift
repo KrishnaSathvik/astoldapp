@@ -202,6 +202,39 @@ final class SyncController {
         enqueuePending()
     }
 
+    // MARK: - Recently Deleted
+
+    /// **Delete Now**: removes notes that are already in Recently Deleted, on this device and — when
+    /// this library has ever synced — from iCloud on the next send, so other devices drop them too.
+    ///
+    /// Sync off still has its metadata on disk if it was ever on, and the flag is kept there for when
+    /// sync resumes. A library that never synced has no metadata, and the notes are simply deleted.
+    func removeDeletedNotesNow(_ ids: [UUID]) throws {
+        if let coordinator {
+            try coordinator.removeDeletedNotesNow(ids)
+            enqueuePending()
+            return
+        }
+        // A test host or a throwaway library must never open the real sync metadata.
+        let url = try metadataURL ?? SyncMetadataStore.defaultURL()
+        if !isTestHost || metadataURL != nil,
+           FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) {
+            try SyncCoordinator(container: library, metadata: try openMetadata())
+                .removeDeletedNotesNow(ids)
+            refreshPendingCount()
+            return
+        }
+        try Self.removeDeletedNotesLocally(ids, in: ModelContext(library))
+    }
+
+    /// The same deletion with no sync at all (no controller, or a library that never synced).
+    static func removeDeletedNotesLocally(_ ids: [UUID], in context: ModelContext) throws {
+        let wanted = Set(ids)
+        let deleted = try context.fetch(FetchDescriptor<Note>(predicate: #Predicate { $0.deletedAt != nil }))
+        for note in deleted where wanted.contains(note.id) { context.delete(note) }
+        if context.hasChanges { try context.save() }
+    }
+
     // MARK: - Lifecycle
 
     /// Whether this build carries the iCloud entitlement (`ICLOUD_SYNC`, project.yml). Without it,

@@ -23,6 +23,10 @@ final class SyncRecordState {
     var deferredSnapshot: Data?
     var deferredSystemFields: Data?
     var deferredDeletion: Bool = false
+    /// The person chose **Delete Now** in Recently Deleted. The server record is deleted on the next
+    /// send instead of after the 30-day grace, so other devices drop it from their Recently Deleted
+    /// too. Defaulted, so an existing metadata file gains it as `false`.
+    var purgeRequested: Bool = false
 
     init(recordName: String, kind: String) {
         self.recordName = recordName

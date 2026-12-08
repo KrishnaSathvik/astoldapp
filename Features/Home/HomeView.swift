@@ -12,6 +12,7 @@ struct HomeView: View {
     private enum Route: Hashable {
         case folder(UUID)
         case editor(EditorRoute)
+        case recentlyDeleted
     }
     @State private var path: [Route] = []
     private var editingRoute: EditorRoute? {
@@ -69,6 +70,8 @@ struct HomeView: View {
                                         onSelect: { open($0, from: .folder(openedFolderName)) },
                                         onDelete: { delete($0) },
                                         onNewNote: { newNote(from: .folder(openedFolderName)) })
+                    case .recentlyDeleted:
+                        RecentlyDeletedPage()
                     }
                 }
                 .navigationDestination(isPresented: $showingCalendar) {
@@ -125,6 +128,7 @@ struct HomeView: View {
                         onOpenFolder: { project, startNote in
                             openFolder(project, startNote: startNote)
                         },
+                        onOpenRecentlyDeleted: { path.append(.recentlyDeleted) },
                         activeProjectID: $activeProjectID
                     )
                     if deletion.pending != nil {

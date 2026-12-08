@@ -30,6 +30,8 @@ struct MacWorkspaceView: View {
                 MacCalendarPane(navigation: navigation)
             case .settings:
                 MacSettingsPane()
+            case .recentlyDeleted:
+                MacRecentlyDeletedView()
             case .folder(let id):
                 if let project = projects.first(where: { $0.id == id && $0.isUserVisible }) {
                     MacFolderView(project: project, navigation: navigation,

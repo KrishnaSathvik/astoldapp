@@ -190,6 +190,7 @@ struct MacRootView: View {
         case .folder: return activeFolderName ?? "Folder"
         case .calendar: return "Calendar"
         case .settings: return "Settings"
+        case .recentlyDeleted: return "Recently Deleted"
         case .search: return "Search"
         case .note(let id, _): return noteTitle(id)
         }

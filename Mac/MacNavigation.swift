@@ -8,6 +8,7 @@ enum MacSidebarItem: Hashable {
     case note(UUID)
     case calendar
     case settings
+    case recentlyDeleted
 }
 
 /// What a second Mac window opens on. Codable so the system can restore the window.
@@ -32,6 +33,7 @@ enum MacDestination: Equatable {
     case calendar
     case settings
     case search
+    case recentlyDeleted
 }
 
 /// One window's navigation: sidebar selection, the open note, search, and the calendar's place.
@@ -103,6 +105,7 @@ final class MacNavigation {
         case .folder(let id): return .folder(id)
         case .calendar: return .calendar
         case .settings: return .settings
+        case .recentlyDeleted: return .recentlyDeleted
         case .note, nil: return .empty
         }
     }
@@ -151,6 +154,12 @@ final class MacNavigation {
     func showToday(now: Date = AppClock.now, calendar: Calendar = .current) {
         calendarMonth = MonthMath.startOfMonth(for: now, calendar: calendar)
         calendarDay = calendar.startOfDay(for: now)
+    }
+
+    func showRecentlyDeleted() {
+        sidebarSelection = [.recentlyDeleted]
+        openNoteID = nil
+        endSearch()
     }
 
     func showSettings() {

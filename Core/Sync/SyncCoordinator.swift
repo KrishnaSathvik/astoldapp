@@ -159,6 +159,8 @@ final class SyncCoordinator {
     /// conflict-checked save); phase two, after the grace period, deletes the record.
     private func tombstonePending(_ row: SyncRecordState) -> Change? {
         guard let deletedAt = row.baseDeletedAt else { return .save }
+        // Delete Now: the soft delete is confirmed, so there is no grace left to wait out.
+        if row.purgeRequested { return .delete }
         return now().timeIntervalSince(deletedAt) >= hardDeleteGrace ? .delete : nil
     }
 
@@ -250,16 +252,22 @@ final class SyncCoordinator {
         let name = server.id.uuidString
         let local = try fetchNote(server.id, in: context)
         let row = try state.row(name)
+        let existsLocally: Bool
         switch SyncMerge.resolve(local: local?.syncSnapshot, server: server, base: row?.noteBase, now: now()) {
         case .apply(let merged):
             if let local { local.apply(merged) } else { context.insert(Note(merged)) }
+            existsLocally = true
         case .stayDeleted:
-            break
+            existsLocally = local != nil
         case .conflict(let original, let copy):
             if let local { local.apply(original) } else { context.insert(Note(original)) }
             context.insert(Note(copy))
+            existsLocally = true
         }
         let confirmed = try state.rowOrNew(name, kind: .note)
+        // An edit from another device brought the note back: a Delete Now made before it no longer
+        // applies, and a later deletion gets its full 30 days again.
+        if existsLocally { confirmed.purgeRequested = false }
         confirmed.baseContentHash = server.contentHash
         confirmed.baseProjectID = server.projectID
         confirmed.baseDeletedAt = server.deletedAt
@@ -435,6 +443,22 @@ final class SyncCoordinator {
                 row.deferredSnapshot = nil
                 row.deferredSystemFields = nil
                 try resolveNote(server, systemFields: fields, in: context)
+            }
+            return SyncSendOutcome()
+        }
+    }
+
+    // MARK: - Delete Now
+
+    /// **Delete Now** from Recently Deleted. Only notes already in Recently Deleted are touched. The
+    /// local note goes at once, and a record the server holds is marked so the next send deletes it
+    /// rather than waiting out the grace — one write, through the same boundary as every other.
+    func removeDeletedNotesNow(_ ids: [UUID]) throws {
+        _ = try enqueue { [unowned self] context in
+            for id in ids {
+                guard let note = try fetchNote(id, in: context), note.deletedAt != nil else { continue }
+                context.delete(note)
+                if let row = try state.row(id.uuidString) { row.purgeRequested = true }
             }
             return SyncSendOutcome()
         }

@@ -853,8 +853,13 @@ neutral, no tile — the filled accent tiles are gone), 32 pt above it and 8 bel
 `SettingsRow`: at least 44 pt, touching their `SettingsSeparator` hairlines, value in `textSecondary`,
 `SettingsChevron` in `textSecondary` (hidden from VoiceOver); at accessibility sizes the value moves
 under the label. Navigating rows use `DSRowPressStyle`. Switches are native `Toggle`s with their own
-label (never `Toggle("")` + `labelsHidden`), graphite `accent`. Recently Deleted's Restore and the
-iCloud / conflict-copy actions are `DSTextButtonStyle` (Delete This Copy in the `destructive` role).
+label (never `Toggle("")` + `labelsHidden`), graphite `accent`. The iCloud / conflict-copy actions are
+`DSTextButtonStyle` (Delete This Copy in the `destructive` role). Recently Deleted is **not** in Settings
+(moved 2026-12-08): it is a library row — trash glyph in `textSecondary`, title, count, chevron — at the
+foot of the iPhone library and the Mac sidebar's pinned rows, shown only while it holds a note. Its page
+reuses the library's note rows with a `caption` "N days left" line; iPhone rows offer Restore on a
+leading swipe and Delete Now on a trailing swipe (and a tap asks which); Mac rows have a Restore button
+and Delete Now in their menu. Delete Now and Delete All are always confirmed.
 Evidence: `docs/research/as-told-design-audit/PHASE_B4_VOICE_SETTINGS_SHEETS.md`.
 
 ---

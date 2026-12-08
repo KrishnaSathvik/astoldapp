@@ -14,11 +14,16 @@ struct LibraryNotesList: View {
            sort: \Project.name, order: .forward)
     private var projects: [Project]
 
+    /// Only counted: the row at the foot of the library shows while something is in Recently Deleted.
+    @Query(filter: #Predicate<Note> { $0.deletedAt != nil })
+    private var deletedNotes: [Note]
+
     var onSelect: (Note) -> Void
     var onDelete: (Note) -> Void
     var onDeleteNotes: ([Note]) -> Void = { _ in }
     /// Opens the folder. The Bool asks the folder to start a new note once it is on screen.
     var onOpenFolder: (Project, Bool) -> Void = { _, _ in }
+    var onOpenRecentlyDeleted: () -> Void = {}
     @Binding var activeProjectID: UUID?
 
     @State private var collapsedProjectIDs: Set<UUID> = []
@@ -68,6 +73,15 @@ struct LibraryNotesList: View {
                     ForEach(standalone) { note in
                         noteRow(note)
                     }
+                }
+            }
+
+            // Last, and only while it holds something (moved out of Settings 2026-12-08). Hidden while
+            // selecting, so Select All never reaches past the library into the bin.
+            let deletedCount = RecentlyDeleted.notes(deletedNotes).count
+            if deletedCount > 0, !(selectingNotes || editingLibrary) {
+                Section {
+                    recentlyDeletedRow(count: deletedCount)
                 }
             }
         }
@@ -215,6 +229,34 @@ struct LibraryNotesList: View {
             Button("Delete Folder…", role: .destructive) { deleteTarget = project }
         }
         .accessibilityIdentifier("library-project-\(project.id.uuidString)")
+    }
+
+    private func recentlyDeletedRow(count: Int) -> some View {
+        Button(action: onOpenRecentlyDeleted) {
+            HStack {
+                Image(systemName: "trash")
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .accessibilityHidden(true)
+                Text("Recently Deleted")
+                    .font(.ds.noteTitle)
+                    .foregroundStyle(Color.ds.textPrimary)
+                    .lineLimit(1)
+                Spacer()
+                Text("\(count)")
+                    .font(.ds.preview)
+                    .foregroundStyle(Color.ds.textSecondary)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.ds.textSecondary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .buttonStyle(DSRowPressStyle())
+        .listRowBackground(Color.clear)
+        .listRowInsets(Self.rowInsets)
+        .padding(.top, DSSpacing.s4)
+        .accessibilityLabel("Recently Deleted, \(count == 1 ? "1 note" : "\(count) notes")")
+        .accessibilityIdentifier("library-recently-deleted")
     }
 
     private var editSelectionComplete: Bool {

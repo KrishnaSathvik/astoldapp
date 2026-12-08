@@ -20,6 +20,10 @@ struct MacSidebarView: View {
            sort: \Project.name, order: .forward)
     private var projects: [Project]
 
+    /// Only counted: the pinned Recently Deleted row shows while something is in it.
+    @Query(filter: #Predicate<Note> { $0.deletedAt != nil })
+    private var deletedNotes: [Note]
+
     @Bindable var navigation: MacNavigation
     var onNewFolder: () -> Void
     var onNewNote: (UUID?) -> Void
@@ -47,7 +51,7 @@ struct MacSidebarView: View {
                 navigation.sidebarSelection.filter {
                     switch $0 {
                     case .folder, .note: return true
-                    case .calendar, .settings: return false
+                    case .calendar, .settings, .recentlyDeleted: return false
                     }
                 }
             },
@@ -136,6 +140,18 @@ struct MacSidebarView: View {
             VStack(spacing: 2) {
                 sidebarSearch
                     .padding(.bottom, DSSpacing.s2)
+                // Moved out of Settings (2026-12-08). Only while it holds something, or while it is
+                // open — restoring the last note must not pull the row out from under the page.
+                let deletedCount = RecentlyDeleted.notes(deletedNotes).count
+                if deletedCount > 0 || navigation.primarySelection == .recentlyDeleted {
+                    MacSidebarPinnedRow(title: "Recently Deleted", symbol: "trash",
+                                        tint: Color.ds.textSecondary,
+                                        isSelected: navigation.primarySelection == .recentlyDeleted,
+                                        identifier: "mac-open-recently-deleted",
+                                        count: deletedCount) {
+                        navigation.showRecentlyDeleted()
+                    }
+                }
                 MacSidebarPinnedRow(title: "Calendar", symbol: "calendar", tint: MacTint.calendar,
                                     isSelected: navigation.primarySelection == .calendar,
                                     identifier: "mac-open-calendar") {
@@ -317,7 +333,7 @@ struct MacSidebarView: View {
         switch item {
         case .folder(let id): openWindow(value: MacWindowTarget.folder(id))
         case .note(let id): openWindow(value: MacWindowTarget.note(id))
-        case .calendar, .settings: break
+        case .calendar, .settings, .recentlyDeleted: break
         }
     }
 
@@ -460,6 +476,7 @@ private struct MacSidebarPinnedRow: View {
     let tint: Color
     let isSelected: Bool
     let identifier: String
+    var count: Int? = nil
     var action: () -> Void
 
     @State private var hovering = false
@@ -478,6 +495,12 @@ private struct MacSidebarPinnedRow: View {
                     .font(.body.weight(isSelected ? .semibold : .regular))
                     .foregroundStyle(Color.ds.textPrimary)
                 Spacer(minLength: 0)
+                if let count, count > 0 {
+                    Text("\(count)")
+                        .font(.callout)
+                        .monospacedDigit()
+                        .foregroundStyle(Color.ds.textSecondary)
+                }
             }
             .padding(.horizontal, 6)
             .frame(height: 32)
@@ -489,6 +512,7 @@ private struct MacSidebarPinnedRow: View {
         .buttonStyle(MacRowPressStyle())
         .onHover { hovering = $0 }
         .accessibilityLabel(title)
+        .accessibilityValue(count.map { $0 == 1 ? "1 note" : "\($0) notes" } ?? "")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier(identifier)
     }

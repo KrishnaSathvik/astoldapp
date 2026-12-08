@@ -47,7 +47,12 @@ and the data-integrity parts of §5 are **not** relaxed by this change.
   is how notes follow a person to another device. It is not a historical backup: a deletion can sync.
   A deleted note MUST stay recoverable — Undo immediately, and Recently Deleted for 30 days after
   that, on the device and as an iCloud tombstone. Then the local row and the CloudKit record are
-  removed. There is no schema change: `deletedAt` already marks the note. People who leave sync off MUST be told that their notes stay on
+  removed. There is no schema change: `deletedAt` already marks the note. Recently Deleted is a place in
+  the **library**, not a Settings list (amended 2026-12-08): one row at the foot of the iPhone library and
+  of the Mac sidebar, shown only while it holds a note, opening its own page with each note's days left.
+  On that page a note can be restored, or removed with **Delete Now** (always confirmed; Delete All too),
+  which removes it from the device at once and, if it ever synced, from iCloud on the next send instead of
+  after 30 days — the one early hard delete, and only by the person's explicit choice. People who leave sync off MUST be told that their notes stay on
   that device and can be lost if they delete the app or lose the device. Sharing one note stays.
   Exporting one note as Markdown or plain text MAY be added only if it reuses `StructuredTextExport`
   and adds no backup format. Engineering migration and diagnostic copies are not this feature and
@@ -1135,8 +1140,10 @@ Source: `docs/05-architecture.md` (whole file), `docs/06-tech-stack.md`.
 ### Delete / undo
 
 - Short-lived Undo banner, then Recently Deleted for 30 days (`DeletionRetention`). Normal fetches
-  filter `deletedAt == nil`. Undo, and Restore in Settings, set it back to nil. The launch purge and
-  the CloudKit hard delete both wait out those 30 days. Do not rely solely on a transient UI
+  filter `deletedAt == nil`. Undo, and Restore on the Recently Deleted page, set it back to nil. The
+  launch purge and the CloudKit hard delete both wait out those 30 days, except for **Delete Now**
+  (`SyncCoordinator.removeDeletedNotesNow`, `SyncRecordState.purgeRequested`), which only touches notes
+  already in Recently Deleted. Do not rely solely on a transient UI
   `UndoManager` for persistence safety.
 
 ### Search
