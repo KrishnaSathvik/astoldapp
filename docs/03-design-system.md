@@ -853,7 +853,9 @@ neutral, no tile — the filled accent tiles are gone), 32 pt above it and 8 bel
 `SettingsRow`: at least 44 pt, touching their `SettingsSeparator` hairlines, value in `textSecondary`,
 `SettingsChevron` in `textSecondary` (hidden from VoiceOver); at accessibility sizes the value moves
 under the label. Navigating rows use `DSRowPressStyle`. Switches are native `Toggle`s with their own
-label (never `Toggle("")` + `labelsHidden`), graphite `accent`. The iCloud / conflict-copy actions are
+label (never `Toggle("")` + `labelsHidden`), tinted `switchOn` (`#171717` / `#7A7A7A`) — **not**
+`accent`, which is near-white in dark mode and hid the white knob, so an on switch read as a white pill
+(fixed 2026-12-08). The iCloud / conflict-copy actions are
 `DSTextButtonStyle` (Delete This Copy in the `destructive` role). Recently Deleted is **not** in Settings
 (moved 2026-12-08): it is a library row — trash glyph in `textSecondary`, title, count, chevron — at the
 foot of the iPhone library and the Mac sidebar's pinned rows, shown only while it holds a note. Its page

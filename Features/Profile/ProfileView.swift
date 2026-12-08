@@ -68,7 +68,7 @@ struct ProfileView: View {
                             .foregroundStyle(Color.ds.textPrimary)
                             .frame(minHeight: DSLayout.touchTarget)
                     }
-                    .tint(Color.ds.accent)
+                    .tint(Color.ds.switchOn)
                     .accessibilityIdentifier("settings-app-lock")
                 }
 

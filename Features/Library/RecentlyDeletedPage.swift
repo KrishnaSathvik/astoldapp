@@ -117,7 +117,8 @@ struct RecentlyDeletedPage: View {
             Button { restore(note) } label: {
                 Label("Restore", systemImage: "arrow.uturn.backward")
             }
-            .tint(Color.ds.accent)
+            // Not `accent`: near-white in dark mode, and the swipe label is white.
+            .tint(Color.ds.switchOn)
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) { confirmingDelete = [note] } label: {

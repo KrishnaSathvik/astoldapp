@@ -980,7 +980,8 @@ decorative animation that slows capture.
   `surfaceSubtle` `#F5F5F5`/`#171717`, `selection` `#EDEDED`/`#2A2A2A`, `separator` and `border`
   `#E6E6E6`/`#303030`, `textPrimary` `#000000`/`#FFFFFF`, `textSecondary` `#6B6B6B`/`#A3A3A3`,
   `controlDisabled` `#8E8E8E`/`#707070`, `destructive` `#B3261E`/`#FF6B60`, `accent` (graphite ink)
-  `#171717`/`#F5F5F5`, `onAccent` `#FAFAFA`/`#171717`, `link` `#2B5C8F`/`#8DB5E2`.
+  `#171717`/`#F5F5F5`, `onAccent` `#FAFAFA`/`#171717`, `link` `#2B5C8F`/`#8DB5E2`, `switchOn` (a switch's on track; never `accent`, whose dark value
+  hides the white knob) `#171717`/`#7A7A7A`.
   - **Two readable text levels.** `textPrimary` and `textSecondary` MUST clear 4.5:1 on every
     neutral ground in both themes. `textTertiary` (`#A3A3A3`, 2.52:1 on white) is **legacy**: no new
     text may use it, and existing uses move to `textSecondary` (readable), `controlDisabled`

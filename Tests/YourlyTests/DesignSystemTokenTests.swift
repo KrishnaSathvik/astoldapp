@@ -114,6 +114,16 @@ struct DesignSystemTokenTests {
         }
     }
 
+    /// A switch's white knob must stand out from its on track. In dark mode the track used to be
+    /// `accent` (#F5F5F5) and the knob vanished into it. White is `Canvas` in light mode and
+    /// `TextPrimary` in dark mode.
+    @Test func aSwitchKnobIsVisibleOnItsOnTrack() {
+        #expect(Palette.contrast("SwitchOn", "Canvas", .light) >= 3)
+        #expect(Palette.contrast("SwitchOn", "TextPrimary", .dark) >= 3)
+        // And the on track is not the dark page it sits on.
+        #expect(Palette.contrast("SwitchOn", "Canvas", .dark) >= 3)
+    }
+
     /// Ink on a filled primary control.
     @Test(arguments: Palette.modes)
     func onAccentIsReadableOnAccent(mode: Palette.Mode) {
@@ -163,7 +173,7 @@ enum Palette {
         "Canvas", "GroupedCanvas", "SurfaceElevated", "SurfaceSubtle", "SelectionFill", "Separator", "Border",
         "TextPrimary", "TextSecondary", "TextTertiary", "ControlDisabled", "Destructive", "Accent", "OnAccent",
         "Link", "CalendarAccent", "IconCalendar", "IconCompose", "IconProfile", "IconVoice", "CodeSurface",
-        "CodeKeyword", "CodeString", "CodeComment", "CodeNumber", "CodeType",
+        "CodeKeyword", "CodeString", "CodeComment", "CodeNumber", "CodeType", "SwitchOn",
     ]
 
     static var bundle: Bundle { Bundle(for: ThemeStore.self) }

@@ -70,6 +70,12 @@ extension Color {
 
         /// Graphite ink for toggles, selected fills, and the primary button. #171717 / #F5F5F5.
         static let accent = Color("Accent")
+        /// A switch's track when it is on. #171717 / #7A7A7A.
+        ///
+        /// Not `accent`: in dark mode `accent` is near-white #F5F5F5, and a switch knob is always white,
+        /// so an on switch drew as a solid white pill with no visible knob. Mid-grey keeps the knob at
+        /// 4.3:1 against the track and the on track clearly lighter than the system's off track.
+        static let switchOn = Color("SwitchOn")
         /// Text and glyphs drawn on an `accent` fill. #FAFAFA / #171717.
         static let onAccent = Color("OnAccent")
 

@@ -31,7 +31,7 @@ struct ICloudSyncSettings: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     #endif
             }
-            .tint(Color.ds.accent)
+            .tint(Color.ds.switchOn)
             .disabled(!SyncController.isBuiltWithICloud)
             .accessibilityHint("Uses the Apple Account already signed in to iCloud. As Told has no account.")
 

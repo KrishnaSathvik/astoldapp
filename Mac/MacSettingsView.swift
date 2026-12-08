@@ -48,6 +48,7 @@ struct MacSettingsPane: View {
                             }
                         ))
                         .labelsHidden()
+                        .tint(Color.ds.switchOn)
                         .accessibilityIdentifier("mac-settings-lock")
                     }
                 }
