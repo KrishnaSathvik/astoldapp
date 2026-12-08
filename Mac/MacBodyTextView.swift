@@ -235,7 +235,8 @@ struct MacBodyTextView: NSViewRepresentable {
                 checkedTextColor: NSColor(Color.ds.textSecondary),
                 linkColor: NSColor(Color.ds.link),
                 codeTokens: MacCodeBlockView.dsPalette.tokens,
-                underlinesLinks: NSWorkspace.shared.accessibilityDisplayShouldDifferentiateWithoutColor,
+                // Always: colour alone read as plain text (RULES.md §4).
+                underlinesLinks: true,
                 tableCards: tableHeights,
                 codeCards: codeHeights
             )
@@ -589,23 +590,82 @@ final class MacStructuredTextView: NSTextView {
                     return
                 }
             }
-            if let storage = textStorage,
-               offset < storage.length,
-               let destination = storage.attribute(.astLink, at: offset, effectiveRange: nil) as? String,
-               let url = URL(string: destination),
-               ["http", "https"].contains(url.scheme?.lowercased() ?? "") {
-                // Reading-style open on Command-click; otherwise place caret.
-                if event.modifierFlags.contains(.command) {
-                    NSWorkspace.shared.open(url)
-                    return
-                }
+        }
+        // A single click on a link opens it (the pointer is already a hand over its words). Three
+        // ways keep a link editable without fighting the writer (RULES.md §7): Option-click places the
+        // caret in it, a click while the caret is already inside that link moves the caret, and a
+        // double-click or drag still selects. Command-click opens, as it always did.
+        if event.clickCount == 1,
+           !event.modifierFlags.contains(.option),
+           !event.modifierFlags.contains(.shift),
+           case let (url, range)? = link(at: point) {
+            let editingThisLink = window?.firstResponder === self
+                && selectedRange().length == 0
+                && selectedRange().location > range.location
+                && selectedRange().location < NSMaxRange(range)
+            if event.modifierFlags.contains(.command) || !editingThisLink {
+                NSWorkspace.shared.open(url)
+                return
             }
         }
         super.mouseDown(with: event)
     }
 
+    /// The link whose visible words are under `point` (view coordinates), and the run of those words.
+    ///
+    /// Hit-tested against the glyph's own box, not the nearest glyph: a click in the margin past the
+    /// end of a line must not open the link that happens to end it.
+    func link(at point: NSPoint) -> (URL, NSRange)? {
+        guard let layoutManager, let textContainer, let storage = textStorage, storage.length > 0
+        else { return nil }
+        let origin = textContainerOrigin
+        let local = NSPoint(x: point.x - origin.x, y: point.y - origin.y)
+        let glyph = layoutManager.glyphIndex(for: local, in: textContainer,
+                                             fractionOfDistanceThroughGlyph: nil)
+        let box = layoutManager.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1),
+                                             in: textContainer)
+        guard box.contains(local) else { return nil }
+        let character = layoutManager.characterIndexForGlyph(at: glyph)
+        guard character < storage.length else { return nil }
+        var range = NSRange(location: NSNotFound, length: 0)
+        guard let destination = storage.attribute(
+                .astLink, at: character, longestEffectiveRange: &range,
+                in: NSRange(location: 0, length: storage.length)) as? String,
+              LinkSpan.isAbsoluteWebURL(destination),
+              let url = URL(string: destination)
+        else { return nil }
+        return (url, range)
+    }
+
+    @objc private func openLinkFromMenu(_ sender: NSMenuItem) {
+        guard let url = sender.representedObject as? URL else { return }
+        NSWorkspace.shared.open(url)
+    }
+
+    @objc private func copyLinkFromMenu(_ sender: NSMenuItem) {
+        guard let url = sender.representedObject as? URL else { return }
+        let board = NSPasteboard.general
+        board.clearContents()
+        board.writeObjects([url as NSURL])
+        board.setString(url.absoluteString, forType: .string)
+    }
+
     override func menu(for event: NSEvent) -> NSMenu? {
         let menu = super.menu(for: event) ?? NSMenu(title: "Edit")
+        // Right-click on a link: open it, or copy where it goes.
+        if case let (url, _)? = link(at: convert(event.locationInWindow, from: nil)) {
+            let open = NSMenuItem(title: "Open Link", action: #selector(openLinkFromMenu(_:)),
+                                  keyEquivalent: "")
+            open.target = self
+            open.representedObject = url
+            let copy = NSMenuItem(title: "Copy Link", action: #selector(copyLinkFromMenu(_:)),
+                                  keyEquivalent: "")
+            copy.target = self
+            copy.representedObject = url
+            menu.insertItem(NSMenuItem.separator(), at: 0)
+            menu.insertItem(copy, at: 0)
+            menu.insertItem(open, at: 0)
+        }
         if MacRichPasteImport.plainString() != nil {
             menu.addItem(NSMenuItem.separator())
             menu.addItem(withTitle: "Paste as Code", action: #selector(pasteAsCode), keyEquivalent: "")

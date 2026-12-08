@@ -73,7 +73,7 @@ extension Color {
         /// Text and glyphs drawn on an `accent` fill. #FAFAFA / #171717.
         static let onAccent = Color("OnAccent")
 
-        /// Link ink. A quiet graphite rather than browser blue. #404040 / #C4C4C4.
+        /// Link ink. A muted ink blue, quieter than browser blue but clearly not body text. #2B5C8F / #8DB5E2.
         static let link = Color("Link")
 
         /// Calendar interaction state (selected day fill, today ring, density dots). Graphite like

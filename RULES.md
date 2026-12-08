@@ -975,7 +975,7 @@ decorative animation that slows capture.
   `surfaceSubtle` `#F5F5F5`/`#171717`, `selection` `#EDEDED`/`#2A2A2A`, `separator` and `border`
   `#E6E6E6`/`#303030`, `textPrimary` `#000000`/`#FFFFFF`, `textSecondary` `#6B6B6B`/`#A3A3A3`,
   `controlDisabled` `#8E8E8E`/`#707070`, `destructive` `#B3261E`/`#FF6B60`, `accent` (graphite ink)
-  `#171717`/`#F5F5F5`, `onAccent` `#FAFAFA`/`#171717`, `link` `#404040`/`#C4C4C4`.
+  `#171717`/`#F5F5F5`, `onAccent` `#FAFAFA`/`#171717`, `link` `#2B5C8F`/`#8DB5E2`.
   - **Two readable text levels.** `textPrimary` and `textSecondary` MUST clear 4.5:1 on every
     neutral ground in both themes. `textTertiary` (`#A3A3A3`, 2.52:1 on white) is **legacy**: no new
     text may use it, and existing uses move to `textSecondary` (readable), `controlDisabled`
@@ -1363,7 +1363,15 @@ reads exactly as it did. A link is admitted because it is not styling:
   sit in front of a hidden marker. It may sit at a hidden run's leading edge — that is the end of the
   words before it, which is a place a writer is entitled to be.
 - **Colour is never the only signal.** Links carry VoiceOver link semantics (`spokenText` says "Link, …")
-  and gain an underline when Differentiate Without Color is on (§4).
+  and are **always underlined** (amended 2026-12-08). Underlining only under Differentiate Without Color,
+  in a graphite a shade off body ink, made links read as plain text to everyone else (§4).
+- **A link opens when it is tapped or clicked, while reading or writing (amended 2026-12-08).** Waiting
+  for the keyboard to go down (iPhone) or for ⌘-click (Mac) read as links that did not work. It stays
+  editable without fighting the writer: a tap or click while the caret is **already inside** that link's
+  words moves the caret instead, a selection or double-click still selects, and on Mac Option-click
+  places the caret. The Mac pointer is a hand over a link and its tooltip shows the address. The edit
+  menu (iPhone long-press, Mac right-click) offers **Open Link** and **Copy Link**; these are not a link
+  button or inspection UI, and the destination is still edited as text.
 - **Copy keeps both halves.** Rich-capable apps receive a real `<a href>`; plain-text apps receive
   `words — url`. "The page as it reads" would destroy a destination the writer put in their own note,
   and §3 says the note is theirs. This is a documented exception to the copy rule, like a table's source.

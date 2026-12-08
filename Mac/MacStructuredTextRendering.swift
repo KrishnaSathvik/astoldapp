@@ -132,6 +132,8 @@ enum MacStructuredTextStyler {
         storage.removeAttribute(.astCodeBlock, range: full)
         storage.removeAttribute(.astLink, range: full)
         storage.removeAttribute(.underlineStyle, range: full)
+        storage.removeAttribute(.cursor, range: full)
+        storage.removeAttribute(.toolTip, range: full)
 
         for (index, line) in doc.lines.enumerated() {
             let lineEnd = line.sourceRange.location + line.sourceRange.length
@@ -160,6 +162,10 @@ enum MacStructuredTextStyler {
                 guard visible.length > 0, NSMaxRange(visible) <= full.length else { continue }
                 storage.addAttribute(.foregroundColor, value: linkColor, range: visible)
                 storage.addAttribute(.astLink, value: link.destination, range: visible)
+                // A link says it is one before it is clicked: the pointing hand over its words, and
+                // the address it goes to on hover — a labelled link's destination is otherwise hidden.
+                storage.addAttribute(.cursor, value: NSCursor.pointingHand, range: visible)
+                storage.addAttribute(.toolTip, value: link.destination, range: visible)
                 if underlinesLinks {
                     storage.addAttribute(
                         .underlineStyle,

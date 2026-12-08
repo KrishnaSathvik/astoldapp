@@ -915,7 +915,7 @@ Increase Contrast variants and measurements is in
 | `controlDisabled` | `#8E8E8E` | `#707070` | Disabled glyphs/labels, with `.disabled` |
 | `destructive` | `#B3261E` | `#FF6B60` | Delete / Remove (system red fails 4.5:1 on white) |
 | `accent` / `onAccent` | `#171717` / `#FAFAFA` | `#F5F5F5` / `#171717` | Graphite ink: toggles, selection, primary button |
-| `link` | `#404040` | `#C4C4C4` | Links |
+| `link` | `#2B5C8F` | `#8DB5E2` | Links (always underlined) |
 | `iconCalendar` (sage) | `#4E8A76` | `#86BCA9` | Calendar glyph only |
 | `iconCompose` (slate) | `#314D63` | `#8AA9BE` | New Note / New Folder glyph only |
 | `iconProfile` (terracotta) | `#BE6E52` | `#D99C84` | Profile / Settings glyph only |
@@ -1245,14 +1245,16 @@ A link reads as a destination without turning a page of writing into a web page.
 
 | Element | Treatment |
 |---|---|
-| Colour | `Color.ds.link` — a muted teal-blue, **not** browser blue. Light `#1D5E7E`, Dark `#8FC2DE` |
-| Measured contrast | 6.6:1 on `Canvas` / 7.1:1 on `SurfaceElevated` (Light); 9.9:1 / 9.0:1 (Dark) |
-| Underline | **off by default**; on when Differentiate Without Color is on — and it follows the setting **live** (2026-08-25). An open note restyles the moment the preference changes; before that it waited for the next keystroke, which is a guarantee arriving late |
+| Colour | `Color.ds.link` — a muted ink blue, **not** browser blue, and clearly not body ink. Light `#2B5C8F`, Dark `#8DB5E2` (was graphite `#404040`/`#C4C4C4` until 2026-12-08, which read as plain text) |
+| Measured contrast | 6.9:1 on `Canvas`, 5.9:1 on `SelectionFill` (Light); 9.8:1 / 6.7:1 (Dark) |
+| Underline | **always** (2026-12-08). It used to appear only under Differentiate Without Color, and without it a link looked like any other words |
 | VoiceOver | announced as "Link, «the words»" (`StructuredTextExport.spokenText`) |
 | Bare vs labelled | identical treatment — a reader never learns how the note stored it |
-| Tap | opens while **reading**; while editing a tap places the caret, as it does on a table |
+| Tap / click | opens, reading or writing (2026-12-08). A tap/click while the caret is already inside that link moves the caret; a selection or double-click still selects; Mac Option-click places the caret; ⌘-click always opens |
+| Mac pointer | pointing hand over a link; tooltip shows the destination |
+| Edit menu | iPhone long-press and Mac right-click on a link add **Open Link** and **Copy Link** |
 
-Colour is never the only signal: the underline setting and the VoiceOver announcement are the other two,
+Colour is never the only signal: the underline and the VoiceOver announcement are the other two,
 which is what keeps this inside the §4 rule that state is never carried by a mark alone.
 
 ## Note header (navigation bar)

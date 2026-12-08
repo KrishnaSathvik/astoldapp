@@ -161,12 +161,6 @@ struct BodyTextView: UIViewRepresentable {
             view.setNeedsDisplay()
         }
 
-        // Same argument, one preference over: Differentiate Without Color decides whether a link carries
-        // an underline as well as its colour, and it is a notification rather than a trait — so an editor
-        // sitting open while the reader turns it on kept un-underlined links until the next keystroke.
-        // Registered here for symmetry with the line above; owned and torn down by the coordinator.
-        context.coordinator.observeDifferentiateWithoutColor(for: tv)
-
         context.coordinator.bind(actions, to: tv)
 
         let page = NotePageView(textView: tv)
@@ -314,69 +308,13 @@ struct BodyTextView: UIViewRepresentable {
         /// out — down onto the first row, or back up onto the header.
         private var previousCaret = 0
 
-        // MARK: Differentiate Without Color
+        // MARK: Link underline
         //
-        // A link is drawn in `Color.ds.link`, and colour MUST NOT be the only thing that says so
-        // (RULES.md §4). When the reader has asked the system not to rely on colour, links also carry an
-        // underline. That was read once per restyle and never re-read, so toggling the setting with a
-        // note open left the links as they were until the next keystroke moved the caret and paid for a
-        // restyle anyway. Dynamic Type had the same gap and is solved the same way, two screens up
-        // (`registerForTraitChanges`) — this is that fix for the one accessibility preference that is a
-        // notification rather than a trait.
-
-        /// Whether links are underlined as well as coloured.
-        ///
-        /// A closure rather than a `Bool` so a test can answer for it: the real setting is a global the
-        /// process cannot change, and a test that cannot flip it cannot prove the restyle responds. This
-        /// is the whole abstraction — production reads `UIAccessibility` exactly as it did before.
-        var differentiatesWithoutColor: () -> Bool = { UIAccessibility.shouldDifferentiateWithoutColor }
-
-        /// Held so the observer is removed when this coordinator goes.
-        ///
-        /// A token rather than the raw observer because `deinit` is nonisolated and cannot reach a
-        /// `@MainActor` property. Letting the token's *own* deinit do the removal sidesteps that
-        /// entirely: releasing the coordinator releases this, and releasing this removes the observer.
-        private var differentiateObserver: ObserverToken?
-
-        /// Restyles `tv` whenever Differentiate Without Color changes, for as long as this coordinator
-        /// lives.
-        ///
-        /// Attributes only, exactly like every other restyle: not one character of `body` moves, the
-        /// selection is put back where it was, focus is not taken, and nothing else on the page is
-        /// rebuilt. The text view is held weakly — the page owns it, and an observer must never be the
-        /// reason it stays alive.
-        func observeDifferentiateWithoutColor(for tv: UITextView) {
-            guard differentiateObserver == nil else { return }
-            // `queue: nil` — the block runs synchronously on the posting thread. UIKit posts this one
-            // on the main thread, so that is where the restyle happens, and it happens *before* the
-            // next frame rather than a runloop turn later. Anything posting it off the main thread is
-            // hopped rather than trusted, because a restyle touches TextKit.
-            let observer = NotificationCenter.default.addObserver(
-                forName: UIAccessibility.differentiateWithoutColorDidChangeNotification,
-                object: nil, queue: nil
-            ) { [weak self, weak tv] _ in
-                guard Thread.isMainThread else {
-                    DispatchQueue.main.async { [weak self, weak tv] in
-                        guard let self, let tv else { return }
-                        MainActor.assumeIsolated { self.restyle(tv) }
-                    }
-                    return
-                }
-                guard let self, let tv else { return }
-                MainActor.assumeIsolated { self.restyle(tv) }
-            }
-            differentiateObserver = ObserverToken(observer)
-        }
-
-        /// Owns one notification observer and removes it on the way out.
-        ///
-        /// A block-based observer outlives its owner unless it is removed by hand, and a stale one
-        /// restyling a text view nobody is looking at is a leak with a side effect.
-        final class ObserverToken {
-            private let observer: any NSObjectProtocol
-            init(_ observer: any NSObjectProtocol) { self.observer = observer }
-            deinit { NotificationCenter.default.removeObserver(observer) }
-        }
+        // A link is drawn in `Color.ds.link` **and** underlined, always. Colour MUST NOT be the only
+        // thing that says words go somewhere (RULES.md §4), and a colour close to body ink read as plain
+        // text to people who had never turned on Differentiate Without Color. Underlining only under
+        // that setting is how links came to look like ordinary words, so the underline is no longer
+        // conditional and there is nothing to observe.
 
         /// Re-applies structure styling (attributes only — never characters), preserving the selection,
         /// and rebuilds the table cards the new styling made room for.
@@ -416,7 +354,7 @@ struct BodyTextView: UIViewRepresentable {
                                        tableCards: heights,
                                        codeCards: codeHeights,
                                        codeTokens: CodeBlockView.Palette.ds.tokens,
-                                       underlinesLinks: differentiatesWithoutColor())
+                                       underlinesLinks: true)
             tv.selectedRange = selection
             syncTypingAttributes(tv)
             tableCards.sync(in: tv, palette: .ds) { [weak self] table, position, text in
@@ -469,11 +407,17 @@ struct BodyTextView: UIViewRepresentable {
             return rect.isNull || rect.isInfinite ? nil : rect.minY
         }
 
-        /// The link under `point`, when the note is being read. While it is being edited a tap places
-        /// the caret, exactly as it does on a table: a writer reaching into a sentence to fix a word
-        /// must not be sent to Safari instead (RULES.md §7 — editable without fighting the writer).
+        /// The link under `point`, or `nil`.
+        ///
+        /// A tap on a link opens it whether the note is being read or written — a link that only
+        /// worked after dismissing the keyboard read, to everyone who tried it, as a link that did not
+        /// work at all. The one exception keeps a link editable without fighting the writer
+        /// (RULES.md §7): when the caret is **already inside** that link's words, a tap on it moves
+        /// the caret instead, so a writer who stepped into a link to fix it is never sent to Safari.
+        /// Reaching a link's words to edit them is the arrow keys, a tap beside it, or a selection;
+        /// the edit menu on a link also offers Open Link and Copy Link.
         func tappedLink(in tv: UITextView, at point: CGPoint) -> URL? {
-            guard !tv.isFirstResponder, !tv.text.isEmpty else { return nil }
+            guard !tv.text.isEmpty else { return nil }
             var point = point
             point.x -= tv.textContainerInset.left
             point.y -= tv.textContainerInset.top
@@ -488,11 +432,31 @@ struct BodyTextView: UIViewRepresentable {
             guard fragment.contains(point) else { return nil }
 
             let character = manager.characterIndexForGlyph(at: glyph)
-            guard character < (tv.text as NSString).length,
-                  let destination = tv.textStorage.attribute(.astLink, at: character,
-                                                             effectiveRange: nil) as? String
+            guard case let (url, range)? = link(in: tv, at: character) else { return nil }
+            if tv.isFirstResponder, Self.caret(tv.selectedRange, isInside: range) { return nil }
+            return url
+        }
+
+        /// The link whose visible words include `character`, and the full run of those words.
+        func link(in tv: UITextView, at character: Int) -> (URL, NSRange)? {
+            let length = tv.textStorage.length
+            guard character >= 0, character < length else { return nil }
+            var range = NSRange(location: NSNotFound, length: 0)
+            guard let destination = tv.textStorage.attribute(
+                    .astLink, at: character, longestEffectiveRange: &range,
+                    in: NSRange(location: 0, length: length)) as? String,
+                  LinkSpan.isAbsoluteWebURL(destination),
+                  let url = URL(string: destination)
             else { return nil }
-            return URL(string: destination)
+            return (url, range)
+        }
+
+        /// Whether a caret (not a selection) sits strictly within `range` — between two of its
+        /// characters rather than at either edge, where it is still outside the link.
+        static func caret(_ selection: NSRange, isInside range: NSRange) -> Bool {
+            selection.length == 0
+                && selection.location > range.location
+                && selection.location < NSMaxRange(range)
         }
 
         /// Keeps the text view's `typingAttributes` describing the line the caret is actually on.
@@ -759,14 +723,30 @@ struct BodyTextView: UIViewRepresentable {
         /// character the writer did not ask us to (RULES.md §3).
         func textView(_ tv: UITextView, editMenuForTextIn range: NSRange,
                       suggestedActions: [UIMenuElement]) -> UIMenu? {
-            guard UIPasteboard.general.hasStrings, let body = tv as? StructuredTextView else { return nil }
-            let code = UIAction(title: "Paste as Code") { [weak body] _ in
-                body?.pasteAsCode()
+            var children = suggestedActions
+            // A selection on a link — the long-press on its words — offers to open it and to copy
+            // the address, which a labelled link otherwise keeps hidden.
+            if case let (url, _)? = link(in: tv, at: range.location) {
+                let open = UIAction(title: "Open Link", image: UIImage(systemName: "safari")) {
+                    [weak self] _ in self?.parent.openLink(url)
+                }
+                let copy = UIAction(title: "Copy Link", image: UIImage(systemName: "link")) { _ in
+                    UIPasteboard.general.url = url
+                }
+                children.insert(UIMenu(options: .displayInline, children: [open, copy]), at: 0)
             }
-            let preformatted = UIAction(title: "Paste as Preformatted") { [weak body] _ in
-                body?.pasteAsPreformatted()
+            if UIPasteboard.general.hasStrings, let body = tv as? StructuredTextView {
+                let code = UIAction(title: "Paste as Code") { [weak body] _ in
+                    body?.pasteAsCode()
+                }
+                let preformatted = UIAction(title: "Paste as Preformatted") { [weak body] _ in
+                    body?.pasteAsPreformatted()
+                }
+                children += [code, preformatted]
             }
-            return UIMenu(children: suggestedActions + [code, preformatted])
+            // Nothing added: let the system show its own menu, exactly as before.
+            guard children.count != suggestedActions.count else { return nil }
+            return UIMenu(children: children)
         }
 
         func textViewDidChangeSelection(_ tv: UITextView) {
