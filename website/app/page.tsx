@@ -10,7 +10,7 @@ import styles from './page.module.css';
 export const metadata = pageMetadata({
   title: 'As Told — Private Notes for iPhone and Mac',
   description:
-    'As Told is a private notes app for iPhone and Mac. Write a note or say it. Keep it on your devices, and find it again by folder, word, or day.',
+    'Private notes for iPhone and Mac. Write it or say it with multilingual voice transcription, keep it on your devices, and find it again by folder, word, or day.',
   path: '/',
 });
 

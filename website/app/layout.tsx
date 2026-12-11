@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { RevealObserver } from '@/components/RevealObserver';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
-import { APP_STORE_ID, PROMISE, SITE_NAME, SITE_URL, TAGLINE } from '@/lib/site';
+import { JsonLd } from '@/components/JsonLd';
+import { APP_STORE_ID, OG_IMAGE, PROMISE, SITE_NAME, SITE_URL, TAGLINE, versioned } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -18,29 +19,29 @@ export const metadata: Metadata = {
      iOS — the one place a visitor already holding the right device can install
      without reading a word. Same listing id as every CTA. */
   itunes: { appId: APP_STORE_ID },
-  manifest: '/site.webmanifest',
+  manifest: versioned('/site.webmanifest'),
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: versioned('/favicon.ico'), sizes: 'any' },
+      { url: versioned('/favicon.svg'), type: 'image/svg+xml' },
+      { url: versioned('/favicon-32x32.png'), sizes: '32x32', type: 'image/png' },
+      { url: versioned('/favicon-16x16.png'), sizes: '16x16', type: 'image/png' },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: versioned('/apple-touch-icon.png'),
   },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
     images: [
       {
-        url: '/og.png',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: `${SITE_NAME} — ${PROMISE} ${TAGLINE}`,
       },
     ],
   },
-  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
 };
 
 export const viewport: Viewport = {
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
        it when there is no JavaScript to run the reveal. */
     <html lang="en" className="js">
       <body>
+        <JsonLd />
         <noscript>
           <style>{'.js .reveal{opacity:1!important;transform:none!important}'}</style>
         </noscript>

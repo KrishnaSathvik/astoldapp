@@ -69,15 +69,35 @@ export const MAC_APP_STORE_URL = APP_STORE_URL;
  */
 export const SUPPORT_EMAIL: string | null = 'support@astold.app';
 
+/**
+ * Bump this whenever a social card or an icon in `public/` is redrawn.
+ *
+ * Link previews (iMessage, WhatsApp, Slack, X, LinkedIn, Facebook) and Google's
+ * favicon cache key on the image URL, not on its bytes. The 2026-12-01 rebrand
+ * replaced `og.png` and every icon in place, and shared links kept showing the
+ * feather for weeks because the URLs had not changed. A new query string is a
+ * new URL to every one of those caches, and the file keeps its name, so the
+ * render scripts do not change.
+ */
+export const ASSET_VERSION = '2';
+
+/** A `public/` path with the asset version appended, e.g. `/og.png?v=2`. */
+export function versioned(path: string): string {
+  return `${path}?v=${ASSET_VERSION}`;
+}
+
+/** The default social card. Pages without their own image use this one. */
+export const OG_IMAGE = versioned('/og.png');
+
 type PageMetaInput = {
   title: string;
   description: string;
   path: string;
-  /** Social card. Defaults to the general image. */
+  /** Social card, already versioned (see `versioned`). Defaults to `OG_IMAGE`. */
   image?: string;
 };
 
-export function pageMetadata({ title, description, path, image = '/og.png' }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, image = OG_IMAGE }: PageMetaInput): Metadata {
   const url = `${SITE_URL}${path === '/' ? '/' : path}`;
   const imageUrl = `${SITE_URL}${image}`;
   return {

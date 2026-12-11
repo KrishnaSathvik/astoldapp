@@ -269,6 +269,10 @@ every shot, and look at what came out.
 
 ## Regenerating the social card
 
+> **After replacing any social card or icon in `public/`, bump `ASSET_VERSION` in `lib/site.ts`**
+> (and the `?v=` in `public/site.webmanifest`). Link previews and favicon caches key on the URL, so
+> a redrawn `og.png` at the same URL keeps showing the old picture in shared links for weeks.
+
 `public/og.png` is rendered from `scripts/og.html`, so it can be rebuilt whenever the home-screen
 capture changes rather than being a mystery binary:
 

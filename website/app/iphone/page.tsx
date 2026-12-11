@@ -2,7 +2,7 @@ import { StoreBadge } from '@/components/AppStoreButton';
 import { PhoneShot } from '@/components/PhoneShot';
 import { ProductSplit } from '@/components/ProductSplit';
 import { Section } from '@/components/Section';
-import { pageMetadata } from '@/lib/site';
+import { pageMetadata, versioned } from '@/lib/site';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata({
@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   description:
     'As Told on iPhone: the library, a note you can shape, and a calendar for the day you wrote it. Search and folders sit with them.',
   path: '/iphone',
-  image: '/og-iphone.png',
+  image: versioned('/og-iphone.png'),
 });
 
 export default function IphonePage() {

@@ -2,7 +2,7 @@ import { StoreBadge } from '@/components/AppStoreButton';
 import { MacShot } from '@/components/MacShot';
 import { ProductSplit } from '@/components/ProductSplit';
 import { Section } from '@/components/Section';
-import { pageMetadata } from '@/lib/site';
+import { pageMetadata, versioned } from '@/lib/site';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata({
@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   description:
     'As Told on Mac: folders in the sidebar, the note beside them, and Calendar and Search when you need a note again.',
   path: '/mac',
-  image: '/og-mac.png',
+  image: versioned('/og-mac.png'),
 });
 
 export default function MacPage() {
