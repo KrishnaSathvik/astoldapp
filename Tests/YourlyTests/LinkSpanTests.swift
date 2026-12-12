@@ -36,11 +36,12 @@ struct LinkSpanDetectionTests {
 
     @Test func onlyWebSchemesAreLinks() {
         // The allowlist is the safety rule, not a formality: `body` is text a note can receive from a
-        // clipboard, and a tappable `javascript:` in someone's notes is a hazard.
+        // clipboard, and a tappable `javascript:` in someone's notes is a hazard. Mail and phone are
+        // opened separately, and only when the address itself is written out.
         #expect(links("javascript:alert(1)").isEmpty)
         #expect(links("file:///etc/passwd").isEmpty)
-        #expect(links("mailto:hi@astold.app").isEmpty)
         #expect(links("ftp://files.example.com").isEmpty)
+        #expect(links("mailto:not-an-email").isEmpty)
     }
 
     @Test func aSchemeInsideAWordIsNotALink() {
@@ -79,11 +80,90 @@ struct LinkSpanDetectionTests {
         #expect(link?.displayText(in: line) == "Open reservation")
     }
 
-    @Test func onlyAnAbsoluteWebDestinationMakesBracketsALink() {
+    @Test func onlyAnOpenableDestinationMakesBracketsALink() {
         // Someone writing "[see](this)" in a note keeps their brackets as words.
         #expect(links("[see](this)").isEmpty)
         #expect(links("[docs](/local/path)").isEmpty)
-        #expect(links("[mail](mailto:hi@astold.app)").isEmpty)
+        #expect(links("[click](javascript:alert(1))").isEmpty)
+    }
+
+    @Test func aLabelledMailOrPhoneLinkHidesItsSyntax() {
+        let mail = "Write to [Ada](mailto:hi@astold.app)"
+        #expect(links(mail).first?.destination == "mailto:hi@astold.app")
+        #expect(links(mail).first?.displayText(in: mail) == "Ada")
+        let phone = "Call [Ada](tel:+14155552671)"
+        #expect(links(phone).first?.destination == "tel:+14155552671")
+        #expect(links(phone).first?.displayText(in: phone) == "Ada")
+    }
+
+    // MARK: Email and phone
+
+    @Test func aWrittenEmailAddressOpensMail() {
+        let found = links("Write to ada@astold.app today")
+        #expect(found.count == 1)
+        #expect(found.first?.destination == "mailto:ada@astold.app")
+        #expect(found.first?.isLabelled == false)
+        #expect(found.first?.displayText(in: "Write to ada@astold.app today") == "ada@astold.app")
+        #expect(LinkSpan.openURL(for: found.first?.destination ?? "")?.scheme == "mailto")
+    }
+
+    @Test func anEmailKeepsTheSentencePunctuationOutsideIt() {
+        #expect(links("Write ada@astold.app.").first?.destination == "mailto:ada@astold.app")
+        #expect(links("Write ada@astold.app, please").first?.destination == "mailto:ada@astold.app")
+    }
+
+    @Test func aSchemeThatAlreadySaysMailIsOneLink() {
+        let found = links("mailto:hi@astold.app")
+        #expect(found.count == 1)
+        #expect(found.first?.destination == "mailto:hi@astold.app")
+        #expect(found.first?.displayText(in: "mailto:hi@astold.app") == "mailto:hi@astold.app")
+    }
+
+    @Test func proseThatOnlyLooksALittleLikeAnEmailStaysProse() {
+        #expect(links("ada@astold").isEmpty)
+        #expect(links("ada@").isEmpty)
+        #expect(links("@astold.app").isEmpty)
+        #expect(links("not an address").isEmpty)
+    }
+
+    @Test func aPhoneNumberWrittenAsOneOpensThePhone() {
+        let international = "+1 415 555 2671"
+        #expect(links("Call \(international)").first?.destination == "tel:+14155552671")
+        #expect(links(international).first?.displayText(in: international) == international)
+
+        #expect(links("Call (415) 555-2671").first?.destination == "tel:4155552671")
+        #expect(links("Call 415-555-2671").first?.destination == "tel:4155552671")
+        #expect(links("Call 415.555.2671").first?.destination == "tel:4155552671")
+        #expect(links("Call 415 555 2671").first?.destination == "tel:4155552671")
+        #expect(links("Call 1-415-555-2671").first?.destination == "tel:+14155552671")
+        #expect(links("Call +44 20 7946 0958").first?.destination == "tel:+442079460958")
+        #expect(links("Call +14155552671").first?.destination == "tel:+14155552671")
+    }
+
+    @Test func aBareRunOfDigitsStaysWords() {
+        #expect(links("order 4155552671").isEmpty)
+        #expect(links("year 2026").isEmpty)
+        #expect(links("shipped 2026-12-08").isEmpty)
+        #expect(links("at 192.168.0.1").isEmpty)
+        #expect(links("part 991-415-555-2671").isEmpty)
+        #expect(links("not +2026").isEmpty)
+    }
+
+    @Test func aPhoneInsideALongerTokenIsNotAPhone() {
+        #expect(links("order-415-555-2671").isEmpty)
+    }
+
+    @Test func mailAndPhoneOnOneLineAreTwoLinks() {
+        let found = links("ada@astold.app or (415) 555-2671")
+        #expect(found.map(\.destination) == ["mailto:ada@astold.app", "tel:4155552671"])
+    }
+
+    @Test func voiceOverNamesMailAndPhone() {
+        #expect(links("ada@astold.app").first?.spokenName == "Email")
+        #expect(links("(415) 555-2671").first?.spokenName == "Phone")
+        #expect(links("https://astold.app").first?.spokenName == "Link")
+        #expect(links("ada@astold.app").first?.tooltip == "ada@astold.app")
+        #expect(links("+1 415 555 2671").first?.tooltip == "+14155552671")
     }
 
     @Test func anEmptyLabelMakesNoLabelledLink() {
@@ -132,6 +212,20 @@ struct LinkSpanWritingTests {
     @Test func aDestinationAsToldWillNotOpenKeepsOnlyTheWords() {
         #expect(LinkSpan.source(label: "click", destination: "javascript:alert(1)") == "click")
         #expect(LinkSpan.source(label: "home", destination: "/relative") == "home")
+    }
+
+    @Test func aMailOrPhoneWhoseWordsAreTheAddressStaysThoseWords() {
+        #expect(LinkSpan.source(label: "hi@astold.app", destination: "mailto:hi@astold.app")
+                == "hi@astold.app")
+        #expect(LinkSpan.source(label: "(415) 555-2671", destination: "tel:4155552671")
+                == "(415) 555-2671")
+    }
+
+    @Test func aMailOrPhoneWithItsOwnLabelKeepsBoth() {
+        #expect(LinkSpan.source(label: "Ada", destination: "mailto:hi@astold.app")
+                == "[Ada](mailto:hi@astold.app)")
+        #expect(LinkSpan.source(label: "Ada", destination: "tel:+14155552671")
+                == "[Ada](tel:+14155552671)")
     }
 
     @Test func aBracketInTheLabelTravelsEscaped() {

@@ -46,6 +46,11 @@ struct LinkExportTests {
         #expect(StructuredTextExport.previewText(source) == "Booking is at Open reservation")
     }
 
+    @Test func voiceOverNamesAnEmailAndAPhoneNumber() {
+        #expect(StructuredTextExport.spokenText("Write ada@astold.app") == "Write Email, ada@astold.app")
+        #expect(StructuredTextExport.spokenText("Call (415) 555-2671") == "Call Phone, (415) 555-2671")
+    }
+
     @Test func voiceOverIsToldItIsALink() {
         // The same rule that makes a checkbox say "Checked" rather than draw a glyph. A link that
         // differs only by colour conveys nothing to someone who cannot see the page.

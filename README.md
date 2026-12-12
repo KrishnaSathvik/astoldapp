@@ -77,9 +77,11 @@ data-integrity contracts are **not** relaxed.
 - Product name is **As Told** (locked 2026-08-17). Full marketing name: **As Told — Private Notes**. App Store name and home-screen icon label: **As Told**. The internal Xcode target/module stays `Yourly`; the bundle id is `com.astold.app` (changed 2026-08-18, before any App Store Connect record existed — it is permanent now that one does). **Reviewed and approved 2026-08-26**: Apple ID `6804007726`, listing at `https://apps.apple.com/us/app/as-told/id6804007726`. The id lives in two places that feed everything else — `APP_STORE_ID` in `website/lib/site.ts` and `AppLinks.appStoreID` in `Features/Profile/PrivacyView.swift`.
 - Primary descriptor: **A private place for anything you want to put into words.** Brand promise: **Your words, as told by you.** (Repositioned 2026-08-18 from the thoughts-only *"Private notes, in your own words."* framing. This **widens the invitation, not the product**: V1 shipped scope, the do-not-build fences, and all shipped-feature marketing claims are unchanged; structured writing and voice-structure commands are sequenced roadmap, not V1. Tagline is unchanged. Full brand / ASO / SEO / website direction: `docs/08-positioning-marketing.md`.)
 - **Links and code blocks live inside `body` (added 2026-08-23 — V2 Phases 1–2, both free).** `body`
-  stays one plain `String`. A link is a bare `http(s)` URL exactly as written, or `[text](url)` written
-  only by paste when a clipboard states a hyperlink whose text differs from its href; `http`/`https` are
-  the only schemes As Told will open. A code block is a complete ` ``` ` fence pair whose interior is
+  stays one plain `String`. A link is a bare destination exactly as written — an `http(s)` URL, an
+  email address, or a phone number written as a phone number — or `[text](destination)` written only by
+  paste when a clipboard states a hyperlink whose text differs from its destination. A tap opens
+  `http`, `https`, `mailto`, and `tel` (mail and phone added 2026-12-12). A bare run of digits stays
+  words. A code block is a complete ` ``` ` fence pair whose interior is
   **literal** — a `#` there is a comment, not a heading. Both are read back, never written over the
   writer's own characters, and both follow the table rule of two presentations: a real view while
   reading, canonical source while editing. This retires three V1 exclusions one at a time, as

@@ -318,7 +318,9 @@ enum StructuredTextExport {
     /// link that differs from the words around it only by colour conveys nothing at all to someone who
     /// cannot see the page, so the ear is told what the eye is shown.
     static func spokenText(_ source: String) -> String {
-        rendered(source, marker: \.spokenMarker, cellSeparator: ", ") { _, label in "Link, \(label)" }
+        rendered(source, marker: \.spokenMarker, cellSeparator: ", ") { link, label in
+            "\(link.spokenName), \(label)"
+        }
     }
 
     /// One walk over the note, with the two things that differ passed in.

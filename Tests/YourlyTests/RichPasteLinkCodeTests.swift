@@ -25,8 +25,14 @@ struct RichPasteLinkTests {
     @Test func anAnchorAsToldWouldNotOpenKeepsOnlyItsWords() {
         // Every character of the text is preserved; the destination is the part that cannot travel.
         #expect(source(html: "<p><a href=\"javascript:alert(1)\">Click me</a></p>") == nil)
+        #expect(source(html: "<p><a href=\"/relative\">home</a></p>") == nil)
+    }
+
+    @Test func aMailOrPhoneAnchorKeepsItsWordsAndItsDestination() {
         #expect(source(html: "<p>Read <a href=\"mailto:hi@astold.app\">our email</a> now</p>")
-                == nil)
+                == "Read [our email](mailto:hi@astold.app) now")
+        #expect(source(html: "<p>Call <a href=\"tel:+14155552671\">Ada</a></p>")
+                == "Call [Ada](tel:+14155552671)")
     }
 
     @Test func anAnchorWithNoWordsContributesNothing() {

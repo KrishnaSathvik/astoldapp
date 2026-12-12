@@ -829,8 +829,9 @@ Source: `docs/03-design-system.md` (whole file, incl. §0 Visual reference),
   inserted character-for-character. Styling As Told does not have (bold, italic) loses the styling
   and keeps every character of its text. **`links` left this list on 2026-08-23** (V2 Phase 1): a
   destination is not an appearance, and a stated hyperlink now keeps both its words and its address —
-  see the links exception in §7. A destination As Told will not open (`mailto:`, a relative path,
-  `javascript:`) still keeps only its words. See `docs/02-features.md` (Milestone A).
+  see the links exception in §7. A destination As Told will not open (a relative path, `javascript:`)
+  still keeps only its words. `mailto:` and `tel:` are opened (amended 2026-12-12). See
+  `docs/02-features.md` (Milestone A).
   - **What counts as *stated* (clarified 2026-08-20; the rule above is unchanged).** A format the
     clipboard names — `public.html`, `public.rtf`, a declared Markdown type — states its own structure,
     and MAY be translated. `public.plain-text` names no format, states no structure, and MUST NOT be read
@@ -1111,9 +1112,11 @@ Source: `docs/05-architecture.md` (whole file), `docs/06-tech-stack.md`.
   `body` stays a single plain `String`.
 - **Links and code live inside `body` too (added 2026-08-23, V2 Phases 1–2).** No new model, no second
   field, no migration — the same bargain tables struck:
-  - a **link** is either a bare `http(s)` URL exactly as written, or `[text](absolute-http(s)-url)`,
-    whose brackets and destination are hidden at the glyph layer and whose words are what the reader
-    sees. A literal `]` in a label escapes as `\]`, as a cell escapes `\|`. Written only by paste.
+  - a **link** is a bare destination exactly as written — an `http(s)` URL, an email address, or a
+    phone number written as a phone number — or `[text](destination)`, whose brackets and destination
+    are hidden at the glyph layer and whose words are what the reader sees. A literal `]` in a label
+    escapes as `\]`, as a cell escapes `\|`. The labelled form is written only by paste. (Mail and
+    phone added 2026-12-12; see the links exception in §7.)
   - a **code block** is a complete ` ``` ` fence pair. Every line between the fences is **literal**:
     `BlockKind.parse` does not run on it, `canonicalized` does not rewrite it, and no link is read out
     of it. A fence declaring `text` is a **preformatted block** (added 2026-08-25) — the same pair, the
@@ -1359,25 +1362,32 @@ reads exactly as it did. A link is admitted because it is not styling:
 - **A link is a destination, not an appearance.** Bold and italic say how words should look; a link says
   where they go. That is why this does not open the door it looks like it opens — there is still no
   font picker, no colour, no size, no alignment, and no inline formatting of any kind.
-- **Two spellings in `body`, and only two.** A **bare** `http(s)` URL is the characters the writer typed
-  or spoke, read back as a link and never rewritten. A **labelled** `[text](url)` exists only where a
-  clipboard stated a hyperlink whose text differs from its href. `[https://x](https://x)` MUST NOT be
-  written — the app does not invent syntax around words nobody wrote.
-- **Strict, like a table row's opening pipe.** A bare URL needs an explicit scheme (`apple.com` in prose
-  is prose), and `[a](b)` is a link only when `b` is an absolute `http(s)` URL — so "[see](this)" keeps
-  its brackets as words. **`http` and `https` are the only schemes**, and that is a security rule, not a
-  formality: a tappable `javascript:` or `file:` run arriving from a clipboard is a hazard (§3).
+- **Two spellings in `body`, and only two.** A **bare** destination is the characters the writer typed
+  or spoke, read back as a link and never rewritten. That is an `http(s)` URL, an email address
+  (`ada@astold.app`), or a phone number written as a phone number. A **labelled** `[text](destination)`
+  exists only where a clipboard stated a hyperlink whose text differs from its destination.
+  `[https://x](https://x)` MUST NOT be written — the app does not invent syntax around words nobody wrote.
+- **Strict, like a table row's opening pipe (amended 2026-12-12).** A bare URL needs an explicit scheme
+  (`apple.com` in prose is prose). An email is a link only when it is already an address, with a local
+  part, an `@`, and a dotted domain. A phone number is a link only when it is written as one: a leading
+  `+` and 8–15 digits (`+1 415 555 2671`, `+14155552671`), or a grouped number (`(415) 555-2671`,
+  `415-555-2671`, `415 555 2671`, `1-415-555-2671`). A bare run of digits, a date, and an order number
+  stay words. `[a](b)` is a link only when `b` is a destination As Told will open — so "[see](this)"
+  keeps its brackets as words. **The schemes a tap may open are `http`, `https`, `mailto`, and `tel`.**
+  That allowlist is a security rule, not a formality: a tappable `javascript:` or `file:` run arriving
+  from a clipboard is a hazard (§3). Mail and phone open because the writer already wrote the address.
 - **The caret rule generalizes.** A caret MUST NOT sit *inside* hidden link syntax, the way it may not
   sit in front of a hidden marker. It may sit at a hidden run's leading edge — that is the end of the
   words before it, which is a place a writer is entitled to be.
-- **Colour is never the only signal.** Links carry VoiceOver link semantics (`spokenText` says "Link, …")
-  and are **always underlined** (amended 2026-12-08). Underlining only under Differentiate Without Color,
+- **Colour is never the only signal.** Links carry VoiceOver semantics and are **always underlined**
+  (amended 2026-12-08). `spokenText` says "Link, …" for a web address, "Email, …" for a mailbox, and
+  "Phone, …" for a number (amended 2026-12-12). Underlining only under Differentiate Without Color,
   in a graphite a shade off body ink, made links read as plain text to everyone else (§4).
 - **A link opens when it is tapped or clicked, while reading or writing (amended 2026-12-08).** Waiting
   for the keyboard to go down (iPhone) or for ⌘-click (Mac) read as links that did not work. It stays
   editable without fighting the writer: a tap or click while the caret is **already inside** that link's
   words moves the caret instead, a selection or double-click still selects, and on Mac Option-click
-  places the caret. The Mac pointer is a hand over a link and its tooltip shows the address. The edit
+  places the caret. The Mac pointer is a hand over a link and its tooltip shows where it goes. The edit
   menu (iPhone long-press, Mac right-click) offers **Open Link** and **Copy Link**; these are not a link
   button or inspection UI, and the destination is still edited as text.
 - **Copy keeps both halves.** Rich-capable apps receive a real `<a href>`; plain-text apps receive

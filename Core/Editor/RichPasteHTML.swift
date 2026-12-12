@@ -311,7 +311,7 @@ extension RichPasteHTML {
                 guard preDepth == 0, !inCell else { return }
                 if isEnd {
                     closeLink()
-                } else if let href = attributes["href"], LinkSpan.isAbsoluteWebURL(href) {
+                } else if let href = attributes["href"], LinkSpan.canonicalDestination(href) != nil {
                     link = (href, (buffer as NSString).length)
                 }
 

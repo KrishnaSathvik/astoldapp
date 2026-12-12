@@ -14,10 +14,12 @@ Rules that apply to every entry:
 
 ---
 
-## 1.3.1 (build 5)
+## 1.3.1 (build 6)
 
-`MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `project.yml`, bumped 2026-12-08. The next upload
-after 1.3.0 (4). Contains: links that look and act like links (always underlined, open on tap/click
+`CURRENT_PROJECT_VERSION` in `project.yml`, bumped 2026-12-12 for the upload. Marketing version stays
+1.3.1. Build 5 was the 2026-12-08 candidate; this is the next upload after 1.3.0 (4). Contains
+everything in build 5, plus email addresses and phone numbers written as phone numbers opening like
+links. Build 5 contained: links that look and act like links (always underlined, open on tap/click
 while writing, Open Link / Copy Link in the edit menu, pointer and tooltip on Mac); Recently Deleted
 moved out of Settings to the foot of the library and the Mac sidebar, with Delete Now and Delete All;
 on switches readable in dark mode. The same holds as for 1.3.0: do not mention Mac voice, and do not
@@ -26,7 +28,7 @@ mention iCloud sync until its Production schema is deployed and verified.
 **What's New — iPhone and Mac** (plain text):
 
 ```text
-Links look like links now, and open when you tap them, even while you're writing.
+Links, email addresses, and phone numbers open when you tap them, even while you're writing.
 
 Recently Deleted has moved from Settings to the bottom of your library. Each note shows how long it has left, and you can restore it or delete it for good.
 

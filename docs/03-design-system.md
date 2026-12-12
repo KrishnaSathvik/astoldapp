@@ -1255,10 +1255,11 @@ A link reads as a destination without turning a page of writing into a web page.
 | Colour | `Color.ds.link` — a muted ink blue, **not** browser blue, and clearly not body ink. Light `#2B5C8F`, Dark `#8DB5E2` (was graphite `#404040`/`#C4C4C4` until 2026-12-08, which read as plain text) |
 | Measured contrast | 6.9:1 on `Canvas`, 5.9:1 on `SelectionFill` (Light); 9.8:1 / 6.7:1 (Dark) |
 | Underline | **always** (2026-12-08). It used to appear only under Differentiate Without Color, and without it a link looked like any other words |
-| VoiceOver | announced as "Link, «the words»" (`StructuredTextExport.spokenText`) |
+| VoiceOver | "Link, «the words»" for a web address, "Email, …" for a mailbox, "Phone, …" for a number (`StructuredTextExport.spokenText`; mail and phone added 2026-12-12) |
 | Bare vs labelled | identical treatment — a reader never learns how the note stored it |
-| Tap / click | opens, reading or writing (2026-12-08). A tap/click while the caret is already inside that link moves the caret; a selection or double-click still selects; Mac Option-click places the caret; ⌘-click always opens |
-| Mac pointer | pointing hand over a link; tooltip shows the destination |
+| What opens | a written `http(s)` URL, a written email address (`ada@astold.app`), or a phone number written as one (`+1 415 555 2671`, `(415) 555-2671`, `415-555-2671`). A bare run of digits stays words |
+| Tap / click | opens, reading or writing (2026-12-08). A web address opens in the browser, an email in Mail, a number in Phone. A tap/click while the caret is already inside that link moves the caret; a selection or double-click still selects; Mac Option-click places the caret; ⌘-click always opens |
+| Mac pointer | pointing hand over a link; tooltip shows the address or number |
 | Edit menu | iPhone long-press and Mac right-click on a link add **Open Link** and **Copy Link** |
 
 Colour is never the only signal: the underline and the VoiceOver announcement are the other two,

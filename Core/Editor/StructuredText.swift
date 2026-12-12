@@ -237,8 +237,12 @@ struct MarkupDocument {
             ? CodeBlock.literalLineIndices(in: source) : []
         // `range(of:options:)` rather than a localized contains: this runs once per note on Home and
         // in search, and locale-aware comparison is the expensive kind.
+        // `@` is an address, a digit may be a phone number written as one. A note with neither,
+        // and no bracket or web scheme, still skips the link walk.
         let mayHoldLinks = source.contains("[")
+            || source.contains("@")
             || source.range(of: "http", options: .caseInsensitive) != nil
+            || source.rangeOfCharacter(from: .decimalDigits) != nil
 
         var lines: [Line] = []
         var start = 0

@@ -81,8 +81,9 @@ struct BodyTextView: UIViewRepresentable {
     /// the editor opens the reader on it. Never while editing: a tap in a table you are writing is a
     /// tap that places the caret, exactly as it does in any other line.
     var openTable: (TableBlock) -> Void = { _ in }
-    /// Opening a link is the page's job, not the text view's. Only http(s) destinations ever reach
-    /// here — `LinkSpan` refuses anything else, so a note can never carry a tappable `javascript:`.
+    /// Opening a link is the page's job, not the text view's. Only web, mail, and phone destinations
+    /// ever reach here — `LinkSpan` refuses anything else, so a note can never carry a tappable
+    /// `javascript:`.
     var openLink: (URL) -> Void = { url in UIApplication.shared.open(url) }
     /// Called when the title field gives up first responder — the only moment the title may be tidied
     /// (`EditorModel.endTitleEditing`). Nothing touches those characters while they are being typed.
@@ -445,8 +446,7 @@ struct BodyTextView: UIViewRepresentable {
             guard let destination = tv.textStorage.attribute(
                     .astLink, at: character, longestEffectiveRange: &range,
                     in: NSRange(location: 0, length: length)) as? String,
-                  LinkSpan.isAbsoluteWebURL(destination),
-                  let url = URL(string: destination)
+                  let url = LinkSpan.openURL(for: destination)
             else { return nil }
             return (url, range)
         }
@@ -727,7 +727,13 @@ struct BodyTextView: UIViewRepresentable {
             // A selection on a link — the long-press on its words — offers to open it and to copy
             // the address, which a labelled link otherwise keeps hidden.
             if case let (url, _)? = link(in: tv, at: range.location) {
-                let open = UIAction(title: "Open Link", image: UIImage(systemName: "safari")) {
+                let symbol: String
+                switch url.scheme?.lowercased() {
+                case "mailto": symbol = "envelope"
+                case "tel": symbol = "phone"
+                default: symbol = "safari"
+                }
+                let open = UIAction(title: "Open Link", image: UIImage(systemName: symbol)) {
                     [weak self] _ in self?.parent.openLink(url)
                 }
                 let copy = UIAction(title: "Copy Link", image: UIImage(systemName: "link")) { _ in

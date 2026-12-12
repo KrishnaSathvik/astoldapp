@@ -165,7 +165,7 @@ enum MacStructuredTextStyler {
                 // A link says it is one before it is clicked: the pointing hand over its words, and
                 // the address it goes to on hover — a labelled link's destination is otherwise hidden.
                 storage.addAttribute(.cursor, value: NSCursor.pointingHand, range: visible)
-                storage.addAttribute(.toolTip, value: link.destination, range: visible)
+                storage.addAttribute(.toolTip, value: link.tooltip, range: visible)
                 if underlinesLinks {
                     storage.addAttribute(
                         .underlineStyle,

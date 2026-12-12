@@ -357,9 +357,9 @@ enum RichPasteMarkdown {
                        let close = matching(")", from: text.index(after: after), in: text) {
                         let words = inlineText(text[text.index(after: opening)..<label])
                         let destination = markdownDestination(text[text.index(after: after)..<close])
-                        // `LinkSpan.source` hands back the words untouched when the destination is not
-                        // an absolute http(s) URL, so a relative or `mailto:` link keeps its text and
-                        // loses nothing else.
+                        // `LinkSpan.source` hands back the words untouched when the destination is
+                        // one As Told will not open, so a relative or `javascript:` link keeps its
+                        // text and loses nothing else. `mailto:` and `tel:` are opened.
                         out += isImage ? words : LinkSpan.source(label: words, destination: destination)
                         index = text.index(after: close)
                         continue outer

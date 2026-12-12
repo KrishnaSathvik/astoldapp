@@ -309,8 +309,10 @@ its href (`Core/Editor/LinkSpan.swift`; `RULES.md` §5 and the links exception i
 2026-08-23). Parsing is strict on purpose — `apple.com` in prose stays prose, `[see](this)` keeps its
 brackets as words — and `LinkSpan` only ever *reads*, so a URL someone typed stays the characters they
 typed. The bracket-and-destination syntax is hidden at the glyph layer, the caret is kept out of it, and
-`mailto:` / relative / `javascript:` destinations keep their words and lose only the link. `links` left
-the do-not-build list on that date, alone.
+Relative and `javascript:` destinations keep their words and lose only the link. `links` left
+the do-not-build list on that date, alone. Amended 2026-12-12: a written email address and a phone
+number written as a phone number are links too, and `mailto:` / `tel:` open. A bare run of digits
+stays words.
 
 Tests: `LinkSpanTests`, `LinkCaretHardeningTests`, `LinkCodeStylingTests`, `LinkCodeExportTests`,
 `MarkupDocumentLinkTests`.

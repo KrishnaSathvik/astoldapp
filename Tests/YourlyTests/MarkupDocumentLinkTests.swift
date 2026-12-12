@@ -169,6 +169,20 @@ struct MarkupDocumentHiddenRunTests {
         #expect(doc.link(atSource: 0) == nil)
     }
 
+    @Test func anEmailAndAPhoneInANoteAreLinksAndHideNothing() {
+        let email = MarkupDocument("Write ada@astold.app")
+        #expect(email.links.first?.destination == "mailto:ada@astold.app")
+        #expect(email.visibleText() == "Write ada@astold.app")
+        let phone = MarkupDocument("Call (415) 555-2671")
+        #expect(phone.links.first?.destination == "tel:4155552671")
+        #expect(phone.visibleText() == "Call (415) 555-2671")
+    }
+
+    @Test func anEmailInsideAFenceIsNotALink() {
+        let doc = MarkupDocument("```\nada@astold.app\n(415) 555-2671\n```")
+        #expect(doc.links.isEmpty)
+    }
+
     @Test func codeInsideAFenceIsNeverReadAsALink() {
         // The characters are code. A URL in a comment is part of the code, not a tappable thing.
         let doc = MarkupDocument("```\n// see https://astold.app\n```")

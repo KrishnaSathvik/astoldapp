@@ -631,8 +631,7 @@ final class MacStructuredTextView: NSTextView {
         guard let destination = storage.attribute(
                 .astLink, at: character, longestEffectiveRange: &range,
                 in: NSRange(location: 0, length: storage.length)) as? String,
-              LinkSpan.isAbsoluteWebURL(destination),
-              let url = URL(string: destination)
+              let url = LinkSpan.openURL(for: destination)
         else { return nil }
         return (url, range)
     }
